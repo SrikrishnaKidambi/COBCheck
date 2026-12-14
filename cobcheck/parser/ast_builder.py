@@ -511,6 +511,10 @@ class _CobolASTVisitor:
 
             self._on_fd(ctx)
 
+        elif name == "ParagraphsContext":
+
+            self._on_division_paragraphs(ctx)
+
         elif name == "ParagraphContext":
 
             self._on_paragraph(ctx)
@@ -683,6 +687,18 @@ class _CobolASTVisitor:
 
         if paragraphs_context:
 
+            # Sentences that sit directly under the SECTION header, before
+            # any named paragraph, are not part of a ParagraphContext. They
+            # are collected into an implicit first paragraph so they reach
+            # the CPG (otherwise that code is invisible to the analysis).
+            leading = self._build_leading_paragraph(
+                paragraphs_context,
+                name,
+            )
+
+            if leading is not None:
+                section.paragraphs.append(leading)
+
             paragraphs = (
                 paragraphs_context.paragraph()
                 if hasattr(paragraphs_context, "paragraph")
@@ -697,6 +713,74 @@ class _CobolASTVisitor:
                 )
 
         self._sections.append(section)
+
+
+    def _build_leading_paragraph(self, paragraphs_context, name):
+        """
+        Build an implicit Paragraph from the sentences of a ParagraphsContext
+        that precede its first named paragraph. Returns None if there are none.
+        """
+
+        sentences = (
+            paragraphs_context.sentence()
+            if hasattr(paragraphs_context, "sentence")
+            else []
+        )
+
+        if not sentences:
+            return None
+
+        paragraph = Paragraph(
+            name=name,
+            loc=_loc(
+                sentences[0],
+                self._program_id,
+                self._file_path,
+            ),
+        )
+
+        for sentence in sentences:
+
+            statements = (
+                sentence.statement()
+                if hasattr(sentence, "statement")
+                else []
+            )
+
+            for statement_context in statements:
+
+                statement = self._build_stmt(
+                    statement_context
+                )
+
+                if statement is not None:
+                    paragraph.statements.append(
+                        statement
+                    )
+
+        return paragraph
+
+
+    def _on_division_paragraphs(self, ctx):
+        """
+        Procedure-division-level ParagraphsContext (code before the first
+        SECTION): keep its leading sentences, then its named paragraphs.
+        """
+
+        leading = self._build_leading_paragraph(
+            ctx,
+            "PROCEDURE-DIVISION",
+        )
+
+        if leading is not None:
+            self._paragraphs.append(leading)
+
+        for paragraph_context in (
+            ctx.paragraph()
+            if hasattr(ctx, "paragraph")
+            else []
+        ):
+            self._on_paragraph(paragraph_context)
 
 
     def _on_paragraph(self, ctx):

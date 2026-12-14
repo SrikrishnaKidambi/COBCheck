@@ -51,13 +51,8 @@ from ..parser.ast_nodes import (
 
 from ..parser.copybook_resolver import CopybookResolver
 
-from .graph_model import (
-    CPG,
-    NodeKind,
-    EdgeKind,
-    SinkKind,
-)
-
+from .graph_model import CPG, NodeKind, EdgeKind, SinkKind
+from .exporter import export_cpg
 
 logger = logging.getLogger(__name__)
 
@@ -356,14 +351,15 @@ def _is_retention_text(
 
 
 # ─── CPG Builder ──────────────────────────────────────────────────────────────
-
 class CPGBuilder:
 
     def __init__(
         self,
         resolver: Optional[CopybookResolver] = None,
+        export_dir: Optional[str] = None,
     ):
         self._resolver = resolver
+        self._export_dir = export_dir
 
         self._cpg = CPG()
 
@@ -390,28 +386,28 @@ class CPGBuilder:
 
     # ─── Public API ───────────────────────────────────────────────────────────
 
-    def build(
-        self,
-        programs: list[CobolProgram],
-    ) -> CPG:
+    def build(self, programs: list[CobolProgram]) -> CPG:
+        """
+        Build and return the complete cross-program CPG.
+
+        When ``export_dir`` was supplied to the constructor, the completed
+        CPG is automatically exported for inspection.
+        """
 
         logger.info(
-            "CPG builder: creating nodes"
+            "CPG builder: pass 1 - creating nodes for %d programs",
+            len(programs),
         )
 
         for program in programs:
             self._pass1_nodes(program)
 
-        logger.info(
-            "CPG builder: creating intra-program edges"
-        )
+        logger.info("CPG builder: pass 2 - creating intra-program edges")
 
         for program in programs:
             self._pass2_edges(program)
 
-        logger.info(
-            "CPG builder: creating cross-program edges"
-        )
+        logger.info("CPG builder: pass 3 - creating cross-program edges")
 
         self._pass3_cross_program(programs)
 
@@ -419,6 +415,38 @@ class CPGBuilder:
             "CPG construction complete: %s",
             self._cpg,
         )
+
+        # ------------------------------------------------------------------
+        # Optional debugging/export artefacts.
+        #
+        # This happens only after ALL CPG construction passes have completed.
+        # Therefore the exported graph represents the actual CPG returned
+        # by this builder.
+        # ------------------------------------------------------------------
+
+        if self._export_dir:
+            try:
+                exported = export_cpg(
+                    self._cpg,
+                    self._export_dir,
+                )
+
+                logger.info(
+                    "CPG JSON exported: %s",
+                    exported["json"],
+                )
+
+                logger.info(
+                    "CPG interactive viewer exported: %s",
+                    exported["html"],
+                )
+
+            except Exception:
+                # Never allow a debugging/visualisation failure to break
+                # the actual CPG analysis pipeline.
+                logger.exception(
+                    "CPG export failed; continuing with the built CPG"
+                )
 
         return self._cpg
 

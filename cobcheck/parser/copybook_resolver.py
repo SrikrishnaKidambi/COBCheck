@@ -68,6 +68,7 @@ def _inline_copy_statements(
     source_text:  str,
     resolver:     "CopybookResolver",
     from_program: str,
+    line_map:     "list[int] | None" = None,
 ) -> tuple[str, list[dict], list[str]]:
     """
     Replace every (non-REPLACING) COPY statement in *source_text* with the
@@ -76,6 +77,11 @@ def _inline_copy_statements(
     Returns (expanded_text, splices, unresolved_members) where each splice
     is {"member", "path", "start_line", "num_lines"} — start_line/num_lines
     are 1-indexed line ranges *in the returned expanded_text*.
+
+    If *line_map* is a list it is filled, index-aligned with the lines of
+    expanded_text, with the ORIGINAL 1-indexed line number in *source_text*
+    for lines that belong to the program itself, and 0 for lines that were
+    spliced in from a copybook (or are placeholders for one).
     """
     out_lines: list[str] = []
     splices:   list[dict] = []
@@ -84,10 +90,12 @@ def _inline_copy_statements(
 
     source_text = normalize_fixed_format(source_text)
 
-    for line in source_text.splitlines():
+    for own_no, line in enumerate(source_text.splitlines(), start=1):
         m = _COPY_STMT_RE.match(line)
         if not m:
             out_lines.append(line)
+            if line_map is not None:
+                line_map.append(own_no)
             continue
 
         member = m.group(1).upper()
@@ -95,6 +103,8 @@ def _inline_copy_statements(
         if path is None:
             unresolved_members.append(member)
             out_lines.append(f"      *> COBCHECK: UNRESOLVED COPY {member}")
+            if line_map is not None:
+                line_map.append(0)
             continue
 
         try:
@@ -105,6 +115,8 @@ def _inline_copy_statements(
             logger.error("Failed to read copybook %s: %s", path, exc)
             unresolved_members.append(member)
             out_lines.append(f"      *> COBCHECK: UNREADABLE COPY {member}")
+            if line_map is not None:
+                line_map.append(0)
             continue
 
         # normalize_fixed_format already blanks comment lines (indicator
@@ -114,6 +126,8 @@ def _inline_copy_statements(
         kept = list(enumerate(cb_text.splitlines(), start=1))
         start_line = len(out_lines) + 1  # 1-indexed line in expanded text
         out_lines.extend(ln for _, ln in kept)
+        if line_map is not None:
+            line_map.extend(0 for _ in kept)
         splices.append({
             "member":       member,
             "path":         path,
@@ -139,11 +153,19 @@ def load_program_resolved(file_path: str, resolver: "CopybookResolver") -> Cobol
     from_program = Path(file_path).stem.upper()
     raw_text = Path(file_path).read_text(encoding="latin-1")
 
+    own_line_map: list[int] = []
     expanded_text, splices, members = _inline_copy_statements(
-        raw_text, resolver, from_program,
+        raw_text, resolver, from_program, line_map=own_line_map,
     )
 
     program = build_ast(expanded_text, file_path)
+
+    def _own_original_line(expanded_line: int) -> int:
+        """Original line in the program file for an expanded-text line (0 = not the program's own)."""
+        idx = expanded_line - 1
+        if 0 <= idx < len(own_line_map):
+            return own_line_map[idx]
+        return 0
 
     def _patch_location(item) -> None:
         if item.loc is None:
@@ -155,9 +177,34 @@ def load_program_resolved(file_path: str, resolver: "CopybookResolver") -> Cobol
                 item.loc = _replace(item.loc, file=sp["path"], line=original_line)
                 item.copybook = sp["member"]
                 return
+        # Not inside a copybook splice: the item belongs to the program itself.
+        # Its line is currently a line of the EXPANDED text, so map it back to
+        # the line in the real source file.
+        original = _own_original_line(item.loc.line)
+        if original:
+            item.loc = _replace(item.loc, line=original)
+
+    def _patch_statement(stmt) -> None:
+        _patch_location(stmt)
+        for attr in ("then_stmts", "else_stmts", "body_stmts"):
+            for child in (getattr(stmt, attr, None) or []):
+                _patch_statement(child)
+
+    def _patch_paragraph(paragraph) -> None:
+        _patch_location(paragraph)
+        for stmt in paragraph.statements:
+            _patch_statement(stmt)
 
     for item in program.data_items:
         _patch_location(item)
+
+    for paragraph in program.paragraphs:
+        _patch_paragraph(paragraph)
+
+    for section in program.sections:
+        _patch_location(section)
+        for paragraph in section.paragraphs:
+            _patch_paragraph(paragraph)
 
     if members:
         program.copy_stmts = [

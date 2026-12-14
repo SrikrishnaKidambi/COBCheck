@@ -59,7 +59,8 @@ def call_groq_for_rule(
                     {"role": "system", "content": system_prompt},
                     {"role": "user", "content": user_msg},
                 ],
-                max_tokens=4096,
+                max_tokens=6000,
+                reasoning_effort="low",
                 temperature=0.0,
             )
             reply = (response.choices[0].message.content or "").strip()

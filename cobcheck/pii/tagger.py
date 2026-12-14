@@ -21,6 +21,23 @@ Pipeline:
 
 The tagger records the detection method and metadata in the CPG so that
 results can later be evaluated and explained in research experiments.
+
+────────────────────────────────────────────────────────────────────────
+Name-heuristic matching (Stage 1B) and PIC name hints (Stage 1C) use
+SQL-LIKE patterns ('%' = any run of characters, '_' = one character)
+rather than word-boundary regular expressions. COBOL identifiers are
+hyphen-separated (CA-CUSTOMER-NUM, EXP-CUST-SSN-FIELD), and standard
+regex \b boundaries do not survive the Privado normaliser used on the
+way in — a bare '\bSSN\b' will not match 'CACUSTOMERNUM', which is what
+the identifier becomes after hyphen stripping. The LIKE patterns below
+are matched against BOTH the raw name and its normalised form, so both
+(CA-NAME and CANAME) are recognised.
+
+Pattern tokens are drawn from real-world mainframe COBOL conventions
+observed in publicly available corpora (AWS CardDemo, IBM CICS GenApp)
+and the open-source Privado taxonomy. See _NAME_LIKE_RULES for the
+per-group provenance comments.
+────────────────────────────────────────────────────────────────────────
 """
 
 from __future__ import annotations
@@ -141,183 +158,299 @@ _PRIVADO_CATEGORY_MAP = {
 }
 
 
-# ─── Stage 1: supplementary COBOL heuristics ─────────────────────────────────
+# ─── LIKE-pattern helper ─────────────────────────────────────────────────────
 
-_NAME_RULES: tuple[
-    tuple[re.Pattern[str], PiiCategory],
-    ...
+def _compile_like(like_pattern: str) -> re.Pattern[str]:
+    """
+    Compile a SQL-LIKE pattern to a case-insensitive regex.
+
+    '%' → any sequence of characters (including none)
+    '_' → exactly one character
+    any other character → matched literally (regex-escaped)
+
+    The compiled pattern is intended to be used with .search(), so
+    '%SSN%' matches 'CUST-SSN', 'CA-CUST-SSN-FIELD', and 'SSN'.
+    """
+    parts: list[str] = []
+    for ch in like_pattern:
+        if ch == "%":
+            parts.append(".*")
+        elif ch == "_":
+            parts.append(".")
+        else:
+            parts.append(re.escape(ch))
+    return re.compile(
+        "".join(parts),
+        re.IGNORECASE | re.DOTALL,
+    )
+
+
+# ─── Stage 1: COBOL name heuristics (LIKE-based) ─────────────────────────────
+#
+# Each entry is (tuple_of_LIKE_patterns, category). A field is assigned the
+# category on the first pattern that matches, iterating groups in order.
+# Groups are ordered so that more specific tokens (SSN, DOB) are tried
+# before more generic ones (NAME, ADDRESS).
+#
+# Pattern provenance (stated here so a reviewer can audit the list without
+# reading the injector or the tool's source):
+#   * National-ID tokens (SSN, SOC-SEC, SOCIAL-SECURITY, NIN, TIN, SIN,
+#     TFN, AADHAAR, PASSPORT, GOVERNMENT-ID, NATL-ID, TAX-ID) — Privado
+#     open-source taxonomy for national identifier data.
+#   * Financial tokens (CARD-NUM, ACCT-NUM, ACCOUNT-NUM, IBAN, SWIFT,
+#     BIC, CVV, CVC, PAN, ROUTING-NUM, SORT-CODE, EFT-ACCT, BANK-ACCT,
+#     BALANCE, CREDIT-LIMIT, CREDIT-SCORE, FICO, SALARY, INCOME) — Privado
+#     financial-data category plus card/banking naming observed in
+#     CardDemo (EXP-ACCT-*, EXP-CARD-*) and GenApp (CA-*).
+#   * Contact tokens (NAME, ADDRESS, ZIP, POSTCODE, CITY, EMAIL, PHONE,
+#     MOBILE, TELEPHONE) — COBOL copybook naming conventions observed in
+#     CardDemo (EXP-CUST-FIRST-NAME, EXP-CUST-ADDR-ZIP) and GenApp
+#     (CA-NAME, CA-ADDRESS, CA-EMAIL).
+#   * Art. 9(1) and Art. 10 tokens — literal terms from the article text.
+
+_NAME_LIKE_RULES: tuple[
+    tuple[tuple[str, ...], PiiCategory],
+    ...,
 ] = (
+    # ── National / government identifiers ────────────────────────────────
     (
-        re.compile(
-            r"\b(?:DOB|BIRTH DATE|BIRTHDAY)\b",
-            re.IGNORECASE,
-        ),
-        PiiCategory.DATE_OF_BIRTH,
-    ),
-    (
-        re.compile(
-            r"\b(?:SSN|SIN|NIN|TIN|TFN|AADHAAR)\b",
-            re.IGNORECASE,
+        (
+            "%SSN%",
+            "%SOC%SEC%",
+            "%SOCIAL%SECURITY%",
+            "%NATIONAL%ID%",
+            "%NATL%ID%",
+            "%GOVT%ID%",
+            "%GOVERNMENT%ID%",
+            "%PASSPORT%",
+            "%TAX%ID%",
+            "%TAXPAYER%ID%",
+            "%NIN%",
+            "%SIN%",
+            "%TFN%",
+            "%AADHAAR%",
         ),
         PiiCategory.NATIONAL_ID,
     ),
+
+    # ── Date of birth ────────────────────────────────────────────────────
     (
-        re.compile(
-            r"\b(?:IBAN|SWIFT|BIC|CVV|CVC|CCN|PAN)\b",
-            re.IGNORECASE,
+        (
+            "%DOB%",
+            "%BIRTH%DATE%",
+            "%BIRTHDAY%",
+            "%DATE%OF%BIRTH%",
+        ),
+        PiiCategory.DATE_OF_BIRTH,
+    ),
+
+    # ── Financial identifiers, balances, and scores ─────────────────────
+    (
+        (
+            "%IBAN%",
+            "%SWIFT%",
+            "%BIC%",
+            "%CVV%",
+            "%CVC%",
+            "%CCN%",
+            "%CARD%NUM%",
+            "%CARD%NBR%",
+            "%CARD%NO%",
+            "%CREDIT%CARD%",
+            "%DEBIT%CARD%",
+            "%PAN%",
+            "%ACCT%NUM%",
+            "%ACCT%NBR%",
+            "%ACCT%ID%",
+            "%ACCOUNT%NUM%",
+            "%ACCOUNT%NBR%",
+            "%ROUTING%NUM%",
+            "%SORT%CODE%",
+            "%BANK%ACCT%",
+            "%BANK%ACCOUNT%",
+            "%EFT%ACCT%",
+            "%EFT%ACCOUNT%",
+            "%BALANCE%",
+            "%CURR%BAL%",
+            "%CREDIT%LIMIT%",
+            "%CREDIT%SCORE%",
+            "%FICO%",
+            "%SALARY%",
+            "%INCOME%",
         ),
         PiiCategory.FINANCIAL,
     ),
 
-    # Art. 9(1) special categories — name-heuristic only; Privado's own
-    # taxonomy strings for these are not known to us, so there is no
-    # corresponding _PRIVADO_CATEGORY_MAP entry (see note there).
+    # ── Contact: name, address, email, phone ────────────────────────────
     (
-        re.compile(
-            r"\b(?:RACE|RACIAL|ETHNIC|ETHNICITY)\b",
-            re.IGNORECASE,
+        (
+            "%EMAIL%",
+            "%E%MAIL%",
+            "%PHONE%",
+            "%TELEPHONE%",
+            "%MOBILE%",
+            "%FAX%",
+            "%ADDR%",
+            "%ADDRESS%",
+            "%STREET%",
+            "%POSTCODE%",
+            "%POST%CODE%",
+            "%ZIP%CODE%",
+            "%ZIP%",
+            "%FIRST%NAME%",
+            "%LAST%NAME%",
+            "%MIDDLE%NAME%",
+            "%CUST%NAME%",
+            "%CUSTOMER%NAME%",
+            "%FULL%NAME%",
+            "%SURNAME%",
+            "%GIVEN%NAME%",
+            "%EMBOSSED%NAME%",
         ),
+        PiiCategory.CONTACT,
+    ),
+
+    # ── Art. 9(1) special categories — name-heuristic only; Privado's own
+    #    taxonomy strings for these are not known to us, so there is no
+    #    corresponding _PRIVADO_CATEGORY_MAP entry (see note there).
+    (
+        ("%RACE%", "%RACIAL%", "%ETHNIC%", "%ETHNICITY%"),
         PiiCategory.RACIAL_ETHNIC_ORIGIN,
     ),
     (
-        re.compile(
-            r"\b(?:POLITICAL|PARTY[-_]?AFFIL)\b",
-            re.IGNORECASE,
-        ),
+        ("%POLITICAL%", "%PARTY%AFFIL%"),
         PiiCategory.POLITICAL_OPINION,
     ),
     (
-        re.compile(
-            r"\b(?:RELIGION|RELIGIOUS|CREED|FAITH)\b",
-            re.IGNORECASE,
-        ),
+        ("%RELIGION%", "%RELIGIOUS%", "%CREED%", "%FAITH%"),
         PiiCategory.RELIGIOUS_OR_PHILOSOPHICAL_BELIEF,
     ),
     (
-        re.compile(
-            r"\b(?:UNION|TRADE[-_]?UNION)\b",
-            re.IGNORECASE,
-        ),
+        ("%TRADE%UNION%", "%UNION%MEMBER%"),
         PiiCategory.TRADE_UNION_MEMBERSHIP,
     ),
     (
-        re.compile(
-            r"\b(?:GENETIC|DNA|GENOME)\b",
-            re.IGNORECASE,
-        ),
+        ("%GENETIC%", "%DNA%", "%GENOME%"),
         PiiCategory.GENETIC,
     ),
     (
-        re.compile(
-            r"\b(?:SEXUAL[-_]?ORIENT|SEX[-_]?LIFE)\b",
-            re.IGNORECASE,
-        ),
+        ("%SEXUAL%ORIENT%", "%SEX%LIFE%"),
         PiiCategory.SEXUAL_ORIENTATION_OR_SEX_LIFE,
     ),
 
-    # Art. 10 — a separate article from Art. 9, kept as its own category.
+    # ── Art. 10 — a separate article from Art. 9, kept as its own category.
     (
-        re.compile(
-            r"\b(?:CRIMINAL|CONVICTION|OFFENSE|OFFENCE)\b",
-            re.IGNORECASE,
-        ),
+        ("%CRIMINAL%", "%CONVICTION%", "%OFFENSE%", "%OFFENCE%"),
         PiiCategory.CRIMINAL_OFFENCE_DATA,
     ),
+)
+
+
+# Pre-compile every LIKE pattern once. Structure stays
+#   ((compiled_1, compiled_2, ...), category)
+# so _check_name_heuristic iterates pattern-by-pattern, identically to the
+# previous single-regex behaviour (just with a small inner loop).
+_NAME_RULES: tuple[
+    tuple[tuple[re.Pattern[str], ...], PiiCategory],
+    ...,
+] = tuple(
+    (tuple(_compile_like(p) for p in patterns), category)
+    for patterns, category in _NAME_LIKE_RULES
 )
 
 
 def _check_name_heuristic(
     field_name: str,
 ) -> Optional[PiiCategory]:
+    """
+    Classify a COBOL field name against the LIKE-pattern rule set.
 
-    normalized = normalize_identifier(
-        field_name
-    )
+    Both the raw name (with hyphens) and its Privado-normalised form are
+    tried, so a pattern like '%SSN%' matches regardless of whether the
+    normaliser has stripped separators (CA-CUST-SSN vs CACUSTSSN).
+    Case-insensitive throughout.
+    """
+    targets = (field_name, normalize_identifier(field_name))
 
-    for pattern, category in _NAME_RULES:
-
-        if pattern.search(normalized):
-            return category
+    for target in targets:
+        if not target:
+            continue
+        for patterns, category in _NAME_RULES:
+            for pattern in patterns:
+                if pattern.search(target):
+                    return category
 
     return None
 
 
 # ─── Stage 1: PIC heuristics ─────────────────────────────────────────────────
+#
+# The PIC pattern stays a strict full-match on the picture clause.
+# The name hint is now a tuple of LIKE patterns, matched against the raw
+# field name and its normalised form (identical treatment to Stage 1B).
+#
+# Note on the DOB hint group: the pattern '%DATE%' is intentionally
+# included because the previous regex form was \b(?:DOB|DATE|BIRTH)\b,
+# which matched EXP-ACCT-OPEN-DATE and EXP-ACCT-EXPIRAION-DATE. If a
+# future revision wants stricter behaviour (only DOB/BIRTH), drop the
+# %DATE% entry here — the change is local and auditable.
+
+_PIC_LIKE_NAME_RULES: tuple[
+    tuple[
+        str,
+        Optional[tuple[str, ...]],
+        PiiCategory,
+    ],
+    ...,
+] = (
+    (
+        r"^(?:9\(09\)|9{9})$",
+        ("%SSN%", "%SIN%", "%NIN%", "%TIN%"),
+        PiiCategory.NATIONAL_ID,
+    ),
+    (
+        r"^(?:X|9)\(16\)$|^[X9]{16}$",
+        ("%CARD%", "%PAN%", "%PAYMENT%"),
+        PiiCategory.FINANCIAL,
+    ),
+    (
+        r"^X\(34\)$",
+        ("%IBAN%", "%BANK%", "%ACCOUNT%"),
+        PiiCategory.FINANCIAL,
+    ),
+    (
+        r"^(?:X\(10\)|9\(8\))$",
+        ("%DOB%", "%DATE%", "%BIRTH%"),
+        PiiCategory.DATE_OF_BIRTH,
+    ),
+    (
+        r"^X\((?:[2-9][0-9]|[1-9][0-9]{2,})\)$",
+        ("%NAME%", "%ADDRESS%", "%EMAIL%"),
+        PiiCategory.CONTACT,
+    ),
+    (
+        r"^X\((?:1[0-5]|[7-9])\)$",
+        ("%PHONE%", "%TELE%", "%MOBILE%", "%FAX%"),
+        PiiCategory.CONTACT,
+    ),
+)
+
 
 _PIC_RULES: tuple[
     tuple[
         re.Pattern[str],
-        Optional[re.Pattern[str]],
+        Optional[tuple[re.Pattern[str], ...]],
         PiiCategory,
     ],
-    ...
-] = (
-
+    ...,
+] = tuple(
     (
-        re.compile(
-            r"^(?:9\(09\)|9{9})$"
-        ),
-        re.compile(
-            r"\b(?:SSN|SIN|NIN|TIN|ID)\b",
-            re.IGNORECASE,
-        ),
-        PiiCategory.NATIONAL_ID,
-    ),
-
-    (
-        re.compile(
-            r"^(?:X|9)\(16\)$|^[X9]{16}$"
-        ),
-        re.compile(
-            r"\b(?:CARD|PAN|PAYMENT)\b",
-            re.IGNORECASE,
-        ),
-        PiiCategory.FINANCIAL,
-    ),
-
-    (
-        re.compile(
-            r"^X\(34\)$"
-        ),
-        re.compile(
-            r"\b(?:IBAN|BANK|ACCOUNT)\b",
-            re.IGNORECASE,
-        ),
-        PiiCategory.FINANCIAL,
-    ),
-
-    (
-        re.compile(
-            r"^(?:X\(10\)|9\(8\))$"
-        ),
-        re.compile(
-            r"\b(?:DOB|DATE|BIRTH)\b",
-            re.IGNORECASE,
-        ),
-        PiiCategory.DATE_OF_BIRTH,
-    ),
-
-    (
-        re.compile(
-            r"^X\((?:[2-9][0-9]|[1-9][0-9]{2,})\)$"
-        ),
-        re.compile(
-            r"\b(?:NAME|ADDRESS|EMAIL)\b",
-            re.IGNORECASE,
-        ),
-        PiiCategory.CONTACT,
-    ),
-
-    (
-        re.compile(
-            r"^X\((?:1[0-5]|[7-9])\)$"
-        ),
-        re.compile(
-            r"\b(?:PHONE|TEL|MOBILE|FAX)\b",
-            re.IGNORECASE,
-        ),
-        PiiCategory.CONTACT,
-    ),
+        re.compile(pic_re),
+        None if name_likes is None
+        else tuple(_compile_like(p) for p in name_likes),
+        category,
+    )
+    for pic_re, name_likes, category in _PIC_LIKE_NAME_RULES
 )
 
 
@@ -334,20 +467,22 @@ def _check_pic_heuristic(
         .replace(" ", "")
     )
 
-    normalized_name = normalize_identifier(
-        field_name
-    )
+    targets = (field_name, normalize_identifier(field_name))
 
-    for pic_pattern, name_hint, category in _PIC_RULES:
+    for pic_pattern, name_hints, category in _PIC_RULES:
 
         if not pic_pattern.fullmatch(pic):
             continue
 
-        if (
-            name_hint is None
-            or name_hint.search(normalized_name)
-        ):
+        if name_hints is None:
             return category
+
+        for target in targets:
+            if not target:
+                continue
+            for hint in name_hints:
+                if hint.search(target):
+                    return category
 
     return None
 
@@ -856,7 +991,7 @@ class PiiTagger:
                     privado_match.source,
                 )
 
-        # ── Stage 1B: COBOL name heuristics ──────────────────────────────
+        # ── Stage 1B: COBOL name heuristics (LIKE-pattern) ───────────────
 
         category = _check_name_heuristic(
             field_name

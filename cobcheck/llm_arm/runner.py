@@ -21,6 +21,10 @@ from .codebook import CODEBOOK, DEFAULT_RULES, CodebookEntry
 from .source_bundle import build_source_bundle
 from .client import call_groq_for_rule
 
+import hashlib, json, time
+from .flow_runner import _find_cobol_files, _search_paths, _build_bundle, _say
+from .client import LlmArmCallError
+
 logger = logging.getLogger("cobcheck.llm_arm")
 
 _VALID_VERDICTS = {"VIOLATION", "INSUFFICIENT_EVIDENCE"}  # NOT_A_VIOLATION omitted by design
@@ -89,38 +93,65 @@ def run_llm_only_arm(
     if not api_key:
         raise ValueError("run_llm_only_arm requires a Groq API key")
 
-    cbl_files: list[Path] = []
-    for src_dir in src_dirs:
-        for ext in ("*.cbl", "*.CBL", "*.cob", "*.COB"):
-            cbl_files.extend(Path(src_dir).rglob(ext))
-
+    cbl_files = _find_cobol_files(src_dirs)
     if not cbl_files:
         logger.error("No .cbl files found in: %s", src_dirs)
         return []
 
-    resolver = CopybookResolver(search_paths=copybook_dirs + src_dirs)
-    source_bundle = build_source_bundle(cbl_files, resolver)
-    logger.info("Built source bundle: %d programs, %d chars",
-               len(cbl_files), len(source_bundle))
+    resolver = CopybookResolver(search_paths=_search_paths(copybook_dirs, src_dirs))
+    cache = Path(".cobcheck_llm_cache/llm_only")
+    cache.mkdir(parents=True, exist_ok=True)
+
+    NOTE = ("Lines prefixed with a plain number belong to the program: report those "
+            "numbers as source_line and sink_line. Lines prefixed [NAME:n] come from a "
+            "copybook: use 0 for those. source_program and sink_program must be the "
+            "program being analysed unless the code CALLs another program.\n\n")
 
     violations: list[Violation] = []
-    counter = 0
+    counter, sent, cached, failed = 0, 0, 0, []
+    total = len(cbl_files) * len(rules)
+    step, t0 = 0, time.time()
+    _say(f"[llm-only] model={model} files={len(cbl_files)} rules={len(rules)} requests<={total}")
 
-    for rule_id in rules:
-        if rule_id not in CODEBOOK:
-            logger.warning("No codebook entry for rule %s — skipping", rule_id)
-            continue
-        entry = CODEBOOK[rule_id]
-        logger.info("LLM-only arm: deciding %s (%s)...", rule_id, entry.article)
+    for path in cbl_files:
+        pid = path.stem.upper()
+        bundle, members = _build_bundle(path, resolver)
+        bundle = NOTE + bundle
+        for rule_id in rules:
+            step += 1
+            if rule_id not in CODEBOOK:
+                continue
+            entry = CODEBOOK[rule_id]
+            key = hashlib.sha256((model + rule_id + bundle).encode()).hexdigest()[:20]
+            cfile = cache / f"{pid}_{rule_id}_{key}.json"
+            tag = f"[{step}/{total}] {path.name} {rule_id}"
+            if cfile.exists():
+                findings = json.loads(cfile.read_text(encoding="utf-8"))
+                cached += 1
+                _say(f"{tag}  cached, {len(findings)} findings")
+            else:
+                ts = time.time()
+                try:
+                    findings = call_groq_for_rule(entry, bundle, api_key, model)
+                except LlmArmCallError as exc:
+                    failed.append(f"{path.name}:{rule_id}")
+                    _say(f"{tag}  FAILED: {str(exc)[:120]}")
+                    continue
+                sent += 1
+                if findings:
+                    cfile.write_text(json.dumps(findings), encoding="utf-8")
+                _say(f"{tag}  {len(findings)} findings ({time.time() - ts:.1f}s)")
+                time.sleep(2)
+            for f in findings:
+                f["source_program"] = f.get("source_program") or pid
+                f["sink_program"] = f.get("sink_program") or pid
+                counter += 1
+                v = _finding_to_violation(f, entry, counter)
+                if v is not None:
+                    violations.append(v)
 
-        findings = call_groq_for_rule(entry, source_bundle, api_key, model)
-        logger.info("%s: %d raw findings from LLM", rule_id, len(findings))
-
-        for finding in findings:
-            counter += 1
-            v = _finding_to_violation(finding, entry, counter)
-            if v is not None:
-                violations.append(v)
-
-    logger.info("LLM-only arm: %d violations total", len(violations))
+    _say(f"\n[llm-only] sent={sent} cached={cached} failed={len(failed)} "
+         f"violations={len(violations)} elapsed={time.time() - t0:.0f}s")
+    if failed:
+        _say("  failed (re-run the same command to retry): " + ", ".join(failed))
     return violations
