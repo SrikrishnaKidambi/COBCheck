@@ -110,7 +110,7 @@ def emit_summary(violations: list[Violation]) -> str:
     Return a human-readable summary table (for CLI output).
     """
     if not violations:
-        return "✓  No violations found."
+        return "No violations found."
 
     lines = [
         f"{'ID':<10} {'Rule':<6} {'Severity':<10} {'Field':<25} {'Sink Program':<20} {'Article'}",

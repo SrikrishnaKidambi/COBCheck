@@ -38,6 +38,7 @@ from .pii.tagger            import PiiTagger
 from .taint.engine          import TaintEngine
 from .gdpr.rules            import RuleEngine
 from .report.emitter        import emit_json, emit_summary
+from .sources               import expand_search_paths, find_cobol_files
 
 from .llm_arm.runner import run_llm_only_arm
 from .llm_arm.codebook import DEFAULT_RULES
@@ -52,44 +53,6 @@ logger = logging.getLogger("cobcheck")
 
 # ─── Pipeline ─────────────────────────────────────────────────────────────────
 
-def _expand_copybook_dirs(copybook_dirs: list[str],
-                           src_dirs: list[str]) -> list[str]:
-    """
-    Return every directory that contains at least one .cpy file, found by
-    recursively walking each --copybooks path and each --src path.
-
-    The resolver receives a flat list and only looks in the directories
-    listed there. If a caller passes a top-level source directory that
-    happens to contain nested copybooks (e.g. GenApp's `base/src/`), the
-    naive pass-through would miss them and every COPY would fail to
-    resolve. Mirroring how --src already uses rglob, we expand the list
-    here so the resolver sees every relevant directory. The resolver
-    itself needs no change.
-    """
-    expanded: list[str] = []
-    seen: set[str] = set()
-
-    for d in list(copybook_dirs) + list(src_dirs):
-        dp = Path(d)
-        if not dp.exists():
-            continue
-
-        # The directory itself (harmless if it has no .cpy — resolver just
-        # finds nothing there).
-        key = str(dp.resolve())
-        if key not in seen:
-            seen.add(key)
-            expanded.append(str(dp))
-
-        # Every ancestor of every .cpy beneath this directory.
-        for cpy in dp.rglob("*.cpy"):
-            parent = cpy.parent
-            key = str(parent.resolve())
-            if key not in seen:
-                seen.add(key)
-                expanded.append(str(parent))
-
-    return expanded
 def _taint_flow_to_dict(flow, cpg) -> dict:
     """Convert a TaintFlow into a JSON-serializable record."""
 
@@ -142,16 +105,7 @@ def run_pipeline(
         logging.getLogger().setLevel(logging.DEBUG)
 
     # ── Step 1: discover .cbl files ──────────────────────────────────────────
-    cbl_files: list[Path] = []
-    for src_dir in src_dirs:
-        for ext in ("*.cbl", "*.CBL", "*.cob", "*.COB"):
-            cbl_files.extend(Path(src_dir).rglob(ext))
-
-    # rglob is case-insensitive on Windows, so '*.cbl' and '*.CBL' hit the
-    # same files: de-duplicate so each program is parsed once.
-    cbl_files = sorted(
-        {os.path.normcase(str(p.resolve())): p for p in cbl_files}.values()
-    )
+    cbl_files = find_cobol_files(src_dirs)
 
     if not cbl_files:
         logger.error("No .cbl files found in: %s", src_dirs)
@@ -161,8 +115,8 @@ def run_pipeline(
 
     # ── Step 2: parse all programs ───────────────────────────────────────────
     # Expand --copybooks and --src recursively so nested copybooks are
-    # visible to the resolver (see _expand_copybook_dirs).
-    search_paths = _expand_copybook_dirs(copybook_dirs, src_dirs)
+    # visible to the resolver (see sources.expand_search_paths).
+    search_paths = expand_search_paths(copybook_dirs, src_dirs)
 
     resolver = CopybookResolver(search_paths=search_paths)
     programs: list[CobolProgram] = []
