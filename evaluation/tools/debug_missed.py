@@ -5,7 +5,7 @@ debug_missed.py
 Trace every MISSED injected violation through the evaluation artifacts.
 
 Usage:
-    python evaluation/debug_missed.py --eval-dir .\runs\genapp-eval
+    python evaluation/tools/debug_missed.py --eval-dir .\runs\genapp-eval
 
 Outputs:
     scores/missed_debug.txt

@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 r"""
-debug_taint_cpg.py
+debug_taint.py
 
 Create a reduced COBCheck CPG and an interactive HTML viewer.
 
 Example (PowerShell):
-    python .\debug_taint_cpg.py `
+    python evaluation\tools\debug_taint.py `
         --input .\runs\genapp-eval\scores\cpg\cpg.json `
         --output-dir .\runs\genapp-eval\debug-75D7DB `
         --programs LGTESTC1 GZ75D7DB
