@@ -97,6 +97,7 @@ def emit_json(
     json_str = json.dumps(report, indent=2, ensure_ascii=False)
 
     if output_path:
+        Path(output_path).parent.mkdir(parents=True, exist_ok=True)
         Path(output_path).write_text(json_str, encoding="utf-8")
     else:
         sys.stdout.write(json_str)

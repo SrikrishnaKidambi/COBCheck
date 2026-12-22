@@ -59,6 +59,9 @@ python -m cobcheck.cli \
   --copybooks path/to/copybooks \
   --output violations.json
 ```
+Without `--output`, the JSON report goes to stdout and the summary table to stderr.
+Add `--export-cpg [DIR]` to also write the code property graph (`cpg.json` plus an HTML viewer)
+for debugging. By default it goes to a `cpg/` folder next to `--output`, and nothing is exported unless you ask.
 
 ## Corpora and stored results
 

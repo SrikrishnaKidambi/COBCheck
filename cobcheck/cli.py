@@ -97,9 +97,14 @@ def run_pipeline(
     verbose: bool = False,
     enable_llm_fallback: bool = False,
     flow_only: bool = False,
+    export_cpg_dir: str | None = None,
 ) -> list:
     """
     Full COBCheck pipeline. Returns the list of Violation objects.
+
+    *output_path* None means the JSON report goes to stdout (and the summary
+    table to stderr, so stdout stays valid JSON). *export_cpg_dir* None means
+    no CPG debug export.
     """
     if verbose:
         logging.getLogger().setLevel(logging.DEBUG)
@@ -145,10 +150,7 @@ def run_pipeline(
 
     # ── Step 3: build CPG ────────────────────────────────────────────────────
     logger.info("Building CPG...")
-    builder = CPGBuilder(
-        resolver,
-        export_dir=os.path.join(os.path.dirname(output_path), "cpg"),
-    )
+    builder = CPGBuilder(resolver, export_dir=export_cpg_dir)
 
     cpg = builder.build(programs)
     logger.info("CPG: %s", cpg)
@@ -213,7 +215,7 @@ def run_pipeline(
     logger.info("Found %d violations", len(violations))
 
     # ── Step 7: report ───────────────────────────────────────────────────────
-    print("\n" + emit_summary(violations))
+    print("\n" + emit_summary(violations), file=sys.stdout if output_path else sys.stderr)
 
     meta = {
         "programs_analysed": [p.program_id for p in programs],
@@ -267,11 +269,29 @@ Examples:
     parser.add_argument("--llm-model", default="openai/gpt-oss-120b",
                         help="Groq model for the LLM-only arm")
 
+    parser.add_argument("--export-cpg", nargs="?", const="", default=None, metavar="DIR",
+                        help="Export the CPG (JSON + HTML viewer) for debugging. Optional DIR; "
+                             "default: a cpg/ folder next to --output, or ./cpg")
+
     parser.add_argument("--enable-pii-llm-fallback", action="store_true",
                     help="Allow Groq LLM fallback in PII tagging (off by default — "
                          "full pipeline is deterministic per V2 brief)")
 
     args = parser.parse_args()
+
+    # Fail now, not after a long run, if the output location is unusable.
+    if args.output:
+        Path(args.output).resolve().parent.mkdir(parents=True, exist_ok=True)
+
+    export_cpg_dir = None
+    if args.export_cpg is not None:
+        if args.export_cpg:
+            export_cpg_dir = args.export_cpg
+        else:
+            base = Path(args.output).resolve().parent if args.output else Path.cwd()
+            export_cpg_dir = str(base / "cpg")
+    if export_cpg_dir and args.arm not in ("full", "deterministic-flow-only"):
+        logger.warning("--export-cpg is ignored by --arm %s (no CPG is built)", args.arm)
 
     if args.arm == "deterministic-flow-only":
         run_pipeline(
@@ -282,6 +302,7 @@ Examples:
             verbose=args.verbose,
             enable_llm_fallback=False,
             flow_only=True,
+            export_cpg_dir=export_cpg_dir,
         )
 
     elif args.arm == "llm-flow-only":
@@ -339,7 +360,7 @@ Examples:
             api_key=args.groq_key,
             model=args.llm_model,
         )
-        print("\n" + emit_summary(violations))
+        print("\n" + emit_summary(violations), file=sys.stdout if args.output else sys.stderr)
         emit_json(violations, output_path=args.output,
                 metadata={"arm": "llm-only", "rules_evaluated": args.rules, "model": args.llm_model})
     else:
@@ -350,6 +371,7 @@ Examples:
             groq_api_key=(args.groq_key or None) if args.enable_pii_llm_fallback else None,
             verbose=args.verbose,
             enable_llm_fallback=args.enable_pii_llm_fallback,
+            export_cpg_dir=export_cpg_dir,
         )
 
 
