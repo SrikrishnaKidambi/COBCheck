@@ -160,3 +160,35 @@ def test_program_with_quoted_copy_and_replacing_parses(lib, tmp_path):
     assert a_name.copybook == "CPYA" and a_name.loc.line == 2
     goback = [s for p in program.paragraphs for s in p.statements][-1]
     assert goback.loc.line == 15
+
+
+# ─── EXEC SQL INCLUDE (defect 13) ───────────────────────────────────────────
+
+def test_sql_include_multiline_with_period(lib):
+    src = fixed(
+        "       LINKAGE SECTION.",
+        "       01  DFHCOMMAREA.",
+        "           EXEC SQL",
+        "             INCLUDE CPYA",
+        "           END-EXEC.",
+        "       01  AFTER-INCL PIC X.",
+    )
+    lines, line_map, splices, members = inline(src, lib)
+    assert members == ["CPYA"] and splices[0]["member"] == "CPYA"
+    assert any("A-NAME" in ln for ln in lines)
+    assert not any("INCLUDE" in ln.upper() or "END-EXEC" in ln.upper() for ln in lines)
+    after = next(i for i, ln in enumerate(lines) if "AFTER-INCL" in ln)
+    assert line_map[after] == 6
+
+
+def test_sql_include_single_line_and_other_sql_untouched(lib):
+    src = fixed(
+        "           EXEC SQL INCLUDE SQLCA END-EXEC.",
+        "           EXEC SQL SELECT A INTO :B FROM T END-EXEC",
+        "           EXEC SQL INCLUDE CPYA END-EXEC",
+    )
+    lines, line_map, splices, members = inline(src, lib)
+    assert members == ["CPYA", "SQLCA"]                     # resolved first, then unresolved
+    assert "UNRESOLVED COPY SQLCA" in lines[0]
+    assert lines[1].strip() == "EXEC SQL SELECT A INTO :B FROM T END-EXEC" and line_map[1] == 2
+    assert any("A-NAME" in ln for ln in lines[2:])

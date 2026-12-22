@@ -6,72 +6,99 @@
       "programs_parsed": 44,
       "empty_programs": [],
       "programs_with_syntax_errors": [
-        "CBSTM03A.CBL",
-        "COTRTLIC.cbl"
+        "CBSTM03A.CBL"
       ],
       "parse_failures": [],
       "unresolved_copy": [
+        "AUTHFRDS",
         "CMQGMOV",
         "CMQMDV",
         "CMQODV",
         "CMQPMOV",
         "CMQTML",
         "CMQV",
+        "DCLTRCAT",
+        "DCLTRTYP",
         "DFHAID",
-        "DFHBMSCA"
+        "DFHBMSCA",
+        "SQLCA"
       ],
-      "cpg": "<CPG nodes=20512 edges=63366 sources=69 sinks=526 tainted=0>",
-      "pii_nodes": 1687,
-      "pii_tagger_stats": "{'privado': 1099, 'name': 434, 'pic': 135, 'context': 19, 'llm': 0, 'none': 10269}",
-      "taint_flows": 10779,
-      "violations": 18071,
+      "cpg": "<CPG nodes=23187 edges=69680 sources=70 sinks=573 tainted=0>",
+      "pii_nodes": 1693,
+      "pii_tagger_stats": "{'privado': 1100, 'name': 435, 'pic': 135, 'context': 23, 'llm': 0, 'none': 10273}",
+      "taint_flows": 924,
+      "cics_transfers": {
+        "CICS file: write->read edges": 30,
+        "LINK: COMMAREA linked (constant)": 1,
+        "RETURN TRANSID: COMMAREA linked (constant)": 24,
+        "XCTL: COMMAREA linked (constant)": 2,
+        "XCTL: COMMAREA linked (literal)": 2,
+        "XCTL: COMMAREA linked (may)": 66,
+        "XCTL: dynamic target skipped": 3
+      },
+      "violations": 2282,
       "by_rule": {
-        "R1": 582,
-        "R1B": 582,
-        "R2": 5039,
-        "R3": 1582,
-        "R4": 2875,
-        "R4B": 2875,
-        "R5": 168,
+        "R1": 132,
+        "R1B": 132,
+        "R2": 915,
+        "R3": 632,
+        "R4": 151,
+        "R4B": 151,
+        "R5": 13,
         "R6": 0,
-        "R7": 2863,
-        "R8": 1505,
+        "R7": 147,
+        "R8": 9,
         "R9": 0
       },
-      "programs_with_findings": 38
+      "programs_with_findings": 31
     },
     "flow_only": {
       "programs_found": 44,
       "programs_parsed": 44,
       "empty_programs": [],
       "programs_with_syntax_errors": [
-        "CBSTM03A.CBL",
-        "COTRTLIC.cbl"
+        "CBSTM03A.CBL"
       ],
       "parse_failures": [],
       "unresolved_copy": [
+        "AUTHFRDS",
         "CMQGMOV",
         "CMQMDV",
         "CMQODV",
         "CMQPMOV",
         "CMQTML",
         "CMQV",
+        "DCLTRCAT",
+        "DCLTRTYP",
         "DFHAID",
-        "DFHBMSCA"
+        "DFHBMSCA",
+        "SQLCA"
       ],
-      "cpg": "<CPG nodes=20512 edges=63366 sources=69 sinks=526 tainted=0>",
-      "pii_nodes": 1687,
-      "pii_tagger_stats": "{'privado': 1099, 'name': 434, 'pic': 135, 'context': 19, 'llm': 0, 'none': 10269}",
-      "taint_flows": 10779,
-      "flows": 10779,
-      "cross_program_flows": 10355,
-      "intra_program_flows": 424,
+      "cpg": "<CPG nodes=23187 edges=69680 sources=70 sinks=573 tainted=0>",
+      "pii_nodes": 1693,
+      "pii_tagger_stats": "{'privado': 1100, 'name': 435, 'pic': 135, 'context': 23, 'llm': 0, 'none': 10273}",
+      "taint_flows": 924,
+      "cics_transfers": {
+        "CICS file: write->read edges": 30,
+        "LINK: COMMAREA linked (constant)": 1,
+        "RETURN TRANSID: COMMAREA linked (constant)": 24,
+        "XCTL: COMMAREA linked (constant)": 2,
+        "XCTL: COMMAREA linked (literal)": 2,
+        "XCTL: COMMAREA linked (may)": 66,
+        "XCTL: dynamic target skipped": 3
+      },
+      "flows": 924,
+      "cross_program_flows": 9,
+      "intra_program_flows": 915,
       "by_sink_kind": {
-        "file_storage": 4573,
-        "network_transfer": 3588,
-        "logging": 1655,
-        "database": 764,
-        "messaging": 199
+        "network_transfer": 487,
+        "messaging": 145,
+        "logging": 132,
+        "file_storage": 104,
+        "database": 56
+      },
+      "cross_program_by_transfer": {
+        "LINK": 9
       }
     }
   },
@@ -84,27 +111,37 @@
       "programs_with_syntax_errors": [],
       "parse_failures": [],
       "unresolved_copy": [
+        "SQLCA",
         "SSMAP"
       ],
-      "cpg": "<CPG nodes=5012 edges=34412 sources=30 sinks=54 tainted=0>",
-      "pii_nodes": 532,
-      "pii_tagger_stats": "{'privado': 368, 'name': 57, 'pic': 107, 'context': 0, 'llm': 0, 'none': 2364}",
-      "taint_flows": 1689,
-      "violations": 339,
+      "cpg": "<CPG nodes=6573 edges=73313 sources=30 sinks=81 tainted=0>",
+      "pii_nodes": 741,
+      "pii_tagger_stats": "{'privado': 513, 'name': 80, 'pic': 148, 'context': 0, 'llm': 0, 'none': 2980}",
+      "taint_flows": 246,
+      "cics_transfers": {
+        "CICS file: write->read edges": 8,
+        "CICS queue: write->read edges": 41,
+        "LINK: COMMAREA linked (constant)": 13,
+        "LINK: COMMAREA linked (literal)": 82,
+        "READQ: dynamic queue skipped": 2,
+        "RETURN TRANSID: COMMAREA not linked (no field/DFHCOMMAREA)": 10,
+        "WRITEQ: dynamic queue skipped": 5
+      },
+      "violations": 513,
       "by_rule": {
         "R1": 0,
         "R1B": 0,
-        "R2": 114,
-        "R3": 106,
-        "R4": 8,
-        "R4B": 8,
+        "R2": 175,
+        "R3": 126,
+        "R4": 49,
+        "R4B": 49,
         "R5": 0,
         "R6": 0,
-        "R7": 8,
-        "R8": 95,
+        "R7": 46,
+        "R8": 68,
         "R9": 0
       },
-      "programs_with_findings": 12
+      "programs_with_findings": 14
     },
     "flow_only": {
       "programs_found": 31,
@@ -113,19 +150,34 @@
       "programs_with_syntax_errors": [],
       "parse_failures": [],
       "unresolved_copy": [
+        "SQLCA",
         "SSMAP"
       ],
-      "cpg": "<CPG nodes=5012 edges=34412 sources=30 sinks=54 tainted=0>",
-      "pii_nodes": 532,
-      "pii_tagger_stats": "{'privado': 368, 'name': 57, 'pic': 107, 'context': 0, 'llm': 0, 'none': 2364}",
-      "taint_flows": 1689,
-      "flows": 1689,
-      "cross_program_flows": 1615,
-      "intra_program_flows": 74,
+      "cpg": "<CPG nodes=6573 edges=73313 sources=30 sinks=81 tainted=0>",
+      "pii_nodes": 741,
+      "pii_tagger_stats": "{'privado': 513, 'name': 80, 'pic': 148, 'context': 0, 'llm': 0, 'none': 2980}",
+      "taint_flows": 246,
+      "cics_transfers": {
+        "CICS file: write->read edges": 8,
+        "CICS queue: write->read edges": 41,
+        "LINK: COMMAREA linked (constant)": 13,
+        "LINK: COMMAREA linked (literal)": 82,
+        "READQ: dynamic queue skipped": 2,
+        "RETURN TRANSID: COMMAREA not linked (no field/DFHCOMMAREA)": 10,
+        "WRITEQ: dynamic queue skipped": 5
+      },
+      "flows": 246,
+      "cross_program_flows": 135,
+      "intra_program_flows": 111,
       "by_sink_kind": {
-        "network_transfer": 1671,
-        "messaging": 10,
-        "database": 8
+        "network_transfer": 128,
+        "database": 98,
+        "messaging": 20
+      },
+      "cross_program_by_transfer": {
+        "LINK": 254,
+        "CICS file": 20,
+        "CICS queue": 12
       }
     }
   }

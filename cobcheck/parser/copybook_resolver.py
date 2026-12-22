@@ -67,6 +67,9 @@ logger = logging.getLogger(__name__)
 # and any code before COPY / after its period on the same line is kept on a
 # line of its own, mapped to the line it came from.
 #
+# EXEC SQL INCLUDE member END-EXEC (DB2 programs declare their COMMAREA this
+# way in GenApp) is expanded exactly like COPY member.
+#
 # Known limitations: nested COPY inside a copybook is not expanded (none in
 # our corpora); a REPLACING operand is not matched across a line break of
 # the copybook, so that line count stays fixed.
@@ -121,6 +124,42 @@ def _find_copy_statement(lines: list[str], masked: list[str], i: int, start: int
         if seg_start is not None:
             parts.append(line[seg_start:])
         quote = None                             # literals never span lines here
+    return None
+
+
+_EXEC_SQL_RE = re.compile(r"(?<![A-Za-z0-9\-])EXEC\s+SQL(?![A-Za-z0-9\-])", re.IGNORECASE)
+_END_EXEC_RE = re.compile(r"(?<![A-Za-z0-9\-])END-EXEC(?![A-Za-z0-9\-])", re.IGNORECASE)
+_SQL_INCLUDE_BODY_RE = re.compile(r"^\s*INCLUDE\s+('[^']+'|\"[^\"]+\"|[A-Za-z0-9][A-Za-z0-9\-]*)\s*$",
+                                  re.IGNORECASE)
+
+
+def _find_sql_include(lines: list[str], masked: list[str]):
+    """
+    EXEC SQL INCLUDE member END-EXEC starting on line 0 (may span lines) ->
+    (col, end_line, end_col, "COPY member") with end_col on the period that
+    follows END-EXEC if there is one, else on END-EXEC's last character.
+    Other EXEC SQL blocks -> None (they are left for the grammar).
+    """
+    m = _EXEC_SQL_RE.search(masked[0])
+    if not m:
+        return None
+    col = m.start()
+    body_parts: list[str] = []
+    for j in range(0, min(len(lines), _MAX_COPY_STMT_LINES)):
+        start = m.end() if j == 0 else 0
+        e = _END_EXEC_RE.search(masked[j], start)
+        if e is None:
+            body_parts.append(lines[j][start:])
+            continue
+        body_parts.append(lines[j][start:e.start()])
+        inc = _SQL_INCLUDE_BODY_RE.match(" ".join(body_parts))
+        if not inc:
+            return None
+        end_col = e.end() - 1
+        rest = lines[j][e.end():]
+        if rest.lstrip().startswith("."):
+            end_col = e.end() + (len(rest) - len(rest.lstrip()))
+        return col, j, end_col, "COPY " + inc.group(1)
     return None
 
 
@@ -251,12 +290,15 @@ def _inline_copy_statements(
             masked_line = masked[i][len(lines[i]) - len(carry):]
         else:
             masked_line = masked[i]
-        if not _COPY_WORD_RE.search(masked_line):
+        if not (_COPY_WORD_RE.search(masked_line) or _EXEC_SQL_RE.search(masked_line)):
             emit(line, i + 1)
             i, carry = i + 1, None
             continue
         sub_lines, sub_masked = [line] + lines[i + 1:], [masked_line] + masked[i + 1:]
         found = _find_copy_statement(sub_lines, sub_masked, 0)
+        include = _find_sql_include(sub_lines, sub_masked)
+        if include is not None and (found is None or include[0] < found[0]):
+            found = include
         if found is None:
             emit(line, i + 1)
             i, carry = i + 1, None

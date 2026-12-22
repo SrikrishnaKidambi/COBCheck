@@ -180,6 +180,66 @@ def normalize_fixed_format(source_text: str) -> str:
     return "\n".join(_blank_comment_entries(out_lines))
 
 
+def _nested_statement_contexts(ctx) -> list:
+    """Outermost StatementContext descendants of *ctx* (not *ctx* itself)."""
+    out: list = []
+    stack = list(reversed(list(ctx.getChildren()))) if hasattr(ctx, "getChildren") else []
+    while stack:
+        node = stack.pop()
+        if type(node).__name__ == "StatementContext":
+            out.append(node)
+            continue
+        if hasattr(node, "getChildren"):
+            stack.extend(reversed(list(node.getChildren())))
+    return out
+
+
+def _header_text(ctx) -> str:
+    """Tokens of *ctx* outside its nested statements, space-separated."""
+    words: list[str] = []
+    stack = list(reversed(list(ctx.getChildren()))) if hasattr(ctx, "getChildren") else []
+    while stack:
+        node = stack.pop()
+        if type(node).__name__ == "StatementContext":
+            continue
+        children = list(node.getChildren()) if hasattr(node, "getChildren") else []
+        if children:
+            stack.extend(reversed(children))
+        else:
+            text = node.getText() if hasattr(node, "getText") else ""
+            if text and text != "<EOF>":
+                words.append(text)
+    return " ".join(words)
+
+
+def _single_value_literal(ctx) -> Optional[str]:
+    """
+    The literal of a data entry's VALUE clause when it is exactly one
+    non-figurative literal (VALUE 'X', VALUE 12), quotes removed and
+    trailing blanks stripped; None otherwise (no VALUE, VALUE SPACES,
+    THRU ranges, several values, 88-level lists).
+    """
+    try:
+        clauses = ctx.dataValueClause() if hasattr(ctx, "dataValueClause") else []
+        if not clauses:
+            return None
+        clause = clauses[0] if isinstance(clauses, list) else clauses
+        intervals = clause.dataValueInterval()
+        if not isinstance(intervals, list):
+            intervals = [intervals]
+        if len(intervals) != 1 or intervals[0].dataValueIntervalTo() is not None:
+            return None
+        lit = intervals[0].dataValueIntervalFrom().literal()
+        if lit is None or lit.figurativeConstant() is not None:
+            return None
+        text = lit.getText()
+        if len(text) >= 2 and text[0] in "'\"" and text[-1] == text[0]:
+            text = text[1:-1].replace(text[0] * 2, text[0])
+        return text.rstrip()
+    except Exception:
+        return None
+
+
 def _loc(ctx, program_id: str, file_path: str) -> SourceLocation:
     token = ctx.start if hasattr(ctx, "start") and ctx.start else ctx
 
@@ -643,11 +703,14 @@ class _CobolASTVisitor:
         except Exception:
             pass
 
+        value = _single_value_literal(ctx)
+
         item = DataItem(
             level=level,
             name=name,
             picture=picture,
             redefines=redefines,
+            value=value,
             section=self._current_section,
             loc=_loc(
                 ctx,
@@ -914,6 +977,23 @@ class _CobolASTVisitor:
             return self._build_exec_cics(ctx)
 
         # ── Fallback ────────────────────────────────────────────────────────
+
+        # Compound statements the builder does not model (EVALUATE/WHEN,
+        # SEARCH/WHEN, ON SIZE ERROR, ...) contain real statements. Keep
+        # them: an IF-like node whose condition is the statement's own
+        # tokens and whose body is every nested statement. This must run before the EXEC
+        # text checks below, which would otherwise swallow a whole EVALUATE
+        # that merely contains an EXEC CICS. Without this,
+        # every MOVE / DISPLAY / EXEC CICS inside an EVALUATE was lost.
+        nested = _nested_statement_contexts(ctx)
+        if nested:
+            body = [self._build_stmt(n) for n in nested]
+            return IfStmt(
+                condition_text=_header_text(ctx),
+                then_stmts=[s for s in body if s],
+                else_stmts=[],
+                loc=_loc(ctx, self._program_id, self._file_path),
+            )
 
         raw_text = _text(ctx)
 

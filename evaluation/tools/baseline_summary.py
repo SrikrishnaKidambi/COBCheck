@@ -46,6 +46,8 @@ def _log_facts(log: Path) -> dict:
         "pii_nodes":        grab(r"Tagged (\d+) PII nodes"),
         "pii_tagger_stats": stats.group(1) if stats else None,
         "taint_flows":      grab(r"Found (\d+) taint flows"),
+        "cics_transfers":   {m.group(1).strip(): int(m.group(2))
+                             for m in re.finditer(r"CICS transfers: (.*?)\s+(\d+)\s*$", text, re.M)},
     }
 
 
@@ -69,14 +71,20 @@ def summarise(system: str) -> dict:
     if flow_json.exists():
         rep = json.loads(flow_json.read_text(encoding="utf-8"))
         flows = rep.get("flows", [])
+        # "locality" (from the path's programs) exists since task 0.7; older
+        # outputs fall back to comparing source and sink programs.
         cross = sum(1 for f in flows
-                    if f.get("source_program") and f.get("source_program") != f.get("sink_program"))
+                    if f.get("locality") == "cross_program"
+                    or ("locality" not in f and f.get("source_program")
+                        and f.get("source_program") != f.get("sink_program")))
+        transfers = Counter(b.get("transfer") for f in flows for b in f.get("boundaries", []))
         out["flow_only"] = {
             **_log_facts(flow_log),
             "flows": len(flows),
             "cross_program_flows": cross,
             "intra_program_flows": len(flows) - cross,
             "by_sink_kind": dict(Counter(f.get("sink_kind") for f in flows).most_common()),
+            "cross_program_by_transfer": dict(transfers.most_common()),
         }
     return out
 
@@ -99,6 +107,8 @@ def to_markdown(rows: list[dict]) -> str:
                   f"| Taint flows | {f.get('taint_flows')} |",
                   f"| Flow-only arm: flows (cross / intra) | {fl.get('flows')} ({fl.get('cross_program_flows')} / {fl.get('intra_program_flows')}) |",
                   f"| Flow-only arm: by sink kind | {fl.get('by_sink_kind')} |",
+                  f"| Flow-only arm: program boundaries by transfer | {fl.get('cross_program_by_transfer') or 'none'} |",
+                  f"| CICS transfer edges (builder log) | {fl.get('cics_transfers') or 'none'} |",
                   f"| Full arm: violations | {f.get('violations')} |",
                   "", "| Rule | " + " | ".join(RULE_ORDER) + " |",
                   "|---|" + "---|" * len(RULE_ORDER),

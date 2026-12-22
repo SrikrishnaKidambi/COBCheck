@@ -53,6 +53,7 @@ from ..parser.copybook_resolver import CopybookResolver
 
 from .graph_model import CPG, NodeKind, EdgeKind, SinkKind
 from .exporter import export_cpg
+from .cics_transfers import ValueResolver, all_statements, base_name, cics_commands
 
 logger = logging.getLogger(__name__)
 
@@ -357,9 +358,15 @@ class CPGBuilder:
         self,
         resolver: Optional[CopybookResolver] = None,
         export_dir: Optional[str] = None,
+        transaction_map: Optional[dict[str, str]] = None,
     ):
         self._resolver = resolver
         self._export_dir = export_dir
+        # CICS TRANSACTION -> PROGRAM (from CSD definitions), used to follow
+        # EXEC CICS RETURN TRANSID(t) COMMAREA(x). Empty: those are skipped.
+        self._transaction_map = {k.upper(): v.upper() for k, v in (transaction_map or {}).items()}
+        self.transfer_stats: dict[str, int] = {}
+        self._moves_cache: dict[str, list] = {}
 
         self._cpg = CPG()
 
@@ -1602,6 +1609,7 @@ class CPGBuilder:
         self._add_copybook_edges(programs)
         self._add_call_edges(programs)
         self._add_file_io_edges(programs)
+        self._add_cics_transfer_edges(programs)
 
     # ─── Copybooks ────────────────────────────────────────────────────────────
 
@@ -1620,6 +1628,10 @@ class CPGBuilder:
             for item in program.data_items:
 
                 if not item.copybook:
+                    continue
+
+                # FILLER is not a name: two FILLERs are unrelated storage.
+                if item.name.upper() == "FILLER":
                     continue
 
                 nid = self._lookup_field_node(
@@ -1790,6 +1802,7 @@ class CPGBuilder:
                     ):
                         continue
 
+                    self._mark_fed(callee_field_nid)
                     self._cpg.add_edge(
                         caller_field_nid,
                         callee_field_nid,
@@ -1869,6 +1882,7 @@ class CPGBuilder:
                             ):
                                 continue
 
+                            self._mark_fed(callee_child_nid)
                             self._cpg.add_edge(
                                 caller_child_nid,
                                 callee_child_nid,
@@ -2058,6 +2072,227 @@ class CPGBuilder:
                         shared
                     ),
                 )
+
+    # ─── CICS transfers (task 0.7) ────────────────────────────────────────────
+
+    def _add_cics_transfer_edges(self, programs: list[CobolProgram]) -> None:
+        """
+        Cross-program data transfers made through CICS: LINK/XCTL and
+        RETURN TRANSID with a COMMAREA, TS/TD queues and CICS files. See
+        cics_transfers.py for how targets are resolved. Every edge carries
+        ``transfer`` and ``target_resolution`` attributes.
+        """
+        from collections import Counter
+
+        stats: Counter = Counter()
+        program_map = {p.program_id.upper(): p for p in programs}
+        by_program: dict[str, list[tuple[int, ExecCicsStmt]]] = defaultdict(list)
+        for nid, data in self._cpg.G.nodes(data=True):
+            stmt = data.get("stmt")
+            if isinstance(stmt, ExecCicsStmt):
+                by_program[str(data.get("program", "")).upper()].append((nid, stmt))
+
+        queue_writes: dict[tuple, list] = defaultdict(list)
+        queue_reads: dict[tuple, list] = defaultdict(list)
+        file_writes: dict[str, list] = defaultdict(list)
+        file_reads: dict[str, list] = defaultdict(list)
+
+        for program in programs:
+            pid = program.program_id
+            nodes = by_program.get(pid.upper(), [])
+            if not nodes:
+                continue
+            values = ValueResolver(program)
+
+            for nid, stmt in sorted(nodes, key=lambda x: x[0]):
+                for cmd in cics_commands(stmt.raw_text):
+                    opts = cmd.options
+
+                    if cmd.verb in ("LINK", "XCTL") or (
+                            cmd.verb == "RETURN" and "TRANSID" in opts and "COMMAREA" in opts):
+                        if cmd.verb == "RETURN":
+                            tx, kind = values.resolve(opts["TRANSID"])
+                            targets = {self._transaction_map[t.upper()] for t in tx
+                                       if t.upper() in self._transaction_map}
+                            if tx and not targets:
+                                stats["RETURN TRANSID: transaction not in CSD"] += 1
+                        else:
+                            if "PROGRAM" not in opts:
+                                continue
+                            targets, kind = values.resolve(opts["PROGRAM"])
+                            targets = {t.upper() for t in targets}
+                        label = "RETURN TRANSID" if cmd.verb == "RETURN" else cmd.verb
+                        if not targets:
+                            stats[f"{label}: dynamic target skipped"] += 1
+                            logger.debug("%s line %s: %s target not resolvable",
+                                         pid, getattr(stmt.loc, "line", "?"), label)
+                            continue
+                        for target in sorted(targets):
+                            callee = program_map.get(target)
+                            if callee is None:
+                                stats[f"{label}: target not in corpus"] += 1
+                                continue
+                            entry_nid = self._entry_nodes.get(callee.program_id)
+                            if entry_nid is not None and callee is not program:
+                                self._cpg.add_edge(nid, entry_nid, kind=EdgeKind.CALL,
+                                                   transfer=label, target_resolution=kind)
+                            if "COMMAREA" in opts:
+                                linked = self._link_commarea(
+                                    program, opts["COMMAREA"], callee, label,
+                                    two_way=(cmd.verb == "LINK"), resolution=kind)
+                                stats[f"{label}: COMMAREA linked ({kind})" if linked
+                                      else f"{label}: COMMAREA not linked (no field/DFHCOMMAREA)"] += 1
+
+                    elif cmd.verb in ("WRITEQ", "READQ"):
+                        qopt = opts.get("QUEUE") or opts.get("QNAME")
+                        if not qopt:
+                            continue
+                        names, kind = values.resolve(qopt)
+                        if not names:
+                            stats[f"{cmd.verb}: dynamic queue skipped"] += 1
+                            continue
+                        side = queue_writes if cmd.verb == "WRITEQ" else queue_reads
+                        for q in names:
+                            side[(cmd.qualifier, q.upper())].append((nid, kind))
+
+                    elif cmd.verb in ("WRITE", "REWRITE", "READ"):
+                        fopt = opts.get("FILE") or opts.get("DATASET")
+                        if not fopt:
+                            continue
+                        names, kind = values.resolve(fopt)
+                        if not names:
+                            stats[f"{cmd.verb} FILE: dynamic file skipped"] += 1
+                            continue
+                        if cmd.verb == "READ":
+                            dest = self._lookup_field_node(pid, base_name(opts.get("INTO", "")))
+                            if dest is not None:
+                                self._cpg.add_edge(nid, dest, kind=EdgeKind.PDG,
+                                                   operation="CICS READ FILE INTO")
+                            for f in names:
+                                file_reads[f.upper()].append((nid, kind))
+                        else:
+                            src = self._lookup_field_node(pid, base_name(opts.get("FROM", "")))
+                            if src is not None:
+                                self._cpg.add_edge(src, nid, kind=EdgeKind.PDG,
+                                                   operation=f"CICS {cmd.verb} FILE FROM")
+                            for f in names:
+                                file_writes[f.upper()].append((nid, kind))
+
+        for label, writes, reads in (("CICS queue", queue_writes, queue_reads),
+                                     ("CICS file", file_writes, file_reads)):
+            for key in sorted(writes, key=str):
+                for w_nid, w_kind in writes[key]:
+                    for r_nid, r_kind in reads.get(key, []):
+                        if w_nid == r_nid:
+                            continue
+                        res = w_kind if w_kind == r_kind else f"{w_kind}/{r_kind}"
+                        name = key[1] if isinstance(key, tuple) else key
+                        self._cpg.add_edge(w_nid, r_nid, kind=EdgeKind.FILE_IO,
+                                           shared_identifiers=[name], transfer=label,
+                                           target_resolution=res)
+                        stats[f"{label}: write->read edges"] += 1
+
+        self.transfer_stats = dict(sorted(stats.items()))
+        for k, v in self.transfer_stats.items():
+            logger.info("CICS transfers: %-55s %d", k, v)
+
+    def _link_commarea(self, caller: CobolProgram, commarea: str, callee: CobolProgram,
+                       label: str, two_way: bool, resolution: str) -> bool:
+        """caller's COMMAREA field -> callee's DFHCOMMAREA (and its same-named children)."""
+        caller_name = base_name(commarea)
+        caller_nid = self._lookup_field_node(caller.program_id, caller_name)
+        linkage_01 = [i for i in callee.data_items
+                      if i.section == DataSection.LINKAGE and i.level == 1]
+        group = next((i for i in linkage_01 if i.name.upper() == "DFHCOMMAREA"),
+                     linkage_01[0] if linkage_01 else None)
+        if caller_nid is None or group is None:
+            return False
+        callee_nid = self._lookup_field_node(callee.program_id, group.name)
+        if callee_nid is None or callee_nid == caller_nid:
+            return False
+        attrs = dict(transfer=label, target_resolution=resolution,
+                     via=f"{label} {callee.program_id}")
+        self._mark_fed(callee_nid)
+        self._cpg.add_edge(caller_nid, callee_nid, kind=EdgeKind.PDG,
+                           operation=f"CICS {label} COMMAREA", **attrs)
+        if two_way:
+            self._cpg.add_edge(callee_nid, caller_nid, kind=EdgeKind.RETURN,
+                               operation=f"CICS {label} COMMAREA RETURN", **attrs)
+
+        # Same-named children (CONTAINS edges only go child -> parent, so the
+        # callee's fields are reached through these, as for CALL USING).
+        caller_group = next((i for i in caller.data_items if i.name.upper() == caller_name), None)
+        if caller_group is not None:
+            callee_children = {c.name.upper(): c for c in self._group_child_items(callee.data_items, group)
+                               if c.name.upper() != "FILLER"}
+            for child in self._group_child_items(caller.data_items, caller_group):
+                other = callee_children.get(child.name.upper())
+                if other is None:
+                    continue
+                a = self._field_nodes.get((caller.program_id, child.name))
+                b = self._field_nodes.get((callee.program_id, other.name))
+                if a is None or b is None or a == b:
+                    continue
+                self._mark_fed(b)
+                self._cpg.add_edge(a, b, kind=EdgeKind.PDG,
+                                   operation=f"CICS {label} COMMAREA (field)", **attrs)
+                if two_way:
+                    self._cpg.add_edge(b, a, kind=EdgeKind.RETURN,
+                                       operation=f"CICS {label} COMMAREA RETURN (field)", **attrs)
+            self._link_commarea_unpack(caller, caller_group, callee, group, label, two_way, attrs)
+        return True
+
+    def _link_commarea_unpack(self, caller, caller_group, callee, group, label, two_way, attrs) -> None:
+        """
+        Many callees receive the COMMAREA as an anonymous buffer
+        (01 DFHCOMMAREA. 05 LK-COMMAREA PIC X OCCURS ...) and unpack it with
+        MOVE DFHCOMMAREA(1:EIBCALEN) TO <group with the caller's layout>;
+        before returning they repack it with MOVE <group> TO DFHCOMMAREA.
+        Pair the caller's fields with same-named fields of those groups.
+        """
+        moves = self._moves_cache.get(callee.program_id)
+        if moves is None:
+            moves = [s for s in all_statements(callee) if isinstance(s, MoveStmt)]
+            self._moves_cache[callee.program_id] = moves
+        caller_children = {c.name.upper(): c for c in self._group_child_items(caller.data_items, caller_group)
+                           if c.name.upper() != "FILLER"}
+        if not caller_children:
+            return
+        grp = group.name.upper()
+
+        def callee_children(name: str) -> list:
+            item = next((i for i in callee.data_items if i.name.upper() == name and i is not group), None)
+            return self._group_child_items(callee.data_items, item) if item is not None else []
+
+        for mv in moves:
+            if base_name(mv.source) == grp:                                   # unpack
+                for dest in mv.destinations:
+                    for ch in callee_children(base_name(dest)):
+                        src = caller_children.get(ch.name.upper())
+                        a = self._field_nodes.get((caller.program_id, src.name)) if src else None
+                        b = self._field_nodes.get((callee.program_id, ch.name))
+                        if a is None or b is None or a == b:
+                            continue
+                        self._mark_fed(b)
+                        self._cpg.add_edge(a, b, kind=EdgeKind.PDG,
+                                           operation=f"CICS {label} COMMAREA unpack", **attrs)
+            if two_way and any(base_name(d) == grp for d in mv.destinations):  # repack
+                for ch in callee_children(base_name(mv.source)):
+                    dst = caller_children.get(ch.name.upper())
+                    a = self._field_nodes.get((callee.program_id, ch.name))
+                    b = self._field_nodes.get((caller.program_id, dst.name)) if dst else None
+                    if a is None or b is None or a == b:
+                        continue
+                    self._cpg.add_edge(a, b, kind=EdgeKind.RETURN,
+                                       operation=f"CICS {label} COMMAREA repack", **attrs)
+
+    def _mark_fed(self, nid: int) -> None:
+        """
+        This field receives its value from another program through a real
+        transfer, so it is not an independent origin of personal data: the
+        taint engine does not seed it as a source (it still carries taint).
+        """
+        self._cpg.get(nid)["fed_by_transfer"] = True
 
     # ─── Lookup helpers ───────────────────────────────────────────────────────
 

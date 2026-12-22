@@ -34,6 +34,7 @@ from .parser.ast_nodes     import CobolProgram
 from .parser.copybook_resolver import CopybookResolver, load_program_resolved
 from .parser.ast_builder import PARSE_DIAGNOSTICS
 from .cpg.builder           import CPGBuilder
+from .cpg.cics_transfers    import load_transaction_map
 from .pii.tagger            import PiiTagger
 from .taint.engine          import TaintEngine
 from .gdpr.rules            import RuleEngine
@@ -87,6 +88,9 @@ def _taint_flow_to_dict(flow, cpg) -> dict:
         "flow_path": flow_path,
         "sanitised": flow.sanitised,
         "consent_checked": flow.consent_checked,
+        "locality": "cross_program" if len(set(flow.programs_crossed)) > 1 else "intra_program",
+        "programs_crossed": flow.programs_crossed,
+        "boundaries": flow.boundaries,
     }
 
 def run_pipeline(
@@ -150,7 +154,10 @@ def run_pipeline(
 
     # ── Step 3: build CPG ────────────────────────────────────────────────────
     logger.info("Building CPG...")
-    builder = CPGBuilder(resolver, export_dir=export_cpg_dir)
+    transaction_map = load_transaction_map(src_dirs)
+    logger.info("CICS transaction map: %d transactions from CSD/JCL definitions",
+                len(transaction_map))
+    builder = CPGBuilder(resolver, export_dir=export_cpg_dir, transaction_map=transaction_map)
 
     cpg = builder.build(programs)
     logger.info("CPG: %s", cpg)
