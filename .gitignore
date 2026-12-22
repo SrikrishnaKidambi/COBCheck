@@ -218,8 +218,7 @@ models/
 *.safetensors
 *.onnx
 
-# TensorBoard
-runs/
+# TensorBoard (runs/ is NOT ignored here: COBCheck versions its run outputs, see below)
 tensorboard/
 logs/
 
@@ -308,3 +307,20 @@ pnpm-debug.log*
 testbeds/*
 !testbeds/SOURCES.md
 !testbeds/sample/
+
+# The ANTLR parser is generated but committed (the generic generated/ rule above
+# would otherwise hide a regenerated copy).
+!cobcheck/parser/generated/
+
+# runs/: manifests (runs/**/manifest.jsonl), arm outputs and scores ARE versioned.
+# Ignored: corpora copies that regenerate from injector + seed, CPG exports,
+# scratch space, and the raw baseline outputs (tens of MB; the numbers are
+# committed in evaluation/baselines/, regenerate with the README commands).
+runs/**/control/
+runs/**/injected/
+runs/**/cpg/
+runs/tmp/
+runs/baseline-raw/
+
+# LLM response cache: local only, never committed.
+.cobcheck_llm_cache/
