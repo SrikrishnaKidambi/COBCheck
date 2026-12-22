@@ -305,4 +305,6 @@ pnpm-debug.log*
 
 
 # My own ======================================================
-testbeds/
+testbeds/*
+!testbeds/SOURCES.md
+!testbeds/sample/

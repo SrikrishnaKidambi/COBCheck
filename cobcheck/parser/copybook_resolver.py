@@ -55,13 +55,156 @@ logger = logging.getLogger(__name__)
 # real copybook file/line afterwards — reports should cite the copybook,
 # not a synthetic expanded blob.
 #
-# Known limitation: REPLACING clauses are not handled — a COPY ... REPLACING
-# will not match _COPY_STMT_RE and is left as an unresolved marker instead.
+# Forms handled (all seen in CardDemo / GenApp):
+#     COPY NAME.            COPY 'NAME'.          COPY "NAME".
+#     COPY NAME OF LIB.     COPY NAME SUPPRESS.
+#     COPY NAME             <- period on a later line
+#         .
+#     COPY NAME REPLACING ==(A)== BY ==X==  B BY Y  LEADING ==P== BY ==Q== .
+#
+# Every source line keeps its original number through *line_map*: the lines
+# of the COPY statement are replaced by the copybook's lines (mapped to 0),
+# and any code before COPY / after its period on the same line is kept on a
+# line of its own, mapped to the line it came from.
+#
+# Known limitations: nested COPY inside a copybook is not expanded (none in
+# our corpora); a REPLACING operand is not matched across a line break of
+# the copybook, so that line count stays fixed.
 
-_COPY_STMT_RE = re.compile(
-    r'^\s*COPY\s+([A-Za-z0-9\-]+)\s*\.\s*$',
-    re.IGNORECASE,
-)
+_COPY_WORD_RE = re.compile(r"(?<![A-Za-z0-9\-])COPY(?![A-Za-z0-9\-])", re.IGNORECASE)
+_COPY_TOKEN_RE = re.compile(r"==.*?==|'[^']*'|\"[^\"]*\"|[^\s.]+(?:\.[^\s.]+)*", re.DOTALL)
+_LITERAL_RE = re.compile(r"'[^']*'|\"[^\"]*\"")
+_WORD_CHARS = "A-Za-z0-9\\-"
+_MAX_COPY_STMT_LINES = 60
+
+
+def _find_copy_statement(lines: list[str], masked: list[str], i: int, start: int = 0):
+    """
+    Look for a COPY statement starting on line *i* at or after column *start*.
+    Returns (col, end_line, end_col, text) where end_col is the column of the
+    terminating period on end_line and *text* runs from COPY up to (not
+    including) that period; or None when there is no complete statement.
+    """
+    m = _COPY_WORD_RE.search(masked[i], start)
+    if not m:
+        return None
+    col = m.start()
+    quote: str | None = None
+    in_pseudo = False
+    parts: list[str] = []
+    for j in range(i, min(len(lines), i + _MAX_COPY_STMT_LINES)):
+        line = lines[j]
+        k = col if j == i else 0
+        seg_start = k
+        while k < len(line):
+            c = line[k]
+            if quote:
+                if c == quote:
+                    quote = None
+            elif in_pseudo:
+                if line.startswith("==", k):
+                    in_pseudo = False
+                    k += 1
+            elif c in ("'", '"'):
+                quote = c
+            elif line.startswith("==", k):
+                in_pseudo = True
+                k += 1
+            elif line.startswith("*>", k):      # floating comment: rest of line
+                parts.append(line[seg_start:k])
+                seg_start = None
+                break
+            elif c == "." and (k + 1 == len(line) or line[k + 1].isspace()):
+                parts.append(line[seg_start:k])
+                return col, j, k, "\n".join(parts)
+            k += 1
+        if seg_start is not None:
+            parts.append(line[seg_start:])
+        quote = None                             # literals never span lines here
+    return None
+
+
+def _parse_copy_text(text: str) -> "tuple[str, list[tuple[str, str, str]]] | None":
+    """
+    'COPY X OF LIB REPLACING ==a== BY ==b== ...' ->
+        ("X", [(mode, operand1, operand2), ...])   mode in {"", "LEADING", "TRAILING"}
+    Operands keep their delimiters (==...== or a bare word/literal).
+    """
+    toks = _COPY_TOKEN_RE.findall(text)
+    if len(toks) < 2 or toks[0].upper() != "COPY":
+        return None
+    name = toks[1].strip("'\"").upper()
+    if not re.fullmatch(r"[A-Z0-9][A-Z0-9\-]*", name):
+        return None
+    rest = toks[2:]
+    if len(rest) >= 2 and rest[0].upper() in ("OF", "IN"):
+        rest = rest[2:]
+    if rest and rest[0].upper() == "SUPPRESS":
+        rest = rest[1:]
+    pairs: list[tuple[str, str, str]] = []
+    if rest and rest[0].upper() == "REPLACING":
+        rest = rest[1:]
+        while rest:
+            mode = ""
+            if rest[0].upper() in ("LEADING", "TRAILING"):
+                mode, rest = rest[0].upper(), rest[1:]
+            if len(rest) < 3 or rest[1].upper() != "BY":
+                return None
+            pairs.append((mode, rest[0], rest[2]))
+            rest = rest[3:]
+    elif rest:
+        return None
+    return name, pairs
+
+
+def _operand_text(op: str) -> str:
+    if op.startswith("==") and op.endswith("==") and len(op) >= 4:
+        op = op[2:-2]
+    return " ".join(op.split())
+
+
+def _apply_replacing(text: str, pairs: list[tuple[str, str, str]]) -> str:
+    """
+    Apply COPY ... REPLACING operands to copybook *text*, left to right with
+    no re-replacement (first operand that matches wins), outside literals,
+    line by line so the line count never changes.
+
+    An operand matches as text, with whitespace inside it matching any run of
+    blanks. Where an operand begins (ends) with a letter, digit or hyphen it
+    must not be preceded (followed) by one, so  X  does not hit WS-X-FLAG,
+    while the common  ==(TAG)==  idiom also hits inside FLG-(TAG)-OK.
+    LEADING / TRAILING only anchor the start / the end.
+    """
+    if not pairs:
+        return text
+    alts, repls = [], []
+    for mode, op1, op2 in pairs:
+        src = _operand_text(op1)
+        if not src:
+            continue
+        body = r"[ \t]+".join(re.escape(w) for w in src.split(" "))
+        word = re.compile(f"[{_WORD_CHARS}]")
+        lead = f"(?<![{_WORD_CHARS}])" if word.match(src[0]) and mode != "TRAILING" else ""
+        trail = f"(?![{_WORD_CHARS}])" if word.match(src[-1]) and mode != "LEADING" else ""
+        alts.append(f"({lead}{body}{trail})")
+        repls.append(_operand_text(op2))
+    if not alts:
+        return text
+    pattern = re.compile("|".join(alts), re.IGNORECASE)
+
+    def sub_code(seg: str) -> str:
+        return pattern.sub(lambda m: repls[m.lastindex - 1], seg)
+
+    out = []
+    for line in text.split("\n"):
+        pieces, pos = [], 0
+        for lit in _LITERAL_RE.finditer(line):
+            pieces.append(sub_code(line[pos:lit.start()]))
+            pieces.append(lit.group(0))
+            pos = lit.end()
+        pieces.append(sub_code(line[pos:]))
+        out.append("".join(pieces))
+    return "\n".join(out)
 
 
 def _inline_copy_statements(
@@ -71,71 +214,102 @@ def _inline_copy_statements(
     line_map:     "list[int] | None" = None,
 ) -> tuple[str, list[dict], list[str]]:
     """
-    Replace every (non-REPLACING) COPY statement in *source_text* with the
-    resolved copybook's raw text.
+    Replace every COPY statement in *source_text* with the resolved
+    copybook's text (REPLACING applied).
 
-    Returns (expanded_text, splices, unresolved_members) where each splice
-    is {"member", "path", "start_line", "num_lines"} — start_line/num_lines
-    are 1-indexed line ranges *in the returned expanded_text*.
+    Returns (expanded_text, splices, members) where each splice is
+    {"member", "path", "start_line", "num_lines", "orig_lines", "replacing"}
+    -- start_line/num_lines are 1-indexed line ranges *in the returned
+    expanded_text* -- and *members* lists resolved then unresolved members.
 
     If *line_map* is a list it is filled, index-aligned with the lines of
     expanded_text, with the ORIGINAL 1-indexed line number in *source_text*
     for lines that belong to the program itself, and 0 for lines that were
     spliced in from a copybook (or are placeholders for one).
     """
+    from .grammar_prep import _mask_literals
+
     out_lines: list[str] = []
     splices:   list[dict] = []
     resolved_members: list[str] = []
     unresolved_members: list[str] = []
 
-    source_text = normalize_fixed_format(source_text)
-
-    for own_no, line in enumerate(source_text.splitlines(), start=1):
-        m = _COPY_STMT_RE.match(line)
-        if not m:
-            out_lines.append(line)
-            if line_map is not None:
-                line_map.append(own_no)
-            continue
-
-        member = m.group(1).upper()
-        path = resolver.resolve(member, from_program)
-        if path is None:
-            unresolved_members.append(member)
-            out_lines.append(f"      *> COBCHECK: UNRESOLVED COPY {member}")
-            if line_map is not None:
-                line_map.append(0)
-            continue
-
-        try:
-            cb_text = normalize_fixed_format(
-                Path(path).read_text(encoding="latin-1")
-            )
-        except Exception as exc:
-            logger.error("Failed to read copybook %s: %s", path, exc)
-            unresolved_members.append(member)
-            out_lines.append(f"      *> COBCHECK: UNREADABLE COPY {member}")
-            if line_map is not None:
-                line_map.append(0)
-            continue
-
-        # normalize_fixed_format already blanks comment lines (indicator
-        # column '*'/'/'), preserving one line per original line — so no
-        # separate comment filter is needed here, and every line's
-        # original line number maps 1:1 to its position in cb_text.
-        kept = list(enumerate(cb_text.splitlines(), start=1))
-        start_line = len(out_lines) + 1  # 1-indexed line in expanded text
-        out_lines.extend(ln for _, ln in kept)
+    def emit(text: str, own_no: int) -> None:
+        out_lines.append(text)
         if line_map is not None:
-            line_map.extend(0 for _ in kept)
-        splices.append({
-            "member":       member,
-            "path":         path,
-            "start_line":   start_line,
-            "num_lines":    len(kept),
-            "orig_lines":   [orig_no for orig_no, _ in kept],  # index-aligned
-        })
-        resolved_members.append(member)
+            line_map.append(own_no)
+
+    lines  = normalize_fixed_format(source_text).split("\n")
+    masked = [_mask_literals(ln) for ln in lines]
+
+    i = 0
+    carry: str | None = None     # rest of a line after a COPY that ended on it
+    while i < len(lines):
+        line = lines[i] if carry is None else carry
+        if carry is not None:
+            # re-mask the carried remainder (same columns as the tail of line i)
+            masked_line = masked[i][len(lines[i]) - len(carry):]
+        else:
+            masked_line = masked[i]
+        if not _COPY_WORD_RE.search(masked_line):
+            emit(line, i + 1)
+            i, carry = i + 1, None
+            continue
+        sub_lines, sub_masked = [line] + lines[i + 1:], [masked_line] + masked[i + 1:]
+        found = _find_copy_statement(sub_lines, sub_masked, 0)
+        if found is None:
+            emit(line, i + 1)
+            i, carry = i + 1, None
+            continue
+
+        col, end_rel, end_col, stmt = found
+        end_i = i + end_rel
+        parsed = _parse_copy_text(stmt)
+        if parsed is None:
+            logger.warning("%s line %d: COPY statement not understood, left as is: %r",
+                           from_program, i + 1, " ".join(stmt.split())[:120])
+            emit(line, i + 1)
+            i, carry = i + 1, None
+            continue
+        member, pairs = parsed
+
+        if line[:col].strip():
+            emit(line[:col], i + 1)
+
+        path = resolver.resolve(member, from_program)
+        cb_text = None
+        if path is not None:
+            try:
+                cb_text = normalize_fixed_format(Path(path).read_text(encoding="latin-1"))
+            except Exception as exc:
+                logger.error("Failed to read copybook %s: %s", path, exc)
+        if cb_text is None:
+            unresolved_members.append(member)
+            kind = "UNRESOLVED" if path is None else "UNREADABLE"
+            emit(f"      *> COBCHECK: {kind} COPY {member}", 0)
+        else:
+            cb_text = _apply_replacing(cb_text, pairs)
+            cb_lines = cb_text.split("\n")
+            start_line = len(out_lines) + 1
+            for ln in cb_lines:
+                emit(ln, 0)
+            splices.append({
+                "member":     member,
+                "path":       path,
+                "start_line": start_line,
+                "num_lines":  len(cb_lines),
+                "orig_lines": list(range(1, len(cb_lines) + 1)),
+                "replacing":  [(m, _operand_text(a), _operand_text(b)) for m, a, b in pairs],
+            })
+            resolved_members.append(member)
+
+        # Code after the period on the statement's last line is processed
+        # again (it may hold another COPY); a blank remainder is dropped.
+        tail = sub_lines[end_rel][end_col + 1:]
+        if tail.strip():
+            i, carry = end_i, tail
+        else:
+            i, carry = end_i + 1, None
 
     return "\n".join(out_lines), splices, resolved_members + unresolved_members
 

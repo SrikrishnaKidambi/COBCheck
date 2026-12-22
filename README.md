@@ -60,6 +60,23 @@ python -m cobcheck.cli \
   --output violations.json
 ```
 
+## Corpora and stored results
+
+| What | Where | In git? |
+|---|---|---|
+| Raw systems (GenApp, CardDemo, ...) | `testbeds/<system>_raw/` | No. Re-clone using the URLs and commits in `testbeds/SOURCES.md` |
+| Raw (uninjected) baseline outputs and logs, per system and arm | `runs/baseline-raw/<system>/{full,deterministic-flow-only}.{json,log}` | No. Regenerate with the commands below |
+| **Raw baseline numbers** (parse coverage, PII nodes, flows, findings per rule) | `evaluation/baselines/raw_baseline.md` (table) and `raw_baseline.json` | Yes |
+
+Regenerate the raw baseline:
+```bash
+.venv/Scripts/python -m cobcheck.cli --arm full --src testbeds/genapp_raw --copybooks testbeds/genapp_raw --output runs/baseline-raw/genapp/full.json
+.venv/Scripts/python -m cobcheck.cli --arm deterministic-flow-only --src testbeds/genapp_raw --copybooks testbeds/genapp_raw --output runs/baseline-raw/genapp/deterministic-flow-only.json
+# same two commands for carddemo, then:
+.venv/Scripts/python evaluation/tools/baseline_summary.py
+```
+Redirect each run's console output to the matching `.log` file: the summary reads parse and tagging figures from the logs.
+
 ## Project Structure
 
 ```

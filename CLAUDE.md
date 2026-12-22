@@ -9,6 +9,7 @@ Target venue: EMSE (TOSEM if the hybrid arm clearly wins on cross-program rules)
 - **Rebuild anything missing from this repo here.** Sai Krishna is unavailable, so never wait on him for files. Anything missing is recreated here: code, corpora and runs alike.
 - **Current scope is technical work only:** implementation, runs and tests. Paper writing comes later.
 - **Order matters.** Do the tasks below in order and tick them off here. Phase 1 gates everything else.
+- **All work goes on branch `decfeatureimp`.** Never commit to or merge into `main`; Srikrishna merges once the whole plan is done.
 - **One task per chat or session.** Finish it, test it, update its checkbox and the *Status log*, then commit.
 
 ## Fixed decisions (do not reopen)
@@ -82,6 +83,12 @@ pytest tests/                          (to be created in Phase 0)
 8. `report/emitter.py` drops `locality`, `boundary_crossings`, `rationale` and `retention_checked`.
 9. The tagger patterns added in 3fd10fd overlap the injector's synthetic field names. This is a tuning risk, so use the held-out seed.
 10. There are no tests.
+11. ~~COPY inlining only matched `COPY NAME.` on one line~~ **Fixed in 0.2** (quoted names, period on a later line, `OF`/`SUPPRESS`, `REPLACING` incl. `==(TAG)==` and `LEADING`/`TRAILING`; tests in `tests/test_copy_inlining.py`).
+12. **Copybook edges link unrelated programs** (`cpg/builder.py` `_add_copybook_edges`): every pair of programs that include the same copybook field gets a COPYBOOK edge, with no CALL/LINK/XCTL or file relationship, and even through `FILLER`. Result: 96% of raw flows are "cross-program" (GenApp 1615/1689, CardDemo 10355/10779), e.g. `COPAUS0C`→`CBPAUP0C` via a shared `FILLER`. This inflates cross-program flows and findings and **must be fixed before any locality result (1.7, 5.1)**.
+13. `EXEC SQL INCLUDE <member>` is not expanded (CardDemo `COTRTLIC`: 1 syntax error, about one paragraph lost).
+14. `CBSTM03A` has 23 syntax errors from a quote construct (`mismatched input '''`); not COPY-related, not yet diagnosed.
+15. Parsing is slow (pure-Python ANTLR): CardDemo parse alone is about 30 min (`CORPT00C` 4.4 min, `COTRTLIC` 3.4 min); full arm 91 min, flow-only 97 min. Every rerun pays this.
+16. Unresolved IBM system copybooks (not in the repos): CICS `DFHAID`, `DFHBMSCA`; MQ `CMQ*`; GenApp BMS map `SSMAP`. Expected; their fields are simply absent.
 
 ## Task sequence (tick when done; record results in the Status log)
 
@@ -94,7 +101,7 @@ pytest tests/                          (to be created in Phase 0)
     - `_say(msg)`: flushed progress print to stderr.
     - `run_llm_flow_only_arm(src_dirs, copybook_dirs, api_key, model) -> dict`. Per program, the LLM lists PII source→sink flows. Each flow record has the keys `pii_field, pii_category, source_program, source_line, sink_program, sink_line, sink_kind, flow_path[{program, statement}], evidence`, which is the format of the committed `.cobcheck_llm_cache/flow/*.json`. The output dict is `{"arm": "llm-flow-only", "model", "settings", "flows": [...]}`. Cache goes in `.cobcheck_llm_cache/flow/<PID>_<hash>.json`.
   - `cobcheck/cpg/exporter.py`: `export_cpg(cpg, out_dir) -> {"json": path, "html": path}`. The JSON is node-link, with node `id` and `attributes` and edge `kind`, the format read by `evaluation/tools/debug_*.py`. The HTML is a simple standalone viewer.
-- [ ] 0.2 **Get the corpora ourselves** into `testbeds/` (still gitignored). Record each repo URL and commit SHA in `testbeds/SOURCES.md`:
+- [x] 0.2 **Get the corpora ourselves** into `testbeds/` (still gitignored). Record each repo URL and commit SHA in `testbeds/SOURCES.md`:
   - `genapp_raw`: IBM cics-genapp;
   - `carddemo_raw`: AWS mainframe-modernization CardDemo.
   - CBSA and the wild set are fetched later, in 2.1 and 2.2.
@@ -167,3 +174,4 @@ pytest tests/                          (to be created in Phase 0)
 | 2026-12-14 | Scope change | Sai Krishna is unavailable. Missing modules, corpora and runs are rebuilt here (0.1, 0.2, 1.6, 1.7). |
 | 2026-12-14 | 0.1 done | **New modules:** `llm_arm/flow_runner.py` (bundle with `  n\|` / `[MEMBER:n]` prefixes, `FLOW_PROMPT_VERSION` in the cache key, failures recorded as `complete: false`), `cpg/exporter.py`, and `sources.py` (shared file discovery and copybook search paths, now used by the CLI too).<br>**`llm_arm/client.py`:** refactored into `call_groq_json` with shared `GROQ_SETTINGS`; it now raises instead of silently returning `[]`.<br>**Fixes found while verifying:** (a) `testbeds/sample` PROGA/PROGB had line 1 in column 1, so they parsed EMPTY under the new normaliser; fixed. (b) The `✓` in `emit_summary` crashed the Windows console; replaced.<br>**Verified:** the full arm on the sample gives 36 findings, identical per rule to the committed `out_full.json`; flow-only gives 9 flows; LLM arms tested with a mocked Groq; the exporter JSON opens in `debug_specific.py`. |
 | 2026-12-15 | 0.1 real-key check | `groq` 0.9.0 crashed against current `httpx` (`proxies` argument), so it is upgraded and pinned at **1.7.0**, which accepts `reasoning_effort`. A real `llm-flow-only` run on the sample (gpt-oss-120b) returned 13 flows, `complete: true`; 11/13 sink lines are exact. The other 2 are CALL flows into another program reported at line 0, a built-in limit of reading one program at a time, so scorer 1.2 must handle line-0 findings explicitly. **The key lives in `.env` as `GROQ_API_KEY`** (gitignored; never print it). |
+| 2026-12-22 | 0.2 done | **Corpora:** `genapp_raw` (cics-genapp `f6f3f4b`) and `carddemo_raw` (CardDemo `59cc6c2`) fetched, recorded in `testbeds/SOURCES.md`; `.gitignore` keeps `testbeds/SOURCES.md` and `testbeds/sample/` tracked.<br>**Parser fix found while running:** COPY inlining rewritten (defect 11). CardDemo before → after: empty programs 2 → 0 (`COACTUPC` 49 → 1,194 data items, 0 → 581 statements; `COTRTUPC` 16 → 398 items), programs with syntax errors 8 → 2 (`COTRTLIC`, `CBSTM03A`: defects 13, 14). GenApp and sample parse identically. 13 new tests pass.<br>**Raw (uninjected) baseline**, table in `evaluation/baselines/raw_baseline.md`, from `evaluation/tools/baseline_summary.py`. GenApp: 31/31 parsed, 532 PII nodes, 1,689 flows, 339 full-arm findings. CardDemo: 44/44 parsed, 1,687 PII nodes, 10,779 flows, 18,071 findings (14,428 before the COPY fix). R6 and R9 fire 0 times on both systems.<br>**New defect 12** (copybook edges link unrelated programs) makes the cross/intra split meaningless until fixed. Defects 13–16 logged. |

@@ -1,0 +1,132 @@
+[
+  {
+    "system": "carddemo",
+    "full": {
+      "programs_found": 44,
+      "programs_parsed": 44,
+      "empty_programs": [],
+      "programs_with_syntax_errors": [
+        "CBSTM03A.CBL",
+        "COTRTLIC.cbl"
+      ],
+      "parse_failures": [],
+      "unresolved_copy": [
+        "CMQGMOV",
+        "CMQMDV",
+        "CMQODV",
+        "CMQPMOV",
+        "CMQTML",
+        "CMQV",
+        "DFHAID",
+        "DFHBMSCA"
+      ],
+      "cpg": "<CPG nodes=20512 edges=63366 sources=69 sinks=526 tainted=0>",
+      "pii_nodes": 1687,
+      "pii_tagger_stats": "{'privado': 1099, 'name': 434, 'pic': 135, 'context': 19, 'llm': 0, 'none': 10269}",
+      "taint_flows": 10779,
+      "violations": 18071,
+      "by_rule": {
+        "R1": 582,
+        "R1B": 582,
+        "R2": 5039,
+        "R3": 1582,
+        "R4": 2875,
+        "R4B": 2875,
+        "R5": 168,
+        "R6": 0,
+        "R7": 2863,
+        "R8": 1505,
+        "R9": 0
+      },
+      "programs_with_findings": 38
+    },
+    "flow_only": {
+      "programs_found": 44,
+      "programs_parsed": 44,
+      "empty_programs": [],
+      "programs_with_syntax_errors": [
+        "CBSTM03A.CBL",
+        "COTRTLIC.cbl"
+      ],
+      "parse_failures": [],
+      "unresolved_copy": [
+        "CMQGMOV",
+        "CMQMDV",
+        "CMQODV",
+        "CMQPMOV",
+        "CMQTML",
+        "CMQV",
+        "DFHAID",
+        "DFHBMSCA"
+      ],
+      "cpg": "<CPG nodes=20512 edges=63366 sources=69 sinks=526 tainted=0>",
+      "pii_nodes": 1687,
+      "pii_tagger_stats": "{'privado': 1099, 'name': 434, 'pic': 135, 'context': 19, 'llm': 0, 'none': 10269}",
+      "taint_flows": 10779,
+      "flows": 10779,
+      "cross_program_flows": 10355,
+      "intra_program_flows": 424,
+      "by_sink_kind": {
+        "file_storage": 4573,
+        "network_transfer": 3588,
+        "logging": 1655,
+        "database": 764,
+        "messaging": 199
+      }
+    }
+  },
+  {
+    "system": "genapp",
+    "full": {
+      "programs_found": 31,
+      "programs_parsed": 31,
+      "empty_programs": [],
+      "programs_with_syntax_errors": [],
+      "parse_failures": [],
+      "unresolved_copy": [
+        "SSMAP"
+      ],
+      "cpg": "<CPG nodes=5012 edges=34412 sources=30 sinks=54 tainted=0>",
+      "pii_nodes": 532,
+      "pii_tagger_stats": "{'privado': 368, 'name': 57, 'pic': 107, 'context': 0, 'llm': 0, 'none': 2364}",
+      "taint_flows": 1689,
+      "violations": 339,
+      "by_rule": {
+        "R1": 0,
+        "R1B": 0,
+        "R2": 114,
+        "R3": 106,
+        "R4": 8,
+        "R4B": 8,
+        "R5": 0,
+        "R6": 0,
+        "R7": 8,
+        "R8": 95,
+        "R9": 0
+      },
+      "programs_with_findings": 12
+    },
+    "flow_only": {
+      "programs_found": 31,
+      "programs_parsed": 31,
+      "empty_programs": [],
+      "programs_with_syntax_errors": [],
+      "parse_failures": [],
+      "unresolved_copy": [
+        "SSMAP"
+      ],
+      "cpg": "<CPG nodes=5012 edges=34412 sources=30 sinks=54 tainted=0>",
+      "pii_nodes": 532,
+      "pii_tagger_stats": "{'privado': 368, 'name': 57, 'pic': 107, 'context': 0, 'llm': 0, 'none': 2364}",
+      "taint_flows": 1689,
+      "flows": 1689,
+      "cross_program_flows": 1615,
+      "intra_program_flows": 74,
+      "by_sink_kind": {
+        "network_transfer": 1671,
+        "messaging": 10,
+        "database": 8
+      }
+    }
+  }
+]
