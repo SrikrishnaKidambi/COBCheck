@@ -433,14 +433,20 @@ def analyse(path: Path, root: Path, cbs: dict[str, Path], cfg: SystemConfig) -> 
     for i, l in proc_code:
         l72 = l
         if SECTION_RE.match(l72):
+            name = l72.split()[0].upper()
             if not seen_section:          # the entry section runs on every invocation
                 seen_section = True
-                cur = Para(l72.split()[0].upper(), i, 0, entry=True)
+                cur = Para(name, i, 0, entry=True)
+                paras.append(cur)
+            elif name in performed:       # a PERFORMed section (CBSA style)
+                cur = Para(name, i, 0)
                 paras.append(cur)
             else:
                 cur = None
             continue
         m = LABEL_RE.match(l72)
+        if m and cur is not None and cur.stmts == 0 and SECTION_RE.match(code[cur.label_idx]):
+            continue                      # first label of a section: code after the header runs
         if m and m.group(1).upper() not in NOT_LABELS:
             cur = Para(m.group(1).upper(), i, 0)
             paras.append(cur)

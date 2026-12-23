@@ -114,3 +114,25 @@ def test_program_id_on_next_line_and_sequence_numbers(tmp_path):
     assert core.program_id(code) == "SEQPROG"
     assert core.area("000400 PROCEDURE DIVISION.                                              01290000") \
         == "       PROCEDURE DIVISION."
+
+
+def test_section_style_program_has_insertion_points(tmp_path):
+    # CBSA style: entry section followed at once by a paragraph label, and
+    # PERFORMed routines written as SECTIONs (2.1).
+    text = fixed([
+        "IDENTIFICATION DIVISION.", "PROGRAM-ID. SECTPGM.", "DATA DIVISION.",
+        "WORKING-STORAGE SECTION.", "01  WS-HOLD PIC X(100).", "    COPY CUSTREC.",
+        "PROCEDURE DIVISION.", "PREMIERE SECTION.", "P010.",
+        "    MOVE CUST-NAME TO WS-HOLD.", "    PERFORM READ-CUST.", "    GOBACK.",
+        "READ-CUST SECTION.", "RC010.", "    MOVE CUST-PHONE TO WS-HOLD.",
+        "RC999.", "    EXIT.", "UNUSED-RTN SECTION.", "    MOVE SPACES TO WS-HOLD.",
+    ])
+    repo = make_repo(tmp_path)
+    p = repo / "cbl" / "SECTPGM.cbl"
+    p.write_text(text, encoding="latin-1")
+    cbs = {"CUSTREC": repo / "cpy" / "CUSTREC.cpy"}
+    prog = core.analyse(p, repo, cbs, CFG)
+    assert not prog.reason
+    names = {q.name: q for q in prog.paras}
+    assert names["PREMIERE"].entry and names["PREMIERE"].stmts >= 2
+    assert "READ-CUST" in names and "UNUSED-RTN" not in names and "P010" not in names

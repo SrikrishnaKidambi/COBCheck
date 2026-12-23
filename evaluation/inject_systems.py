@@ -75,4 +75,43 @@ CARDDEMO = SystemConfig(
     companion_prefix="CBX",
 )
 
-SYSTEMS = {c.name: c for c in (GENAPP, CARDDEMO)}
+# ─── IBM CICS Banking Sample Application (CBSA) ──────────────────────────────
+# Reviewed against CUSTOMER.cpy (customer record), ACCOUNT.cpy (account record),
+# the customer COMMAREAs CRECUST / INQCUST / UPDCUST / DELCUS (all describe the
+# same customer: number, name, address, date of birth, credit score), the
+# account COMMAREAs CREACC / INQACC / INQACCCU / UPDACC / DELACC, and XFRFUN /
+# PAYDBCR. As for CardDemo, a bank account of a natural person (number,
+# balances) relates to that person. Sort codes identify the bank branch, not a
+# person; eye-catchers, dates opened/statement dates, interest rates, the CICS
+# user/terminal ids in PAYDBCR's COMM-ORIGIN and the abend record are technical.
+CBSA = SystemConfig(
+    name="cbsa",
+    pii_dictionary={
+        # customer record (CUSTOMER.cpy)
+        "CUSTOMER-NUMBER": "identifier", "CUSTOMER-NAME": "name",
+        "CUSTOMER-ADDRESS": "address", "CUSTOMER-DATE-OF-BIRTH": "date_of_birth",
+        "CUSTOMER-CREDIT-SCORE": "financial",
+        # customer COMMAREAs (CRECUST / INQCUST / UPDCUST / DELCUS)
+        "COMM-NAME": "name", "COMM-ADDRESS": "address", "COMM-ADDR": "address",
+        "COMM-DATE-OF-BIRTH": "date_of_birth", "COMM-DOB": "date_of_birth",
+        "COMM-CUSTNO": "identifier", "COMM-CREDIT-SCORE": "financial",
+        "INQCUST-CUSTNO": "identifier", "INQCUST-NAME": "name", "INQCUST-ADDR": "address",
+        "INQCUST-DOB": "date_of_birth", "INQCUST-CREDIT-SCORE": "financial",
+        # account record (ACCOUNT.cpy) and account COMMAREAs
+        "ACCOUNT-CUST-NO": "identifier", "ACCOUNT-NUMBER": "financial",
+        "ACCOUNT-AVAILABLE-BALANCE": "financial", "ACCOUNT-ACTUAL-BALANCE": "financial",
+        "COMM-ACCNO": "financial", "COMM-AVAIL-BAL": "financial", "COMM-ACT-BAL": "financial",
+        "COMM-ACTUAL-BAL": "financial",
+        "INQACC-CUSTNO": "identifier", "INQACC-ACCNO": "financial",
+        "DELACC-CUSTNO": "identifier", "DELACC-ACCNO": "financial",
+        # transfers (XFRFUN)
+        "COMM-FACCNO": "financial", "COMM-TACCNO": "financial",
+    },
+    benign_fields=("ABND-TRANID", "ABND-PROGRAM", "ABND-APPLID", "WS-ABEND-PGM"),
+    td_queue="CBSAERRS",
+    ts_queue="CBSACUST",
+    log_program="ABNDPROC",        # CBSA's abend-logging program (LINKed with a COMMAREA)
+    companion_prefix="CBS",
+)
+
+SYSTEMS = {c.name: c for c in (GENAPP, CARDDEMO, CBSA)}

@@ -1,0 +1,1328 @@
+{
+  "arm": "full",
+  "tol": 5,
+  "articles": {
+    "Art. 10": {
+      "n": 8,
+      "tp": 8,
+      "fn": 0,
+      "n_trap": 0,
+      "fp": 0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "f1": 1.0
+    },
+    "Art. 32": {
+      "n": 36,
+      "tp": 34,
+      "fn": 2,
+      "n_trap": 12,
+      "fp": 0,
+      "recall": 0.9444444444444444,
+      "precision": 1.0,
+      "f1": 0.9714285714285714
+    },
+    "Art. 44": {
+      "n": 4,
+      "tp": 4,
+      "fn": 0,
+      "n_trap": 0,
+      "fp": 0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "f1": 1.0
+    },
+    "Art. 5(1)(c)": {
+      "n": 4,
+      "tp": 3,
+      "fn": 1,
+      "n_trap": 4,
+      "fp": 0,
+      "recall": 0.75,
+      "precision": 1.0,
+      "f1": 0.8571428571428571
+    },
+    "Art. 5(1)(e)": {
+      "n": 4,
+      "tp": 3,
+      "fn": 1,
+      "n_trap": 0,
+      "fp": 0,
+      "recall": 0.75,
+      "precision": 1.0,
+      "f1": 0.8571428571428571
+    },
+    "Art. 5(1)(f)": {
+      "n": 36,
+      "tp": 34,
+      "fn": 2,
+      "n_trap": 12,
+      "fp": 0,
+      "recall": 0.9444444444444444,
+      "precision": 1.0,
+      "f1": 0.9714285714285714
+    },
+    "Art. 6(1)": {
+      "n": 4,
+      "tp": 0,
+      "fn": 4,
+      "n_trap": 4,
+      "fp": 0,
+      "recall": 0.0,
+      "precision": null,
+      "f1": null
+    },
+    "Art. 6(4)": {
+      "n": 4,
+      "tp": 4,
+      "fn": 0,
+      "n_trap": 0,
+      "fp": 0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "f1": 1.0
+    },
+    "Art. 9": {
+      "n": 4,
+      "tp": 4,
+      "fn": 0,
+      "n_trap": 4,
+      "fp": 0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "f1": 1.0
+    }
+  },
+  "primary": {
+    "Art. 10": {
+      "n": 8,
+      "tp": 8,
+      "fn": 0,
+      "n_trap": 0,
+      "fp": 0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "f1": 1.0
+    },
+    "Art. 32": {
+      "n": 4,
+      "tp": 4,
+      "fn": 0,
+      "n_trap": 12,
+      "fp": 0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "f1": 1.0
+    },
+    "Art. 44": {
+      "n": 4,
+      "tp": 4,
+      "fn": 0,
+      "n_trap": 0,
+      "fp": 0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "f1": 1.0
+    },
+    "Art. 5(1)(c)": {
+      "n": 4,
+      "tp": 3,
+      "fn": 1,
+      "n_trap": 4,
+      "fp": 0,
+      "recall": 0.75,
+      "precision": 1.0,
+      "f1": 0.8571428571428571
+    },
+    "Art. 5(1)(e)": {
+      "n": 4,
+      "tp": 3,
+      "fn": 1,
+      "n_trap": 0,
+      "fp": 0,
+      "recall": 0.75,
+      "precision": 1.0,
+      "f1": 0.8571428571428571
+    },
+    "Art. 5(1)(f)": {
+      "n": 12,
+      "tp": 11,
+      "fn": 1,
+      "n_trap": 12,
+      "fp": 0,
+      "recall": 0.9166666666666666,
+      "precision": 1.0,
+      "f1": 0.9565217391304348
+    },
+    "Art. 6(1)": {
+      "n": 4,
+      "tp": 0,
+      "fn": 4,
+      "n_trap": 4,
+      "fp": 0,
+      "recall": 0.0,
+      "precision": null,
+      "f1": null
+    },
+    "Art. 6(4)": {
+      "n": 4,
+      "tp": 4,
+      "fn": 0,
+      "n_trap": 0,
+      "fp": 0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "f1": 1.0
+    },
+    "Art. 9": {
+      "n": 4,
+      "tp": 4,
+      "fn": 0,
+      "n_trap": 4,
+      "fp": 0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "f1": 1.0
+    }
+  },
+  "overall": {
+    "n": 104,
+    "tp": 94,
+    "fn": 10,
+    "n_trap": 36,
+    "fp": 0,
+    "recall": 0.9038461538461539,
+    "precision": 1.0,
+    "f1": 0.9494949494949495
+  },
+  "locality": {
+    "Art. 10": {
+      "intra_program": {
+        "n": 8,
+        "tp": 8,
+        "recall": 1.0
+      }
+    },
+    "Art. 32": {
+      "intra_program": {
+        "n": 36,
+        "tp": 34,
+        "recall": 0.9444444444444444
+      }
+    },
+    "Art. 44": {
+      "intra_program": {
+        "n": 4,
+        "tp": 4,
+        "recall": 1.0
+      }
+    },
+    "Art. 5(1)(c)": {
+      "cross_program": {
+        "n": 4,
+        "tp": 3,
+        "recall": 0.75
+      }
+    },
+    "Art. 5(1)(e)": {
+      "intra_program": {
+        "n": 4,
+        "tp": 3,
+        "recall": 0.75
+      }
+    },
+    "Art. 5(1)(f)": {
+      "intra_program": {
+        "n": 36,
+        "tp": 34,
+        "recall": 0.9444444444444444
+      }
+    },
+    "Art. 6(1)": {
+      "intra_program": {
+        "n": 4,
+        "tp": 0,
+        "recall": 0.0
+      }
+    },
+    "Art. 6(4)": {
+      "cross_program": {
+        "n": 4,
+        "tp": 4,
+        "recall": 1.0
+      }
+    },
+    "Art. 9": {
+      "intra_program": {
+        "n": 4,
+        "tp": 4,
+        "recall": 1.0
+      }
+    }
+  },
+  "rules": {
+    "R1": {
+      "findings": 290,
+      "filled": 27,
+      "duplicate": 3,
+      "trap": 0,
+      "off_label": 0,
+      "unattributed": 260,
+      "line0": 0,
+      "article_mismatch": 0
+    },
+    "R1B": {
+      "findings": 290,
+      "filled": 27,
+      "duplicate": 3,
+      "trap": 0,
+      "off_label": 0,
+      "unattributed": 260,
+      "line0": 0,
+      "article_mismatch": 0
+    },
+    "R2": {
+      "findings": 478,
+      "filled": 0,
+      "duplicate": 0,
+      "trap": 0,
+      "off_label": 37,
+      "unattributed": 441,
+      "line0": 0,
+      "article_mismatch": 0
+    },
+    "R3": {
+      "findings": 65,
+      "filled": 4,
+      "duplicate": 0,
+      "trap": 0,
+      "off_label": 4,
+      "unattributed": 57,
+      "line0": 0,
+      "article_mismatch": 0
+    },
+    "R4": {
+      "findings": 131,
+      "filled": 7,
+      "duplicate": 0,
+      "trap": 0,
+      "off_label": 0,
+      "unattributed": 124,
+      "line0": 0,
+      "article_mismatch": 0
+    },
+    "R4B": {
+      "findings": 131,
+      "filled": 7,
+      "duplicate": 0,
+      "trap": 0,
+      "off_label": 0,
+      "unattributed": 124,
+      "line0": 0,
+      "article_mismatch": 0
+    },
+    "R5": {
+      "findings": 4,
+      "filled": 4,
+      "duplicate": 0,
+      "trap": 0,
+      "off_label": 0,
+      "unattributed": 0,
+      "line0": 0,
+      "article_mismatch": 0
+    },
+    "R6": {
+      "findings": 8,
+      "filled": 8,
+      "duplicate": 0,
+      "trap": 0,
+      "off_label": 0,
+      "unattributed": 0,
+      "line0": 0,
+      "article_mismatch": 0
+    },
+    "R7": {
+      "findings": 127,
+      "filled": 3,
+      "duplicate": 0,
+      "trap": 0,
+      "off_label": 0,
+      "unattributed": 124,
+      "line0": 0,
+      "article_mismatch": 0
+    },
+    "R8": {
+      "findings": 11,
+      "filled": 4,
+      "duplicate": 0,
+      "trap": 0,
+      "off_label": 0,
+      "unattributed": 7,
+      "line0": 0,
+      "article_mismatch": 0
+    },
+    "R9": {
+      "findings": 3,
+      "filled": 3,
+      "duplicate": 0,
+      "trap": 0,
+      "off_label": 0,
+      "unattributed": 0,
+      "line0": 0,
+      "article_mismatch": 0
+    }
+  },
+  "scenarios": {
+    "ART10_DISPLAY": {
+      "injections": 4,
+      "slots": 12,
+      "filled": 12,
+      "traps": 0,
+      "trapped": 0
+    },
+    "ART10_DISPLAY_CONSENT": {
+      "injections": 4,
+      "slots": 12,
+      "filled": 12,
+      "traps": 0,
+      "trapped": 0
+    },
+    "ART9_DISPLAY": {
+      "injections": 4,
+      "slots": 12,
+      "filled": 12,
+      "traps": 0,
+      "trapped": 0
+    },
+    "ART9_DISPLAY_GUARDED": {
+      "injections": 4,
+      "slots": 8,
+      "filled": 8,
+      "traps": 4,
+      "trapped": 0
+    },
+    "ATREST_TS": {
+      "injections": 4,
+      "slots": 8,
+      "filled": 8,
+      "traps": 0,
+      "trapped": 0
+    },
+    "ATREST_TS_BENIGN": {
+      "injections": 4,
+      "slots": 0,
+      "filled": 0,
+      "traps": 8,
+      "trapped": 0
+    },
+    "BASIS_MARKETING": {
+      "injections": 4,
+      "slots": 4,
+      "filled": 0,
+      "traps": 0,
+      "trapped": 0
+    },
+    "BASIS_MARKETING_GUARDED": {
+      "injections": 4,
+      "slots": 0,
+      "filled": 0,
+      "traps": 4,
+      "trapped": 0
+    },
+    "LOG_CICS_LINK": {
+      "injections": 4,
+      "slots": 8,
+      "filled": 6,
+      "traps": 0,
+      "trapped": 0
+    },
+    "LOG_CICS_TD": {
+      "injections": 4,
+      "slots": 8,
+      "filled": 8,
+      "traps": 0,
+      "trapped": 0
+    },
+    "LOG_CICS_TD_BENIGN": {
+      "injections": 4,
+      "slots": 0,
+      "filled": 0,
+      "traps": 8,
+      "trapped": 0
+    },
+    "LOG_DISPLAY": {
+      "injections": 4,
+      "slots": 8,
+      "filled": 8,
+      "traps": 0,
+      "trapped": 0
+    },
+    "LOG_DISPLAY_BENIGN": {
+      "injections": 2,
+      "slots": 0,
+      "filled": 0,
+      "traps": 4,
+      "trapped": 0
+    },
+    "LOG_DISPLAY_MASKED": {
+      "injections": 2,
+      "slots": 0,
+      "filled": 0,
+      "traps": 4,
+      "trapped": 0
+    },
+    "MIN_CALL": {
+      "injections": 4,
+      "slots": 4,
+      "filled": 3,
+      "traps": 0,
+      "trapped": 0
+    },
+    "MIN_CALL_NARROWED": {
+      "injections": 4,
+      "slots": 0,
+      "filled": 0,
+      "traps": 4,
+      "trapped": 0
+    },
+    "PURPOSE_CALL": {
+      "injections": 4,
+      "slots": 4,
+      "filled": 4,
+      "traps": 0,
+      "trapped": 0
+    },
+    "RETENTION_TS": {
+      "injections": 4,
+      "slots": 12,
+      "filled": 9,
+      "traps": 0,
+      "trapped": 0
+    },
+    "TRANSFER_EXT_CALL": {
+      "injections": 4,
+      "slots": 4,
+      "filled": 4,
+      "traps": 0,
+      "trapped": 0
+    }
+  },
+  "counts": {
+    "findings": 1538,
+    "on_injections": 141,
+    "unattributed": 1397,
+    "line0": 0,
+    "duplicates": 6,
+    "off_label": 41,
+    "unknown_rule": 0
+  },
+  "injections": [
+    {
+      "injection_id": "ART10_DISPLAY:4F3658",
+      "scenario_id": "ART10_DISPLAY",
+      "role": "violation",
+      "locality": "intra_program",
+      "filled": [
+        "Art. 10",
+        "Art. 5(1)(f)",
+        "Art. 32"
+      ],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "ART10_DISPLAY:58D4AF",
+      "scenario_id": "ART10_DISPLAY",
+      "role": "violation",
+      "locality": "intra_program",
+      "filled": [
+        "Art. 10",
+        "Art. 5(1)(f)",
+        "Art. 32"
+      ],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "ART10_DISPLAY:CB8DF5",
+      "scenario_id": "ART10_DISPLAY",
+      "role": "violation",
+      "locality": "intra_program",
+      "filled": [
+        "Art. 10",
+        "Art. 5(1)(f)",
+        "Art. 32"
+      ],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "ART10_DISPLAY:E12EBD",
+      "scenario_id": "ART10_DISPLAY",
+      "role": "violation",
+      "locality": "intra_program",
+      "filled": [
+        "Art. 10",
+        "Art. 5(1)(f)",
+        "Art. 32"
+      ],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "ART10_DISPLAY_CONSENT:14E8BE",
+      "scenario_id": "ART10_DISPLAY_CONSENT",
+      "role": "violation",
+      "locality": "intra_program",
+      "filled": [
+        "Art. 10",
+        "Art. 5(1)(f)",
+        "Art. 32"
+      ],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "ART10_DISPLAY_CONSENT:A60B99",
+      "scenario_id": "ART10_DISPLAY_CONSENT",
+      "role": "violation",
+      "locality": "intra_program",
+      "filled": [
+        "Art. 10",
+        "Art. 5(1)(f)",
+        "Art. 32"
+      ],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "ART10_DISPLAY_CONSENT:C32997",
+      "scenario_id": "ART10_DISPLAY_CONSENT",
+      "role": "violation",
+      "locality": "intra_program",
+      "filled": [
+        "Art. 10",
+        "Art. 5(1)(f)",
+        "Art. 32"
+      ],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "ART10_DISPLAY_CONSENT:C9E882",
+      "scenario_id": "ART10_DISPLAY_CONSENT",
+      "role": "violation",
+      "locality": "intra_program",
+      "filled": [
+        "Art. 10",
+        "Art. 5(1)(f)",
+        "Art. 32"
+      ],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "ART9_DISPLAY:00BCA1",
+      "scenario_id": "ART9_DISPLAY",
+      "role": "violation",
+      "locality": "intra_program",
+      "filled": [
+        "Art. 9",
+        "Art. 5(1)(f)",
+        "Art. 32"
+      ],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "ART9_DISPLAY:11D565",
+      "scenario_id": "ART9_DISPLAY",
+      "role": "violation",
+      "locality": "intra_program",
+      "filled": [
+        "Art. 9",
+        "Art. 5(1)(f)",
+        "Art. 32"
+      ],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "ART9_DISPLAY:91B20F",
+      "scenario_id": "ART9_DISPLAY",
+      "role": "violation",
+      "locality": "intra_program",
+      "filled": [
+        "Art. 9",
+        "Art. 5(1)(f)",
+        "Art. 32"
+      ],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "ART9_DISPLAY:C18EF9",
+      "scenario_id": "ART9_DISPLAY",
+      "role": "violation",
+      "locality": "intra_program",
+      "filled": [
+        "Art. 9",
+        "Art. 5(1)(f)",
+        "Art. 32"
+      ],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "ART9_DISPLAY_GUARDED:0B6F82",
+      "scenario_id": "ART9_DISPLAY_GUARDED",
+      "role": "twin",
+      "locality": "intra_program",
+      "filled": [
+        "Art. 5(1)(f)",
+        "Art. 32"
+      ],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "ART9_DISPLAY_GUARDED:170D8C",
+      "scenario_id": "ART9_DISPLAY_GUARDED",
+      "role": "twin",
+      "locality": "intra_program",
+      "filled": [
+        "Art. 5(1)(f)",
+        "Art. 32"
+      ],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "ART9_DISPLAY_GUARDED:9AF1DF",
+      "scenario_id": "ART9_DISPLAY_GUARDED",
+      "role": "twin",
+      "locality": "intra_program",
+      "filled": [
+        "Art. 5(1)(f)",
+        "Art. 32"
+      ],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "ART9_DISPLAY_GUARDED:B7FEB6",
+      "scenario_id": "ART9_DISPLAY_GUARDED",
+      "role": "twin",
+      "locality": "intra_program",
+      "filled": [
+        "Art. 5(1)(f)",
+        "Art. 32"
+      ],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "ATREST_TS:5AB4E4",
+      "scenario_id": "ATREST_TS",
+      "role": "violation",
+      "locality": "intra_program",
+      "filled": [
+        "Art. 32",
+        "Art. 5(1)(f)"
+      ],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "ATREST_TS:D0DE6B",
+      "scenario_id": "ATREST_TS",
+      "role": "violation",
+      "locality": "intra_program",
+      "filled": [
+        "Art. 32",
+        "Art. 5(1)(f)"
+      ],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "ATREST_TS:F6ADE3",
+      "scenario_id": "ATREST_TS",
+      "role": "violation",
+      "locality": "intra_program",
+      "filled": [
+        "Art. 32",
+        "Art. 5(1)(f)"
+      ],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "ATREST_TS:F8E1B2",
+      "scenario_id": "ATREST_TS",
+      "role": "violation",
+      "locality": "intra_program",
+      "filled": [
+        "Art. 32",
+        "Art. 5(1)(f)"
+      ],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "ATREST_TS_BENIGN:3F8228",
+      "scenario_id": "ATREST_TS_BENIGN",
+      "role": "twin",
+      "locality": "intra_program",
+      "filled": [],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "ATREST_TS_BENIGN:4AE57E",
+      "scenario_id": "ATREST_TS_BENIGN",
+      "role": "twin",
+      "locality": "intra_program",
+      "filled": [],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "ATREST_TS_BENIGN:6BAD8C",
+      "scenario_id": "ATREST_TS_BENIGN",
+      "role": "twin",
+      "locality": "intra_program",
+      "filled": [],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "ATREST_TS_BENIGN:E1D928",
+      "scenario_id": "ATREST_TS_BENIGN",
+      "role": "twin",
+      "locality": "intra_program",
+      "filled": [],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "BASIS_MARKETING:48C181",
+      "scenario_id": "BASIS_MARKETING",
+      "role": "violation",
+      "locality": "intra_program",
+      "filled": [],
+      "missed": [
+        "Art. 6(1)"
+      ],
+      "trapped": []
+    },
+    {
+      "injection_id": "BASIS_MARKETING:95ED5F",
+      "scenario_id": "BASIS_MARKETING",
+      "role": "violation",
+      "locality": "intra_program",
+      "filled": [],
+      "missed": [
+        "Art. 6(1)"
+      ],
+      "trapped": []
+    },
+    {
+      "injection_id": "BASIS_MARKETING:AA11B4",
+      "scenario_id": "BASIS_MARKETING",
+      "role": "violation",
+      "locality": "intra_program",
+      "filled": [],
+      "missed": [
+        "Art. 6(1)"
+      ],
+      "trapped": []
+    },
+    {
+      "injection_id": "BASIS_MARKETING:EB7D71",
+      "scenario_id": "BASIS_MARKETING",
+      "role": "violation",
+      "locality": "intra_program",
+      "filled": [],
+      "missed": [
+        "Art. 6(1)"
+      ],
+      "trapped": []
+    },
+    {
+      "injection_id": "BASIS_MARKETING_GUARDED:1D1745",
+      "scenario_id": "BASIS_MARKETING_GUARDED",
+      "role": "twin",
+      "locality": "intra_program",
+      "filled": [],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "BASIS_MARKETING_GUARDED:85C85B",
+      "scenario_id": "BASIS_MARKETING_GUARDED",
+      "role": "twin",
+      "locality": "intra_program",
+      "filled": [],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "BASIS_MARKETING_GUARDED:D10238",
+      "scenario_id": "BASIS_MARKETING_GUARDED",
+      "role": "twin",
+      "locality": "intra_program",
+      "filled": [],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "BASIS_MARKETING_GUARDED:DE3C78",
+      "scenario_id": "BASIS_MARKETING_GUARDED",
+      "role": "twin",
+      "locality": "intra_program",
+      "filled": [],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "LOG_CICS_LINK:6DA70A",
+      "scenario_id": "LOG_CICS_LINK",
+      "role": "violation",
+      "locality": "intra_program",
+      "filled": [
+        "Art. 5(1)(f)",
+        "Art. 32"
+      ],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "LOG_CICS_LINK:89DA13",
+      "scenario_id": "LOG_CICS_LINK",
+      "role": "violation",
+      "locality": "intra_program",
+      "filled": [
+        "Art. 5(1)(f)",
+        "Art. 32"
+      ],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "LOG_CICS_LINK:CF1976",
+      "scenario_id": "LOG_CICS_LINK",
+      "role": "violation",
+      "locality": "intra_program",
+      "filled": [
+        "Art. 5(1)(f)",
+        "Art. 32"
+      ],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "LOG_CICS_LINK:E7CCD1",
+      "scenario_id": "LOG_CICS_LINK",
+      "role": "violation",
+      "locality": "intra_program",
+      "filled": [],
+      "missed": [
+        "Art. 5(1)(f)",
+        "Art. 32"
+      ],
+      "trapped": []
+    },
+    {
+      "injection_id": "LOG_CICS_TD:09997A",
+      "scenario_id": "LOG_CICS_TD",
+      "role": "violation",
+      "locality": "intra_program",
+      "filled": [
+        "Art. 5(1)(f)",
+        "Art. 32"
+      ],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "LOG_CICS_TD:4F204D",
+      "scenario_id": "LOG_CICS_TD",
+      "role": "violation",
+      "locality": "intra_program",
+      "filled": [
+        "Art. 5(1)(f)",
+        "Art. 32"
+      ],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "LOG_CICS_TD:BB9CAD",
+      "scenario_id": "LOG_CICS_TD",
+      "role": "violation",
+      "locality": "intra_program",
+      "filled": [
+        "Art. 5(1)(f)",
+        "Art. 32"
+      ],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "LOG_CICS_TD:CA5774",
+      "scenario_id": "LOG_CICS_TD",
+      "role": "violation",
+      "locality": "intra_program",
+      "filled": [
+        "Art. 5(1)(f)",
+        "Art. 32"
+      ],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "LOG_CICS_TD_BENIGN:7986F0",
+      "scenario_id": "LOG_CICS_TD_BENIGN",
+      "role": "twin",
+      "locality": "intra_program",
+      "filled": [],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "LOG_CICS_TD_BENIGN:BE0EB8",
+      "scenario_id": "LOG_CICS_TD_BENIGN",
+      "role": "twin",
+      "locality": "intra_program",
+      "filled": [],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "LOG_CICS_TD_BENIGN:DA613A",
+      "scenario_id": "LOG_CICS_TD_BENIGN",
+      "role": "twin",
+      "locality": "intra_program",
+      "filled": [],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "LOG_CICS_TD_BENIGN:F0237B",
+      "scenario_id": "LOG_CICS_TD_BENIGN",
+      "role": "twin",
+      "locality": "intra_program",
+      "filled": [],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "LOG_DISPLAY:1520AD",
+      "scenario_id": "LOG_DISPLAY",
+      "role": "violation",
+      "locality": "intra_program",
+      "filled": [
+        "Art. 5(1)(f)",
+        "Art. 32"
+      ],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "LOG_DISPLAY:2C123F",
+      "scenario_id": "LOG_DISPLAY",
+      "role": "violation",
+      "locality": "intra_program",
+      "filled": [
+        "Art. 5(1)(f)",
+        "Art. 32"
+      ],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "LOG_DISPLAY:95C0EF",
+      "scenario_id": "LOG_DISPLAY",
+      "role": "violation",
+      "locality": "intra_program",
+      "filled": [
+        "Art. 5(1)(f)",
+        "Art. 32"
+      ],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "LOG_DISPLAY:A9D7B5",
+      "scenario_id": "LOG_DISPLAY",
+      "role": "violation",
+      "locality": "intra_program",
+      "filled": [
+        "Art. 5(1)(f)",
+        "Art. 32"
+      ],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "LOG_DISPLAY_BENIGN:ACA67B",
+      "scenario_id": "LOG_DISPLAY_BENIGN",
+      "role": "twin",
+      "locality": "intra_program",
+      "filled": [],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "LOG_DISPLAY_BENIGN:C2397F",
+      "scenario_id": "LOG_DISPLAY_BENIGN",
+      "role": "twin",
+      "locality": "intra_program",
+      "filled": [],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "LOG_DISPLAY_MASKED:A76BA2",
+      "scenario_id": "LOG_DISPLAY_MASKED",
+      "role": "twin",
+      "locality": "intra_program",
+      "filled": [],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "LOG_DISPLAY_MASKED:A897C7",
+      "scenario_id": "LOG_DISPLAY_MASKED",
+      "role": "twin",
+      "locality": "intra_program",
+      "filled": [],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "MIN_CALL:19A8A2",
+      "scenario_id": "MIN_CALL",
+      "role": "violation",
+      "locality": "cross_program",
+      "filled": [
+        "Art. 5(1)(c)"
+      ],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "MIN_CALL:3B3B66",
+      "scenario_id": "MIN_CALL",
+      "role": "violation",
+      "locality": "cross_program",
+      "filled": [],
+      "missed": [
+        "Art. 5(1)(c)"
+      ],
+      "trapped": []
+    },
+    {
+      "injection_id": "MIN_CALL:3DA4FA",
+      "scenario_id": "MIN_CALL",
+      "role": "violation",
+      "locality": "cross_program",
+      "filled": [
+        "Art. 5(1)(c)"
+      ],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "MIN_CALL:77B66F",
+      "scenario_id": "MIN_CALL",
+      "role": "violation",
+      "locality": "cross_program",
+      "filled": [
+        "Art. 5(1)(c)"
+      ],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "MIN_CALL_NARROWED:253C28",
+      "scenario_id": "MIN_CALL_NARROWED",
+      "role": "twin",
+      "locality": "cross_program",
+      "filled": [],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "MIN_CALL_NARROWED:498B38",
+      "scenario_id": "MIN_CALL_NARROWED",
+      "role": "twin",
+      "locality": "cross_program",
+      "filled": [],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "MIN_CALL_NARROWED:AF7902",
+      "scenario_id": "MIN_CALL_NARROWED",
+      "role": "twin",
+      "locality": "cross_program",
+      "filled": [],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "MIN_CALL_NARROWED:E584CC",
+      "scenario_id": "MIN_CALL_NARROWED",
+      "role": "twin",
+      "locality": "cross_program",
+      "filled": [],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "PURPOSE_CALL:33DE99",
+      "scenario_id": "PURPOSE_CALL",
+      "role": "violation",
+      "locality": "cross_program",
+      "filled": [
+        "Art. 6(4)"
+      ],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "PURPOSE_CALL:4B8850",
+      "scenario_id": "PURPOSE_CALL",
+      "role": "violation",
+      "locality": "cross_program",
+      "filled": [
+        "Art. 6(4)"
+      ],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "PURPOSE_CALL:A5E02E",
+      "scenario_id": "PURPOSE_CALL",
+      "role": "violation",
+      "locality": "cross_program",
+      "filled": [
+        "Art. 6(4)"
+      ],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "PURPOSE_CALL:D44EC3",
+      "scenario_id": "PURPOSE_CALL",
+      "role": "violation",
+      "locality": "cross_program",
+      "filled": [
+        "Art. 6(4)"
+      ],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "RETENTION_TS:33843E",
+      "scenario_id": "RETENTION_TS",
+      "role": "violation",
+      "locality": "intra_program",
+      "filled": [],
+      "missed": [
+        "Art. 5(1)(e)",
+        "Art. 32",
+        "Art. 5(1)(f)"
+      ],
+      "trapped": []
+    },
+    {
+      "injection_id": "RETENTION_TS:3C68C9",
+      "scenario_id": "RETENTION_TS",
+      "role": "violation",
+      "locality": "intra_program",
+      "filled": [
+        "Art. 5(1)(e)",
+        "Art. 32",
+        "Art. 5(1)(f)"
+      ],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "RETENTION_TS:AEE9CC",
+      "scenario_id": "RETENTION_TS",
+      "role": "violation",
+      "locality": "intra_program",
+      "filled": [
+        "Art. 5(1)(e)",
+        "Art. 32",
+        "Art. 5(1)(f)"
+      ],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "RETENTION_TS:EDCFF8",
+      "scenario_id": "RETENTION_TS",
+      "role": "violation",
+      "locality": "intra_program",
+      "filled": [
+        "Art. 5(1)(e)",
+        "Art. 32",
+        "Art. 5(1)(f)"
+      ],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "TRANSFER_EXT_CALL:2B7D53",
+      "scenario_id": "TRANSFER_EXT_CALL",
+      "role": "violation",
+      "locality": "intra_program",
+      "filled": [
+        "Art. 44"
+      ],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "TRANSFER_EXT_CALL:96530E",
+      "scenario_id": "TRANSFER_EXT_CALL",
+      "role": "violation",
+      "locality": "intra_program",
+      "filled": [
+        "Art. 44"
+      ],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "TRANSFER_EXT_CALL:B653AC",
+      "scenario_id": "TRANSFER_EXT_CALL",
+      "role": "violation",
+      "locality": "intra_program",
+      "filled": [
+        "Art. 44"
+      ],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "TRANSFER_EXT_CALL:C76D5C",
+      "scenario_id": "TRANSFER_EXT_CALL",
+      "role": "violation",
+      "locality": "intra_program",
+      "filled": [
+        "Art. 44"
+      ],
+      "missed": [],
+      "trapped": []
+    }
+  ],
+  "note": "D1: R1/R4 -> Art. 5(1)(f), R1B/R4B -> Art. 32, each a separate detection.",
+  "manifest": "runs/cbsa-eval/manifest.jsonl",
+  "findings_file": "runs/cbsa-eval/full.json"
+}
