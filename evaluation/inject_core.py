@@ -101,8 +101,11 @@ EXTERNAL_CALLS = ["EXTPUSH01", "PARTNERAPI", "CLOUDSYNC"]
 ENDPOINT = "'https://api.example.com/ingest'"      # .example = reserved, never real
 
 # Natural working-storage stems per role; a numeric suffix keeps them unique.
+# Scratch buffers get neutral names (AREA, not TEXT/NAME/ADDR...): a buffer's
+# name must not itself suggest what kind of data it holds, or a benign twin
+# would no longer differ from its violation only in the value moved.
 NAME_STEMS = {
-    "BUF": ["WS-HOLD-TEXT", "WS-OUT-AREA", "WS-WORK-TEXT", "WS-MSG-AREA", "WS-TEMP-TEXT"],
+    "BUF": ["WS-HOLD-AREA", "WS-OUT-AREA", "WS-WORK-AREA", "WS-MSG-AREA", "WS-TEMP-AREA"],
     "REC": ["WS-SAVE-REC", "WS-HOLD-REC", "WS-QUEUE-REC", "WS-ITEM-REC"],
     "GRP": ["WS-CALL-PARMS", "WS-PASS-AREA", "WS-LINK-PARMS", "WS-REQ-AREA"],
     "ENDPOINT": ["WS-TARGET-URL", "WS-DEST-URL", "WS-SERVICE-URL"],
