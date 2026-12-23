@@ -192,3 +192,24 @@ def test_sql_include_single_line_and_other_sql_untouched(lib):
     assert "UNRESOLVED COPY SQLCA" in lines[0]
     assert lines[1].strip() == "EXEC SQL SELECT A INTO :B FROM T END-EXEC" and line_map[1] == 2
     assert any("A-NAME" in ln for ln in lines[2:])
+
+
+def test_sql_include_resolves_dclgen_member_in_dcl_folder(tmp_path):
+    # Defect 22: CardDemo keeps DB2 DCLGEN members as app/<sub>/dcl/<NAME>.dcl
+    from cobcheck.sources import expand_search_paths
+    dcl = tmp_path / "app" / "sub" / "dcl"
+    dcl.mkdir(parents=True)
+    (dcl / "AUTHFRDS.dcl").write_text(fixed(
+        "       01  DCLAUTHFRDS.",
+        "           10 CARD-NUM             PIC X(16).",
+        "           10 CUST-ID              PIC S9(9)V USAGE COMP-3.",
+    ))
+    paths = expand_search_paths([str(tmp_path)], [str(tmp_path)])
+    assert any(Path(p).resolve() == dcl.resolve() for p in paths)
+    line_map: list[int] = []
+    text, splices, members = _inline_copy_statements(
+        fixed("       WORKING-STORAGE SECTION.",
+              "           EXEC SQL INCLUDE AUTHFRDS END-EXEC."),
+        CopybookResolver(paths), "PROG", line_map=line_map)
+    assert members == ["AUTHFRDS"] and splices[0]["member"] == "AUTHFRDS"
+    assert "CARD-NUM" in text and "UNRESOLVED" not in text

@@ -11,7 +11,8 @@ import os
 from pathlib import Path
 
 COBOL_EXTENSIONS = ("*.cbl", "*.CBL", "*.cob", "*.COB")
-COPYBOOK_EXTENSIONS = ("*.cpy", "*.CPY")
+# *.dcl: DB2 DCLGEN members (e.g. CardDemo app/*/dcl/), for EXEC SQL INCLUDE.
+COPYBOOK_EXTENSIONS = ("*.cpy", "*.CPY", "*.dcl", "*.DCL")
 
 
 def find_cobol_files(src_dirs: list[str]) -> list[Path]:

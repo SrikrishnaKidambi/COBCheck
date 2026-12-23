@@ -436,7 +436,8 @@ def load_program_resolved(file_path: str, resolver: "CopybookResolver") -> Cobol
 
 # ─── Known file extensions (tried in order) ───────────────────────────────────
 
-_EXTENSIONS = [".cpy", ".CPY", ".cbl", ".CBL", ".cob", ".COB", ".copy", ".COPY"]
+# .dcl: DB2 DCLGEN members (CardDemo app/*/dcl/), pulled in by EXEC SQL INCLUDE.
+_EXTENSIONS = [".cpy", ".CPY", ".cbl", ".CBL", ".cob", ".COB", ".copy", ".COPY", ".dcl", ".DCL"]
 
 
 class CopybookResolver:
