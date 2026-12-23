@@ -136,6 +136,20 @@ class TaintFlow:
     # Filled by GDPR rules.
     violations: list[str] = field(default_factory=list)
 
+    @property
+    def locality(self) -> str:
+        """
+        "cross_program" when the path visits more than one program (including
+        a round trip A -> B -> A), else "intra_program". The single definition
+        used by every output (flow-only flows and full-arm violations alike).
+        Flows built without path metadata fall back to source vs sink program.
+        """
+        if self.programs_crossed:
+            return "cross_program" if len(set(self.programs_crossed)) > 1 else "intra_program"
+        if self.source_program and self.source_program != self.sink_program:
+            return "cross_program"
+        return "intra_program"
+
 
 # ─── Taint engine ─────────────────────────────────────────────────────────────
 

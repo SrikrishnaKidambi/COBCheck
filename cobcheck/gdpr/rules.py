@@ -202,7 +202,9 @@ class Violation:
 
     # -- Locality (added alongside R9) --------------------------------
     locality:            str = "unknown"   # "intra_program" | "cross_program"
-    boundary_crossings:  list[str] = field(default_factory=list)
+    boundary_crossings:  list[str] = field(default_factory=list)   # "A -> B (LINK)"
+    programs_crossed:    list[str] = field(default_factory=list)   # in path order
+    boundaries:          list[dict] = field(default_factory=list)  # {from, to, edge, transfer}
 
 
 # ─── Rule implementations ─────────────────────────────────────────────────────
@@ -227,15 +229,17 @@ _PURPOSE_SHIFT_SINKS = {
 def _classify_locality(flow: TaintFlow) -> tuple[str, list[str]]:
     """
     Whether deciding this flow's obligation required evidence from more
-    than one COBOL program, using the SAME resolved flow.source_program /
-    flow.sink_program fields R8 already relies on for its own trigger
-    condition (see rule_R8 below) -- no new plumbing, no CPG edge-walking
-    needed here. A flow is cross_program when its source and sink
-    programs differ and both are known; otherwise it is intra_program.
+    than one COBOL program. Uses the taint path's own program sequence
+    (TaintFlow.locality, the same definition as the flow-only output), so a
+    round trip A -> B -> A counts as cross_program. boundary_crossings has
+    one "A -> B (transfer)" entry per program change along the path.
     """
-    if flow.source_program and flow.source_program != flow.sink_program:
-        return "cross_program", [f"{flow.source_program} -> {flow.sink_program}"]
-    return "intra_program", []
+    locality = flow.locality
+    crossings = [f"{b.get('from')} -> {b.get('to')} ({b.get('transfer')})"
+                 for b in flow.boundaries]
+    if locality == "cross_program" and not crossings:
+        crossings = [f"{flow.source_program} -> {flow.sink_program}"]
+    return locality, crossings
 
 
 def _base_violation(flow: TaintFlow, rule_id: str, article: str, severity: str) -> Violation:
@@ -254,6 +258,8 @@ def _base_violation(flow: TaintFlow, rule_id: str, article: str, severity: str) 
         retention_checked  = flow.retention_checked,
         locality           = locality,
         boundary_crossings = boundary_crossings,
+        programs_crossed   = list(flow.programs_crossed),
+        boundaries         = [dict(b) for b in flow.boundaries],
     )
 
 
@@ -718,7 +724,10 @@ def rule_R9_call_boundary_minimisation(cpg) -> list[Violation]:
             consent_checked    = False,
             retention_checked  = False,
             locality           = "cross_program",
-            boundary_crossings = [f"{caller_prog} -> {callee_prog}"],
+            boundary_crossings = [f"{caller_prog} -> {callee_prog} (CALL USING)"],
+            programs_crossed   = [caller_prog, callee_prog],
+            boundaries         = [{"from": caller_prog, "to": callee_prog,
+                                   "edge": "CALL", "transfer": "CALL USING"}],
             flow_path=[
                 {
                     "program": caller_prog,

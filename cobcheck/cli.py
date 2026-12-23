@@ -88,7 +88,8 @@ def _taint_flow_to_dict(flow, cpg) -> dict:
         "flow_path": flow_path,
         "sanitised": flow.sanitised,
         "consent_checked": flow.consent_checked,
-        "locality": "cross_program" if len(set(flow.programs_crossed)) > 1 else "intra_program",
+        "retention_checked": flow.retention_checked,
+        "locality": flow.locality,
         "programs_crossed": flow.programs_crossed,
         "boundaries": flow.boundaries,
     }

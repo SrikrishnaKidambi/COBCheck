@@ -29,8 +29,17 @@ Schema (one element of the output array):
   ],
   "sanitised":       false,
   "consent_checked": false,
+  "retention_checked": false,
+  "locality":           "cross_program",
+  "boundary_crossings": ["COSGN00C -> COACTVWC (XCTL)"],
+  "programs_crossed":   ["COSGN00C", "COACTVWC"],
+  "boundaries":         [{"from": "COSGN00C", "to": "COACTVWC", "edge": "PDG", "transfer": "XCTL"}],
+  "rationale":       "CUST-SSN (category: national_id) is personal data ...",
   "remediation":     "Mask or encrypt CUST-SSN before writing to AUDIT-LOG-REC."
 }
+
+Additive fields (task 1.1): retention_checked, locality, boundary_crossings,
+programs_crossed, boundaries, rationale. No existing field changed.
 """
 
 from __future__ import annotations
@@ -65,6 +74,13 @@ def _violation_to_dict(v: Violation) -> dict:
         "flow_path":       v.flow_path,
         "sanitised":       v.sanitised,
         "consent_checked": v.consent_checked,
+        "retention_checked": v.retention_checked,
+        # Locality: same definition and field names as the flow-only output.
+        "locality":           v.locality,
+        "boundary_crossings": v.boundary_crossings,
+        "programs_crossed":   v.programs_crossed,
+        "boundaries":         v.boundaries,
+        "rationale":       v.rationale,
         "remediation":     v.remediation,
     }
 
