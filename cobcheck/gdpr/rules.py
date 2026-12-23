@@ -764,6 +764,23 @@ def rule_R9_call_boundary_minimisation(cpg) -> list[Violation]:
     return findings
 
 
+# ─── Rule → article (decision D1) ─────────────────────────────────────────────
+# The one table every scorer and check uses. R1/R1B and R4/R4B are separate
+# detections: R1 and R4 are scored against Art. 5(1)(f), R1B and R4B against
+# Art. 32. Each rule above must emit exactly its article (check 1.4d).
+RULE_TO_ARTICLE: dict[str, str] = {
+    "R1": "Art. 5(1)(f)", "R1B": "Art. 32",
+    "R2": "Art. 6(1)",
+    "R3": "Art. 44",
+    "R4": "Art. 5(1)(f)", "R4B": "Art. 32",
+    "R5": "Art. 9",
+    "R6": "Art. 10",
+    "R7": "Art. 5(1)(e)",
+    "R8": "Art. 6(4)",
+    "R9": "Art. 5(1)(c)",
+}
+
+
 # ─── Rule engine ──────────────────────────────────────────────────────────────
 
 ALL_RULES: list[RuleFunction] = [
