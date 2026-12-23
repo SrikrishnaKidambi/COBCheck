@@ -1,0 +1,845 @@
+{
+  "arm": "deterministic-flow-only",
+  "tol": 5,
+  "articles": {
+    "FLOW": {
+      "n": 44,
+      "tp": 37,
+      "fn": 7,
+      "n_trap": 9,
+      "fp": 2,
+      "recall": 0.8409090909090909,
+      "precision": 0.9487179487179487,
+      "f1": 0.891566265060241
+    }
+  },
+  "primary": {
+    "FLOW": {
+      "n": 44,
+      "tp": 37,
+      "fn": 7,
+      "n_trap": 9,
+      "fp": 2,
+      "recall": 0.8409090909090909,
+      "precision": 0.9487179487179487,
+      "f1": 0.891566265060241
+    }
+  },
+  "overall": {
+    "n": 44,
+    "tp": 37,
+    "fn": 7,
+    "n_trap": 9,
+    "fp": 2,
+    "recall": 0.8409090909090909,
+    "precision": 0.9487179487179487,
+    "f1": 0.891566265060241
+  },
+  "locality": {
+    "FLOW": {
+      "cross_program": {
+        "n": 6,
+        "tp": 3,
+        "recall": 0.5
+      },
+      "intra_program": {
+        "n": 38,
+        "tp": 34,
+        "recall": 0.8947368421052632
+      }
+    }
+  },
+  "rules": {
+    "FLOW": {
+      "findings": 319,
+      "filled": 37,
+      "duplicate": 79,
+      "trap": 2,
+      "off_label": 1,
+      "unattributed": 200,
+      "line0": 0,
+      "article_mismatch": 0
+    }
+  },
+  "scenarios": {
+    "ART10_DISPLAY": {
+      "injections": 4,
+      "slots": 4,
+      "filled": 4,
+      "traps": 0,
+      "trapped": 0
+    },
+    "ART10_DISPLAY_CONSENT": {
+      "injections": 4,
+      "slots": 4,
+      "filled": 4,
+      "traps": 0,
+      "trapped": 0
+    },
+    "ART9_DISPLAY": {
+      "injections": 4,
+      "slots": 4,
+      "filled": 4,
+      "traps": 0,
+      "trapped": 0
+    },
+    "ART9_DISPLAY_GUARDED": {
+      "injections": 4,
+      "slots": 4,
+      "filled": 4,
+      "traps": 0,
+      "trapped": 0
+    },
+    "ATREST_TS": {
+      "injections": 4,
+      "slots": 4,
+      "filled": 4,
+      "traps": 0,
+      "trapped": 0
+    },
+    "ATREST_TS_BENIGN": {
+      "injections": 4,
+      "slots": 0,
+      "filled": 0,
+      "traps": 4,
+      "trapped": 1
+    },
+    "BASIS_MARKETING": {
+      "injections": 3,
+      "slots": 3,
+      "filled": 0,
+      "traps": 0,
+      "trapped": 0
+    },
+    "BASIS_MARKETING_GUARDED": {
+      "injections": 3,
+      "slots": 0,
+      "filled": 0,
+      "traps": 0,
+      "trapped": 0
+    },
+    "LOG_CICS_LINK": {
+      "injections": 3,
+      "slots": 3,
+      "filled": 2,
+      "traps": 0,
+      "trapped": 0
+    },
+    "LOG_CICS_TD": {
+      "injections": 3,
+      "slots": 3,
+      "filled": 3,
+      "traps": 0,
+      "trapped": 0
+    },
+    "LOG_CICS_TD_BENIGN": {
+      "injections": 3,
+      "slots": 0,
+      "filled": 0,
+      "traps": 3,
+      "trapped": 1
+    },
+    "LOG_DISPLAY": {
+      "injections": 3,
+      "slots": 3,
+      "filled": 3,
+      "traps": 0,
+      "trapped": 0
+    },
+    "LOG_DISPLAY_BENIGN": {
+      "injections": 2,
+      "slots": 0,
+      "filled": 0,
+      "traps": 2,
+      "trapped": 0
+    },
+    "LOG_DISPLAY_MASKED": {
+      "injections": 1,
+      "slots": 0,
+      "filled": 0,
+      "traps": 0,
+      "trapped": 0
+    },
+    "MIN_CALL": {
+      "injections": 3,
+      "slots": 3,
+      "filled": 0,
+      "traps": 0,
+      "trapped": 0
+    },
+    "MIN_CALL_NARROWED": {
+      "injections": 3,
+      "slots": 0,
+      "filled": 0,
+      "traps": 0,
+      "trapped": 0
+    },
+    "PURPOSE_CALL": {
+      "injections": 3,
+      "slots": 3,
+      "filled": 3,
+      "traps": 0,
+      "trapped": 0
+    },
+    "RETENTION_TS": {
+      "injections": 3,
+      "slots": 3,
+      "filled": 3,
+      "traps": 0,
+      "trapped": 0
+    },
+    "TRANSFER_EXT_CALL": {
+      "injections": 3,
+      "slots": 3,
+      "filled": 3,
+      "traps": 0,
+      "trapped": 0
+    }
+  },
+  "counts": {
+    "findings": 319,
+    "on_injections": 119,
+    "unattributed": 200,
+    "line0": 0,
+    "duplicates": 79,
+    "off_label": 1,
+    "unknown_rule": 0
+  },
+  "injections": [
+    {
+      "injection_id": "ART10_DISPLAY:5C0A86",
+      "scenario_id": "ART10_DISPLAY",
+      "role": "violation",
+      "locality": "intra_program",
+      "filled": [
+        "FLOW"
+      ],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "ART10_DISPLAY:7CFF6C",
+      "scenario_id": "ART10_DISPLAY",
+      "role": "violation",
+      "locality": "intra_program",
+      "filled": [
+        "FLOW"
+      ],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "ART10_DISPLAY:E0C5F8",
+      "scenario_id": "ART10_DISPLAY",
+      "role": "violation",
+      "locality": "intra_program",
+      "filled": [
+        "FLOW"
+      ],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "ART10_DISPLAY:E925A1",
+      "scenario_id": "ART10_DISPLAY",
+      "role": "violation",
+      "locality": "intra_program",
+      "filled": [
+        "FLOW"
+      ],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "ART10_DISPLAY_CONSENT:173C8A",
+      "scenario_id": "ART10_DISPLAY_CONSENT",
+      "role": "violation",
+      "locality": "intra_program",
+      "filled": [
+        "FLOW"
+      ],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "ART10_DISPLAY_CONSENT:29200D",
+      "scenario_id": "ART10_DISPLAY_CONSENT",
+      "role": "violation",
+      "locality": "intra_program",
+      "filled": [
+        "FLOW"
+      ],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "ART10_DISPLAY_CONSENT:5E3FF2",
+      "scenario_id": "ART10_DISPLAY_CONSENT",
+      "role": "violation",
+      "locality": "intra_program",
+      "filled": [
+        "FLOW"
+      ],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "ART10_DISPLAY_CONSENT:C3EC34",
+      "scenario_id": "ART10_DISPLAY_CONSENT",
+      "role": "violation",
+      "locality": "intra_program",
+      "filled": [
+        "FLOW"
+      ],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "ART9_DISPLAY:14D062",
+      "scenario_id": "ART9_DISPLAY",
+      "role": "violation",
+      "locality": "intra_program",
+      "filled": [
+        "FLOW"
+      ],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "ART9_DISPLAY:A356F2",
+      "scenario_id": "ART9_DISPLAY",
+      "role": "violation",
+      "locality": "intra_program",
+      "filled": [
+        "FLOW"
+      ],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "ART9_DISPLAY:C1A512",
+      "scenario_id": "ART9_DISPLAY",
+      "role": "violation",
+      "locality": "intra_program",
+      "filled": [
+        "FLOW"
+      ],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "ART9_DISPLAY:E878F1",
+      "scenario_id": "ART9_DISPLAY",
+      "role": "violation",
+      "locality": "intra_program",
+      "filled": [
+        "FLOW"
+      ],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "ART9_DISPLAY_GUARDED:0B686F",
+      "scenario_id": "ART9_DISPLAY_GUARDED",
+      "role": "twin",
+      "locality": "intra_program",
+      "filled": [
+        "FLOW"
+      ],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "ART9_DISPLAY_GUARDED:7F7170",
+      "scenario_id": "ART9_DISPLAY_GUARDED",
+      "role": "twin",
+      "locality": "intra_program",
+      "filled": [
+        "FLOW"
+      ],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "ART9_DISPLAY_GUARDED:BDD5B1",
+      "scenario_id": "ART9_DISPLAY_GUARDED",
+      "role": "twin",
+      "locality": "intra_program",
+      "filled": [
+        "FLOW"
+      ],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "ART9_DISPLAY_GUARDED:C0915D",
+      "scenario_id": "ART9_DISPLAY_GUARDED",
+      "role": "twin",
+      "locality": "intra_program",
+      "filled": [
+        "FLOW"
+      ],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "ATREST_TS:0785DB",
+      "scenario_id": "ATREST_TS",
+      "role": "violation",
+      "locality": "intra_program",
+      "filled": [
+        "FLOW"
+      ],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "ATREST_TS:28CB57",
+      "scenario_id": "ATREST_TS",
+      "role": "violation",
+      "locality": "intra_program",
+      "filled": [
+        "FLOW"
+      ],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "ATREST_TS:BA8B2C",
+      "scenario_id": "ATREST_TS",
+      "role": "violation",
+      "locality": "intra_program",
+      "filled": [
+        "FLOW"
+      ],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "ATREST_TS:CBDB58",
+      "scenario_id": "ATREST_TS",
+      "role": "violation",
+      "locality": "intra_program",
+      "filled": [
+        "FLOW"
+      ],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "ATREST_TS_BENIGN:00C967",
+      "scenario_id": "ATREST_TS_BENIGN",
+      "role": "twin",
+      "locality": "intra_program",
+      "filled": [],
+      "missed": [],
+      "trapped": [
+        "FLOW"
+      ]
+    },
+    {
+      "injection_id": "ATREST_TS_BENIGN:0B7758",
+      "scenario_id": "ATREST_TS_BENIGN",
+      "role": "twin",
+      "locality": "intra_program",
+      "filled": [],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "ATREST_TS_BENIGN:901E96",
+      "scenario_id": "ATREST_TS_BENIGN",
+      "role": "twin",
+      "locality": "intra_program",
+      "filled": [],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "ATREST_TS_BENIGN:F60B7C",
+      "scenario_id": "ATREST_TS_BENIGN",
+      "role": "twin",
+      "locality": "intra_program",
+      "filled": [],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "BASIS_MARKETING:156A02",
+      "scenario_id": "BASIS_MARKETING",
+      "role": "violation",
+      "locality": "intra_program",
+      "filled": [],
+      "missed": [
+        "FLOW"
+      ],
+      "trapped": []
+    },
+    {
+      "injection_id": "BASIS_MARKETING:243CF2",
+      "scenario_id": "BASIS_MARKETING",
+      "role": "violation",
+      "locality": "intra_program",
+      "filled": [],
+      "missed": [
+        "FLOW"
+      ],
+      "trapped": []
+    },
+    {
+      "injection_id": "BASIS_MARKETING:C6BE2F",
+      "scenario_id": "BASIS_MARKETING",
+      "role": "violation",
+      "locality": "intra_program",
+      "filled": [],
+      "missed": [
+        "FLOW"
+      ],
+      "trapped": []
+    },
+    {
+      "injection_id": "BASIS_MARKETING_GUARDED:230A32",
+      "scenario_id": "BASIS_MARKETING_GUARDED",
+      "role": "twin",
+      "locality": "intra_program",
+      "filled": [],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "BASIS_MARKETING_GUARDED:9D5268",
+      "scenario_id": "BASIS_MARKETING_GUARDED",
+      "role": "twin",
+      "locality": "intra_program",
+      "filled": [],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "BASIS_MARKETING_GUARDED:C70356",
+      "scenario_id": "BASIS_MARKETING_GUARDED",
+      "role": "twin",
+      "locality": "intra_program",
+      "filled": [],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "LOG_CICS_LINK:6D8327",
+      "scenario_id": "LOG_CICS_LINK",
+      "role": "violation",
+      "locality": "intra_program",
+      "filled": [],
+      "missed": [
+        "FLOW"
+      ],
+      "trapped": []
+    },
+    {
+      "injection_id": "LOG_CICS_LINK:CF9E98",
+      "scenario_id": "LOG_CICS_LINK",
+      "role": "violation",
+      "locality": "intra_program",
+      "filled": [
+        "FLOW"
+      ],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "LOG_CICS_LINK:FFB66C",
+      "scenario_id": "LOG_CICS_LINK",
+      "role": "violation",
+      "locality": "intra_program",
+      "filled": [
+        "FLOW"
+      ],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "LOG_CICS_TD:1B2C55",
+      "scenario_id": "LOG_CICS_TD",
+      "role": "violation",
+      "locality": "intra_program",
+      "filled": [
+        "FLOW"
+      ],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "LOG_CICS_TD:77FDD2",
+      "scenario_id": "LOG_CICS_TD",
+      "role": "violation",
+      "locality": "intra_program",
+      "filled": [
+        "FLOW"
+      ],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "LOG_CICS_TD:C3A1C0",
+      "scenario_id": "LOG_CICS_TD",
+      "role": "violation",
+      "locality": "intra_program",
+      "filled": [
+        "FLOW"
+      ],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "LOG_CICS_TD_BENIGN:4CC796",
+      "scenario_id": "LOG_CICS_TD_BENIGN",
+      "role": "twin",
+      "locality": "intra_program",
+      "filled": [],
+      "missed": [],
+      "trapped": [
+        "FLOW"
+      ]
+    },
+    {
+      "injection_id": "LOG_CICS_TD_BENIGN:64B63B",
+      "scenario_id": "LOG_CICS_TD_BENIGN",
+      "role": "twin",
+      "locality": "intra_program",
+      "filled": [],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "LOG_CICS_TD_BENIGN:A5530F",
+      "scenario_id": "LOG_CICS_TD_BENIGN",
+      "role": "twin",
+      "locality": "intra_program",
+      "filled": [],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "LOG_DISPLAY:3452A9",
+      "scenario_id": "LOG_DISPLAY",
+      "role": "violation",
+      "locality": "intra_program",
+      "filled": [
+        "FLOW"
+      ],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "LOG_DISPLAY:964CF1",
+      "scenario_id": "LOG_DISPLAY",
+      "role": "violation",
+      "locality": "intra_program",
+      "filled": [
+        "FLOW"
+      ],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "LOG_DISPLAY:CD4101",
+      "scenario_id": "LOG_DISPLAY",
+      "role": "violation",
+      "locality": "intra_program",
+      "filled": [
+        "FLOW"
+      ],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "LOG_DISPLAY_BENIGN:ECC86B",
+      "scenario_id": "LOG_DISPLAY_BENIGN",
+      "role": "twin",
+      "locality": "intra_program",
+      "filled": [],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "LOG_DISPLAY_BENIGN:FFB9B0",
+      "scenario_id": "LOG_DISPLAY_BENIGN",
+      "role": "twin",
+      "locality": "intra_program",
+      "filled": [],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "LOG_DISPLAY_MASKED:75C9DA",
+      "scenario_id": "LOG_DISPLAY_MASKED",
+      "role": "twin",
+      "locality": "intra_program",
+      "filled": [],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "MIN_CALL:A72AD4",
+      "scenario_id": "MIN_CALL",
+      "role": "violation",
+      "locality": "cross_program",
+      "filled": [],
+      "missed": [
+        "FLOW"
+      ],
+      "trapped": []
+    },
+    {
+      "injection_id": "MIN_CALL:BEDA17",
+      "scenario_id": "MIN_CALL",
+      "role": "violation",
+      "locality": "cross_program",
+      "filled": [],
+      "missed": [
+        "FLOW"
+      ],
+      "trapped": []
+    },
+    {
+      "injection_id": "MIN_CALL:C3E464",
+      "scenario_id": "MIN_CALL",
+      "role": "violation",
+      "locality": "cross_program",
+      "filled": [],
+      "missed": [
+        "FLOW"
+      ],
+      "trapped": []
+    },
+    {
+      "injection_id": "MIN_CALL_NARROWED:181EA5",
+      "scenario_id": "MIN_CALL_NARROWED",
+      "role": "twin",
+      "locality": "cross_program",
+      "filled": [],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "MIN_CALL_NARROWED:25C766",
+      "scenario_id": "MIN_CALL_NARROWED",
+      "role": "twin",
+      "locality": "cross_program",
+      "filled": [],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "MIN_CALL_NARROWED:936FF7",
+      "scenario_id": "MIN_CALL_NARROWED",
+      "role": "twin",
+      "locality": "cross_program",
+      "filled": [],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "PURPOSE_CALL:5B1EE8",
+      "scenario_id": "PURPOSE_CALL",
+      "role": "violation",
+      "locality": "cross_program",
+      "filled": [
+        "FLOW"
+      ],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "PURPOSE_CALL:8A5D67",
+      "scenario_id": "PURPOSE_CALL",
+      "role": "violation",
+      "locality": "cross_program",
+      "filled": [
+        "FLOW"
+      ],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "PURPOSE_CALL:BE0247",
+      "scenario_id": "PURPOSE_CALL",
+      "role": "violation",
+      "locality": "cross_program",
+      "filled": [
+        "FLOW"
+      ],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "RETENTION_TS:0CBADC",
+      "scenario_id": "RETENTION_TS",
+      "role": "violation",
+      "locality": "intra_program",
+      "filled": [
+        "FLOW"
+      ],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "RETENTION_TS:DC88BC",
+      "scenario_id": "RETENTION_TS",
+      "role": "violation",
+      "locality": "intra_program",
+      "filled": [
+        "FLOW"
+      ],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "RETENTION_TS:E4E470",
+      "scenario_id": "RETENTION_TS",
+      "role": "violation",
+      "locality": "intra_program",
+      "filled": [
+        "FLOW"
+      ],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "TRANSFER_EXT_CALL:16F734",
+      "scenario_id": "TRANSFER_EXT_CALL",
+      "role": "violation",
+      "locality": "intra_program",
+      "filled": [
+        "FLOW"
+      ],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "TRANSFER_EXT_CALL:B4F4CB",
+      "scenario_id": "TRANSFER_EXT_CALL",
+      "role": "violation",
+      "locality": "intra_program",
+      "filled": [
+        "FLOW"
+      ],
+      "missed": [],
+      "trapped": []
+    },
+    {
+      "injection_id": "TRANSFER_EXT_CALL:FF63C3",
+      "scenario_id": "TRANSFER_EXT_CALL",
+      "role": "violation",
+      "locality": "intra_program",
+      "filled": [
+        "FLOW"
+      ],
+      "missed": [],
+      "trapped": []
+    }
+  ],
+  "note": "Flow arm: one FLOW slot per injection; traps only for benign_source twins.",
+  "manifest": "runs/genapp-eval/manifest.jsonl",
+  "findings_file": "runs/genapp-eval/deterministic-flow-only.json"
+}
