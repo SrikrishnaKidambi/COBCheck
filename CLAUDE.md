@@ -55,8 +55,10 @@ python -m cobcheck.cli --src <dir> --copybooks <dir> --output <out.json> --arm f
 python -m cobcheck.cli ... --arm deterministic-flow-only
 python -m cobcheck.cli ... --arm llm-only --rules R1 R1B R2 R3 R4 R4B R5 R6 R7 R8 R9   (needs GROQ_API_KEY in .env)
 python -m cobcheck.cli ... --arm llm-flow-only
-python evaluation/inject_genapp.py --repo-root testbeds/genapp_raw --out-root runs/genapp-eval --seed 1
-python evaluation/inject_genapp.py --out-root runs/genapp-eval --verify-only
+python evaluation/inject_core.py --system genapp   --repo-root testbeds/genapp_raw   --out-root runs/genapp-eval   --seed 1
+python evaluation/inject_core.py --system carddemo --repo-root testbeds/carddemo_raw --out-root runs/carddemo-eval --seed 1
+python evaluation/inject_core.py --system genapp --out-root runs/genapp-eval --verify-only
+python evaluation/score.py ...  /  python evaluation/checks.py --run-dir <dir> --full <full.json> --flow <flow.json>
 pytest tests/                          (to be created in Phase 0)
 ```
 
@@ -95,7 +97,7 @@ pytest tests/                          (to be created in Phase 0)
 16. Unresolved IBM system copybooks (not in the repos): CICS `DFHAID`, `DFHBMSCA`; MQ `CMQ*`; GenApp BMS map `SSMAP`. Expected; their fields are simply absent.
 21. ~~Unrealizable call/return paths~~ **Fixed in 0.7.** Path search ignored calling context, so data could enter a shared callee from one caller and RETURN into another (GenApp `LGTESTP2 -LINK-> LGAPOL01 -RETURN-> LGTESTP1`): 233 of GenApp's 363 cross-program flows in the first 0.7 run. Paths now RETURN only to their caller (`taint/engine.py` `_path_realizable`, `_find_realizable_path`; test `test_link_return_goes_back_to_its_own_caller_only`).
 22. ~~DB2 DCLGEN members are not found~~ **Fixed in 1.0.** CardDemo keeps them as `app/*/dcl/*.dcl` (`DCLTRCAT`, `DCLTRTYP`, `AUTHFRDS`), and the copybook resolver neither searches `dcl/` folders nor the `.dcl` extension. Visible since `EXEC SQL INCLUDE` is expanded (0.7); their host variables are absent in `COTRTUPC`, `COTRTLIC`, `COBTUPDT` and `COPAUS2C`. The 0.7 raw baseline predates the fix.
-23. **Dev-seed observations (GenApp seed 1, 1.2 trial; not fixed, decide before 1.7, never from the held-out seed):** (a) `EXEC CICS WRITEQ TS` is classified as `messaging`, so R4/R4B (at rest) and R7 never fire on persistent TS writes (ATREST_TS 0/8, RETENTION_TS 0/9 in the full arm although flow-only finds 4/4 and 2/3); (b) `MOVE CA-CUSTOMER-NUM ... DISPLAY` gives no flow at all (LOG_DISPLAY 0/3 in flow-only): customer number likely not tagged as PII; (c) the injected record field `...-REC-EXPIRY-DATE` is tagged as PII, so the ATREST_TS_BENIGN twin produces a flow (4/4 traps); (d) R6 (Art. 10) never fires (ART10_* 0/8 on Art. 10); R2 fires on one consent-guarded twin.
+23. ~~Dev-seed observations~~ **Fixed on seed 1 (2026-12-23), see Status log.** Original observations (GenApp seed 1, 1.2 trial): (a) `EXEC CICS WRITEQ TS` is classified as `messaging`, so R4/R4B (at rest) and R7 never fire on persistent TS writes (ATREST_TS 0/8, RETENTION_TS 0/9 in the full arm although flow-only finds 4/4 and 2/3); (b) `MOVE CA-CUSTOMER-NUM ... DISPLAY` gives no flow at all (LOG_DISPLAY 0/3 in flow-only): customer number likely not tagged as PII; (c) the injected record field `...-REC-EXPIRY-DATE` is tagged as PII, so the ATREST_TS_BENIGN twin produces a flow (4/4 traps); (d) R6 (Art. 10) never fires (ART10_* 0/8 on Art. 10); R2 fires on one consent-guarded twin.
 
 ## Task sequence (tick when done; record results in the Status log)
 

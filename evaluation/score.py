@@ -28,7 +28,11 @@ WHAT IS SCORED (the "slots")
 
 MATCHING (one-to-one)
     1. Each finding is anchored on its SINK (program, line); its source line is
-       usually an original declaration outside the injected lines.
+       usually an original declaration outside the injected lines. If the sink
+       is near no site, the program-transfer statements on its path (the
+       `boundaries` of deterministic-arm findings: CALL / LINK / XCTL / queue
+       or file write, with their line) are tried in path order, so a LINK of
+       personal data to another program's logging code is placed at the LINK.
     2. It is assigned to AT MOST ONE injection: the one whose recorded site
        (primary or companion, as line ranges from the manifest -- never "any
        line of the program") is nearest; inside the range = distance 0; beyond
@@ -134,11 +138,7 @@ def _distance(line: int, site: dict) -> int:
     return a - line if line < a else line - z
 
 
-def assign(finding: dict, manifest: list[dict], tol: int) -> Optional[str]:
-    """injection_id of the nearest injection site within tol of the sink, else None."""
-    prog, line = _sink(finding)
-    if not prog or line <= 0:
-        return None
+def _nearest(prog: str, line: int, manifest: list[dict], tol: int) -> Optional[str]:
     best = None
     for m in manifest:
         for site in m.get("sites", []):
@@ -150,6 +150,39 @@ def assign(finding: dict, manifest: list[dict], tol: int) -> Optional[str]:
                 if best is None or key < best:
                     best = key
     return best[1] if best else None
+
+
+def _transfer_points(finding: dict) -> list[tuple[str, int]]:
+    """(program, line) of each program-transfer statement on the finding's
+    path (CALL / LINK / XCTL / queue or file write), from its `boundaries`."""
+    pts = []
+    for b in finding.get("boundaries") or []:
+        try:
+            line = int(b.get("line") or 0)
+        except (TypeError, ValueError):
+            line = 0
+        prog = str(b.get("at") or b.get("from") or "").strip().upper()
+        if prog and line > 0:
+            pts.append((prog, line))
+    return pts
+
+
+def assign(finding: dict, manifest: list[dict], tol: int) -> Optional[str]:
+    """injection_id of the nearest injection site within tol of the sink, else
+    None. A cross-program finding whose sink lies in another program (e.g. a
+    LINK to a logging program) is placed by the transfer statements on its
+    path instead, in path order, when the sink matches no site."""
+    prog, line = _sink(finding)
+    if not prog or line <= 0:
+        return None
+    hit = _nearest(prog, line, manifest, tol)
+    if hit is not None:
+        return hit
+    for p, l in _transfer_points(finding):
+        hit = _nearest(p, l, manifest, tol)
+        if hit is not None:
+            return hit
+    return None
 
 
 def finding_article(f: dict, flow_arm: bool) -> Optional[str]:

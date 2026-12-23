@@ -159,6 +159,25 @@ def test_flow_arm_one_slot_per_injection_and_benign_trap():
 
 # ─── Line 0, locality, arm detection, CLI ───────────────────────────────────
 
+def test_sink_in_other_program_is_placed_at_transfer_statement():
+    m = [inj("A:1", "PROGA", 30, 34)]
+    linked = v("R1", "LOGPGM", 60)
+    linked["boundaries"] = [dict(**{"from": "PROGA", "to": "LOGPGM", "at": "PROGA", "line": 32})]
+    elsewhere = v("R1B", "LOGPGM", 60)
+    elsewhere["boundaries"] = [dict(**{"from": "PROGX", "to": "LOGPGM", "at": "PROGX", "line": 32})]
+    r = sc.score(m, [linked, elsewhere], "full")
+    assert r["articles"][F]["tp"] == 1
+    assert r["articles"][S32]["tp"] == 0
+    assert r["counts"]["unattributed"] == 1
+
+
+def test_sink_on_a_site_wins_over_transfer_points():
+    m = [inj("A:1", "PROGA", 30, 34), inj("B:1", "PROGB", 10, 12)]
+    f = v("R1", "PROGB", 11)
+    f["boundaries"] = [{"from": "PROGA", "to": "PROGB", "at": "PROGA", "line": 31}]
+    assert sc.assign(f, m, 5) == "B:1"
+
+
 def test_line0_findings_counted_separately():
     m = [inj("A", "P", 100, 105)]
     res = sc.score(m, [v("R1", "P", 0), v("R1B", "P", 0)], "full")

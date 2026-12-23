@@ -277,6 +277,34 @@ def _classify_write_sink(
     return SinkKind.FILE_STORAGE
 
 
+def _classify_writeq_sink(
+    raw_text: str,
+) -> SinkKind:
+    """
+    CICS WRITEQ by queue type (defect 23a).
+
+    TS (temporary storage, the default when neither TS nor TD is given) is a
+    record store: items stay, in main or auxiliary storage, until a program
+    deletes them, and any task can READQ them later by name. It is storage
+    at rest, not a message hand-off.
+
+    TD (transient data) is the CICS facility for logs, print and
+    extrapartition output (CSMT, CSSL, ...): an output channel, like DISPLAY.
+    """
+
+    words = set(
+        re.findall(r"[A-Z]+", raw_text.upper())
+    )
+
+    if "TD" in words:
+        return SinkKind.LOGGING
+
+    return SinkKind.FILE_STORAGE
+
+
+_ENDPOINT_RE = re.compile(r"\b(?:https?|s?ftp)://", re.IGNORECASE)
+
+
 def _classify_display_sink(
     upon: Optional[str],
 ) -> SinkKind:
@@ -637,6 +665,23 @@ class CPGBuilder:
 
         return nid
 
+    def _passes_endpoint(
+        self,
+        program_id: str,
+        params: list[str],
+    ) -> bool:
+        for param in params or []:
+            name = re.sub(r"^BY\s+(?:REFERENCE|CONTENT|VALUE)\s+", "",
+                          str(param).strip().upper())
+            name = name.split("(")[0].split()[0] if name else ""
+            nid = self._field_nodes.get((program_id, name))
+            if nid is None:
+                continue
+            value = getattr(self._cpg.get(nid).get("stmt"), "value", None) or ""
+            if _ENDPOINT_RE.search(str(value)):
+                return True
+        return False
+
     # ─── Statement nodes ──────────────────────────────────────────────────────
 
     def _make_stmt_node(
@@ -700,6 +745,14 @@ class CPGBuilder:
                         stmt.target
                     )
                 )
+
+            # A CALL that is handed a network endpoint (an argument whose
+            # VALUE is an http/https/ftp/sftp URL) sends its other arguments
+            # to that endpoint, whatever the callee is called.
+            if sink_kind is None and self._passes_endpoint(
+                program_id, stmt.using_params
+            ):
+                sink_kind = SinkKind.NETWORK_TRANSFER
 
             nid = self._cpg.add_node(
                 kind=NodeKind.CALL,
@@ -874,6 +927,13 @@ class CPGBuilder:
                 is_sink = True
                 sink_kind = (
                     SinkKind.NETWORK_TRANSFER
+                )
+
+            elif operation == "WRITEQ":
+
+                is_sink = True
+                sink_kind = _classify_writeq_sink(
+                    stmt.raw_text or ""
                 )
 
             elif operation in _CICS_MESSAGE_SINKS:
@@ -1808,6 +1868,7 @@ class CPGBuilder:
                         callee_field_nid,
                         kind=EdgeKind.PDG,
                         operation="CALL USING",
+                        line=getattr(stmt.loc, "line", 0) if stmt.loc else 0,
                         via=(
                             f"CALL "
                             f"{callee.program_id}"
@@ -1820,6 +1881,7 @@ class CPGBuilder:
                         caller_field_nid,
                         kind=EdgeKind.RETURN,
                         operation="CALL RETURN",
+                        line=getattr(stmt.loc, "line", 0) if stmt.loc else 0,
                         via=(
                             f"CALL "
                             f"{callee.program_id}"
@@ -1888,6 +1950,7 @@ class CPGBuilder:
                                 callee_child_nid,
                                 kind=EdgeKind.PDG,
                                 operation="CALL USING (field)",
+                                line=getattr(stmt.loc, "line", 0) if stmt.loc else 0,
                                 via=f"CALL {callee.program_id}",
                                 position=index,
                             )
@@ -2139,7 +2202,8 @@ class CPGBuilder:
                             if "COMMAREA" in opts:
                                 linked = self._link_commarea(
                                     program, opts["COMMAREA"], callee, label,
-                                    two_way=(cmd.verb == "LINK"), resolution=kind)
+                                    two_way=(cmd.verb == "LINK"), resolution=kind,
+                                    line=getattr(stmt.loc, "line", 0) if stmt.loc else 0)
                                 stats[f"{label}: COMMAREA linked ({kind})" if linked
                                       else f"{label}: COMMAREA not linked (no field/DFHCOMMAREA)"] += 1
 
@@ -2197,7 +2261,7 @@ class CPGBuilder:
             logger.info("CICS transfers: %-55s %d", k, v)
 
     def _link_commarea(self, caller: CobolProgram, commarea: str, callee: CobolProgram,
-                       label: str, two_way: bool, resolution: str) -> bool:
+                       label: str, two_way: bool, resolution: str, line: int = 0) -> bool:
         """caller's COMMAREA field -> callee's DFHCOMMAREA (and its same-named children)."""
         caller_name = base_name(commarea)
         caller_nid = self._lookup_field_node(caller.program_id, caller_name)
@@ -2211,7 +2275,7 @@ class CPGBuilder:
         if callee_nid is None or callee_nid == caller_nid:
             return False
         attrs = dict(transfer=label, target_resolution=resolution,
-                     via=f"{label} {callee.program_id}")
+                     via=f"{label} {callee.program_id}", line=line)
         self._mark_fed(callee_nid)
         self._cpg.add_edge(caller_nid, callee_nid, kind=EdgeKind.PDG,
                            operation=f"CICS {label} COMMAREA", **attrs)
@@ -2240,6 +2304,23 @@ class CPGBuilder:
                     self._cpg.add_edge(b, a, kind=EdgeKind.RETURN,
                                        operation=f"CICS {label} COMMAREA RETURN (field)", **attrs)
             self._link_commarea_unpack(caller, caller_group, callee, group, label, two_way, attrs)
+
+            # An elementary caller buffer (e.g. a message text LINKed to a
+            # logging program) has no children to pair by name: it overlays
+            # the callee's whole COMMAREA, so it feeds every child field.
+            if not self._group_child_items(caller.data_items, caller_group):
+                for other in self._group_child_items(callee.data_items, group):
+                    if other.name.upper() == "FILLER":
+                        continue
+                    b = self._field_nodes.get((callee.program_id, other.name))
+                    if b is None or b == caller_nid:
+                        continue
+                    self._mark_fed(b)
+                    self._cpg.add_edge(caller_nid, b, kind=EdgeKind.PDG,
+                                       operation=f"CICS {label} COMMAREA (overlay)", **attrs)
+                    if two_way:
+                        self._cpg.add_edge(b, caller_nid, kind=EdgeKind.RETURN,
+                                           operation=f"CICS {label} COMMAREA RETURN (overlay)", **attrs)
         return True
 
     def _link_commarea_unpack(self, caller, caller_group, callee, group, label, two_way, attrs) -> None:

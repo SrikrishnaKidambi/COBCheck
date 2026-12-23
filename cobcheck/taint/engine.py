@@ -208,7 +208,28 @@ class TaintEngine:
 
         logger.info("Taint engine: starting field-sensitive propagation")
 
-        self._propagate(cpg)
+        visited: set[tuple[int, str]] = set()
+
+        self._propagate(cpg, self._field_sources, visited)
+
+        # Fed fields that no upstream personal data reached are origins.
+        # One at a time, in node order, sharing *visited*: a fed field
+        # reached from an earlier one (e.g. the two ends of a LINK) is not
+        # seeded again.
+        reached = {nid for nid, _ in visited}
+        orphans = 0
+        for nid, fields, category_name in sorted(self._fed_candidates):
+            if nid in reached:
+                continue
+            seeds: dict[str, set[int]] = {}
+            for field_name in fields:
+                seeds.setdefault(field_name, set()).add(nid)
+                self._field_sources.setdefault(field_name, set()).add(nid)
+                self._field_categories.setdefault(field_name, category_name)
+            orphans += 1
+            reached |= self._propagate(cpg, seeds, visited)
+        logger.info("Taint engine: %d transfer-fed fields seeded "
+                    "(no upstream personal data reaches them)", orphans)
 
         flows = self._collect_flows(cpg)
 
@@ -231,6 +252,7 @@ class TaintEngine:
 
         self._field_sources.clear()
         self._field_categories.clear()
+        self._fed_candidates: list[tuple[int, tuple[str, ...], str]] = []
 
         for nid, data in cpg.G.nodes(data=True):
 
@@ -240,12 +262,6 @@ class TaintEngine:
             pii_fields = data.get("pii_fields", set())
 
             if not pii_fields:
-                continue
-
-            # A field filled from another program (CALL USING, CICS COMMAREA)
-            # is not an origin: its data is the caller's, and the caller's
-            # flow already passes through it.
-            if data.get("fed_by_transfer"):
                 continue
 
             category = data.get("pii_category")
@@ -258,6 +274,19 @@ class TaintEngine:
 
             else:
                 category_name = str(category)
+
+            # A field filled from another program (CALL USING, CICS COMMAREA)
+            # is an origin only if no personal data reaches it from upstream
+            # (decided in run(), after the first propagation). Otherwise its
+            # data is the caller's, and the caller's flow already passes
+            # through it. (Before 1.7 such fields were never seeded, so a
+            # COMMAREA filled from an unresolved BMS map, e.g. every GenApp
+            # back-end program, had no personal data at all.)
+            if data.get("fed_by_transfer"):
+                self._fed_candidates.append(
+                    (nid, tuple(sorted(pii_fields)), category_name)
+                )
+                continue
 
             for field_name in pii_fields:
 
@@ -273,7 +302,12 @@ class TaintEngine:
 
     # ─── Step 1: taint propagation ────────────────────────────────────────────
 
-    def _propagate(self, cpg: CPG) -> None:
+    def _propagate(
+        self,
+        cpg: CPG,
+        sources: dict[str, set[int]],
+        visited: set[tuple[int, str]],
+    ) -> set[int]:
         """
         Perform worklist-based forward propagation.
 
@@ -285,13 +319,11 @@ class TaintEngine:
         """
 
         worklist: deque[tuple[int, str]] = deque()
+        new_nodes: set[int] = set()
 
-        # Track states already processed.
-        visited: set[tuple[int, str]] = set()
+        # ── Seed with original PII sources (visited is shared by the caller) ──
 
-        # ── Seed with original PII sources ────────────────────────────────────
-
-        for field_name, source_nodes in self._field_sources.items():
+        for field_name, source_nodes in sources.items():
 
             for source_nid in source_nodes:
 
@@ -301,6 +333,7 @@ class TaintEngine:
 
                     visited.add(state)
                     worklist.append(state)
+                    new_nodes.add(source_nid)
 
         propagation_steps = 0
 
@@ -326,6 +359,7 @@ class TaintEngine:
                     continue
 
                 visited.add(state)
+                new_nodes.add(successor_nid)
 
                 # Persist the taint on the successor node.
                 cpg.tag_pii(
@@ -357,6 +391,8 @@ class TaintEngine:
             "Taint propagation completed with %d propagation steps",
             propagation_steps,
         )
+
+        return new_nodes
 
     # ─── Step 2: collect confirmed source-to-sink flows ───────────────────────
 
@@ -533,9 +569,20 @@ class TaintEngine:
                     if data.get("kind") in _TAINT_EDGES:
                         edge = data
                         break
+                # Line of the transferring statement in the *from* program
+                # (CALL / LINK / XCTL / RETURN edges carry it; a queue or
+                # file edge starts at the WRITE statement node itself).
+                line = (edge or {}).get("line") or 0
+                if not line and edge and edge.get("kind") == EdgeKind.FILE_IO:
+                    line = cpg.get(path[i - 1]).get("line", 0) or 0
+                # A RETURN edge carries the caller's CALL/LINK line, which is
+                # in the program returned *to*.
+                at = prog if edge and edge.get("kind") == EdgeKind.RETURN else prev_prog
                 boundaries.append({
                     "from": prev_prog,
                     "to": prog,
+                    "at": at,
+                    "line": line,
                     "edge": edge["kind"].name if edge else "?",
                     "transfer": (edge or {}).get("transfer")
                                 or (edge or {}).get("operation")
@@ -768,5 +815,13 @@ class TaintEngine:
 
             if cpg.get(nid).get("is_retention_marker"):
                 return True
+
+            # A record on the path that carries its own expiry/retention
+            # field (a sibling of the personal data, reached through
+            # CONTAINS child -> group) is written with its retention period.
+            for child, _, data in cpg.G.in_edges(nid, data=True):
+                if (data.get("kind") == EdgeKind.CONTAINS
+                        and cpg.get(child).get("is_retention_marker")):
+                    return True
 
         return False
