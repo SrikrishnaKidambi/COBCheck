@@ -357,6 +357,17 @@ def _is_sanitiser_text(
     )
 
 
+def _same_layout(a: list, b: list) -> bool:
+    """True when two record bodies have the same shape: the same number of
+    items with the same level numbers and the same PIC strings, in order.
+    Only then is pairing by position exact (CALL ... USING overlays)."""
+    if not a or len(a) != len(b):
+        return False
+    norm = lambda p: re.sub(r"\s+", "", (p or "").upper())  # noqa: E731
+    return all(x.level == y.level and norm(x.picture) == norm(y.picture)
+               for x, y in zip(a, b))
+
+
 def _is_guard_text(
     value: str,
 ) -> bool:
@@ -1278,6 +1289,14 @@ class CPGBuilder:
 
     # ─── PDG ──────────────────────────────────────────────────────────────────
 
+    def _pdg_edge(self, src: int, dst: int, **attrs) -> None:
+        """An intra-program data-movement edge, tagged with the statement
+        node that causes it (``stmt_nid``) so path checks can see the
+        statement's control context (e.g. an enclosing consent IF)."""
+        if getattr(self, "_pdg_stmt", None) is not None:
+            attrs.setdefault("stmt_nid", self._pdg_stmt)
+        self._cpg.add_edge(src, dst, **attrs)
+
     def _add_pdg_edges(
         self,
         stmt,
@@ -1290,6 +1309,7 @@ class CPGBuilder:
             stmt,
             program_id,
         )
+        self._pdg_stmt = stmt_nid
 
         # MOVE
 
@@ -1305,7 +1325,7 @@ class CPGBuilder:
 
             if stmt_nid is not None:
 
-                self._cpg.add_edge(
+                self._pdg_edge(
                     source_nid,
                     stmt_nid,
                     kind=EdgeKind.PDG,
@@ -1324,7 +1344,7 @@ class CPGBuilder:
                 if destination_nid is None:
                     continue
 
-                self._cpg.add_edge(
+                self._pdg_edge(
                     source_nid,
                     destination_nid,
                     kind=EdgeKind.PDG,
@@ -1363,14 +1383,14 @@ class CPGBuilder:
 
                 if stmt_nid is not None:
 
-                    self._cpg.add_edge(
+                    self._pdg_edge(
                         source_nid,
                         stmt_nid,
                         kind=EdgeKind.PDG,
                         operation="COMPUTE",
                     )
 
-                self._cpg.add_edge(
+                self._pdg_edge(
                     source_nid,
                     destination_nid,
                     kind=EdgeKind.PDG,
@@ -1400,7 +1420,7 @@ class CPGBuilder:
 
             if destination_nid is not None:
 
-                self._cpg.add_edge(
+                self._pdg_edge(
                     stmt_nid,
                     destination_nid,
                     kind=EdgeKind.PDG,
@@ -1429,7 +1449,7 @@ class CPGBuilder:
 
             if source_nid is not None:
 
-                self._cpg.add_edge(
+                self._pdg_edge(
                     source_nid,
                     stmt_nid,
                     kind=EdgeKind.PDG,
@@ -1454,7 +1474,7 @@ class CPGBuilder:
 
                 if source_nid is not None:
 
-                    self._cpg.add_edge(
+                    self._pdg_edge(
                         source_nid,
                         stmt_nid,
                         kind=EdgeKind.PDG,
@@ -1479,7 +1499,7 @@ class CPGBuilder:
 
                 if source_nid is not None:
 
-                    self._cpg.add_edge(
+                    self._pdg_edge(
                         source_nid,
                         stmt_nid,
                         kind=EdgeKind.PDG,
@@ -1511,7 +1531,7 @@ class CPGBuilder:
 
                     if source_nid is not None:
 
-                        self._cpg.add_edge(
+                        self._pdg_edge(
                             source_nid,
                             stmt_nid,
                             kind=EdgeKind.PDG,
@@ -1533,7 +1553,7 @@ class CPGBuilder:
 
                     if destination_nid is not None:
 
-                        self._cpg.add_edge(
+                        self._pdg_edge(
                             stmt_nid,
                             destination_nid,
                             kind=EdgeKind.PDG,
@@ -1567,7 +1587,7 @@ class CPGBuilder:
 
                     if source_nid is not None:
 
-                        self._cpg.add_edge(
+                        self._pdg_edge(
                             source_nid,
                             stmt_nid,
                             kind=EdgeKind.PDG,
@@ -1589,7 +1609,7 @@ class CPGBuilder:
 
                     if destination_nid is not None:
 
-                        self._cpg.add_edge(
+                        self._pdg_edge(
                             stmt_nid,
                             destination_nid,
                             kind=EdgeKind.PDG,
@@ -1628,7 +1648,7 @@ class CPGBuilder:
 
                     if source_nid is not None:
 
-                        self._cpg.add_edge(
+                        self._pdg_edge(
                             source_nid,
                             stmt_nid,
                             kind=EdgeKind.PDG,
@@ -1650,7 +1670,7 @@ class CPGBuilder:
 
                     if destination_nid is not None:
 
-                        self._cpg.add_edge(
+                        self._pdg_edge(
                             stmt_nid,
                             destination_nid,
                             kind=EdgeKind.PDG,
@@ -1921,11 +1941,22 @@ class CPGBuilder:
                             c.name.upper(): c
                             for c in callee_children
                         }
+                        # CALL ... USING passes storage by reference, so the
+                        # callee's LINKAGE record overlays the caller's
+                        # record byte for byte; names need not match. When
+                        # both records have an identical layout (same
+                        # levels and PICs, in order) the n-th child of one
+                        # IS the n-th child of the other: pair by position.
+                        # Otherwise fall back to same-named children only.
+                        positional = _same_layout(caller_children, callee_children)
 
-                        for caller_child in caller_children:
+                        for pos, caller_child in enumerate(caller_children):
 
-                            callee_child = callee_children_by_name.get(
-                                caller_child.name.upper()
+                            callee_child = (
+                                callee_children[pos] if positional
+                                else callee_children_by_name.get(
+                                    caller_child.name.upper()
+                                )
                             )
 
                             if callee_child is None:

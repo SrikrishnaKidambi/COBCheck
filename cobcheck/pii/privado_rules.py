@@ -661,10 +661,11 @@ _COBOL_CATEGORY_RULES: tuple[
     (
         "User Content Data",
         (
-            r"\bMESSAGE\b",
+            # Bare MESSAGE / TEXT are left out: in COBOL they name system
+            # message and screen-text buffers (ERR-MSG-TEXT, WS-MESSAGE),
+            # not content written by a person (defect 24d).
             r"\bCOMMENT\b",
             r"\bCONTENT\b",
-            r"\bTEXT\b",
             r"\bFEEDBACK\b",
             r"\bREVIEW\b",
             r"\bUPLOAD\b",

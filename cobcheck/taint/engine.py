@@ -43,6 +43,7 @@ Important design principles
 from __future__ import annotations
 
 import logging
+import re
 from collections import deque
 from dataclasses import dataclass, field
 from typing import Optional
@@ -50,6 +51,24 @@ from typing import Optional
 import networkx as nx
 
 from ..cpg.graph_model import CPG, EdgeKind, SinkKind, NodeKind
+from ..parser.ast_nodes import MoveStmt
+
+_FIGURATIVE = {
+    "SPACE", "SPACES", "ZERO", "ZEROS", "ZEROES", "LOW-VALUE", "LOW-VALUES",
+    "HIGH-VALUE", "HIGH-VALUES", "QUOTE", "QUOTES", "NULL", "NULLS",
+}
+
+
+def _is_literal_operand(src: str) -> bool:
+    """A MOVE source that is a literal or figurative constant (the parser
+    keeps token text without blanks, e.g. ``ALL'*'``)."""
+    s = str(src or "").strip().upper()
+    if s.startswith("ALL"):
+        rest = s[3:].strip()
+        if rest[:1] in ("'", '"') or rest in _FIGURATIVE:
+            return True
+    return (s[:1] in ("'", '"') or s in _FIGURATIVE
+            or bool(re.fullmatch(r"[+-]?\d+(\.\d+)?", s)))
 
 
 logger = logging.getLogger(__name__)
@@ -453,6 +472,9 @@ class TaintEngine:
 
                     seen_flows.add(flow_key)
 
+                    if self._overwritten_before_sink(cpg, path):
+                        continue
+
                     pii_category = (
                         self._field_categories.get(
                             field_name,
@@ -797,6 +819,83 @@ class TaintEngine:
             if cpg.get(nid).get("is_guard"):
                 return True
 
+        # A guard IF is rarely ON the data path: it controls the statement
+        # that moves or outputs the data. Count it when the sink statement,
+        # or the statement behind every data-movement edge of a path step,
+        # sits in the THEN branch of a guard IF.
+        guarded = self._guarded_statements(cpg)
+        if path[-1] in guarded:
+            return True
+        for u, v in zip(path, path[1:]):
+            stmts = [d.get("stmt_nid")
+                     for d in (cpg.G.get_edge_data(u, v) or {}).values()
+                     if d.get("kind") == EdgeKind.PDG]
+            if stmts and all(s is not None and s in guarded for s in stmts):
+                return True
+
+        return False
+
+    def _guarded_statements(self, cpg: CPG) -> set[int]:
+        """Statement nodes inside the THEN branch of a guard IF (cached)."""
+        cached = getattr(self, "_guarded_cache", None)
+        if cached is not None and cached[0] is cpg:
+            return cached[1]
+        out: set[int] = set()
+        for nid, data in cpg.G.nodes(data=True):
+            if data.get("kind") != NodeKind.IF or not data.get("is_guard"):
+                continue
+            stack = [v for _, v, d in cpg.G.out_edges(nid, data=True)
+                     if d.get("kind") == EdgeKind.AST and d.get("branch") == "THEN"]
+            while stack:
+                n = stack.pop()
+                if n in out:
+                    continue
+                out.add(n)
+                stack.extend(v for _, v, d in cpg.G.out_edges(n, data=True)
+                             if d.get("kind") == EdgeKind.AST)
+        self._guarded_cache = (cpg, out)
+        return out
+
+    def _overwritten_before_sink(self, cpg: CPG, path: list[int]) -> bool:
+        """
+        Strong update on straight-line code: the field that carries the data
+        into the sink statement is fully overwritten with a literal (e.g.
+        ``MOVE ALL '*' TO BUF``) between its last write and the sink, so the
+        personal data never reaches the sink. Walks back along CFG edges
+        while there is exactly one predecessor; stops at the first other
+        statement that names the field, so only a certain kill counts.
+        """
+        if len(path) < 2:
+            return False
+        field = cpg.get(path[-2])
+        if field.get("kind") != NodeKind.DATA_ITEM:
+            return False
+        name = str(field.get("field_name") or "").upper()
+        if not name:
+            return False
+        name_re = re.compile(rf"(?<![A-Z0-9-]){re.escape(name)}(?![A-Z0-9-])")
+        node = path[-1]
+        for _ in range(200):
+            preds = [u for u, _, d in cpg.G.in_edges(node, data=True)
+                     if d.get("kind") == EdgeKind.CFG]
+            if len(preds) != 1:
+                return False
+            node = preds[0]
+            data = cpg.get(node)
+            stmt = data.get("stmt")
+            if stmt is None:
+                return False
+            if isinstance(stmt, MoveStmt):
+                dests = [d.upper() for d in stmt.destinations]
+                if name in dests:
+                    return _is_literal_operand(stmt.source)
+                if name_re.search(str(stmt.source).upper()) or \
+                   any(name_re.search(d) for d in dests):
+                    return False        # partial (ref-mod) or read: stop
+                continue
+            text = str(getattr(stmt, "raw_text", "") or stmt).upper()
+            if name_re.search(text):
+                return False
         return False
 
     def _path_has_retention_marker(
