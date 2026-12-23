@@ -34,7 +34,7 @@ from .parser.ast_nodes     import CobolProgram
 from .parser.copybook_resolver import CopybookResolver, load_program_resolved
 from .parser.ast_builder import PARSE_DIAGNOSTICS
 from .cpg.builder           import CPGBuilder
-from .cpg.cics_transfers    import load_transaction_map
+from .cpg.cics_transfers    import all_statements, load_transaction_map
 from .pii.tagger            import PiiTagger
 from .taint.engine          import TaintEngine
 from .gdpr.rules            import RuleEngine
@@ -130,6 +130,9 @@ def run_pipeline(
 
     resolver = CopybookResolver(search_paths=search_paths)
     programs: list[CobolProgram] = []
+    # Per-file parse outcome, saved in every output JSON (check 1.4a reads it;
+    # the .log files are not versioned).
+    parse_report: list[dict] = []
 
     for cbl_path in cbl_files:
         logger.info("Parsing %s", cbl_path.name)
@@ -144,8 +147,20 @@ def run_pipeline(
                 logger.warning("%s: %d syntax errors, first: %s",
                                cbl_path.name, n_err, diag["first_errors"][:2])
             programs.append(prog)
+            parse_report.append({
+                "file": cbl_path.as_posix(),
+                "program_id": prog.program_id,
+                "data_items": len(prog.data_items),
+                "statements": sum(1 for _ in all_statements(prog)),
+                "syntax_errors": n_err,
+                "empty": not (prog.paragraphs or prog.sections),
+                "failed": False,
+            })
         except Exception as exc:
             logger.warning("Failed to parse %s: %s", cbl_path.name, exc)
+            parse_report.append({"file": cbl_path.as_posix(), "program_id": None,
+                                 "data_items": 0, "statements": 0, "syntax_errors": None,
+                                 "empty": True, "failed": True, "error": str(exc)})
 
     if not programs:
         logger.error("No programs parsed successfully — check ANTLR generated files.")
@@ -187,6 +202,7 @@ def run_pipeline(
                 program.program_id for program in programs
             ],
             "pii_fields_found": len(pii_nodes),
+            "parse": parse_report,
             "total_flows": len(flow_records),
             "flows": flow_records,
         }
@@ -226,7 +242,9 @@ def run_pipeline(
     print("\n" + emit_summary(violations), file=sys.stdout if output_path else sys.stderr)
 
     meta = {
+        "arm": "full",
         "programs_analysed": [p.program_id for p in programs],
+        "parse": parse_report,
         "pii_fields_found":  len(pii_nodes),
         "taint_flows":       len(flows),
     }
