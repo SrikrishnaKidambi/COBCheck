@@ -31,7 +31,11 @@ DESIGN RULES (what makes the benchmark defensible)
         differing ONLY in the feature that cures (or removes) the violation.
     R6  Honest labels.  GDPR articles overlap, so every injection declares
         a `primary_article` and any `co_violated_articles` that necessarily
-        hold by construction.  Score on the primary article.
+        hold by construction.  `expected_articles` = primary + co-violated
+        (for a twin: its violation's articles minus the cured ones); each is
+        scored as its own detection, so e.g. an unmasked log and an
+        unprotected persistent write both expect Art. 5(1)(f) AND Art. 32
+        (symmetric labels; v2.0 scored only the primary article).
     R7  Real PII only.  Source fields come from a fixed, human-reviewed data
         dictionary of GenApp's customer entity (PII_DICTIONARY), not from a
         name regex.  A field is used only if the program really declares it
@@ -57,7 +61,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Optional
 
-SCRIPT_VERSION = "2.0"
+SCRIPT_VERSION = "2.1"
 
 # ════════════════════════════════════════════════════════════════════════════
 # 1. Data dictionary of personal data (GDPR Art. 4(1)) in GenApp's customer
@@ -164,6 +168,15 @@ CATALOG = {
     idiom="CALL", cons="cross_program", needs="pii",
     why="A personal field crosses a CALL boundary into a callee whose only job is to forward it externally."),
 }
+def expected_articles(sid: str) -> list[str]:
+    """Articles violated by construction: primary + co for a violation;
+    for a twin, its violation's articles minus the ones it cures."""
+    sp = CATALOG[sid]
+    if sp["role"] == "violation":
+        return [sp["primary"]] + [a for a in sp.get("co", []) if a != sp["primary"]]
+    return [a for a in expected_articles(sp["twin_of"]) if a not in sp.get("cured", [])]
+
+
 # violation -> twins planted with it (matched pairs)
 PAIRS = {}
 for _sid, _sp in CATALOG.items():
@@ -189,7 +202,7 @@ ASSUMPTIONS = [
   "Consent guards use an indicator initialised to 'N', so guarded code never runs without consent.",
   "Special-category and criminal-data fields are synthetic; their category is carried by the identifier name.",
   "Overwriting the buffer with '*' before output is modelled as sufficient masking.",
-  "GDPR articles overlap; `primary_article` is the scored label, `co_violated_articles` hold by construction.",
+  "GDPR articles overlap; every article in `expected_articles` (primary + co-violated by construction) is a separate scored label; `primary_article` is kept for a primary-only view.",
 ]
 
 # ════════════════════════════════════════════════════════════════════════════
@@ -722,7 +735,8 @@ def _record(inj, prog: Prog, seed: int, eol: str, companions, out_inj: Path) -> 
         twin_of=sp.get("twin_of"), contrast_of=sp.get("contrast_of"), variant=sp.get("variant", ""),
         primary_article=sp.get("primary"), co_violated_articles=sp.get("co", []),
         cured_articles=sp.get("cured", []),
-        predicted_articles=([sp["primary"]] if sp["role"] == "violation" else []),
+        expected_articles=expected_articles(sid),
+        predicted_articles=expected_articles(sid),
         rationale=sp["why"], construction_class=sp["cons"], sink_kind=sp["sink"], sink_idiom=sp["idiom"],
         source_field=b.src_field, source_category=b.src_category, surface_variant=b.surface,
         injected_identifiers=b.identifiers,
