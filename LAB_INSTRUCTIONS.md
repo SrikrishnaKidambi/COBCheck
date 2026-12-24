@@ -41,8 +41,8 @@ It must end with `[fetch] ALL DONE`.
 ```bash
 ARMS="llm-only" SYSTEMS="genapp" bash scripts/lab/run_llm_arms.sh
 ```
-Anna send the last 10 lines of the output and the file
-`runs/llm_lab_status.tsv` once I will check if it is good and then i will text you, then you can continue with 6.
+**Anna send the last 10 lines of the output and the file
+`runs/llm_lab_status.tsv` once I will check if it is good and then i will text you, then you can continue with 6.**
 
 ## 6. Full run (several hours)
 ```bash
