@@ -1,0 +1,118 @@
+{
+  "rows": [
+    {
+      "system": "genapp",
+      "arm": "full",
+      "own": {
+        "injections": 40,
+        "slots": 86,
+        "tp": 86,
+        "named": 132,
+        "named_expected": 86,
+        "article_recall": 1.0,
+        "article_precision": 0.6515151515151515,
+        "exact": 10,
+        "exact_rate": 0.25
+      },
+      "arm2": {
+        "injections": 37,
+        "slots": 83,
+        "tp": 83,
+        "named": 129,
+        "named_expected": 83,
+        "article_recall": 1.0,
+        "article_precision": 0.6434108527131783,
+        "exact": 7,
+        "exact_rate": 0.1891891891891892
+      }
+    },
+    {
+      "system": "carddemo",
+      "arm": "full",
+      "own": {
+        "injections": 45,
+        "slots": 93,
+        "tp": 93,
+        "named": 135,
+        "named_expected": 93,
+        "article_recall": 1.0,
+        "article_precision": 0.6888888888888889,
+        "exact": 11,
+        "exact_rate": 0.24444444444444444
+      },
+      "arm2": {
+        "injections": 41,
+        "slots": 89,
+        "tp": 89,
+        "named": 131,
+        "named_expected": 89,
+        "article_recall": 1.0,
+        "article_precision": 0.6793893129770993,
+        "exact": 7,
+        "exact_rate": 0.17073170731707318
+      }
+    },
+    {
+      "system": "cbsa",
+      "arm": "full",
+      "own": {
+        "injections": 45,
+        "slots": 94,
+        "tp": 94,
+        "named": 132,
+        "named_expected": 94,
+        "article_recall": 1.0,
+        "article_precision": 0.7121212121212122,
+        "exact": 11,
+        "exact_rate": 0.24444444444444444
+      },
+      "arm2": {
+        "injections": 42,
+        "slots": 91,
+        "tp": 91,
+        "named": 129,
+        "named_expected": 91,
+        "article_recall": 1.0,
+        "article_precision": 0.7054263565891473,
+        "exact": 8,
+        "exact_rate": 0.19047619047619047
+      }
+    },
+    {
+      "system": "all",
+      "arm": "full",
+      "own": {
+        "injections": 130,
+        "slots": 273,
+        "tp": 273,
+        "named": 399,
+        "named_expected": 273,
+        "article_recall": 1.0,
+        "article_precision": 0.6842105263157895,
+        "exact": 32,
+        "exact_rate": 0.24615384615384617
+      },
+      "arm2": {
+        "injections": 120,
+        "slots": 263,
+        "tp": 263,
+        "named": 389,
+        "named_expected": 263,
+        "article_recall": 1.0,
+        "article_precision": 0.6760925449871465,
+        "exact": 22,
+        "exact_rate": 0.18333333333333332
+      }
+    }
+  ],
+  "tolerance": 5,
+  "missing": [
+    "genapp/llm-only",
+    "genapp/hybrid",
+    "carddemo/llm-only",
+    "carddemo/hybrid",
+    "cbsa/llm-only",
+    "cbsa/hybrid"
+  ],
+  "note": "D1: R1/R1B and R4/R4B are separate detections; R1 and R4 are scored against Art. 5(1)(f), R1B and R4B against Art. 32."
+}

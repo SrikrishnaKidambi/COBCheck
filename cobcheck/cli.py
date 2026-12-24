@@ -42,7 +42,9 @@ from .report.emitter        import emit_json, emit_summary
 from .sources               import expand_search_paths, find_cobol_files
 
 from .llm_arm.runner import run_llm_only_arm
+from .llm_arm.hybrid_runner import run_hybrid_arm
 from .llm_arm.codebook import DEFAULT_RULES
+from .llm_arm import client as llm_client
 
 
 logging.basicConfig(
@@ -286,14 +288,30 @@ Examples:
             "llm-only",
             "llm-flow-only",
             "deterministic-flow-only",
+            "hybrid",
         ],
         default="full",
         help="Select the COBCheck experimental arm",
     )
     parser.add_argument("--rules", nargs="+", default=DEFAULT_RULES,
-                        help="Obligations to evaluate in --arm llm-only (default: %(default)s)")
-    parser.add_argument("--llm-model", default="openai/gpt-oss-120b",
-                        help="Groq model for the LLM-only arm")
+                        help="Rules to evaluate in --arm llm-only / hybrid (default: all 11)")
+    parser.add_argument("--llm-provider", choices=["groq", "local"],
+                        default=os.getenv("COBCHECK_LLM_PROVIDER", "groq"),
+                        help="LLM backend: groq (API) or local (OpenAI-compatible server, e.g. "
+                             "vLLM) (default: %(default)s)")
+    parser.add_argument("--llm-base-url", default=os.getenv("COBCHECK_LLM_BASE_URL"),
+                        help="Base URL of the local server (default: http://127.0.0.1:8000/v1)")
+    parser.add_argument("--llm-model", default=None,
+                        help="Model for the LLM arms (default: openai/gpt-oss-120b on groq; "
+                             "the model the local server serves)")
+    parser.add_argument("--flow-facts", default=None, metavar="FLOW_JSON",
+                        help="--arm hybrid: saved deterministic-flow-only output for the same "
+                             "source tree (its flows are given to the LLM)")
+    parser.add_argument("--skip-programs", nargs="+", default=None, metavar="PROGRAM",
+                        help="LLM arms: programs to leave out (listed in the output), e.g. one "
+                             "larger than the model's context")
+    parser.add_argument("--llm-workers", type=int, default=1,
+                        help="Parallel LLM requests (default: %(default)s)")
 
     parser.add_argument("--export-cpg", nargs="?", const="", default=None, metavar="DIR",
                         help="Export the CPG (JSON + HTML viewer) for debugging. Optional DIR; "
@@ -331,65 +349,85 @@ Examples:
             export_cpg_dir=export_cpg_dir,
         )
 
-    elif args.arm == "llm-flow-only":
-        if not args.groq_key:
-            logger.error(
-                "--arm llm-flow-only requires a Groq API key "
-                "(--groq-key or GROQ_API_KEY environment variable)"
-            )
+    elif args.arm in ("llm-flow-only", "llm-only", "hybrid"):
+        llm_client.configure_backend(args.llm_provider, args.llm_base_url)
+        if llm_client.needs_api_key() and not args.groq_key:
+            logger.error("--arm %s with --llm-provider groq requires a Groq API key "
+                         "(--groq-key or GROQ_API_KEY environment variable)", args.arm)
             sys.exit(1)
 
+    if args.arm == "llm-flow-only":
         try:
             result = run_llm_flow_only_arm(
                 src_dirs=args.src,
                 copybook_dirs=args.copybooks,
                 api_key=args.groq_key,
                 model=args.llm_model,
+                workers=args.llm_workers,
+                skip_programs=args.skip_programs,
             )
-
-            report_json = json.dumps(
-                result,
-                indent=2,
-                ensure_ascii=False,
-            )
-
-            if args.output:
-                output_path = Path(args.output)
-                output_path.parent.mkdir(
-                    parents=True,
-                    exist_ok=True,
-                )
-                output_path.write_text(
-                    report_json,
-                    encoding="utf-8",
-                )
-                logger.info(
-                    "LLM flow report written to %s",
-                    output_path,
-                )
-            else:
-                print(report_json)
-
         except Exception as exc:
             logger.error("LLM flow-only arm failed: %s", exc)
             sys.exit(1)
+        report_json = json.dumps(result, indent=2, ensure_ascii=False)
+        if args.output:
+            Path(args.output).write_text(report_json, encoding="utf-8")
+            logger.info("LLM flow report written to %s", args.output)
+        else:
+            print(report_json)
+        if not result["complete"]:
+            logger.error("llm-flow-only run INCOMPLETE: %d of %d requests failed; rerun the "
+                         "same command (answers received so far are cached)",
+                         result["requests"]["failed"], result["requests"]["total"])
+            sys.exit(1)
 
     elif args.arm == "llm-only":
-
-        if not args.groq_key:
-            logger.error("--arm llm-only requires a Groq API key (--groq-key or GROQ_API_KEY env var)")
-            sys.exit(1)
-        violations = run_llm_only_arm(
+        result = run_llm_only_arm(
             src_dirs=args.src,
             copybook_dirs=args.copybooks,
             rules=args.rules,
             api_key=args.groq_key,
             model=args.llm_model,
+            workers=args.llm_workers,
+            skip_programs=args.skip_programs,
         )
+        violations = result["violations"]
         print("\n" + emit_summary(violations), file=sys.stdout if args.output else sys.stderr)
         emit_json(violations, output_path=args.output,
-                metadata={"arm": "llm-only", "rules_evaluated": args.rules, "model": args.llm_model})
-    else:
+                  metadata={**result["metadata"],
+                            "insufficient_evidence": result["insufficient_evidence"]})
+        if not result["metadata"]["complete"]:
+            logger.error("llm-only run INCOMPLETE: %d of %d requests failed; rerun the same "
+                         "command (answers received so far are cached)",
+                         result["metadata"]["requests"]["failed"],
+                         result["metadata"]["requests"]["total"])
+            sys.exit(1)
+    elif args.arm == "hybrid":
+        if not args.flow_facts:
+            logger.error("--arm hybrid requires --flow-facts <deterministic-flow-only output>")
+            sys.exit(1)
+        result = run_hybrid_arm(
+            src_dirs=args.src,
+            copybook_dirs=args.copybooks,
+            flow_facts=args.flow_facts,
+            rules=args.rules,
+            api_key=args.groq_key,
+            model=args.llm_model,
+            workers=args.llm_workers,
+            skip_programs=args.skip_programs,
+        )
+        violations = result["violations"]
+        print("\n" + emit_summary(violations), file=sys.stdout if args.output else sys.stderr)
+        emit_json(violations, output_path=args.output,
+                  metadata={**result["metadata"],
+                            "insufficient_evidence": result["insufficient_evidence"]})
+        if not result["metadata"]["complete"]:
+            logger.error("hybrid run INCOMPLETE: %d of %d requests failed; rerun the same "
+                         "command (answers received so far are cached)",
+                         result["metadata"]["requests"]["failed"],
+                         result["metadata"]["requests"]["total"])
+            sys.exit(1)
+    elif args.arm == "full":
         run_pipeline(
             src_dirs=args.src,
             copybook_dirs=args.copybooks,

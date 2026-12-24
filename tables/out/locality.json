@@ -1,0 +1,121 @@
+{
+  "rows": [
+    {
+      "system": "genapp",
+      "arm": "deterministic-flow-only",
+      "cross_program": {
+        "n": 6,
+        "tp": 3,
+        "recall": 0.5
+      },
+      "intra_program": {
+        "n": 38,
+        "tp": 34,
+        "recall": 0.8947368421052632
+      }
+    },
+    {
+      "system": "genapp",
+      "arm": "full",
+      "cross_program": {
+        "n": 6,
+        "tp": 6,
+        "recall": 1.0
+      },
+      "intra_program": {
+        "n": 85,
+        "tp": 80,
+        "recall": 0.9411764705882353
+      }
+    },
+    {
+      "system": "carddemo",
+      "arm": "deterministic-flow-only",
+      "cross_program": {
+        "n": 8,
+        "tp": 4,
+        "recall": 0.5
+      },
+      "intra_program": {
+        "n": 40,
+        "tp": 37,
+        "recall": 0.925
+      }
+    },
+    {
+      "system": "carddemo",
+      "arm": "full",
+      "cross_program": {
+        "n": 8,
+        "tp": 8,
+        "recall": 1.0
+      },
+      "intra_program": {
+        "n": 88,
+        "tp": 85,
+        "recall": 0.9659090909090909
+      }
+    },
+    {
+      "system": "cbsa",
+      "arm": "deterministic-flow-only",
+      "cross_program": {
+        "n": 8,
+        "tp": 4,
+        "recall": 0.5
+      },
+      "intra_program": {
+        "n": 44,
+        "tp": 38,
+        "recall": 0.8636363636363636
+      }
+    },
+    {
+      "system": "cbsa",
+      "arm": "full",
+      "cross_program": {
+        "n": 8,
+        "tp": 7,
+        "recall": 0.875
+      },
+      "intra_program": {
+        "n": 96,
+        "tp": 87,
+        "recall": 0.90625
+      }
+    },
+    {
+      "system": "all",
+      "arm": "deterministic-flow-only",
+      "cross_program": {
+        "n": 22,
+        "tp": 11,
+        "recall": 0.5
+      },
+      "intra_program": {
+        "n": 122,
+        "tp": 109,
+        "recall": 0.8934426229508197
+      }
+    },
+    {
+      "system": "all",
+      "arm": "full",
+      "cross_program": {
+        "n": 22,
+        "tp": 21,
+        "recall": 0.9545454545454546
+      },
+      "intra_program": {
+        "n": 269,
+        "tp": 252,
+        "recall": 0.9368029739776952
+      }
+    }
+  ],
+  "tolerance": [
+    5
+  ],
+  "missing_scores": [],
+  "note": "D1: R1/R1B and R4/R4B are separate detections; R1 and R4 are scored against Art. 5(1)(f), R1B and R4B against Art. 32."
+}

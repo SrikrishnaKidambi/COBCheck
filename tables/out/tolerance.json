@@ -1,0 +1,388 @@
+{
+  "tolerances": [
+    3,
+    5,
+    10
+  ],
+  "rows": [
+    {
+      "system": "carddemo",
+      "arm": "deterministic-flow-only",
+      "3": {
+        "recall": 0.8541666666666666,
+        "precision": 1.0,
+        "cross_recall": 0.5,
+        "intra_recall": 0.925
+      },
+      "5": {
+        "recall": 0.8541666666666666,
+        "precision": 1.0,
+        "cross_recall": 0.5,
+        "intra_recall": 0.925
+      },
+      "10": {
+        "recall": 0.875,
+        "precision": 1.0,
+        "cross_recall": 0.5,
+        "intra_recall": 0.95
+      }
+    },
+    {
+      "system": "carddemo",
+      "arm": "full",
+      "3": {
+        "recall": 0.96875,
+        "precision": 1.0,
+        "cross_recall": 1.0,
+        "intra_recall": 0.9659090909090909
+      },
+      "5": {
+        "recall": 0.96875,
+        "precision": 1.0,
+        "cross_recall": 1.0,
+        "intra_recall": 0.9659090909090909
+      },
+      "10": {
+        "recall": 0.9791666666666666,
+        "precision": 1.0,
+        "cross_recall": 1.0,
+        "intra_recall": 0.9772727272727273
+      }
+    },
+    {
+      "system": "cbsa",
+      "arm": "deterministic-flow-only",
+      "3": {
+        "recall": 0.8076923076923077,
+        "precision": 1.0,
+        "cross_recall": 0.5,
+        "intra_recall": 0.8636363636363636
+      },
+      "5": {
+        "recall": 0.8076923076923077,
+        "precision": 1.0,
+        "cross_recall": 0.5,
+        "intra_recall": 0.8636363636363636
+      },
+      "10": {
+        "recall": 0.7884615384615384,
+        "precision": 1.0,
+        "cross_recall": 0.5,
+        "intra_recall": 0.8409090909090909
+      }
+    },
+    {
+      "system": "cbsa",
+      "arm": "full",
+      "3": {
+        "recall": 0.9038461538461539,
+        "precision": 1.0,
+        "cross_recall": 0.875,
+        "intra_recall": 0.90625
+      },
+      "5": {
+        "recall": 0.9038461538461539,
+        "precision": 1.0,
+        "cross_recall": 0.875,
+        "intra_recall": 0.90625
+      },
+      "10": {
+        "recall": 0.8846153846153846,
+        "precision": 1.0,
+        "cross_recall": 0.875,
+        "intra_recall": 0.8854166666666666
+      }
+    },
+    {
+      "system": "genapp",
+      "arm": "deterministic-flow-only",
+      "3": {
+        "recall": 0.8409090909090909,
+        "precision": 0.9487179487179487,
+        "cross_recall": 0.5,
+        "intra_recall": 0.8947368421052632
+      },
+      "5": {
+        "recall": 0.8409090909090909,
+        "precision": 0.9487179487179487,
+        "cross_recall": 0.5,
+        "intra_recall": 0.8947368421052632
+      },
+      "10": {
+        "recall": 0.8636363636363636,
+        "precision": 0.95,
+        "cross_recall": 0.6666666666666666,
+        "intra_recall": 0.8947368421052632
+      }
+    },
+    {
+      "system": "genapp",
+      "arm": "full",
+      "3": {
+        "recall": 0.945054945054945,
+        "precision": 0.9555555555555556,
+        "cross_recall": 1.0,
+        "intra_recall": 0.9411764705882353
+      },
+      "5": {
+        "recall": 0.945054945054945,
+        "precision": 0.945054945054945,
+        "cross_recall": 1.0,
+        "intra_recall": 0.9411764705882353
+      },
+      "10": {
+        "recall": 0.945054945054945,
+        "precision": 0.945054945054945,
+        "cross_recall": 1.0,
+        "intra_recall": 0.9411764705882353
+      }
+    },
+    {
+      "system": "all",
+      "arm": "deterministic-flow-only",
+      "3": {
+        "recall": 0.8333333333333334,
+        "precision": 0.9836065573770492,
+        "cross_recall": 0.5,
+        "intra_recall": 0.8934426229508197
+      },
+      "5": {
+        "recall": 0.8333333333333334,
+        "precision": 0.9836065573770492,
+        "cross_recall": 0.5,
+        "intra_recall": 0.8934426229508197
+      },
+      "10": {
+        "recall": 0.8402777777777778,
+        "precision": 0.983739837398374,
+        "cross_recall": 0.5454545454545454,
+        "intra_recall": 0.8934426229508197
+      }
+    },
+    {
+      "system": "all",
+      "arm": "full",
+      "3": {
+        "recall": 0.9381443298969072,
+        "precision": 0.9855595667870036,
+        "cross_recall": 0.9545454545454546,
+        "intra_recall": 0.9368029739776952
+      },
+      "5": {
+        "recall": 0.9381443298969072,
+        "precision": 0.9820143884892086,
+        "cross_recall": 0.9545454545454546,
+        "intra_recall": 0.9368029739776952
+      },
+      "10": {
+        "recall": 0.9347079037800687,
+        "precision": 0.9819494584837545,
+        "cross_recall": 0.9545454545454546,
+        "intra_recall": 0.9330855018587361
+      }
+    }
+  ],
+  "conclusions": {
+    "carddemo": {
+      "stable": true,
+      "per_tolerance": {
+        "3": {
+          "rule_recall_rank": [
+            "full"
+          ],
+          "rule_precision_rank": [
+            "full"
+          ],
+          "flow_recall_rank": [
+            "deterministic-flow-only"
+          ],
+          "locality_gap_sign": {
+            "full": "cross>=intra",
+            "deterministic-flow-only": "cross<intra"
+          }
+        },
+        "5": {
+          "rule_recall_rank": [
+            "full"
+          ],
+          "rule_precision_rank": [
+            "full"
+          ],
+          "flow_recall_rank": [
+            "deterministic-flow-only"
+          ],
+          "locality_gap_sign": {
+            "full": "cross>=intra",
+            "deterministic-flow-only": "cross<intra"
+          }
+        },
+        "10": {
+          "rule_recall_rank": [
+            "full"
+          ],
+          "rule_precision_rank": [
+            "full"
+          ],
+          "flow_recall_rank": [
+            "deterministic-flow-only"
+          ],
+          "locality_gap_sign": {
+            "full": "cross>=intra",
+            "deterministic-flow-only": "cross<intra"
+          }
+        }
+      }
+    },
+    "cbsa": {
+      "stable": true,
+      "per_tolerance": {
+        "3": {
+          "rule_recall_rank": [
+            "full"
+          ],
+          "rule_precision_rank": [
+            "full"
+          ],
+          "flow_recall_rank": [
+            "deterministic-flow-only"
+          ],
+          "locality_gap_sign": {
+            "full": "cross<intra",
+            "deterministic-flow-only": "cross<intra"
+          }
+        },
+        "5": {
+          "rule_recall_rank": [
+            "full"
+          ],
+          "rule_precision_rank": [
+            "full"
+          ],
+          "flow_recall_rank": [
+            "deterministic-flow-only"
+          ],
+          "locality_gap_sign": {
+            "full": "cross<intra",
+            "deterministic-flow-only": "cross<intra"
+          }
+        },
+        "10": {
+          "rule_recall_rank": [
+            "full"
+          ],
+          "rule_precision_rank": [
+            "full"
+          ],
+          "flow_recall_rank": [
+            "deterministic-flow-only"
+          ],
+          "locality_gap_sign": {
+            "full": "cross<intra",
+            "deterministic-flow-only": "cross<intra"
+          }
+        }
+      }
+    },
+    "genapp": {
+      "stable": true,
+      "per_tolerance": {
+        "3": {
+          "rule_recall_rank": [
+            "full"
+          ],
+          "rule_precision_rank": [
+            "full"
+          ],
+          "flow_recall_rank": [
+            "deterministic-flow-only"
+          ],
+          "locality_gap_sign": {
+            "full": "cross>=intra",
+            "deterministic-flow-only": "cross<intra"
+          }
+        },
+        "5": {
+          "rule_recall_rank": [
+            "full"
+          ],
+          "rule_precision_rank": [
+            "full"
+          ],
+          "flow_recall_rank": [
+            "deterministic-flow-only"
+          ],
+          "locality_gap_sign": {
+            "full": "cross>=intra",
+            "deterministic-flow-only": "cross<intra"
+          }
+        },
+        "10": {
+          "rule_recall_rank": [
+            "full"
+          ],
+          "rule_precision_rank": [
+            "full"
+          ],
+          "flow_recall_rank": [
+            "deterministic-flow-only"
+          ],
+          "locality_gap_sign": {
+            "full": "cross>=intra",
+            "deterministic-flow-only": "cross<intra"
+          }
+        }
+      }
+    },
+    "all": {
+      "stable": true,
+      "per_tolerance": {
+        "3": {
+          "rule_recall_rank": [
+            "full"
+          ],
+          "rule_precision_rank": [
+            "full"
+          ],
+          "flow_recall_rank": [
+            "deterministic-flow-only"
+          ],
+          "locality_gap_sign": {
+            "full": "cross>=intra",
+            "deterministic-flow-only": "cross<intra"
+          }
+        },
+        "5": {
+          "rule_recall_rank": [
+            "full"
+          ],
+          "rule_precision_rank": [
+            "full"
+          ],
+          "flow_recall_rank": [
+            "deterministic-flow-only"
+          ],
+          "locality_gap_sign": {
+            "full": "cross>=intra",
+            "deterministic-flow-only": "cross<intra"
+          }
+        },
+        "10": {
+          "rule_recall_rank": [
+            "full"
+          ],
+          "rule_precision_rank": [
+            "full"
+          ],
+          "flow_recall_rank": [
+            "deterministic-flow-only"
+          ],
+          "locality_gap_sign": {
+            "full": "cross>=intra",
+            "deterministic-flow-only": "cross<intra"
+          }
+        }
+      }
+    }
+  },
+  "note": "D1: R1/R1B and R4/R4B are separate detections; R1 and R4 are scored against Art. 5(1)(f), R1B and R4B against Art. 32."
+}

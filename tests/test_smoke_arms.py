@@ -73,10 +73,12 @@ def test_llm_only_arm_mocked(tmp_path, monkeypatch):
                  "source_line": 21, "sink_line": 62, "sink_kind": "logging", "rationale": "mock"}]
 
     monkeypatch.setattr(runner, "call_groq_for_rule", fake)
-    rules = ["R1", "R4", "R8", "R9"]
-    vs = runner.run_llm_only_arm([SAMPLE], [SAMPLE], rules=rules, api_key="test-key")
-    assert sorted(calls) == sorted(rules * 2)        # 2 programs x 4 rules
-    assert len(vs) == 8
+    rules = list(ARTICLE)                            # all 11 detections
+    rep = runner.run_llm_only_arm([SAMPLE], [SAMPLE], rules=rules, api_key="test-key")
+    vs = rep["violations"]
+    assert sorted(calls) == sorted(rules * 2)        # 2 programs x 11 rules
+    assert len(vs) == 22
+    assert rep["metadata"]["complete"] and rep["metadata"]["requests"]["sent"] == 22
     for v in vs:
         assert v.gdpr_article == CODEBOOK[v.rule_id].article == ARTICLE[v.rule_id]
         assert v.sink_line == 62
