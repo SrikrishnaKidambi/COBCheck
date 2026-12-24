@@ -1,0 +1,125 @@
+{
+  "arm": "deterministic-flow-only",
+  "programs_analysed": [
+    "ASDF-APPEND-TO-LEDGER",
+    "ASDF-CREATE-GROUP",
+    "ASDF-FORMAT-UUID",
+    "ASDF-GENERATE-UUID",
+    "ASDF-LIST-LEDGER",
+    "ASDF-LOG-IN",
+    "ASDF-PARSE-UUID",
+    "ASDF-UNIT-TEST-UUID"
+  ],
+  "pii_fields_found": 2,
+  "parse": [
+    {
+      "file": "testbeds/wild/xcobol/rightfold_asdf/asdf-append-to-ledger.cob",
+      "program_id": "ASDF-APPEND-TO-LEDGER",
+      "data_items": 0,
+      "statements": 0,
+      "syntax_errors": 2,
+      "empty": true,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/rightfold_asdf/asdf-create-group.cob",
+      "program_id": "ASDF-CREATE-GROUP",
+      "data_items": 5,
+      "statements": 17,
+      "syntax_errors": 3,
+      "empty": false,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/rightfold_asdf/asdf-format-uuid.cbl",
+      "program_id": "ASDF-FORMAT-UUID",
+      "data_items": 9,
+      "statements": 17,
+      "syntax_errors": 0,
+      "empty": false,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/rightfold_asdf/asdf-generate-uuid.cbl",
+      "program_id": "ASDF-GENERATE-UUID",
+      "data_items": 3,
+      "statements": 9,
+      "syntax_errors": 0,
+      "empty": false,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/rightfold_asdf/asdf-list-ledger.cob",
+      "program_id": "ASDF-LIST-LEDGER",
+      "data_items": 0,
+      "statements": 0,
+      "syntax_errors": 2,
+      "empty": true,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/rightfold_asdf/asdf-log-in.cob",
+      "program_id": "ASDF-LOG-IN",
+      "data_items": 2,
+      "statements": 6,
+      "syntax_errors": 0,
+      "empty": false,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/rightfold_asdf/asdf-parse-uuid.cbl",
+      "program_id": "ASDF-PARSE-UUID",
+      "data_items": 11,
+      "statements": 16,
+      "syntax_errors": 0,
+      "empty": false,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/rightfold_asdf/asdf-unit-test-uuid.cob",
+      "program_id": "ASDF-UNIT-TEST-UUID",
+      "data_items": 3,
+      "statements": 10,
+      "syntax_errors": 0,
+      "empty": false,
+      "failed": false
+    }
+  ],
+  "total_flows": 1,
+  "flows": [
+    {
+      "pii_field": "FS-NAME",
+      "pii_category": "IDENTIFIER",
+      "source_program": "ASDF-CREATE-GROUP",
+      "source_line": 16,
+      "sink_program": "ASDF-CREATE-GROUP",
+      "sink_line": 57,
+      "sink_kind": "file_storage",
+      "flow_path": [
+        {
+          "program": "ASDF-CREATE-GROUP",
+          "line": 16,
+          "stmt": "<DataItem 02 FS-NAME PIC X(100)>"
+        },
+        {
+          "program": "ASDF-CREATE-GROUP",
+          "line": 15,
+          "stmt": "<DataItem 01 FS-INFO>"
+        },
+        {
+          "program": "ASDF-CREATE-GROUP",
+          "line": 57,
+          "stmt": "WriteStmt(record_name='FS-INFO', from_field=None, file_name=None, loc=SourceLocation(program='ASDF-CREATE-GROUP', file='testbeds\\\\wild\\\\xcobol\\\\rightfold_asdf\\\\asdf-create-group.cob', line=57, column=4))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "ASDF-CREATE-GROUP"
+      ],
+      "boundaries": []
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "arm": "deterministic-flow-only",
+  "programs_analysed": [
+    "CUSTDB2",
+    "CUSTMAIN"
+  ],
+  "pii_fields_found": 31,
+  "parse": [
+    {
+      "file": "testbeds/wild/pratikdastw_hlasm_cics_cobol_sample/CUSTDB2.CBL",
+      "program_id": "CUSTDB2",
+      "data_items": 33,
+      "statements": 14,
+      "syntax_errors": 0,
+      "empty": false,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/pratikdastw_hlasm_cics_cobol_sample/CUSTMAIN.CBL",
+      "program_id": "CUSTMAIN",
+      "data_items": 34,
+      "statements": 20,
+      "syntax_errors": 20,
+      "empty": false,
+      "failed": false
+    }
+  ],
+  "total_flows": 0,
+  "flows": []
+}

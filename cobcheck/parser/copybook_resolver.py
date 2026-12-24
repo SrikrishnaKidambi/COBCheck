@@ -33,7 +33,7 @@ from pathlib import Path
 from typing import Optional
 
 from .ast_nodes  import CobolProgram, CopyStmt, SourceLocation
-from .ast_builder import build_ast, normalize_fixed_format
+from .ast_builder import build_ast, normalize_source
 
 logger = logging.getLogger(__name__)
 
@@ -278,7 +278,7 @@ def _inline_copy_statements(
         if line_map is not None:
             line_map.append(own_no)
 
-    lines  = normalize_fixed_format(source_text).split("\n")
+    lines  = normalize_source(source_text).split("\n")
     masked = [_mask_literals(ln) for ln in lines]
 
     i = 0
@@ -322,7 +322,7 @@ def _inline_copy_statements(
         cb_text = None
         if path is not None:
             try:
-                cb_text = normalize_fixed_format(Path(path).read_text(encoding="latin-1"))
+                cb_text = normalize_source(Path(path).read_text(encoding="latin-1"))
             except Exception as exc:
                 logger.error("Failed to read copybook %s: %s", path, exc)
         if cb_text is None:
@@ -525,7 +525,7 @@ class CopybookResolver:
             return self._cache[path]
 
         try:
-            source = normalize_fixed_format(Path(path).read_text(encoding="latin-1"))
+            source = normalize_source(Path(path).read_text(encoding="latin-1"))
             program = build_ast(source, path)
             self._cache[path] = program
             logger.debug("Parsed copybook %s (%d data items)",
@@ -549,5 +549,5 @@ class CopybookResolver:
 
 def load_program(file_path: str) -> CobolProgram:
     """Parse a single .cbl file and return its AST (no copybook resolution)."""
-    source = normalize_fixed_format(Path(file_path).read_text(encoding="latin-1"))
+    source = normalize_source(Path(file_path).read_text(encoding="latin-1"))
     return build_ast(source, file_path)

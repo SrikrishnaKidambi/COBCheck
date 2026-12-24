@@ -1,0 +1,183 @@
+{
+  "arm": "deterministic-flow-only",
+  "programs_analysed": [
+    "BAMS",
+    "BARNCAMPREPORT",
+    "CREATEAUTHCODE",
+    "CREATEAUTHCODETEST",
+    "DD-SCREENHEADER",
+    "EXPORTATTENDEES",
+    "IMPORTATTENDEES"
+  ],
+  "pii_fields_found": 5,
+  "parse": [
+    {
+      "file": "testbeds/wild/xcobol/mikebharris_BAMS/bams.cbl",
+      "program_id": "BAMS",
+      "data_items": 0,
+      "statements": 0,
+      "syntax_errors": 2,
+      "empty": true,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/mikebharris_BAMS/BarnCampReport.cbl",
+      "program_id": "BARNCAMPREPORT",
+      "data_items": 47,
+      "statements": 74,
+      "syntax_errors": 4,
+      "empty": false,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/mikebharris_BAMS/createAuthCode.cbl",
+      "program_id": "CREATEAUTHCODE",
+      "data_items": 7,
+      "statements": 6,
+      "syntax_errors": 0,
+      "empty": false,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/mikebharris_BAMS/createAuthCodeTest.cbl",
+      "program_id": "CREATEAUTHCODETEST",
+      "data_items": 1,
+      "statements": 5,
+      "syntax_errors": 0,
+      "empty": false,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/mikebharris_BAMS/DD-ScreenHeader.cbl",
+      "program_id": "DD-SCREENHEADER",
+      "data_items": 0,
+      "statements": 0,
+      "syntax_errors": 1,
+      "empty": true,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/mikebharris_BAMS/ExportAttendees.cbl",
+      "program_id": "EXPORTATTENDEES",
+      "data_items": 0,
+      "statements": 0,
+      "syntax_errors": 1,
+      "empty": true,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/mikebharris_BAMS/ImportAttendees.cbl",
+      "program_id": "IMPORTATTENDEES",
+      "data_items": 0,
+      "statements": 0,
+      "syntax_errors": 1,
+      "empty": true,
+      "failed": false
+    }
+  ],
+  "total_flows": 3,
+  "flows": [
+    {
+      "pii_field": "TOTALINCOME",
+      "pii_category": "FINANCIAL",
+      "source_program": "BARNCAMPREPORT",
+      "source_line": 48,
+      "sink_program": "BARNCAMPREPORT",
+      "sink_line": 149,
+      "sink_kind": "logging",
+      "flow_path": [
+        {
+          "program": "BARNCAMPREPORT",
+          "line": 48,
+          "stmt": "<DataItem 01 TOTALINCOME PIC 9(4)>"
+        },
+        {
+          "program": "BARNCAMPREPORT",
+          "line": 53,
+          "stmt": "<DataItem 01 FIGUREOUTPUT PIC Z,Z99.99>"
+        },
+        {
+          "program": "BARNCAMPREPORT",
+          "line": 149,
+          "stmt": "DisplayStmt(operands=['\"TOTAL PAID IS:   \"', 'FIGUREOUTPUT'], upon=None, loc=SourceLocation(program='BARNCAMPREPORT', file='testbeds\\\\wild\\\\xcobol\\\\mikebharris_BAMS\\\\BarnCampReport.cbl', line=149, column=4))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "BARNCAMPREPORT"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "TOTALINCOME",
+      "pii_category": "FINANCIAL",
+      "source_program": "BARNCAMPREPORT",
+      "source_line": 48,
+      "sink_program": "BARNCAMPREPORT",
+      "sink_line": 151,
+      "sink_kind": "logging",
+      "flow_path": [
+        {
+          "program": "BARNCAMPREPORT",
+          "line": 48,
+          "stmt": "<DataItem 01 TOTALINCOME PIC 9(4)>"
+        },
+        {
+          "program": "BARNCAMPREPORT",
+          "line": 53,
+          "stmt": "<DataItem 01 FIGUREOUTPUT PIC Z,Z99.99>"
+        },
+        {
+          "program": "BARNCAMPREPORT",
+          "line": 151,
+          "stmt": "DisplayStmt(operands=['\"TOTAL TO PAY IS: \"', 'FIGUREOUTPUT'], upon=None, loc=SourceLocation(program='BARNCAMPREPORT', file='testbeds\\\\wild\\\\xcobol\\\\mikebharris_BAMS\\\\BarnCampReport.cbl', line=151, column=4))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "BARNCAMPREPORT"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "TOTALINCOME",
+      "pii_category": "FINANCIAL",
+      "source_program": "BARNCAMPREPORT",
+      "source_line": 48,
+      "sink_program": "BARNCAMPREPORT",
+      "sink_line": 155,
+      "sink_kind": "logging",
+      "flow_path": [
+        {
+          "program": "BARNCAMPREPORT",
+          "line": 48,
+          "stmt": "<DataItem 01 TOTALINCOME PIC 9(4)>"
+        },
+        {
+          "program": "BARNCAMPREPORT",
+          "line": 53,
+          "stmt": "<DataItem 01 FIGUREOUTPUT PIC Z,Z99.99>"
+        },
+        {
+          "program": "BARNCAMPREPORT",
+          "line": 155,
+          "stmt": "DisplayStmt(operands=['\"TOTAL INCOME IS: \"', 'FIGUREOUTPUT'], upon=None, loc=SourceLocation(program='BARNCAMPREPORT', file='testbeds\\\\wild\\\\xcobol\\\\mikebharris_BAMS\\\\BarnCampReport.cbl', line=155, column=4))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "BARNCAMPREPORT"
+      ],
+      "boundaries": []
+    }
+  ]
+}

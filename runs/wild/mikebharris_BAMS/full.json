@@ -1,0 +1,498 @@
+{
+  "cobcheck_version": "0.1.0",
+  "generated_at": "2026-12-24T06:56:14.340219+00:00",
+  "total_violations": 9,
+  "violations": [
+    {
+      "violation_id": "V-0001",
+      "rule_id": "R1",
+      "gdpr_article": "Art. 5(1)(f)",
+      "severity": "high",
+      "pii_field": "TOTALINCOME",
+      "pii_category": "financial",
+      "source": {
+        "program": "BARNCAMPREPORT",
+        "copybook": "",
+        "line": 48
+      },
+      "sink": {
+        "kind": "logging",
+        "program": "BARNCAMPREPORT",
+        "line": 149
+      },
+      "flow_path": [
+        {
+          "program": "BARNCAMPREPORT",
+          "line": 48,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "BARNCAMPREPORT",
+          "line": 53,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "BARNCAMPREPORT",
+          "line": 149,
+          "stmt": "DisplayStmt"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "BARNCAMPREPORT"
+      ],
+      "boundaries": [],
+      "rationale": "TOTALINCOME (category: financial) is personal data under Art. 4(1). The taint path from its source declaration reaches a logging sink in BARNCAMPREPORT (line 149) with no recognised masking/encryption operation (is_sanitiser) on any node between source and sink — so the disclosure is in the clear, engaging the integrity/confidentiality principle.",
+      "remediation": "Mask or encrypt TOTALINCOME before writing to the logging sink in BARNCAMPREPORT."
+    },
+    {
+      "violation_id": "V-0002",
+      "rule_id": "R1B",
+      "gdpr_article": "Art. 32",
+      "severity": "high",
+      "pii_field": "TOTALINCOME",
+      "pii_category": "financial",
+      "source": {
+        "program": "BARNCAMPREPORT",
+        "copybook": "",
+        "line": 48
+      },
+      "sink": {
+        "kind": "logging",
+        "program": "BARNCAMPREPORT",
+        "line": 149
+      },
+      "flow_path": [
+        {
+          "program": "BARNCAMPREPORT",
+          "line": 48,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "BARNCAMPREPORT",
+          "line": 53,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "BARNCAMPREPORT",
+          "line": 149,
+          "stmt": "DisplayStmt"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "BARNCAMPREPORT"
+      ],
+      "boundaries": [],
+      "rationale": "TOTALINCOME reaches a logging sink in BARNCAMPREPORT (line 149) with no masking/encryption on the path — no technical measure appropriate to the risk (Art. 32(1)) was found protecting this disclosure.",
+      "remediation": "Apply an Art. 32(1)(a) measure (pseudonymisation or encryption) to TOTALINCOME before it reaches this sink."
+    },
+    {
+      "violation_id": "V-0003",
+      "rule_id": "R2",
+      "gdpr_article": "Art. 6(1)",
+      "severity": "medium",
+      "pii_field": "TOTALINCOME",
+      "pii_category": "financial",
+      "source": {
+        "program": "BARNCAMPREPORT",
+        "copybook": "",
+        "line": 48
+      },
+      "sink": {
+        "kind": "logging",
+        "program": "BARNCAMPREPORT",
+        "line": 149
+      },
+      "flow_path": [
+        {
+          "program": "BARNCAMPREPORT",
+          "line": 48,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "BARNCAMPREPORT",
+          "line": 53,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "BARNCAMPREPORT",
+          "line": 149,
+          "stmt": "DisplayStmt"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "BARNCAMPREPORT"
+      ],
+      "boundaries": [],
+      "rationale": "TOTALINCOME is processed on a path reaching BARNCAMPREPORT (line 149) with no recognised lawful-basis indicator (is_guard — e.g. a consent-flag check) on any node between source and sink. Consent is one of six Art. 6(1) bases, so this is an absence-of-evidence finding, not a positive finding of unlawfulness.",
+      "remediation": "No lawful-basis indicator found on the path to TOTALINCOME's sink in BARNCAMPREPORT. Confirm which Art. 6(1) basis applies (consent, contract, legal obligation, vital interests, public task, or legitimate interests) and, if consent, that a check such as IF CONSENT-FLAG = 'Y' actually gates this path."
+    },
+    {
+      "violation_id": "V-0004",
+      "rule_id": "R1",
+      "gdpr_article": "Art. 5(1)(f)",
+      "severity": "high",
+      "pii_field": "TOTALINCOME",
+      "pii_category": "financial",
+      "source": {
+        "program": "BARNCAMPREPORT",
+        "copybook": "",
+        "line": 48
+      },
+      "sink": {
+        "kind": "logging",
+        "program": "BARNCAMPREPORT",
+        "line": 151
+      },
+      "flow_path": [
+        {
+          "program": "BARNCAMPREPORT",
+          "line": 48,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "BARNCAMPREPORT",
+          "line": 53,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "BARNCAMPREPORT",
+          "line": 151,
+          "stmt": "DisplayStmt"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "BARNCAMPREPORT"
+      ],
+      "boundaries": [],
+      "rationale": "TOTALINCOME (category: financial) is personal data under Art. 4(1). The taint path from its source declaration reaches a logging sink in BARNCAMPREPORT (line 151) with no recognised masking/encryption operation (is_sanitiser) on any node between source and sink — so the disclosure is in the clear, engaging the integrity/confidentiality principle.",
+      "remediation": "Mask or encrypt TOTALINCOME before writing to the logging sink in BARNCAMPREPORT."
+    },
+    {
+      "violation_id": "V-0005",
+      "rule_id": "R1B",
+      "gdpr_article": "Art. 32",
+      "severity": "high",
+      "pii_field": "TOTALINCOME",
+      "pii_category": "financial",
+      "source": {
+        "program": "BARNCAMPREPORT",
+        "copybook": "",
+        "line": 48
+      },
+      "sink": {
+        "kind": "logging",
+        "program": "BARNCAMPREPORT",
+        "line": 151
+      },
+      "flow_path": [
+        {
+          "program": "BARNCAMPREPORT",
+          "line": 48,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "BARNCAMPREPORT",
+          "line": 53,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "BARNCAMPREPORT",
+          "line": 151,
+          "stmt": "DisplayStmt"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "BARNCAMPREPORT"
+      ],
+      "boundaries": [],
+      "rationale": "TOTALINCOME reaches a logging sink in BARNCAMPREPORT (line 151) with no masking/encryption on the path — no technical measure appropriate to the risk (Art. 32(1)) was found protecting this disclosure.",
+      "remediation": "Apply an Art. 32(1)(a) measure (pseudonymisation or encryption) to TOTALINCOME before it reaches this sink."
+    },
+    {
+      "violation_id": "V-0006",
+      "rule_id": "R2",
+      "gdpr_article": "Art. 6(1)",
+      "severity": "medium",
+      "pii_field": "TOTALINCOME",
+      "pii_category": "financial",
+      "source": {
+        "program": "BARNCAMPREPORT",
+        "copybook": "",
+        "line": 48
+      },
+      "sink": {
+        "kind": "logging",
+        "program": "BARNCAMPREPORT",
+        "line": 151
+      },
+      "flow_path": [
+        {
+          "program": "BARNCAMPREPORT",
+          "line": 48,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "BARNCAMPREPORT",
+          "line": 53,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "BARNCAMPREPORT",
+          "line": 151,
+          "stmt": "DisplayStmt"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "BARNCAMPREPORT"
+      ],
+      "boundaries": [],
+      "rationale": "TOTALINCOME is processed on a path reaching BARNCAMPREPORT (line 151) with no recognised lawful-basis indicator (is_guard — e.g. a consent-flag check) on any node between source and sink. Consent is one of six Art. 6(1) bases, so this is an absence-of-evidence finding, not a positive finding of unlawfulness.",
+      "remediation": "No lawful-basis indicator found on the path to TOTALINCOME's sink in BARNCAMPREPORT. Confirm which Art. 6(1) basis applies (consent, contract, legal obligation, vital interests, public task, or legitimate interests) and, if consent, that a check such as IF CONSENT-FLAG = 'Y' actually gates this path."
+    },
+    {
+      "violation_id": "V-0007",
+      "rule_id": "R1",
+      "gdpr_article": "Art. 5(1)(f)",
+      "severity": "high",
+      "pii_field": "TOTALINCOME",
+      "pii_category": "financial",
+      "source": {
+        "program": "BARNCAMPREPORT",
+        "copybook": "",
+        "line": 48
+      },
+      "sink": {
+        "kind": "logging",
+        "program": "BARNCAMPREPORT",
+        "line": 155
+      },
+      "flow_path": [
+        {
+          "program": "BARNCAMPREPORT",
+          "line": 48,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "BARNCAMPREPORT",
+          "line": 53,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "BARNCAMPREPORT",
+          "line": 155,
+          "stmt": "DisplayStmt"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "BARNCAMPREPORT"
+      ],
+      "boundaries": [],
+      "rationale": "TOTALINCOME (category: financial) is personal data under Art. 4(1). The taint path from its source declaration reaches a logging sink in BARNCAMPREPORT (line 155) with no recognised masking/encryption operation (is_sanitiser) on any node between source and sink — so the disclosure is in the clear, engaging the integrity/confidentiality principle.",
+      "remediation": "Mask or encrypt TOTALINCOME before writing to the logging sink in BARNCAMPREPORT."
+    },
+    {
+      "violation_id": "V-0008",
+      "rule_id": "R1B",
+      "gdpr_article": "Art. 32",
+      "severity": "high",
+      "pii_field": "TOTALINCOME",
+      "pii_category": "financial",
+      "source": {
+        "program": "BARNCAMPREPORT",
+        "copybook": "",
+        "line": 48
+      },
+      "sink": {
+        "kind": "logging",
+        "program": "BARNCAMPREPORT",
+        "line": 155
+      },
+      "flow_path": [
+        {
+          "program": "BARNCAMPREPORT",
+          "line": 48,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "BARNCAMPREPORT",
+          "line": 53,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "BARNCAMPREPORT",
+          "line": 155,
+          "stmt": "DisplayStmt"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "BARNCAMPREPORT"
+      ],
+      "boundaries": [],
+      "rationale": "TOTALINCOME reaches a logging sink in BARNCAMPREPORT (line 155) with no masking/encryption on the path — no technical measure appropriate to the risk (Art. 32(1)) was found protecting this disclosure.",
+      "remediation": "Apply an Art. 32(1)(a) measure (pseudonymisation or encryption) to TOTALINCOME before it reaches this sink."
+    },
+    {
+      "violation_id": "V-0009",
+      "rule_id": "R2",
+      "gdpr_article": "Art. 6(1)",
+      "severity": "medium",
+      "pii_field": "TOTALINCOME",
+      "pii_category": "financial",
+      "source": {
+        "program": "BARNCAMPREPORT",
+        "copybook": "",
+        "line": 48
+      },
+      "sink": {
+        "kind": "logging",
+        "program": "BARNCAMPREPORT",
+        "line": 155
+      },
+      "flow_path": [
+        {
+          "program": "BARNCAMPREPORT",
+          "line": 48,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "BARNCAMPREPORT",
+          "line": 53,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "BARNCAMPREPORT",
+          "line": 155,
+          "stmt": "DisplayStmt"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "BARNCAMPREPORT"
+      ],
+      "boundaries": [],
+      "rationale": "TOTALINCOME is processed on a path reaching BARNCAMPREPORT (line 155) with no recognised lawful-basis indicator (is_guard — e.g. a consent-flag check) on any node between source and sink. Consent is one of six Art. 6(1) bases, so this is an absence-of-evidence finding, not a positive finding of unlawfulness.",
+      "remediation": "No lawful-basis indicator found on the path to TOTALINCOME's sink in BARNCAMPREPORT. Confirm which Art. 6(1) basis applies (consent, contract, legal obligation, vital interests, public task, or legitimate interests) and, if consent, that a check such as IF CONSENT-FLAG = 'Y' actually gates this path."
+    }
+  ],
+  "arm": "full",
+  "programs_analysed": [
+    "BAMS",
+    "BARNCAMPREPORT",
+    "CREATEAUTHCODE",
+    "CREATEAUTHCODETEST",
+    "DD-SCREENHEADER",
+    "EXPORTATTENDEES",
+    "IMPORTATTENDEES"
+  ],
+  "parse": [
+    {
+      "file": "testbeds/wild/xcobol/mikebharris_BAMS/bams.cbl",
+      "program_id": "BAMS",
+      "data_items": 0,
+      "statements": 0,
+      "syntax_errors": 2,
+      "empty": true,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/mikebharris_BAMS/BarnCampReport.cbl",
+      "program_id": "BARNCAMPREPORT",
+      "data_items": 47,
+      "statements": 74,
+      "syntax_errors": 4,
+      "empty": false,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/mikebharris_BAMS/createAuthCode.cbl",
+      "program_id": "CREATEAUTHCODE",
+      "data_items": 7,
+      "statements": 6,
+      "syntax_errors": 0,
+      "empty": false,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/mikebharris_BAMS/createAuthCodeTest.cbl",
+      "program_id": "CREATEAUTHCODETEST",
+      "data_items": 1,
+      "statements": 5,
+      "syntax_errors": 0,
+      "empty": false,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/mikebharris_BAMS/DD-ScreenHeader.cbl",
+      "program_id": "DD-SCREENHEADER",
+      "data_items": 0,
+      "statements": 0,
+      "syntax_errors": 1,
+      "empty": true,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/mikebharris_BAMS/ExportAttendees.cbl",
+      "program_id": "EXPORTATTENDEES",
+      "data_items": 0,
+      "statements": 0,
+      "syntax_errors": 1,
+      "empty": true,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/mikebharris_BAMS/ImportAttendees.cbl",
+      "program_id": "IMPORTATTENDEES",
+      "data_items": 0,
+      "statements": 0,
+      "syntax_errors": 1,
+      "empty": true,
+      "failed": false
+    }
+  ],
+  "pii_fields_found": 5,
+  "taint_flows": 3
+}

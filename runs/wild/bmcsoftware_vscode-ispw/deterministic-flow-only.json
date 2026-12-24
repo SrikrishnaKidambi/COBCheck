@@ -1,0 +1,2139 @@
+{
+  "arm": "deterministic-flow-only",
+  "programs_analysed": [
+    "CWBWCOBX",
+    "CWBWDATE",
+    "CWBWSUBC",
+    "CWKTCOBX",
+    "CWKTDATE",
+    "CWKTDB2X",
+    "CWKTSUBC",
+    "CWXTCOB",
+    "CWXTDATE",
+    "CWXTSUBC",
+    "DFSIVA34",
+    "DFSIVP34",
+    "IB4OP01",
+    "TSUBR03",
+    "TSUBR03",
+    "TPROG01",
+    "TPROG01B",
+    "TPROG03",
+    "TPROG04",
+    "TPROG05",
+    "TPROG06",
+    "TPROG07",
+    "TPROG08",
+    "TPROG09",
+    "TPROG10",
+    "TSUBR01",
+    "TSUBR02",
+    "TSUBR03",
+    "TSUBR04",
+    "TSUBR05",
+    "TSUBR06",
+    "TSUBR07",
+    "TSUBR08",
+    "TSUBR09",
+    "TSUBR10"
+  ],
+  "pii_fields_found": 122,
+  "parse": [
+    {
+      "file": "testbeds/wild/xcobol/bmcsoftware_vscode-ispw/CWBWCOBX.cbl",
+      "program_id": "CWBWCOBX",
+      "data_items": 217,
+      "statements": 201,
+      "syntax_errors": 0,
+      "empty": false,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/bmcsoftware_vscode-ispw/CWBWDATE.cbl",
+      "program_id": "CWBWDATE",
+      "data_items": 31,
+      "statements": 21,
+      "syntax_errors": 0,
+      "empty": false,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/bmcsoftware_vscode-ispw/CWBWSUBC.cbl",
+      "program_id": "CWBWSUBC",
+      "data_items": 23,
+      "statements": 27,
+      "syntax_errors": 0,
+      "empty": false,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/bmcsoftware_vscode-ispw/CWKTCOBX.cbl",
+      "program_id": "CWKTCOBX",
+      "data_items": 215,
+      "statements": 201,
+      "syntax_errors": 0,
+      "empty": false,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/bmcsoftware_vscode-ispw/CWKTDATE.cbl",
+      "program_id": "CWKTDATE",
+      "data_items": 31,
+      "statements": 21,
+      "syntax_errors": 0,
+      "empty": false,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/bmcsoftware_vscode-ispw/CWKTDB2X.cbl",
+      "program_id": "CWKTDB2X",
+      "data_items": 246,
+      "statements": 291,
+      "syntax_errors": 58,
+      "empty": false,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/bmcsoftware_vscode-ispw/CWKTSUBC.cbl",
+      "program_id": "CWKTSUBC",
+      "data_items": 23,
+      "statements": 27,
+      "syntax_errors": 0,
+      "empty": false,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/bmcsoftware_vscode-ispw/CWXTCOB.cbl",
+      "program_id": "CWXTCOB",
+      "data_items": 213,
+      "statements": 199,
+      "syntax_errors": 0,
+      "empty": false,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/bmcsoftware_vscode-ispw/CWXTDATE.cbl",
+      "program_id": "CWXTDATE",
+      "data_items": 31,
+      "statements": 21,
+      "syntax_errors": 0,
+      "empty": false,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/bmcsoftware_vscode-ispw/CWXTSUBC.cbl",
+      "program_id": "CWXTSUBC",
+      "data_items": 23,
+      "statements": 27,
+      "syntax_errors": 0,
+      "empty": false,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/bmcsoftware_vscode-ispw/DFSIVA34.cbl",
+      "program_id": "DFSIVA34",
+      "data_items": 101,
+      "statements": 208,
+      "syntax_errors": 0,
+      "empty": false,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/bmcsoftware_vscode-ispw/DFSIVP34.cbl",
+      "program_id": "DFSIVP34",
+      "data_items": 101,
+      "statements": 208,
+      "syntax_errors": 0,
+      "empty": false,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/bmcsoftware_vscode-ispw/IB4OP01.cbl",
+      "program_id": "IB4OP01",
+      "data_items": 227,
+      "statements": 324,
+      "syntax_errors": 0,
+      "empty": false,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/bmcsoftware_vscode-ispw/sam2020.cbl",
+      "program_id": "TSUBR03",
+      "data_items": 8,
+      "statements": 14,
+      "syntax_errors": 0,
+      "empty": false,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/bmcsoftware_vscode-ispw/SAM2021.cbl",
+      "program_id": "TSUBR03",
+      "data_items": 8,
+      "statements": 14,
+      "syntax_errors": 0,
+      "empty": false,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/bmcsoftware_vscode-ispw/TPROG01.cbl",
+      "program_id": "TPROG01",
+      "data_items": 28,
+      "statements": 47,
+      "syntax_errors": 0,
+      "empty": false,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/bmcsoftware_vscode-ispw/TPROG01B.cbl",
+      "program_id": "TPROG01B",
+      "data_items": 28,
+      "statements": 47,
+      "syntax_errors": 0,
+      "empty": false,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/bmcsoftware_vscode-ispw/TPROG03.cbl",
+      "program_id": "TPROG03",
+      "data_items": 28,
+      "statements": 47,
+      "syntax_errors": 0,
+      "empty": false,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/bmcsoftware_vscode-ispw/TPROG04.cbl",
+      "program_id": "TPROG04",
+      "data_items": 28,
+      "statements": 47,
+      "syntax_errors": 0,
+      "empty": false,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/bmcsoftware_vscode-ispw/TPROG05.cbl",
+      "program_id": "TPROG05",
+      "data_items": 28,
+      "statements": 47,
+      "syntax_errors": 0,
+      "empty": false,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/bmcsoftware_vscode-ispw/TPROG06.cbl",
+      "program_id": "TPROG06",
+      "data_items": 28,
+      "statements": 47,
+      "syntax_errors": 0,
+      "empty": false,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/bmcsoftware_vscode-ispw/TPROG07.cbl",
+      "program_id": "TPROG07",
+      "data_items": 28,
+      "statements": 47,
+      "syntax_errors": 0,
+      "empty": false,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/bmcsoftware_vscode-ispw/TPROG08.cbl",
+      "program_id": "TPROG08",
+      "data_items": 28,
+      "statements": 47,
+      "syntax_errors": 0,
+      "empty": false,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/bmcsoftware_vscode-ispw/TPROG09.cbl",
+      "program_id": "TPROG09",
+      "data_items": 30,
+      "statements": 47,
+      "syntax_errors": 0,
+      "empty": false,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/bmcsoftware_vscode-ispw/TPROG10.cbl",
+      "program_id": "TPROG10",
+      "data_items": 28,
+      "statements": 47,
+      "syntax_errors": 0,
+      "empty": false,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/bmcsoftware_vscode-ispw/TSUBR01.cbl",
+      "program_id": "TSUBR01",
+      "data_items": 8,
+      "statements": 14,
+      "syntax_errors": 0,
+      "empty": false,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/bmcsoftware_vscode-ispw/TSUBR02.cbl",
+      "program_id": "TSUBR02",
+      "data_items": 8,
+      "statements": 14,
+      "syntax_errors": 0,
+      "empty": false,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/bmcsoftware_vscode-ispw/TSUBR03.cbl",
+      "program_id": "TSUBR03",
+      "data_items": 8,
+      "statements": 14,
+      "syntax_errors": 0,
+      "empty": false,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/bmcsoftware_vscode-ispw/TSUBR04.cbl",
+      "program_id": "TSUBR04",
+      "data_items": 8,
+      "statements": 14,
+      "syntax_errors": 0,
+      "empty": false,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/bmcsoftware_vscode-ispw/TSUBR05.cbl",
+      "program_id": "TSUBR05",
+      "data_items": 8,
+      "statements": 14,
+      "syntax_errors": 0,
+      "empty": false,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/bmcsoftware_vscode-ispw/TSUBR06.cbl",
+      "program_id": "TSUBR06",
+      "data_items": 8,
+      "statements": 14,
+      "syntax_errors": 0,
+      "empty": false,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/bmcsoftware_vscode-ispw/TSUBR07.cbl",
+      "program_id": "TSUBR07",
+      "data_items": 8,
+      "statements": 14,
+      "syntax_errors": 0,
+      "empty": false,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/bmcsoftware_vscode-ispw/TSUBR08.cbl",
+      "program_id": "TSUBR08",
+      "data_items": 8,
+      "statements": 14,
+      "syntax_errors": 0,
+      "empty": false,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/bmcsoftware_vscode-ispw/TSUBR09.cbl",
+      "program_id": "TSUBR09",
+      "data_items": 8,
+      "statements": 14,
+      "syntax_errors": 0,
+      "empty": false,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/bmcsoftware_vscode-ispw/TSUBR10.cbl",
+      "program_id": "TSUBR10",
+      "data_items": 8,
+      "statements": 14,
+      "syntax_errors": 0,
+      "empty": false,
+      "failed": false
+    }
+  ],
+  "total_flows": 52,
+  "flows": [
+    {
+      "pii_field": "FILLER",
+      "pii_category": "EMPLOYMENT",
+      "source_program": "CWBWCOBX",
+      "source_line": 334,
+      "sink_program": "CWBWCOBX",
+      "sink_line": 515,
+      "sink_kind": "logging",
+      "flow_path": [
+        {
+          "program": "CWBWCOBX",
+          "line": 334,
+          "stmt": "<DataItem 03 FILLER PIC X>"
+        },
+        {
+          "program": "CWBWCOBX",
+          "line": 255,
+          "stmt": "<DataItem 01 EMP-TOTAL-DTL>"
+        },
+        {
+          "program": "CWBWCOBX",
+          "line": 515,
+          "stmt": "WriteStmt(record_name='REPORT-RECORD', from_field='EMP-TOTAL-DTL', file_name=None, loc=SourceLocation(program='CWBWCOBX', file='testbeds\\\\wild\\\\xcobol\\\\bmcsoftware_vscode-ispw\\\\CWBWCOBX.cbl', line=515, column=4))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "CWBWCOBX"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "EMP-DTL-NAME",
+      "pii_category": "IDENTIFIER",
+      "source_program": "CWBWCOBX",
+      "source_line": 234,
+      "sink_program": "CWBWCOBX",
+      "sink_line": 535,
+      "sink_kind": "logging",
+      "flow_path": [
+        {
+          "program": "CWBWCOBX",
+          "line": 234,
+          "stmt": "<DataItem 05 EMP-DTL-NAME PIC X(15)>"
+        },
+        {
+          "program": "CWBWCOBX",
+          "line": 232,
+          "stmt": "<DataItem 01 EMPLOYEE-DTL>"
+        },
+        {
+          "program": "CWBWCOBX",
+          "line": 535,
+          "stmt": "WriteStmt(record_name='REPORT-RECORD', from_field='EMPLOYEE-DTL', file_name=None, loc=SourceLocation(program='CWBWCOBX', file='testbeds\\\\wild\\\\xcobol\\\\bmcsoftware_vscode-ispw\\\\CWBWCOBX.cbl', line=535, column=4))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "CWBWCOBX"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "FILLER",
+      "pii_category": "EMPLOYMENT",
+      "source_program": "CWBWCOBX",
+      "source_line": 334,
+      "sink_program": "CWBWCOBX",
+      "sink_line": 535,
+      "sink_kind": "logging",
+      "flow_path": [
+        {
+          "program": "CWBWCOBX",
+          "line": 334,
+          "stmt": "<DataItem 03 FILLER PIC X>"
+        },
+        {
+          "program": "CWBWCOBX",
+          "line": 232,
+          "stmt": "<DataItem 01 EMPLOYEE-DTL>"
+        },
+        {
+          "program": "CWBWCOBX",
+          "line": 535,
+          "stmt": "WriteStmt(record_name='REPORT-RECORD', from_field='EMPLOYEE-DTL', file_name=None, loc=SourceLocation(program='CWBWCOBX', file='testbeds\\\\wild\\\\xcobol\\\\bmcsoftware_vscode-ispw\\\\CWBWCOBX.cbl', line=535, column=4))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "CWBWCOBX"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "FILLER",
+      "pii_category": "EMPLOYMENT",
+      "source_program": "CWBWCOBX",
+      "source_line": 334,
+      "sink_program": "CWBWCOBX",
+      "sink_line": 550,
+      "sink_kind": "logging",
+      "flow_path": [
+        {
+          "program": "CWBWCOBX",
+          "line": 334,
+          "stmt": "<DataItem 03 FILLER PIC X>"
+        },
+        {
+          "program": "CWBWCOBX",
+          "line": 189,
+          "stmt": "<DataItem 01 EMPLOYEE-HDR1>"
+        },
+        {
+          "program": "CWBWCOBX",
+          "line": 550,
+          "stmt": "WriteStmt(record_name='REPORT-RECORD', from_field='EMPLOYEE-HDR1', file_name=None, loc=SourceLocation(program='CWBWCOBX', file='testbeds\\\\wild\\\\xcobol\\\\bmcsoftware_vscode-ispw\\\\CWBWCOBX.cbl', line=550, column=8))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "CWBWCOBX"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "FILLER",
+      "pii_category": "EMPLOYMENT",
+      "source_program": "CWBWCOBX",
+      "source_line": 334,
+      "sink_program": "CWBWCOBX",
+      "sink_line": 553,
+      "sink_kind": "logging",
+      "flow_path": [
+        {
+          "program": "CWBWCOBX",
+          "line": 334,
+          "stmt": "<DataItem 03 FILLER PIC X>"
+        },
+        {
+          "program": "CWBWCOBX",
+          "line": 207,
+          "stmt": "<DataItem 01 EMPLOYEE-HDR2>"
+        },
+        {
+          "program": "CWBWCOBX",
+          "line": 553,
+          "stmt": "WriteStmt(record_name='REPORT-RECORD', from_field='EMPLOYEE-HDR2', file_name=None, loc=SourceLocation(program='CWBWCOBX', file='testbeds\\\\wild\\\\xcobol\\\\bmcsoftware_vscode-ispw\\\\CWBWCOBX.cbl', line=553, column=8))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "CWBWCOBX"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "FILLER",
+      "pii_category": "EMPLOYMENT",
+      "source_program": "CWBWCOBX",
+      "source_line": 334,
+      "sink_program": "CWBWCOBX",
+      "sink_line": 554,
+      "sink_kind": "logging",
+      "flow_path": [
+        {
+          "program": "CWBWCOBX",
+          "line": 334,
+          "stmt": "<DataItem 03 FILLER PIC X>"
+        },
+        {
+          "program": "CWBWCOBX",
+          "line": 213,
+          "stmt": "<DataItem 01 EMPLOYEE-HDR3>"
+        },
+        {
+          "program": "CWBWCOBX",
+          "line": 554,
+          "stmt": "WriteStmt(record_name='REPORT-RECORD', from_field='EMPLOYEE-HDR3', file_name=None, loc=SourceLocation(program='CWBWCOBX', file='testbeds\\\\wild\\\\xcobol\\\\bmcsoftware_vscode-ispw\\\\CWBWCOBX.cbl', line=554, column=8))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "CWBWCOBX"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "FILLER",
+      "pii_category": "EMPLOYMENT",
+      "source_program": "CWBWCOBX",
+      "source_line": 334,
+      "sink_program": "CWBWCOBX",
+      "sink_line": 587,
+      "sink_kind": "logging",
+      "flow_path": [
+        {
+          "program": "CWBWCOBX",
+          "line": 334,
+          "stmt": "<DataItem 03 FILLER PIC X>"
+        },
+        {
+          "program": "CWBWCOBX",
+          "line": 307,
+          "stmt": "<DataItem 01 MGMT-TOTAL-DTL>"
+        },
+        {
+          "program": "CWBWCOBX",
+          "line": 587,
+          "stmt": "WriteStmt(record_name='REPORT-RECORD', from_field='MGMT-TOTAL-DTL', file_name=None, loc=SourceLocation(program='CWBWCOBX', file='testbeds\\\\wild\\\\xcobol\\\\bmcsoftware_vscode-ispw\\\\CWBWCOBX.cbl', line=587, column=7))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "CWBWCOBX"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "FILLER",
+      "pii_category": "EMPLOYMENT",
+      "source_program": "CWBWCOBX",
+      "source_line": 334,
+      "sink_program": "CWBWCOBX",
+      "sink_line": 603,
+      "sink_kind": "logging",
+      "flow_path": [
+        {
+          "program": "CWBWCOBX",
+          "line": 334,
+          "stmt": "<DataItem 03 FILLER PIC X>"
+        },
+        {
+          "program": "CWBWCOBX",
+          "line": 263,
+          "stmt": "<DataItem 01 REGION-HDR1>"
+        },
+        {
+          "program": "CWBWCOBX",
+          "line": 603,
+          "stmt": "WriteStmt(record_name='REPORT-RECORD', from_field='REGION-HDR1', file_name=None, loc=SourceLocation(program='CWBWCOBX', file='testbeds\\\\wild\\\\xcobol\\\\bmcsoftware_vscode-ispw\\\\CWBWCOBX.cbl', line=603, column=8))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "CWBWCOBX"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "FILLER",
+      "pii_category": "EMPLOYMENT",
+      "source_program": "CWBWCOBX",
+      "source_line": 334,
+      "sink_program": "CWBWCOBX",
+      "sink_line": 606,
+      "sink_kind": "logging",
+      "flow_path": [
+        {
+          "program": "CWBWCOBX",
+          "line": 334,
+          "stmt": "<DataItem 03 FILLER PIC X>"
+        },
+        {
+          "program": "CWBWCOBX",
+          "line": 278,
+          "stmt": "<DataItem 01 REGION-HDR2>"
+        },
+        {
+          "program": "CWBWCOBX",
+          "line": 606,
+          "stmt": "WriteStmt(record_name='REPORT-RECORD', from_field='REGION-HDR2', file_name=None, loc=SourceLocation(program='CWBWCOBX', file='testbeds\\\\wild\\\\xcobol\\\\bmcsoftware_vscode-ispw\\\\CWBWCOBX.cbl', line=606, column=8))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "CWBWCOBX"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "FILLER",
+      "pii_category": "EMPLOYMENT",
+      "source_program": "CWKTCOBX",
+      "source_line": 312,
+      "sink_program": "CWKTCOBX",
+      "sink_line": 513,
+      "sink_kind": "logging",
+      "flow_path": [
+        {
+          "program": "CWKTCOBX",
+          "line": 312,
+          "stmt": "<DataItem 05 FILLER PIC X(8)>"
+        },
+        {
+          "program": "CWKTCOBX",
+          "line": 255,
+          "stmt": "<DataItem 01 EMP-TOTAL-DTL>"
+        },
+        {
+          "program": "CWKTCOBX",
+          "line": 513,
+          "stmt": "WriteStmt(record_name='REPORT-RECORD', from_field='EMP-TOTAL-DTL', file_name=None, loc=SourceLocation(program='CWKTCOBX', file='testbeds\\\\wild\\\\xcobol\\\\bmcsoftware_vscode-ispw\\\\CWKTCOBX.cbl', line=513, column=4))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "CWKTCOBX"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "EMP-DTL-NAME",
+      "pii_category": "IDENTIFIER",
+      "source_program": "CWKTCOBX",
+      "source_line": 234,
+      "sink_program": "CWKTCOBX",
+      "sink_line": 533,
+      "sink_kind": "logging",
+      "flow_path": [
+        {
+          "program": "CWKTCOBX",
+          "line": 234,
+          "stmt": "<DataItem 05 EMP-DTL-NAME PIC X(15)>"
+        },
+        {
+          "program": "CWKTCOBX",
+          "line": 232,
+          "stmt": "<DataItem 01 EMPLOYEE-DTL>"
+        },
+        {
+          "program": "CWKTCOBX",
+          "line": 533,
+          "stmt": "WriteStmt(record_name='REPORT-RECORD', from_field='EMPLOYEE-DTL', file_name=None, loc=SourceLocation(program='CWKTCOBX', file='testbeds\\\\wild\\\\xcobol\\\\bmcsoftware_vscode-ispw\\\\CWKTCOBX.cbl', line=533, column=4))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "CWKTCOBX"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "FILLER",
+      "pii_category": "EMPLOYMENT",
+      "source_program": "CWKTCOBX",
+      "source_line": 312,
+      "sink_program": "CWKTCOBX",
+      "sink_line": 533,
+      "sink_kind": "logging",
+      "flow_path": [
+        {
+          "program": "CWKTCOBX",
+          "line": 312,
+          "stmt": "<DataItem 05 FILLER PIC X(8)>"
+        },
+        {
+          "program": "CWKTCOBX",
+          "line": 232,
+          "stmt": "<DataItem 01 EMPLOYEE-DTL>"
+        },
+        {
+          "program": "CWKTCOBX",
+          "line": 533,
+          "stmt": "WriteStmt(record_name='REPORT-RECORD', from_field='EMPLOYEE-DTL', file_name=None, loc=SourceLocation(program='CWKTCOBX', file='testbeds\\\\wild\\\\xcobol\\\\bmcsoftware_vscode-ispw\\\\CWKTCOBX.cbl', line=533, column=4))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "CWKTCOBX"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "FILLER",
+      "pii_category": "EMPLOYMENT",
+      "source_program": "CWKTCOBX",
+      "source_line": 312,
+      "sink_program": "CWKTCOBX",
+      "sink_line": 548,
+      "sink_kind": "logging",
+      "flow_path": [
+        {
+          "program": "CWKTCOBX",
+          "line": 312,
+          "stmt": "<DataItem 05 FILLER PIC X(8)>"
+        },
+        {
+          "program": "CWKTCOBX",
+          "line": 189,
+          "stmt": "<DataItem 01 EMPLOYEE-HDR1>"
+        },
+        {
+          "program": "CWKTCOBX",
+          "line": 548,
+          "stmt": "WriteStmt(record_name='REPORT-RECORD', from_field='EMPLOYEE-HDR1', file_name=None, loc=SourceLocation(program='CWKTCOBX', file='testbeds\\\\wild\\\\xcobol\\\\bmcsoftware_vscode-ispw\\\\CWKTCOBX.cbl', line=548, column=8))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "CWKTCOBX"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "FILLER",
+      "pii_category": "EMPLOYMENT",
+      "source_program": "CWKTCOBX",
+      "source_line": 312,
+      "sink_program": "CWKTCOBX",
+      "sink_line": 551,
+      "sink_kind": "logging",
+      "flow_path": [
+        {
+          "program": "CWKTCOBX",
+          "line": 312,
+          "stmt": "<DataItem 05 FILLER PIC X(8)>"
+        },
+        {
+          "program": "CWKTCOBX",
+          "line": 207,
+          "stmt": "<DataItem 01 EMPLOYEE-HDR2>"
+        },
+        {
+          "program": "CWKTCOBX",
+          "line": 551,
+          "stmt": "WriteStmt(record_name='REPORT-RECORD', from_field='EMPLOYEE-HDR2', file_name=None, loc=SourceLocation(program='CWKTCOBX', file='testbeds\\\\wild\\\\xcobol\\\\bmcsoftware_vscode-ispw\\\\CWKTCOBX.cbl', line=551, column=8))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "CWKTCOBX"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "FILLER",
+      "pii_category": "EMPLOYMENT",
+      "source_program": "CWKTCOBX",
+      "source_line": 312,
+      "sink_program": "CWKTCOBX",
+      "sink_line": 552,
+      "sink_kind": "logging",
+      "flow_path": [
+        {
+          "program": "CWKTCOBX",
+          "line": 312,
+          "stmt": "<DataItem 05 FILLER PIC X(8)>"
+        },
+        {
+          "program": "CWKTCOBX",
+          "line": 213,
+          "stmt": "<DataItem 01 EMPLOYEE-HDR3>"
+        },
+        {
+          "program": "CWKTCOBX",
+          "line": 552,
+          "stmt": "WriteStmt(record_name='REPORT-RECORD', from_field='EMPLOYEE-HDR3', file_name=None, loc=SourceLocation(program='CWKTCOBX', file='testbeds\\\\wild\\\\xcobol\\\\bmcsoftware_vscode-ispw\\\\CWKTCOBX.cbl', line=552, column=8))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "CWKTCOBX"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "FILLER",
+      "pii_category": "EMPLOYMENT",
+      "source_program": "CWKTCOBX",
+      "source_line": 312,
+      "sink_program": "CWKTCOBX",
+      "sink_line": 585,
+      "sink_kind": "logging",
+      "flow_path": [
+        {
+          "program": "CWKTCOBX",
+          "line": 312,
+          "stmt": "<DataItem 05 FILLER PIC X(8)>"
+        },
+        {
+          "program": "CWKTCOBX",
+          "line": 307,
+          "stmt": "<DataItem 01 MGMT-TOTAL-DTL>"
+        },
+        {
+          "program": "CWKTCOBX",
+          "line": 585,
+          "stmt": "WriteStmt(record_name='REPORT-RECORD', from_field='MGMT-TOTAL-DTL', file_name=None, loc=SourceLocation(program='CWKTCOBX', file='testbeds\\\\wild\\\\xcobol\\\\bmcsoftware_vscode-ispw\\\\CWKTCOBX.cbl', line=585, column=7))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "CWKTCOBX"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "FILLER",
+      "pii_category": "EMPLOYMENT",
+      "source_program": "CWKTCOBX",
+      "source_line": 312,
+      "sink_program": "CWKTCOBX",
+      "sink_line": 601,
+      "sink_kind": "logging",
+      "flow_path": [
+        {
+          "program": "CWKTCOBX",
+          "line": 312,
+          "stmt": "<DataItem 05 FILLER PIC X(8)>"
+        },
+        {
+          "program": "CWKTCOBX",
+          "line": 263,
+          "stmt": "<DataItem 01 REGION-HDR1>"
+        },
+        {
+          "program": "CWKTCOBX",
+          "line": 601,
+          "stmt": "WriteStmt(record_name='REPORT-RECORD', from_field='REGION-HDR1', file_name=None, loc=SourceLocation(program='CWKTCOBX', file='testbeds\\\\wild\\\\xcobol\\\\bmcsoftware_vscode-ispw\\\\CWKTCOBX.cbl', line=601, column=8))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "CWKTCOBX"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "FILLER",
+      "pii_category": "EMPLOYMENT",
+      "source_program": "CWKTCOBX",
+      "source_line": 312,
+      "sink_program": "CWKTCOBX",
+      "sink_line": 604,
+      "sink_kind": "logging",
+      "flow_path": [
+        {
+          "program": "CWKTCOBX",
+          "line": 312,
+          "stmt": "<DataItem 05 FILLER PIC X(8)>"
+        },
+        {
+          "program": "CWKTCOBX",
+          "line": 278,
+          "stmt": "<DataItem 01 REGION-HDR2>"
+        },
+        {
+          "program": "CWKTCOBX",
+          "line": 604,
+          "stmt": "WriteStmt(record_name='REPORT-RECORD', from_field='REGION-HDR2', file_name=None, loc=SourceLocation(program='CWKTCOBX', file='testbeds\\\\wild\\\\xcobol\\\\bmcsoftware_vscode-ispw\\\\CWKTCOBX.cbl', line=604, column=8))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "CWKTCOBX"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "FILLER",
+      "pii_category": "EMPLOYMENT",
+      "source_program": "CWKTDB2X",
+      "source_line": 411,
+      "sink_program": "CWKTDB2X",
+      "sink_line": 720,
+      "sink_kind": "logging",
+      "flow_path": [
+        {
+          "program": "CWKTDB2X",
+          "line": 411,
+          "stmt": "<DataItem 05 FILLER PIC X(8)>"
+        },
+        {
+          "program": "CWKTDB2X",
+          "line": 354,
+          "stmt": "<DataItem 01 EMP-TOTAL-DTL>"
+        },
+        {
+          "program": "CWKTDB2X",
+          "line": 720,
+          "stmt": "WriteStmt(record_name='REPORT-RECORD', from_field='EMP-TOTAL-DTL', file_name=None, loc=SourceLocation(program='CWKTDB2X', file='testbeds\\\\wild\\\\xcobol\\\\bmcsoftware_vscode-ispw\\\\CWKTDB2X.cbl', line=720, column=4))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "CWKTDB2X"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "EMP-DTL-NAME",
+      "pii_category": "IDENTIFIER",
+      "source_program": "CWKTDB2X",
+      "source_line": 333,
+      "sink_program": "CWKTDB2X",
+      "sink_line": 741,
+      "sink_kind": "logging",
+      "flow_path": [
+        {
+          "program": "CWKTDB2X",
+          "line": 333,
+          "stmt": "<DataItem 05 EMP-DTL-NAME PIC X(15)>"
+        },
+        {
+          "program": "CWKTDB2X",
+          "line": 331,
+          "stmt": "<DataItem 01 EMPLOYEE-DTL>"
+        },
+        {
+          "program": "CWKTDB2X",
+          "line": 741,
+          "stmt": "WriteStmt(record_name='REPORT-RECORD', from_field='EMPLOYEE-DTL', file_name=None, loc=SourceLocation(program='CWKTDB2X', file='testbeds\\\\wild\\\\xcobol\\\\bmcsoftware_vscode-ispw\\\\CWKTDB2X.cbl', line=741, column=4))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "CWKTDB2X"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "FILLER",
+      "pii_category": "EMPLOYMENT",
+      "source_program": "CWKTDB2X",
+      "source_line": 411,
+      "sink_program": "CWKTDB2X",
+      "sink_line": 741,
+      "sink_kind": "logging",
+      "flow_path": [
+        {
+          "program": "CWKTDB2X",
+          "line": 411,
+          "stmt": "<DataItem 05 FILLER PIC X(8)>"
+        },
+        {
+          "program": "CWKTDB2X",
+          "line": 331,
+          "stmt": "<DataItem 01 EMPLOYEE-DTL>"
+        },
+        {
+          "program": "CWKTDB2X",
+          "line": 741,
+          "stmt": "WriteStmt(record_name='REPORT-RECORD', from_field='EMPLOYEE-DTL', file_name=None, loc=SourceLocation(program='CWKTDB2X', file='testbeds\\\\wild\\\\xcobol\\\\bmcsoftware_vscode-ispw\\\\CWKTDB2X.cbl', line=741, column=4))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "CWKTDB2X"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "FILLER",
+      "pii_category": "EMPLOYMENT",
+      "source_program": "CWKTDB2X",
+      "source_line": 411,
+      "sink_program": "CWKTDB2X",
+      "sink_line": 757,
+      "sink_kind": "logging",
+      "flow_path": [
+        {
+          "program": "CWKTDB2X",
+          "line": 411,
+          "stmt": "<DataItem 05 FILLER PIC X(8)>"
+        },
+        {
+          "program": "CWKTDB2X",
+          "line": 288,
+          "stmt": "<DataItem 01 EMPLOYEE-HDR1>"
+        },
+        {
+          "program": "CWKTDB2X",
+          "line": 757,
+          "stmt": "WriteStmt(record_name='REPORT-RECORD', from_field='EMPLOYEE-HDR1', file_name=None, loc=SourceLocation(program='CWKTDB2X', file='testbeds\\\\wild\\\\xcobol\\\\bmcsoftware_vscode-ispw\\\\CWKTDB2X.cbl', line=757, column=8))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "CWKTDB2X"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "FILLER",
+      "pii_category": "EMPLOYMENT",
+      "source_program": "CWKTDB2X",
+      "source_line": 411,
+      "sink_program": "CWKTDB2X",
+      "sink_line": 760,
+      "sink_kind": "logging",
+      "flow_path": [
+        {
+          "program": "CWKTDB2X",
+          "line": 411,
+          "stmt": "<DataItem 05 FILLER PIC X(8)>"
+        },
+        {
+          "program": "CWKTDB2X",
+          "line": 306,
+          "stmt": "<DataItem 01 EMPLOYEE-HDR2>"
+        },
+        {
+          "program": "CWKTDB2X",
+          "line": 760,
+          "stmt": "WriteStmt(record_name='REPORT-RECORD', from_field='EMPLOYEE-HDR2', file_name=None, loc=SourceLocation(program='CWKTDB2X', file='testbeds\\\\wild\\\\xcobol\\\\bmcsoftware_vscode-ispw\\\\CWKTDB2X.cbl', line=760, column=8))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "CWKTDB2X"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "FILLER",
+      "pii_category": "EMPLOYMENT",
+      "source_program": "CWKTDB2X",
+      "source_line": 411,
+      "sink_program": "CWKTDB2X",
+      "sink_line": 761,
+      "sink_kind": "logging",
+      "flow_path": [
+        {
+          "program": "CWKTDB2X",
+          "line": 411,
+          "stmt": "<DataItem 05 FILLER PIC X(8)>"
+        },
+        {
+          "program": "CWKTDB2X",
+          "line": 312,
+          "stmt": "<DataItem 01 EMPLOYEE-HDR3>"
+        },
+        {
+          "program": "CWKTDB2X",
+          "line": 761,
+          "stmt": "WriteStmt(record_name='REPORT-RECORD', from_field='EMPLOYEE-HDR3', file_name=None, loc=SourceLocation(program='CWKTDB2X', file='testbeds\\\\wild\\\\xcobol\\\\bmcsoftware_vscode-ispw\\\\CWKTDB2X.cbl', line=761, column=8))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "CWKTDB2X"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "FILLER",
+      "pii_category": "EMPLOYMENT",
+      "source_program": "CWKTDB2X",
+      "source_line": 411,
+      "sink_program": "CWKTDB2X",
+      "sink_line": 795,
+      "sink_kind": "logging",
+      "flow_path": [
+        {
+          "program": "CWKTDB2X",
+          "line": 411,
+          "stmt": "<DataItem 05 FILLER PIC X(8)>"
+        },
+        {
+          "program": "CWKTDB2X",
+          "line": 406,
+          "stmt": "<DataItem 01 MGMT-TOTAL-DTL>"
+        },
+        {
+          "program": "CWKTDB2X",
+          "line": 795,
+          "stmt": "WriteStmt(record_name='REPORT-RECORD', from_field='MGMT-TOTAL-DTL', file_name=None, loc=SourceLocation(program='CWKTDB2X', file='testbeds\\\\wild\\\\xcobol\\\\bmcsoftware_vscode-ispw\\\\CWKTDB2X.cbl', line=795, column=7))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "CWKTDB2X"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "FILLER",
+      "pii_category": "EMPLOYMENT",
+      "source_program": "CWKTDB2X",
+      "source_line": 411,
+      "sink_program": "CWKTDB2X",
+      "sink_line": 812,
+      "sink_kind": "logging",
+      "flow_path": [
+        {
+          "program": "CWKTDB2X",
+          "line": 411,
+          "stmt": "<DataItem 05 FILLER PIC X(8)>"
+        },
+        {
+          "program": "CWKTDB2X",
+          "line": 362,
+          "stmt": "<DataItem 01 REGION-HDR1>"
+        },
+        {
+          "program": "CWKTDB2X",
+          "line": 812,
+          "stmt": "WriteStmt(record_name='REPORT-RECORD', from_field='REGION-HDR1', file_name=None, loc=SourceLocation(program='CWKTDB2X', file='testbeds\\\\wild\\\\xcobol\\\\bmcsoftware_vscode-ispw\\\\CWKTDB2X.cbl', line=812, column=8))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "CWKTDB2X"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "FILLER",
+      "pii_category": "EMPLOYMENT",
+      "source_program": "CWKTDB2X",
+      "source_line": 411,
+      "sink_program": "CWKTDB2X",
+      "sink_line": 815,
+      "sink_kind": "logging",
+      "flow_path": [
+        {
+          "program": "CWKTDB2X",
+          "line": 411,
+          "stmt": "<DataItem 05 FILLER PIC X(8)>"
+        },
+        {
+          "program": "CWKTDB2X",
+          "line": 377,
+          "stmt": "<DataItem 01 REGION-HDR2>"
+        },
+        {
+          "program": "CWKTDB2X",
+          "line": 815,
+          "stmt": "WriteStmt(record_name='REPORT-RECORD', from_field='REGION-HDR2', file_name=None, loc=SourceLocation(program='CWKTDB2X', file='testbeds\\\\wild\\\\xcobol\\\\bmcsoftware_vscode-ispw\\\\CWKTDB2X.cbl', line=815, column=8))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "CWKTDB2X"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "FILLER",
+      "pii_category": "EMPLOYMENT",
+      "source_program": "CWXTCOB",
+      "source_line": 276,
+      "sink_program": "CWXTCOB",
+      "sink_line": 489,
+      "sink_kind": "logging",
+      "flow_path": [
+        {
+          "program": "CWXTCOB",
+          "line": 276,
+          "stmt": "<DataItem 05 FILLER PIC X(8)>"
+        },
+        {
+          "program": "CWXTCOB",
+          "line": 219,
+          "stmt": "<DataItem 01 EMP-TOTAL-DTL>"
+        },
+        {
+          "program": "CWXTCOB",
+          "line": 489,
+          "stmt": "WriteStmt(record_name='REPORT-RECORD', from_field='EMP-TOTAL-DTL', file_name=None, loc=SourceLocation(program='CWXTCOB', file='testbeds\\\\wild\\\\xcobol\\\\bmcsoftware_vscode-ispw\\\\CWXTCOB.cbl', line=489, column=4))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "CWXTCOB"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "EMP-DTL-NAME",
+      "pii_category": "IDENTIFIER",
+      "source_program": "CWXTCOB",
+      "source_line": 198,
+      "sink_program": "CWXTCOB",
+      "sink_line": 509,
+      "sink_kind": "logging",
+      "flow_path": [
+        {
+          "program": "CWXTCOB",
+          "line": 198,
+          "stmt": "<DataItem 05 EMP-DTL-NAME PIC X(15)>"
+        },
+        {
+          "program": "CWXTCOB",
+          "line": 196,
+          "stmt": "<DataItem 01 EMPLOYEE-DTL>"
+        },
+        {
+          "program": "CWXTCOB",
+          "line": 509,
+          "stmt": "WriteStmt(record_name='REPORT-RECORD', from_field='EMPLOYEE-DTL', file_name=None, loc=SourceLocation(program='CWXTCOB', file='testbeds\\\\wild\\\\xcobol\\\\bmcsoftware_vscode-ispw\\\\CWXTCOB.cbl', line=509, column=4))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "CWXTCOB"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "FILLER",
+      "pii_category": "EMPLOYMENT",
+      "source_program": "CWXTCOB",
+      "source_line": 276,
+      "sink_program": "CWXTCOB",
+      "sink_line": 509,
+      "sink_kind": "logging",
+      "flow_path": [
+        {
+          "program": "CWXTCOB",
+          "line": 276,
+          "stmt": "<DataItem 05 FILLER PIC X(8)>"
+        },
+        {
+          "program": "CWXTCOB",
+          "line": 196,
+          "stmt": "<DataItem 01 EMPLOYEE-DTL>"
+        },
+        {
+          "program": "CWXTCOB",
+          "line": 509,
+          "stmt": "WriteStmt(record_name='REPORT-RECORD', from_field='EMPLOYEE-DTL', file_name=None, loc=SourceLocation(program='CWXTCOB', file='testbeds\\\\wild\\\\xcobol\\\\bmcsoftware_vscode-ispw\\\\CWXTCOB.cbl', line=509, column=4))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "CWXTCOB"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "FILLER",
+      "pii_category": "EMPLOYMENT",
+      "source_program": "CWXTCOB",
+      "source_line": 276,
+      "sink_program": "CWXTCOB",
+      "sink_line": 524,
+      "sink_kind": "logging",
+      "flow_path": [
+        {
+          "program": "CWXTCOB",
+          "line": 276,
+          "stmt": "<DataItem 05 FILLER PIC X(8)>"
+        },
+        {
+          "program": "CWXTCOB",
+          "line": 153,
+          "stmt": "<DataItem 01 EMPLOYEE-HDR1>"
+        },
+        {
+          "program": "CWXTCOB",
+          "line": 524,
+          "stmt": "WriteStmt(record_name='REPORT-RECORD', from_field='EMPLOYEE-HDR1', file_name=None, loc=SourceLocation(program='CWXTCOB', file='testbeds\\\\wild\\\\xcobol\\\\bmcsoftware_vscode-ispw\\\\CWXTCOB.cbl', line=524, column=8))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "CWXTCOB"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "FILLER",
+      "pii_category": "EMPLOYMENT",
+      "source_program": "CWXTCOB",
+      "source_line": 276,
+      "sink_program": "CWXTCOB",
+      "sink_line": 527,
+      "sink_kind": "logging",
+      "flow_path": [
+        {
+          "program": "CWXTCOB",
+          "line": 276,
+          "stmt": "<DataItem 05 FILLER PIC X(8)>"
+        },
+        {
+          "program": "CWXTCOB",
+          "line": 171,
+          "stmt": "<DataItem 01 EMPLOYEE-HDR2>"
+        },
+        {
+          "program": "CWXTCOB",
+          "line": 527,
+          "stmt": "WriteStmt(record_name='REPORT-RECORD', from_field='EMPLOYEE-HDR2', file_name=None, loc=SourceLocation(program='CWXTCOB', file='testbeds\\\\wild\\\\xcobol\\\\bmcsoftware_vscode-ispw\\\\CWXTCOB.cbl', line=527, column=8))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "CWXTCOB"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "FILLER",
+      "pii_category": "EMPLOYMENT",
+      "source_program": "CWXTCOB",
+      "source_line": 276,
+      "sink_program": "CWXTCOB",
+      "sink_line": 528,
+      "sink_kind": "logging",
+      "flow_path": [
+        {
+          "program": "CWXTCOB",
+          "line": 276,
+          "stmt": "<DataItem 05 FILLER PIC X(8)>"
+        },
+        {
+          "program": "CWXTCOB",
+          "line": 177,
+          "stmt": "<DataItem 01 EMPLOYEE-HDR3>"
+        },
+        {
+          "program": "CWXTCOB",
+          "line": 528,
+          "stmt": "WriteStmt(record_name='REPORT-RECORD', from_field='EMPLOYEE-HDR3', file_name=None, loc=SourceLocation(program='CWXTCOB', file='testbeds\\\\wild\\\\xcobol\\\\bmcsoftware_vscode-ispw\\\\CWXTCOB.cbl', line=528, column=8))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "CWXTCOB"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "FILLER",
+      "pii_category": "EMPLOYMENT",
+      "source_program": "CWXTCOB",
+      "source_line": 276,
+      "sink_program": "CWXTCOB",
+      "sink_line": 561,
+      "sink_kind": "logging",
+      "flow_path": [
+        {
+          "program": "CWXTCOB",
+          "line": 276,
+          "stmt": "<DataItem 05 FILLER PIC X(8)>"
+        },
+        {
+          "program": "CWXTCOB",
+          "line": 271,
+          "stmt": "<DataItem 01 MGMT-TOTAL-DTL>"
+        },
+        {
+          "program": "CWXTCOB",
+          "line": 561,
+          "stmt": "WriteStmt(record_name='REPORT-RECORD', from_field='MGMT-TOTAL-DTL', file_name=None, loc=SourceLocation(program='CWXTCOB', file='testbeds\\\\wild\\\\xcobol\\\\bmcsoftware_vscode-ispw\\\\CWXTCOB.cbl', line=561, column=7))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "CWXTCOB"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "FILLER",
+      "pii_category": "EMPLOYMENT",
+      "source_program": "CWXTCOB",
+      "source_line": 276,
+      "sink_program": "CWXTCOB",
+      "sink_line": 577,
+      "sink_kind": "logging",
+      "flow_path": [
+        {
+          "program": "CWXTCOB",
+          "line": 276,
+          "stmt": "<DataItem 05 FILLER PIC X(8)>"
+        },
+        {
+          "program": "CWXTCOB",
+          "line": 227,
+          "stmt": "<DataItem 01 REGION-HDR1>"
+        },
+        {
+          "program": "CWXTCOB",
+          "line": 577,
+          "stmt": "WriteStmt(record_name='REPORT-RECORD', from_field='REGION-HDR1', file_name=None, loc=SourceLocation(program='CWXTCOB', file='testbeds\\\\wild\\\\xcobol\\\\bmcsoftware_vscode-ispw\\\\CWXTCOB.cbl', line=577, column=8))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "CWXTCOB"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "FILLER",
+      "pii_category": "EMPLOYMENT",
+      "source_program": "CWXTCOB",
+      "source_line": 276,
+      "sink_program": "CWXTCOB",
+      "sink_line": 580,
+      "sink_kind": "logging",
+      "flow_path": [
+        {
+          "program": "CWXTCOB",
+          "line": 276,
+          "stmt": "<DataItem 05 FILLER PIC X(8)>"
+        },
+        {
+          "program": "CWXTCOB",
+          "line": 242,
+          "stmt": "<DataItem 01 REGION-HDR2>"
+        },
+        {
+          "program": "CWXTCOB",
+          "line": 580,
+          "stmt": "WriteStmt(record_name='REPORT-RECORD', from_field='REGION-HDR2', file_name=None, loc=SourceLocation(program='CWXTCOB', file='testbeds\\\\wild\\\\xcobol\\\\bmcsoftware_vscode-ispw\\\\CWXTCOB.cbl', line=580, column=8))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "CWXTCOB"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "DBD-NAME",
+      "pii_category": "IDENTIFIER",
+      "source_program": "IB4OP01",
+      "source_line": 200,
+      "sink_program": "IB4OP01",
+      "sink_line": 344,
+      "sink_kind": "logging",
+      "flow_path": [
+        {
+          "program": "IB4OP01",
+          "line": 200,
+          "stmt": "<DataItem 02 DBD-NAME PIC X(8)>"
+        },
+        {
+          "program": "IB4OP01",
+          "line": 199,
+          "stmt": "<DataItem 01 DBPCB>"
+        },
+        {
+          "program": "IB4OP01",
+          "line": 344,
+          "stmt": "DisplayStmt(operands=[\"'DBPCB: '\", 'DBPCB'], upon=None, loc=SourceLocation(program='IB4OP01', file='testbeds\\\\wild\\\\xcobol\\\\bmcsoftware_vscode-ispw\\\\IB4OP01.cbl', line=344, column=6))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "IB4OP01"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "SEG-NAME-FB",
+      "pii_category": "IDENTIFIER",
+      "source_program": "IB4OP01",
+      "source_line": 205,
+      "sink_program": "IB4OP01",
+      "sink_line": 344,
+      "sink_kind": "logging",
+      "flow_path": [
+        {
+          "program": "IB4OP01",
+          "line": 205,
+          "stmt": "<DataItem 02 SEG-NAME-FB PIC X(8)>"
+        },
+        {
+          "program": "IB4OP01",
+          "line": 199,
+          "stmt": "<DataItem 01 DBPCB>"
+        },
+        {
+          "program": "IB4OP01",
+          "line": 344,
+          "stmt": "DisplayStmt(operands=[\"'DBPCB: '\", 'DBPCB'], upon=None, loc=SourceLocation(program='IB4OP01', file='testbeds\\\\wild\\\\xcobol\\\\bmcsoftware_vscode-ispw\\\\IB4OP01.cbl', line=344, column=6))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "IB4OP01"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "DBD-NAME",
+      "pii_category": "IDENTIFIER",
+      "source_program": "IB4OP01",
+      "source_line": 200,
+      "sink_program": "IB4OP01",
+      "sink_line": 366,
+      "sink_kind": "logging",
+      "flow_path": [
+        {
+          "program": "IB4OP01",
+          "line": 200,
+          "stmt": "<DataItem 02 DBD-NAME PIC X(8)>"
+        },
+        {
+          "program": "IB4OP01",
+          "line": 199,
+          "stmt": "<DataItem 01 DBPCB>"
+        },
+        {
+          "program": "IB4OP01",
+          "line": 366,
+          "stmt": "DisplayStmt(operands=[\"'DBPCB: '\", 'DBPCB'], upon=None, loc=SourceLocation(program='IB4OP01', file='testbeds\\\\wild\\\\xcobol\\\\bmcsoftware_vscode-ispw\\\\IB4OP01.cbl', line=366, column=8))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "IB4OP01"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "SEG-NAME-FB",
+      "pii_category": "IDENTIFIER",
+      "source_program": "IB4OP01",
+      "source_line": 205,
+      "sink_program": "IB4OP01",
+      "sink_line": 366,
+      "sink_kind": "logging",
+      "flow_path": [
+        {
+          "program": "IB4OP01",
+          "line": 205,
+          "stmt": "<DataItem 02 SEG-NAME-FB PIC X(8)>"
+        },
+        {
+          "program": "IB4OP01",
+          "line": 199,
+          "stmt": "<DataItem 01 DBPCB>"
+        },
+        {
+          "program": "IB4OP01",
+          "line": 366,
+          "stmt": "DisplayStmt(operands=[\"'DBPCB: '\", 'DBPCB'], upon=None, loc=SourceLocation(program='IB4OP01', file='testbeds\\\\wild\\\\xcobol\\\\bmcsoftware_vscode-ispw\\\\IB4OP01.cbl', line=366, column=8))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "IB4OP01"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "DBD-NAME",
+      "pii_category": "IDENTIFIER",
+      "source_program": "IB4OP01",
+      "source_line": 200,
+      "sink_program": "IB4OP01",
+      "sink_line": 422,
+      "sink_kind": "logging",
+      "flow_path": [
+        {
+          "program": "IB4OP01",
+          "line": 200,
+          "stmt": "<DataItem 02 DBD-NAME PIC X(8)>"
+        },
+        {
+          "program": "IB4OP01",
+          "line": 199,
+          "stmt": "<DataItem 01 DBPCB>"
+        },
+        {
+          "program": "IB4OP01",
+          "line": 422,
+          "stmt": "DisplayStmt(operands=[\"'DBPCB: '\", 'DBPCB'], upon=None, loc=SourceLocation(program='IB4OP01', file='testbeds\\\\wild\\\\xcobol\\\\bmcsoftware_vscode-ispw\\\\IB4OP01.cbl', line=422, column=8))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "IB4OP01"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "SEG-NAME-FB",
+      "pii_category": "IDENTIFIER",
+      "source_program": "IB4OP01",
+      "source_line": 205,
+      "sink_program": "IB4OP01",
+      "sink_line": 422,
+      "sink_kind": "logging",
+      "flow_path": [
+        {
+          "program": "IB4OP01",
+          "line": 205,
+          "stmt": "<DataItem 02 SEG-NAME-FB PIC X(8)>"
+        },
+        {
+          "program": "IB4OP01",
+          "line": 199,
+          "stmt": "<DataItem 01 DBPCB>"
+        },
+        {
+          "program": "IB4OP01",
+          "line": 422,
+          "stmt": "DisplayStmt(operands=[\"'DBPCB: '\", 'DBPCB'], upon=None, loc=SourceLocation(program='IB4OP01', file='testbeds\\\\wild\\\\xcobol\\\\bmcsoftware_vscode-ispw\\\\IB4OP01.cbl', line=422, column=8))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "IB4OP01"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "DBD-NAME",
+      "pii_category": "IDENTIFIER",
+      "source_program": "IB4OP01",
+      "source_line": 200,
+      "sink_program": "IB4OP01",
+      "sink_line": 465,
+      "sink_kind": "logging",
+      "flow_path": [
+        {
+          "program": "IB4OP01",
+          "line": 200,
+          "stmt": "<DataItem 02 DBD-NAME PIC X(8)>"
+        },
+        {
+          "program": "IB4OP01",
+          "line": 199,
+          "stmt": "<DataItem 01 DBPCB>"
+        },
+        {
+          "program": "IB4OP01",
+          "line": 465,
+          "stmt": "DisplayStmt(operands=[\"'DBPCB: '\", 'DBPCB'], upon=None, loc=SourceLocation(program='IB4OP01', file='testbeds\\\\wild\\\\xcobol\\\\bmcsoftware_vscode-ispw\\\\IB4OP01.cbl', line=465, column=8))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "IB4OP01"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "SEG-NAME-FB",
+      "pii_category": "IDENTIFIER",
+      "source_program": "IB4OP01",
+      "source_line": 205,
+      "sink_program": "IB4OP01",
+      "sink_line": 465,
+      "sink_kind": "logging",
+      "flow_path": [
+        {
+          "program": "IB4OP01",
+          "line": 205,
+          "stmt": "<DataItem 02 SEG-NAME-FB PIC X(8)>"
+        },
+        {
+          "program": "IB4OP01",
+          "line": 199,
+          "stmt": "<DataItem 01 DBPCB>"
+        },
+        {
+          "program": "IB4OP01",
+          "line": 465,
+          "stmt": "DisplayStmt(operands=[\"'DBPCB: '\", 'DBPCB'], upon=None, loc=SourceLocation(program='IB4OP01', file='testbeds\\\\wild\\\\xcobol\\\\bmcsoftware_vscode-ispw\\\\IB4OP01.cbl', line=465, column=8))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "IB4OP01"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "DBD-NAME",
+      "pii_category": "IDENTIFIER",
+      "source_program": "IB4OP01",
+      "source_line": 200,
+      "sink_program": "IB4OP01",
+      "sink_line": 497,
+      "sink_kind": "logging",
+      "flow_path": [
+        {
+          "program": "IB4OP01",
+          "line": 200,
+          "stmt": "<DataItem 02 DBD-NAME PIC X(8)>"
+        },
+        {
+          "program": "IB4OP01",
+          "line": 199,
+          "stmt": "<DataItem 01 DBPCB>"
+        },
+        {
+          "program": "IB4OP01",
+          "line": 497,
+          "stmt": "DisplayStmt(operands=[\"'DBPCB: '\", 'DBPCB'], upon=None, loc=SourceLocation(program='IB4OP01', file='testbeds\\\\wild\\\\xcobol\\\\bmcsoftware_vscode-ispw\\\\IB4OP01.cbl', line=497, column=8))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "IB4OP01"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "SEG-NAME-FB",
+      "pii_category": "IDENTIFIER",
+      "source_program": "IB4OP01",
+      "source_line": 205,
+      "sink_program": "IB4OP01",
+      "sink_line": 497,
+      "sink_kind": "logging",
+      "flow_path": [
+        {
+          "program": "IB4OP01",
+          "line": 205,
+          "stmt": "<DataItem 02 SEG-NAME-FB PIC X(8)>"
+        },
+        {
+          "program": "IB4OP01",
+          "line": 199,
+          "stmt": "<DataItem 01 DBPCB>"
+        },
+        {
+          "program": "IB4OP01",
+          "line": 497,
+          "stmt": "DisplayStmt(operands=[\"'DBPCB: '\", 'DBPCB'], upon=None, loc=SourceLocation(program='IB4OP01', file='testbeds\\\\wild\\\\xcobol\\\\bmcsoftware_vscode-ispw\\\\IB4OP01.cbl', line=497, column=8))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "IB4OP01"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "P-CUST-NO",
+      "pii_category": "IDENTIFIER",
+      "source_program": "IB4OP01",
+      "source_line": 113,
+      "sink_program": "IB4OP01",
+      "sink_line": 620,
+      "sink_kind": "logging",
+      "flow_path": [
+        {
+          "program": "IB4OP01",
+          "line": 113,
+          "stmt": "<DataItem 05 P-CUST-NO PIC X(6)>"
+        },
+        {
+          "program": "IB4OP01",
+          "line": 112,
+          "stmt": "<DataItem 03 P-F1-DTL>"
+        },
+        {
+          "program": "IB4OP01",
+          "line": 52,
+          "stmt": "<DataItem 01 PRT-DTL>"
+        },
+        {
+          "program": "IB4OP01",
+          "line": 23,
+          "stmt": "<DataItem 01 RPT-REC>"
+        },
+        {
+          "program": "IB4OP01",
+          "line": 620,
+          "stmt": "WriteStmt(record_name='RPT-REC', from_field=None, file_name=None, loc=SourceLocation(program='IB4OP01', file='testbeds\\\\wild\\\\xcobol\\\\bmcsoftware_vscode-ispw\\\\IB4OP01.cbl', line=620, column=4))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "IB4OP01"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "P-CUST-NO",
+      "pii_category": "IDENTIFIER",
+      "source_program": "IB4OP01",
+      "source_line": 113,
+      "sink_program": "IB4OP01",
+      "sink_line": 664,
+      "sink_kind": "file_storage",
+      "flow_path": [
+        {
+          "program": "IB4OP01",
+          "line": 113,
+          "stmt": "<DataItem 05 P-CUST-NO PIC X(6)>"
+        },
+        {
+          "program": "IB4OP01",
+          "line": 112,
+          "stmt": "<DataItem 03 P-F1-DTL>"
+        },
+        {
+          "program": "IB4OP01",
+          "line": 104,
+          "stmt": "<DataItem 01 ERR-DTL>"
+        },
+        {
+          "program": "IB4OP01",
+          "line": 27,
+          "stmt": "<DataItem 01 ERR-REC>"
+        },
+        {
+          "program": "IB4OP01",
+          "line": 664,
+          "stmt": "WriteStmt(record_name='ERR-REC', from_field=None, file_name=None, loc=SourceLocation(program='IB4OP01', file='testbeds\\\\wild\\\\xcobol\\\\bmcsoftware_vscode-ispw\\\\IB4OP01.cbl', line=664, column=4))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "IB4OP01"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "DBD-NAME",
+      "pii_category": "IDENTIFIER",
+      "source_program": "IB4OP01",
+      "source_line": 200,
+      "sink_program": "IB4OP01",
+      "sink_line": 668,
+      "sink_kind": "logging",
+      "flow_path": [
+        {
+          "program": "IB4OP01",
+          "line": 200,
+          "stmt": "<DataItem 02 DBD-NAME PIC X(8)>"
+        },
+        {
+          "program": "IB4OP01",
+          "line": 668,
+          "stmt": "DisplayStmt(operands=[\"'IMS ERROR DBD: '\", 'DBD-NAME', \"'DBSTATUS: '\", 'DBSTATUS'], upon=None, loc=SourceLocation(program='IB4OP01', file='testbeds\\\\wild\\\\xcobol\\\\bmcsoftware_vscode-ispw\\\\IB4OP01.cbl', line=668, column=4))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "IB4OP01"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "SEG-NAME-FB",
+      "pii_category": "IDENTIFIER",
+      "source_program": "IB4OP01",
+      "source_line": 205,
+      "sink_program": "IB4OP01",
+      "sink_line": 671,
+      "sink_kind": "logging",
+      "flow_path": [
+        {
+          "program": "IB4OP01",
+          "line": 205,
+          "stmt": "<DataItem 02 SEG-NAME-FB PIC X(8)>"
+        },
+        {
+          "program": "IB4OP01",
+          "line": 671,
+          "stmt": "DisplayStmt(operands=[\"'   SEG-NAME-FB: '\", 'SEG-NAME-FB'], upon=None, loc=SourceLocation(program='IB4OP01', file='testbeds\\\\wild\\\\xcobol\\\\bmcsoftware_vscode-ispw\\\\IB4OP01.cbl', line=671, column=4))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "IB4OP01"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "S1-FLD-NAME",
+      "pii_category": "IDENTIFIER",
+      "source_program": "IB4OP01",
+      "source_line": 190,
+      "sink_program": "IB4OP01",
+      "sink_line": 676,
+      "sink_kind": "logging",
+      "flow_path": [
+        {
+          "program": "IB4OP01",
+          "line": 190,
+          "stmt": "<DataItem 03 S1-FLD-NAME PIC X(8)>"
+        },
+        {
+          "program": "IB4OP01",
+          "line": 187,
+          "stmt": "<DataItem 01 SSA-1>"
+        },
+        {
+          "program": "IB4OP01",
+          "line": 676,
+          "stmt": "DisplayStmt(operands=[\"'   SSA: '\", 'SSA-1'], upon=None, loc=SourceLocation(program='IB4OP01', file='testbeds\\\\wild\\\\xcobol\\\\bmcsoftware_vscode-ispw\\\\IB4OP01.cbl', line=676, column=4))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "IB4OP01"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "S1-SEG-NAME",
+      "pii_category": "IDENTIFIER",
+      "source_program": "IB4OP01",
+      "source_line": 188,
+      "sink_program": "IB4OP01",
+      "sink_line": 676,
+      "sink_kind": "logging",
+      "flow_path": [
+        {
+          "program": "IB4OP01",
+          "line": 188,
+          "stmt": "<DataItem 03 S1-SEG-NAME PIC X(8)>"
+        },
+        {
+          "program": "IB4OP01",
+          "line": 187,
+          "stmt": "<DataItem 01 SSA-1>"
+        },
+        {
+          "program": "IB4OP01",
+          "line": 676,
+          "stmt": "DisplayStmt(operands=[\"'   SSA: '\", 'SSA-1'], upon=None, loc=SourceLocation(program='IB4OP01', file='testbeds\\\\wild\\\\xcobol\\\\bmcsoftware_vscode-ispw\\\\IB4OP01.cbl', line=676, column=4))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "IB4OP01"
+      ],
+      "boundaries": []
+    }
+  ]
+}

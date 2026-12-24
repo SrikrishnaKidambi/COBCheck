@@ -1,0 +1,1278 @@
+{
+  "arm": "deterministic-flow-only",
+  "programs_analysed": [
+    "CUSTOMERMENU",
+    "PBS",
+    "PBSREADBG",
+    "PBSREAD",
+    "SERVICEMENU",
+    "SQLLOG",
+    "STRLEN",
+    "SUBINV",
+    "SUBINV2",
+    "SUBMIT-INVOICES"
+  ],
+  "pii_fields_found": 22,
+  "parse": [
+    {
+      "file": "testbeds/wild/xcobol/debinix_pbs/customermenu.cbl",
+      "program_id": "CUSTOMERMENU",
+      "data_items": 69,
+      "statements": 866,
+      "syntax_errors": 2,
+      "empty": false,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/debinix_pbs/pbs.cbl",
+      "program_id": "PBS",
+      "data_items": 27,
+      "statements": 192,
+      "syntax_errors": 0,
+      "empty": false,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/debinix_pbs/ReadBG.CBL",
+      "program_id": "PBSREADBG",
+      "data_items": 100,
+      "statements": 207,
+      "syntax_errors": 0,
+      "empty": false,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/debinix_pbs/Readfile.CBL",
+      "program_id": "PBSREAD",
+      "data_items": 76,
+      "statements": 172,
+      "syntax_errors": 0,
+      "empty": false,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/debinix_pbs/servicemenu.cbl",
+      "program_id": "SERVICEMENU",
+      "data_items": 33,
+      "statements": 207,
+      "syntax_errors": 0,
+      "empty": false,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/debinix_pbs/sqllog.cbl",
+      "program_id": "SQLLOG",
+      "data_items": 29,
+      "statements": 22,
+      "syntax_errors": 0,
+      "empty": false,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/debinix_pbs/Strlen.CBL",
+      "program_id": "STRLEN",
+      "data_items": 5,
+      "statements": 8,
+      "syntax_errors": 0,
+      "empty": false,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/debinix_pbs/subinv.CBL",
+      "program_id": "SUBINV",
+      "data_items": 0,
+      "statements": 0,
+      "syntax_errors": 1,
+      "empty": true,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/debinix_pbs/subinv2.CBL",
+      "program_id": "SUBINV2",
+      "data_items": 0,
+      "statements": 0,
+      "syntax_errors": 1,
+      "empty": true,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/debinix_pbs/submit-invoices.cbl",
+      "program_id": "SUBMIT-INVOICES",
+      "data_items": 0,
+      "statements": 0,
+      "syntax_errors": 1,
+      "empty": true,
+      "failed": false
+    }
+  ],
+  "total_flows": 38,
+  "flows": [
+    {
+      "pii_field": "W9-CUST-ID",
+      "pii_category": "IDENTIFIER",
+      "source_program": "CUSTOMERMENU",
+      "source_line": 42,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 660,
+      "sink_kind": "database",
+      "flow_path": [
+        {
+          "program": "CUSTOMERMENU",
+          "line": 42,
+          "stmt": "<DataItem 01 W9-CUST-ID PIC S9(9)>"
+        },
+        {
+          "program": "CUSTOMERMENU",
+          "line": 660,
+          "stmt": "ExecSqlStmt(operation='UPDATE', operands=['TUTORIAL', 'SRVCUST', 'W9-SRV-ID-NEW', 'W9-CUST-ID', 'AND', 'W9-SRV-ID'], raw_text='EXEC SQL\\n        UPDATE TUTORIAL.SRVCUST\\n        SET SRV_ID = :w9-srv-id-new\\n        WHERE CUST_ID = :w9-cust-id\\n        AND SRV_ID = :w9-srv-id\\n    END-EXEC ', loc=SourceLocation(program='CUSTOMERMENU', file='testbeds\\\\wild\\\\xcobol\\\\debinix_pbs\\\\customermenu.cbl', line=660, column=4))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "CUSTOMERMENU"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "W9-CUST-ID",
+      "pii_category": "IDENTIFIER",
+      "source_program": "CUSTOMERMENU",
+      "source_line": 42,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 716,
+      "sink_kind": "database",
+      "flow_path": [
+        {
+          "program": "CUSTOMERMENU",
+          "line": 42,
+          "stmt": "<DataItem 01 W9-CUST-ID PIC S9(9)>"
+        },
+        {
+          "program": "CUSTOMERMENU",
+          "line": 716,
+          "stmt": "ExecSqlStmt(operation='DELETE', operands=['TUTORIAL', 'SRVCUST', 'W9-CUST-ID', 'AND', 'W9-SRV-ID'], raw_text='EXEC SQL\\n            DELETE FROM TUTORIAL.SRVCUST\\n                WHERE CUST_ID = :w9-cust-id\\n                AND SRV_ID = :w9-srv-id\\n        END-EXEC ', loc=SourceLocation(program='CUSTOMERMENU', file='testbeds\\\\wild\\\\xcobol\\\\debinix_pbs\\\\customermenu.cbl', line=716, column=8))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "CUSTOMERMENU"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "W9-CUST-ID",
+      "pii_category": "IDENTIFIER",
+      "source_program": "CUSTOMERMENU",
+      "source_line": 42,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 756,
+      "sink_kind": "database",
+      "flow_path": [
+        {
+          "program": "CUSTOMERMENU",
+          "line": 42,
+          "stmt": "<DataItem 01 W9-CUST-ID PIC S9(9)>"
+        },
+        {
+          "program": "CUSTOMERMENU",
+          "line": 756,
+          "stmt": "ExecSqlStmt(operation='UPDATE', operands=['TUTORIAL', 'SRV', 'DESCRIPTION', 'WC-DESCRIPTION', 'W9-CUST-ID'], raw_text='EXEC SQL\\n            UPDATE TUTORIAL.SRV\\n            SET DESCRIPTION = :wc-description\\n            WHERE SRV_ID = :w9-cust-id\\n        END-EXEC ', loc=SourceLocation(program='CUSTOMERMENU', file='testbeds\\\\wild\\\\xcobol\\\\debinix_pbs\\\\customermenu.cbl', line=756, column=8))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "CUSTOMERMENU"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "W9-CUST-ID",
+      "pii_category": "IDENTIFIER",
+      "source_program": "CUSTOMERMENU",
+      "source_line": 42,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 944,
+      "sink_kind": "database",
+      "flow_path": [
+        {
+          "program": "CUSTOMERMENU",
+          "line": 42,
+          "stmt": "<DataItem 01 W9-CUST-ID PIC S9(9)>"
+        },
+        {
+          "program": "CUSTOMERMENU",
+          "line": 944,
+          "stmt": "ExecSqlStmt(operation='UPDATE', operands=['TUTORIAL', 'CUSTOMER', 'CUSTNO', 'WC-CUSTNO', 'W9-CUST-ID'], raw_text='EXEC SQL\\n        UPDATE TUTORIAL.CUSTOMER\\n        SET CUSTNO = :wc-custno\\n        WHERE CUST_ID = :w9-cust-id\\n    END-EXEC ', loc=SourceLocation(program='CUSTOMERMENU', file='testbeds\\\\wild\\\\xcobol\\\\debinix_pbs\\\\customermenu.cbl', line=944, column=4))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "CUSTOMERMENU"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "W9-CUST-ID",
+      "pii_category": "IDENTIFIER",
+      "source_program": "CUSTOMERMENU",
+      "source_line": 42,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 977,
+      "sink_kind": "database",
+      "flow_path": [
+        {
+          "program": "CUSTOMERMENU",
+          "line": 42,
+          "stmt": "<DataItem 01 W9-CUST-ID PIC S9(9)>"
+        },
+        {
+          "program": "CUSTOMERMENU",
+          "line": 977,
+          "stmt": "ExecSqlStmt(operation='UPDATE', operands=['TUTORIAL', 'CUSTOMER', 'NAME', 'WC-CUSTNAME', 'W9-CUST-ID'], raw_text='EXEC SQL\\n        UPDATE TUTORIAL.CUSTOMER\\n        SET NAME = :wc-custname\\n        WHERE CUST_ID = :w9-cust-id\\n    END-EXEC ', loc=SourceLocation(program='CUSTOMERMENU', file='testbeds\\\\wild\\\\xcobol\\\\debinix_pbs\\\\customermenu.cbl', line=977, column=4))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "CUSTOMERMENU"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "W9-CUST-ID",
+      "pii_category": "IDENTIFIER",
+      "source_program": "CUSTOMERMENU",
+      "source_line": 42,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 1011,
+      "sink_kind": "database",
+      "flow_path": [
+        {
+          "program": "CUSTOMERMENU",
+          "line": 42,
+          "stmt": "<DataItem 01 W9-CUST-ID PIC S9(9)>"
+        },
+        {
+          "program": "CUSTOMERMENU",
+          "line": 1011,
+          "stmt": "ExecSqlStmt(operation='UPDATE', operands=['TUTORIAL', 'CUSTOMER', 'BOARDPLACE', 'WC-BOARDPLC', 'W9-CUST-ID'], raw_text='EXEC SQL\\n        UPDATE TUTORIAL.CUSTOMER\\n        SET BOARDPLACE = :wc-boardplc\\n        WHERE CUST_ID = :w9-cust-id\\n    END-EXEC ', loc=SourceLocation(program='CUSTOMERMENU', file='testbeds\\\\wild\\\\xcobol\\\\debinix_pbs\\\\customermenu.cbl', line=1011, column=4))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "CUSTOMERMENU"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "W9-CUST-ID",
+      "pii_category": "IDENTIFIER",
+      "source_program": "CUSTOMERMENU",
+      "source_line": 42,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 1044,
+      "sink_kind": "database",
+      "flow_path": [
+        {
+          "program": "CUSTOMERMENU",
+          "line": 42,
+          "stmt": "<DataItem 01 W9-CUST-ID PIC S9(9)>"
+        },
+        {
+          "program": "CUSTOMERMENU",
+          "line": 1044,
+          "stmt": "ExecSqlStmt(operation='UPDATE', operands=['TUTORIAL', 'CUSTOMER', 'TEL', 'WC-TEL', 'W9-CUST-ID'], raw_text='EXEC SQL\\n        UPDATE TUTORIAL.CUSTOMER\\n        SET TEL = :wc-tel\\n        WHERE CUST_ID = :w9-cust-id\\n    END-EXEC ', loc=SourceLocation(program='CUSTOMERMENU', file='testbeds\\\\wild\\\\xcobol\\\\debinix_pbs\\\\customermenu.cbl', line=1044, column=4))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "CUSTOMERMENU"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "W9-CUST-ID",
+      "pii_category": "IDENTIFIER",
+      "source_program": "CUSTOMERMENU",
+      "source_line": 42,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 1077,
+      "sink_kind": "database",
+      "flow_path": [
+        {
+          "program": "CUSTOMERMENU",
+          "line": 42,
+          "stmt": "<DataItem 01 W9-CUST-ID PIC S9(9)>"
+        },
+        {
+          "program": "CUSTOMERMENU",
+          "line": 1077,
+          "stmt": "ExecSqlStmt(operation='UPDATE', operands=['TUTORIAL', 'CUSTOMER', 'EMAIL', 'WC-EMAIL', 'W9-CUST-ID'], raw_text='EXEC SQL\\n        UPDATE TUTORIAL.CUSTOMER\\n        SET EMAIL = :wc-email\\n        WHERE CUST_ID = :w9-cust-id\\n    END-EXEC ', loc=SourceLocation(program='CUSTOMERMENU', file='testbeds\\\\wild\\\\xcobol\\\\debinix_pbs\\\\customermenu.cbl', line=1077, column=4))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "CUSTOMERMENU"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "W9-CUST-ID",
+      "pii_category": "IDENTIFIER",
+      "source_program": "CUSTOMERMENU",
+      "source_line": 42,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 1110,
+      "sink_kind": "database",
+      "flow_path": [
+        {
+          "program": "CUSTOMERMENU",
+          "line": 42,
+          "stmt": "<DataItem 01 W9-CUST-ID PIC S9(9)>"
+        },
+        {
+          "program": "CUSTOMERMENU",
+          "line": 1110,
+          "stmt": "ExecSqlStmt(operation='UPDATE', operands=['TUTORIAL', 'CUSTOMER', 'ORGNO', 'WC-ORGNO', 'W9-CUST-ID'], raw_text='EXEC SQL\\n        UPDATE TUTORIAL.CUSTOMER\\n        SET ORGNO = :wc-orgno\\n        WHERE CUST_ID = :w9-cust-id\\n    END-EXEC ', loc=SourceLocation(program='CUSTOMERMENU', file='testbeds\\\\wild\\\\xcobol\\\\debinix_pbs\\\\customermenu.cbl', line=1110, column=4))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "CUSTOMERMENU"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "W9-CUST-ID",
+      "pii_category": "IDENTIFIER",
+      "source_program": "CUSTOMERMENU",
+      "source_line": 42,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 1144,
+      "sink_kind": "database",
+      "flow_path": [
+        {
+          "program": "CUSTOMERMENU",
+          "line": 42,
+          "stmt": "<DataItem 01 W9-CUST-ID PIC S9(9)>"
+        },
+        {
+          "program": "CUSTOMERMENU",
+          "line": 1144,
+          "stmt": "ExecSqlStmt(operation='UPDATE', operands=['TUTORIAL', 'CUSTOMER', 'DELRATE', 'W9-DELRATE', 'W9-CUST-ID'], raw_text='EXEC SQL\\n        UPDATE TUTORIAL.CUSTOMER\\n        SET DELRATE = :w9-delrate\\n        WHERE CUST_ID = :w9-cust-id\\n    END-EXEC ', loc=SourceLocation(program='CUSTOMERMENU', file='testbeds\\\\wild\\\\xcobol\\\\debinix_pbs\\\\customermenu.cbl', line=1144, column=4))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "CUSTOMERMENU"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "W9-CUST-ID",
+      "pii_category": "IDENTIFIER",
+      "source_program": "CUSTOMERMENU",
+      "source_line": 42,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 1178,
+      "sink_kind": "database",
+      "flow_path": [
+        {
+          "program": "CUSTOMERMENU",
+          "line": 42,
+          "stmt": "<DataItem 01 W9-CUST-ID PIC S9(9)>"
+        },
+        {
+          "program": "CUSTOMERMENU",
+          "line": 1178,
+          "stmt": "ExecSqlStmt(operation='UPDATE', operands=['TUTORIAL', 'CUSTOMER', 'DUEDAYS', 'W9-DUEDAYS', 'W9-CUST-ID'], raw_text='EXEC SQL\\n        UPDATE TUTORIAL.CUSTOMER\\n        SET DUEDAYS = :w9-duedays\\n        WHERE CUST_ID = :w9-cust-id\\n    END-EXEC ', loc=SourceLocation(program='CUSTOMERMENU', file='testbeds\\\\wild\\\\xcobol\\\\debinix_pbs\\\\customermenu.cbl', line=1178, column=4))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "CUSTOMERMENU"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "W9-CUST-ID",
+      "pii_category": "IDENTIFIER",
+      "source_program": "CUSTOMERMENU",
+      "source_line": 42,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 1212,
+      "sink_kind": "database",
+      "flow_path": [
+        {
+          "program": "CUSTOMERMENU",
+          "line": 42,
+          "stmt": "<DataItem 01 W9-CUST-ID PIC S9(9)>"
+        },
+        {
+          "program": "CUSTOMERMENU",
+          "line": 1212,
+          "stmt": "ExecSqlStmt(operation='UPDATE', operands=['TUTORIAL', 'CUSTOMER', 'OURCONTACT', 'WC-CONTACT', 'W9-CUST-ID'], raw_text='EXEC SQL\\n        UPDATE TUTORIAL.CUSTOMER\\n        SET OURCONTACT = :wc-contact\\n        WHERE CUST_ID = :w9-cust-id\\n    END-EXEC ', loc=SourceLocation(program='CUSTOMERMENU', file='testbeds\\\\wild\\\\xcobol\\\\debinix_pbs\\\\customermenu.cbl', line=1212, column=4))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "CUSTOMERMENU"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "W9-CUST-ID",
+      "pii_category": "IDENTIFIER",
+      "source_program": "CUSTOMERMENU",
+      "source_line": 42,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 1354,
+      "sink_kind": "database",
+      "flow_path": [
+        {
+          "program": "CUSTOMERMENU",
+          "line": 42,
+          "stmt": "<DataItem 01 W9-CUST-ID PIC S9(9)>"
+        },
+        {
+          "program": "CUSTOMERMENU",
+          "line": 1354,
+          "stmt": "ExecSqlStmt(operation='UPDATE', operands=['TUTORIAL', 'CUSTOMER', 'WEB', 'NULL', 'W9-CUST-ID'], raw_text='EXEC SQL\\n            UPDATE TUTORIAL.CUSTOMER\\n            SET WEB = NULL\\n            WHERE CUST_ID = :w9-cust-id\\n        END-EXEC ', loc=SourceLocation(program='CUSTOMERMENU', file='testbeds\\\\wild\\\\xcobol\\\\debinix_pbs\\\\customermenu.cbl', line=1354, column=8))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "CUSTOMERMENU"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "W9-CUST-ID",
+      "pii_category": "IDENTIFIER",
+      "source_program": "CUSTOMERMENU",
+      "source_line": 42,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 1361,
+      "sink_kind": "database",
+      "flow_path": [
+        {
+          "program": "CUSTOMERMENU",
+          "line": 42,
+          "stmt": "<DataItem 01 W9-CUST-ID PIC S9(9)>"
+        },
+        {
+          "program": "CUSTOMERMENU",
+          "line": 1361,
+          "stmt": "ExecSqlStmt(operation='UPDATE', operands=['TUTORIAL', 'CUSTOMER', 'WEB', 'WC-WEB', 'W9-CUST-ID'], raw_text='EXEC SQL\\n            UPDATE TUTORIAL.CUSTOMER\\n            SET WEB = :wc-web\\n            WHERE CUST_ID = :w9-cust-id\\n        END-EXEC ', loc=SourceLocation(program='CUSTOMERMENU', file='testbeds\\\\wild\\\\xcobol\\\\debinix_pbs\\\\customermenu.cbl', line=1361, column=8))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "CUSTOMERMENU"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "W9-CUST-ID",
+      "pii_category": "IDENTIFIER",
+      "source_program": "CUSTOMERMENU",
+      "source_line": 42,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 1403,
+      "sink_kind": "database",
+      "flow_path": [
+        {
+          "program": "CUSTOMERMENU",
+          "line": 42,
+          "stmt": "<DataItem 01 W9-CUST-ID PIC S9(9)>"
+        },
+        {
+          "program": "CUSTOMERMENU",
+          "line": 1403,
+          "stmt": "ExecSqlStmt(operation='UPDATE', operands=['TUTORIAL', 'CUSTOMER', 'OURNOTE', 'NULL', 'W9-CUST-ID'], raw_text='EXEC SQL\\n            UPDATE TUTORIAL.CUSTOMER\\n            SET OURNOTE = NULL\\n            WHERE CUST_ID = :w9-cust-id\\n        END-EXEC ', loc=SourceLocation(program='CUSTOMERMENU', file='testbeds\\\\wild\\\\xcobol\\\\debinix_pbs\\\\customermenu.cbl', line=1403, column=8))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "CUSTOMERMENU"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "W9-CUST-ID",
+      "pii_category": "IDENTIFIER",
+      "source_program": "CUSTOMERMENU",
+      "source_line": 42,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 1410,
+      "sink_kind": "database",
+      "flow_path": [
+        {
+          "program": "CUSTOMERMENU",
+          "line": 42,
+          "stmt": "<DataItem 01 W9-CUST-ID PIC S9(9)>"
+        },
+        {
+          "program": "CUSTOMERMENU",
+          "line": 1410,
+          "stmt": "ExecSqlStmt(operation='UPDATE', operands=['TUTORIAL', 'CUSTOMER', 'OURNOTE', 'WC-OURNOTE', 'W9-CUST-ID'], raw_text='EXEC SQL\\n            UPDATE TUTORIAL.CUSTOMER\\n            SET OURNOTE = :wc-ournote\\n            WHERE CUST_ID = :w9-cust-id\\n        END-EXEC ', loc=SourceLocation(program='CUSTOMERMENU', file='testbeds\\\\wild\\\\xcobol\\\\debinix_pbs\\\\customermenu.cbl', line=1410, column=8))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "CUSTOMERMENU"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "WC-CUSTNAME",
+      "pii_category": "CONTACT",
+      "source_program": "CUSTOMERMENU",
+      "source_line": 195,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 1448,
+      "sink_kind": "logging",
+      "flow_path": [
+        {
+          "program": "CUSTOMERMENU",
+          "line": 195,
+          "stmt": "<DataItem 05 WC-CUSTNAME PIC X(40)>"
+        },
+        {
+          "program": "CUSTOMERMENU",
+          "line": 1448,
+          "stmt": "DisplayStmt(operands=[\"'NA - FÖRETAG                   : '\", 'WC-CUSTNAME'], upon=None, loc=SourceLocation(program='CUSTOMERMENU', file='testbeds\\\\wild\\\\xcobol\\\\debinix_pbs\\\\customermenu.cbl', line=1448, column=8))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "CUSTOMERMENU"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "WC-STREET",
+      "pii_category": "CONTACT",
+      "source_program": "CUSTOMERMENU",
+      "source_line": 191,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 1449,
+      "sink_kind": "logging",
+      "flow_path": [
+        {
+          "program": "CUSTOMERMENU",
+          "line": 191,
+          "stmt": "<DataItem 05 WC-STREET PIC X(30)>"
+        },
+        {
+          "program": "CUSTOMERMENU",
+          "line": 1449,
+          "stmt": "DisplayStmt(operands=[\"'ST - GATUADRESS                : '\", 'WC-STREET'], upon=None, loc=SourceLocation(program='CUSTOMERMENU', file='testbeds\\\\wild\\\\xcobol\\\\debinix_pbs\\\\customermenu.cbl', line=1449, column=8))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "CUSTOMERMENU"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "WC-TEL",
+      "pii_category": "CONTACT",
+      "source_program": "CUSTOMERMENU",
+      "source_line": 197,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 1452,
+      "sink_kind": "logging",
+      "flow_path": [
+        {
+          "program": "CUSTOMERMENU",
+          "line": 197,
+          "stmt": "<DataItem 05 WC-TEL PIC X(20)>"
+        },
+        {
+          "program": "CUSTOMERMENU",
+          "line": 1452,
+          "stmt": "DisplayStmt(operands=[\"'TE - TELEFON                   : '\", 'WC-TEL'], upon=None, loc=SourceLocation(program='CUSTOMERMENU', file='testbeds\\\\wild\\\\xcobol\\\\debinix_pbs\\\\customermenu.cbl', line=1452, column=8))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "CUSTOMERMENU"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "WC-EMAIL",
+      "pii_category": "CONTACT",
+      "source_program": "CUSTOMERMENU",
+      "source_line": 198,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 1453,
+      "sink_kind": "logging",
+      "flow_path": [
+        {
+          "program": "CUSTOMERMENU",
+          "line": 198,
+          "stmt": "<DataItem 05 WC-EMAIL PIC X(40)>"
+        },
+        {
+          "program": "CUSTOMERMENU",
+          "line": 1453,
+          "stmt": "DisplayStmt(operands=[\"'EM - EMAIL                     : '\", 'WC-EMAIL'], upon=None, loc=SourceLocation(program='CUSTOMERMENU', file='testbeds\\\\wild\\\\xcobol\\\\debinix_pbs\\\\customermenu.cbl', line=1453, column=8))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "CUSTOMERMENU"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "WC-CUSTNO",
+      "pii_category": "IDENTIFIER",
+      "source_program": "CUSTOMERMENU",
+      "source_line": 194,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 1456,
+      "sink_kind": "logging",
+      "flow_path": [
+        {
+          "program": "CUSTOMERMENU",
+          "line": 194,
+          "stmt": "<DataItem 05 WC-CUSTNO PIC X(10)>"
+        },
+        {
+          "program": "CUSTOMERMENU",
+          "line": 1456,
+          "stmt": "DisplayStmt(operands=[\"'CU - KUNDNUMMER                : '\", 'WC-CUSTNO'], upon=None, loc=SourceLocation(program='CUSTOMERMENU', file='testbeds\\\\wild\\\\xcobol\\\\debinix_pbs\\\\customermenu.cbl', line=1456, column=8))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "CUSTOMERMENU"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "W9-ADDR-ID",
+      "pii_category": "CONTACT",
+      "source_program": "CUSTOMERMENU",
+      "source_line": 173,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 1738,
+      "sink_kind": "database",
+      "flow_path": [
+        {
+          "program": "CUSTOMERMENU",
+          "line": 173,
+          "stmt": "<DataItem 01 W9-ADDR-ID PIC S9(9)>"
+        },
+        {
+          "program": "CUSTOMERMENU",
+          "line": 1738,
+          "stmt": "ExecSqlStmt(operation='INSERT', operands=['TUTORIAL', 'ADDR', 'W9-ADDR-ID', 'WC-STREET', 'WC-POSTNO', 'WC-PLACE'], raw_text='EXEC SQL\\n            INSERT INTO TUTORIAL.ADDR\\n            VALUES (:w9-addr-id,:wc-street,\\n                    :wc-postno, :wc-place)\\n        END-EXEC ', loc=SourceLocation(program='CUSTOMERMENU', file='testbeds\\\\wild\\\\xcobol\\\\debinix_pbs\\\\customermenu.cbl', line=1738, column=8))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "CUSTOMERMENU"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "WC-STREET",
+      "pii_category": "CONTACT",
+      "source_program": "CUSTOMERMENU",
+      "source_line": 191,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 1738,
+      "sink_kind": "database",
+      "flow_path": [
+        {
+          "program": "CUSTOMERMENU",
+          "line": 191,
+          "stmt": "<DataItem 05 WC-STREET PIC X(30)>"
+        },
+        {
+          "program": "CUSTOMERMENU",
+          "line": 1738,
+          "stmt": "ExecSqlStmt(operation='INSERT', operands=['TUTORIAL', 'ADDR', 'W9-ADDR-ID', 'WC-STREET', 'WC-POSTNO', 'WC-PLACE'], raw_text='EXEC SQL\\n            INSERT INTO TUTORIAL.ADDR\\n            VALUES (:w9-addr-id,:wc-street,\\n                    :wc-postno, :wc-place)\\n        END-EXEC ', loc=SourceLocation(program='CUSTOMERMENU', file='testbeds\\\\wild\\\\xcobol\\\\debinix_pbs\\\\customermenu.cbl', line=1738, column=8))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "CUSTOMERMENU"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "W9-ADDR-ID",
+      "pii_category": "CONTACT",
+      "source_program": "CUSTOMERMENU",
+      "source_line": 173,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 1852,
+      "sink_kind": "database",
+      "flow_path": [
+        {
+          "program": "CUSTOMERMENU",
+          "line": 173,
+          "stmt": "<DataItem 01 W9-ADDR-ID PIC S9(9)>"
+        },
+        {
+          "program": "CUSTOMERMENU",
+          "line": 1852,
+          "stmt": "ExecSqlStmt(operation='INSERT', operands=['TUTORIAL', 'CUSTOMER', 'W9-CUST-ID', 'WC-CUSTNO', 'WC-CUSTNAME', 'WC-BOARDPLC', 'WC-CONTACT', 'WC-OURNOTE', 'IND-NOTE', 'WC-TEL', 'WC-EMAIL', 'WC-WEB', 'IND-WEB', 'WC-ORGNO', 'WC-ACTIVE', 'W9-ADDR-ID', 'W9-FIN-ID', 'W9-DELRATE', 'W9-DUEDAYS'], raw_text='EXEC SQL\\n            INSERT INTO TUTORIAL.CUSTOMER\\n            VALUES (:w9-cust-id, :wc-custno,\\n                :wc-custname, :wc-boardplc,\\n                :wc-contact, :wc-ournote:ind-note,\\n                :wc-tel, :wc-email,\\n                :wc-web:ind-web, :wc-orgno,\\n                :wc-active, :w9-addr-id, :w9-fin-id,\\n                :w9-delrate, :w9-duedays)\\n        END-EXEC ', loc=SourceLocation(program='CUSTOMERMENU', file='testbeds\\\\wild\\\\xcobol\\\\debinix_pbs\\\\customermenu.cbl', line=1852, column=8))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "CUSTOMERMENU"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "W9-CUST-ID",
+      "pii_category": "IDENTIFIER",
+      "source_program": "CUSTOMERMENU",
+      "source_line": 42,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 1852,
+      "sink_kind": "database",
+      "flow_path": [
+        {
+          "program": "CUSTOMERMENU",
+          "line": 42,
+          "stmt": "<DataItem 01 W9-CUST-ID PIC S9(9)>"
+        },
+        {
+          "program": "CUSTOMERMENU",
+          "line": 1852,
+          "stmt": "ExecSqlStmt(operation='INSERT', operands=['TUTORIAL', 'CUSTOMER', 'W9-CUST-ID', 'WC-CUSTNO', 'WC-CUSTNAME', 'WC-BOARDPLC', 'WC-CONTACT', 'WC-OURNOTE', 'IND-NOTE', 'WC-TEL', 'WC-EMAIL', 'WC-WEB', 'IND-WEB', 'WC-ORGNO', 'WC-ACTIVE', 'W9-ADDR-ID', 'W9-FIN-ID', 'W9-DELRATE', 'W9-DUEDAYS'], raw_text='EXEC SQL\\n            INSERT INTO TUTORIAL.CUSTOMER\\n            VALUES (:w9-cust-id, :wc-custno,\\n                :wc-custname, :wc-boardplc,\\n                :wc-contact, :wc-ournote:ind-note,\\n                :wc-tel, :wc-email,\\n                :wc-web:ind-web, :wc-orgno,\\n                :wc-active, :w9-addr-id, :w9-fin-id,\\n                :w9-delrate, :w9-duedays)\\n        END-EXEC ', loc=SourceLocation(program='CUSTOMERMENU', file='testbeds\\\\wild\\\\xcobol\\\\debinix_pbs\\\\customermenu.cbl', line=1852, column=8))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "CUSTOMERMENU"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "WC-CUSTNAME",
+      "pii_category": "CONTACT",
+      "source_program": "CUSTOMERMENU",
+      "source_line": 195,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 1852,
+      "sink_kind": "database",
+      "flow_path": [
+        {
+          "program": "CUSTOMERMENU",
+          "line": 195,
+          "stmt": "<DataItem 05 WC-CUSTNAME PIC X(40)>"
+        },
+        {
+          "program": "CUSTOMERMENU",
+          "line": 1852,
+          "stmt": "ExecSqlStmt(operation='INSERT', operands=['TUTORIAL', 'CUSTOMER', 'W9-CUST-ID', 'WC-CUSTNO', 'WC-CUSTNAME', 'WC-BOARDPLC', 'WC-CONTACT', 'WC-OURNOTE', 'IND-NOTE', 'WC-TEL', 'WC-EMAIL', 'WC-WEB', 'IND-WEB', 'WC-ORGNO', 'WC-ACTIVE', 'W9-ADDR-ID', 'W9-FIN-ID', 'W9-DELRATE', 'W9-DUEDAYS'], raw_text='EXEC SQL\\n            INSERT INTO TUTORIAL.CUSTOMER\\n            VALUES (:w9-cust-id, :wc-custno,\\n                :wc-custname, :wc-boardplc,\\n                :wc-contact, :wc-ournote:ind-note,\\n                :wc-tel, :wc-email,\\n                :wc-web:ind-web, :wc-orgno,\\n                :wc-active, :w9-addr-id, :w9-fin-id,\\n                :w9-delrate, :w9-duedays)\\n        END-EXEC ', loc=SourceLocation(program='CUSTOMERMENU', file='testbeds\\\\wild\\\\xcobol\\\\debinix_pbs\\\\customermenu.cbl', line=1852, column=8))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "CUSTOMERMENU"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "WC-CUSTNO",
+      "pii_category": "IDENTIFIER",
+      "source_program": "CUSTOMERMENU",
+      "source_line": 194,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 1852,
+      "sink_kind": "database",
+      "flow_path": [
+        {
+          "program": "CUSTOMERMENU",
+          "line": 194,
+          "stmt": "<DataItem 05 WC-CUSTNO PIC X(10)>"
+        },
+        {
+          "program": "CUSTOMERMENU",
+          "line": 1852,
+          "stmt": "ExecSqlStmt(operation='INSERT', operands=['TUTORIAL', 'CUSTOMER', 'W9-CUST-ID', 'WC-CUSTNO', 'WC-CUSTNAME', 'WC-BOARDPLC', 'WC-CONTACT', 'WC-OURNOTE', 'IND-NOTE', 'WC-TEL', 'WC-EMAIL', 'WC-WEB', 'IND-WEB', 'WC-ORGNO', 'WC-ACTIVE', 'W9-ADDR-ID', 'W9-FIN-ID', 'W9-DELRATE', 'W9-DUEDAYS'], raw_text='EXEC SQL\\n            INSERT INTO TUTORIAL.CUSTOMER\\n            VALUES (:w9-cust-id, :wc-custno,\\n                :wc-custname, :wc-boardplc,\\n                :wc-contact, :wc-ournote:ind-note,\\n                :wc-tel, :wc-email,\\n                :wc-web:ind-web, :wc-orgno,\\n                :wc-active, :w9-addr-id, :w9-fin-id,\\n                :w9-delrate, :w9-duedays)\\n        END-EXEC ', loc=SourceLocation(program='CUSTOMERMENU', file='testbeds\\\\wild\\\\xcobol\\\\debinix_pbs\\\\customermenu.cbl', line=1852, column=8))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "CUSTOMERMENU"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "WC-EMAIL",
+      "pii_category": "CONTACT",
+      "source_program": "CUSTOMERMENU",
+      "source_line": 198,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 1852,
+      "sink_kind": "database",
+      "flow_path": [
+        {
+          "program": "CUSTOMERMENU",
+          "line": 198,
+          "stmt": "<DataItem 05 WC-EMAIL PIC X(40)>"
+        },
+        {
+          "program": "CUSTOMERMENU",
+          "line": 1852,
+          "stmt": "ExecSqlStmt(operation='INSERT', operands=['TUTORIAL', 'CUSTOMER', 'W9-CUST-ID', 'WC-CUSTNO', 'WC-CUSTNAME', 'WC-BOARDPLC', 'WC-CONTACT', 'WC-OURNOTE', 'IND-NOTE', 'WC-TEL', 'WC-EMAIL', 'WC-WEB', 'IND-WEB', 'WC-ORGNO', 'WC-ACTIVE', 'W9-ADDR-ID', 'W9-FIN-ID', 'W9-DELRATE', 'W9-DUEDAYS'], raw_text='EXEC SQL\\n            INSERT INTO TUTORIAL.CUSTOMER\\n            VALUES (:w9-cust-id, :wc-custno,\\n                :wc-custname, :wc-boardplc,\\n                :wc-contact, :wc-ournote:ind-note,\\n                :wc-tel, :wc-email,\\n                :wc-web:ind-web, :wc-orgno,\\n                :wc-active, :w9-addr-id, :w9-fin-id,\\n                :w9-delrate, :w9-duedays)\\n        END-EXEC ', loc=SourceLocation(program='CUSTOMERMENU', file='testbeds\\\\wild\\\\xcobol\\\\debinix_pbs\\\\customermenu.cbl', line=1852, column=8))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "CUSTOMERMENU"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "WC-TEL",
+      "pii_category": "CONTACT",
+      "source_program": "CUSTOMERMENU",
+      "source_line": 197,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 1852,
+      "sink_kind": "database",
+      "flow_path": [
+        {
+          "program": "CUSTOMERMENU",
+          "line": 197,
+          "stmt": "<DataItem 05 WC-TEL PIC X(20)>"
+        },
+        {
+          "program": "CUSTOMERMENU",
+          "line": 1852,
+          "stmt": "ExecSqlStmt(operation='INSERT', operands=['TUTORIAL', 'CUSTOMER', 'W9-CUST-ID', 'WC-CUSTNO', 'WC-CUSTNAME', 'WC-BOARDPLC', 'WC-CONTACT', 'WC-OURNOTE', 'IND-NOTE', 'WC-TEL', 'WC-EMAIL', 'WC-WEB', 'IND-WEB', 'WC-ORGNO', 'WC-ACTIVE', 'W9-ADDR-ID', 'W9-FIN-ID', 'W9-DELRATE', 'W9-DUEDAYS'], raw_text='EXEC SQL\\n            INSERT INTO TUTORIAL.CUSTOMER\\n            VALUES (:w9-cust-id, :wc-custno,\\n                :wc-custname, :wc-boardplc,\\n                :wc-contact, :wc-ournote:ind-note,\\n                :wc-tel, :wc-email,\\n                :wc-web:ind-web, :wc-orgno,\\n                :wc-active, :w9-addr-id, :w9-fin-id,\\n                :w9-delrate, :w9-duedays)\\n        END-EXEC ', loc=SourceLocation(program='CUSTOMERMENU', file='testbeds\\\\wild\\\\xcobol\\\\debinix_pbs\\\\customermenu.cbl', line=1852, column=8))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "CUSTOMERMENU"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "W9-CUST-ID",
+      "pii_category": "IDENTIFIER",
+      "source_program": "CUSTOMERMENU",
+      "source_line": 42,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 1913,
+      "sink_kind": "database",
+      "flow_path": [
+        {
+          "program": "CUSTOMERMENU",
+          "line": 42,
+          "stmt": "<DataItem 01 W9-CUST-ID PIC S9(9)>"
+        },
+        {
+          "program": "CUSTOMERMENU",
+          "line": 1913,
+          "stmt": "ExecSqlStmt(operation='INSERT', operands=['TUTORIAL', 'SRVCUST', 'W9-SRV-ID', 'W9-CUST-ID'], raw_text='EXEC SQL\\n            INSERT INTO TUTORIAL.SRVCUST\\n            VALUES (:w9-srv-id, :w9-cust-id)\\n        END-EXEC ', loc=SourceLocation(program='CUSTOMERMENU', file='testbeds\\\\wild\\\\xcobol\\\\debinix_pbs\\\\customermenu.cbl', line=1913, column=8))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "CUSTOMERMENU"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "W9-CUST-ID",
+      "pii_category": "IDENTIFIER",
+      "source_program": "CUSTOMERMENU",
+      "source_line": 42,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 1961,
+      "sink_kind": "database",
+      "flow_path": [
+        {
+          "program": "CUSTOMERMENU",
+          "line": 42,
+          "stmt": "<DataItem 01 W9-CUST-ID PIC S9(9)>"
+        },
+        {
+          "program": "CUSTOMERMENU",
+          "line": 1961,
+          "stmt": "ExecSqlStmt(operation='UPDATE', operands=['TUTORIAL', 'CUSTOMER', 'ACTIVE', 'N', 'W9-CUST-ID'], raw_text=\"EXEC SQL\\n                UPDATE TUTORIAL.CUSTOMER\\n                SET ACTIVE = 'N'\\n                WHERE CUST_ID = :w9-cust-id\\n            END-EXEC \", loc=SourceLocation(program='CUSTOMERMENU', file='testbeds\\\\wild\\\\xcobol\\\\debinix_pbs\\\\customermenu.cbl', line=1961, column=12))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "CUSTOMERMENU"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "WE-CUST-ID",
+      "pii_category": "IDENTIFIER",
+      "source_program": "CUSTOMERMENU",
+      "source_line": 180,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 2013,
+      "sink_kind": "logging",
+      "flow_path": [
+        {
+          "program": "CUSTOMERMENU",
+          "line": 180,
+          "stmt": "<DataItem 01 WE-CUST-ID PIC Z9>"
+        },
+        {
+          "program": "CUSTOMERMENU",
+          "line": 2013,
+          "stmt": "DisplayStmt(operands=['WE-CUST-ID', \"'|'\", 'CUSTOMER-CUSTNO', \"'|'\", 'CUSTOMER-ORGNO', \"'|'\", 'CUSTOMER-NAME'], upon=None, loc=SourceLocation(program='CUSTOMERMENU', file='testbeds\\\\wild\\\\xcobol\\\\debinix_pbs\\\\customermenu.cbl', line=2013, column=8))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "CUSTOMERMENU"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "W9-CUST-ID",
+      "pii_category": "IDENTIFIER",
+      "source_program": "CUSTOMERMENU",
+      "source_line": 42,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 2103,
+      "sink_kind": "logging",
+      "flow_path": [
+        {
+          "program": "CUSTOMERMENU",
+          "line": 42,
+          "stmt": "<DataItem 01 W9-CUST-ID PIC S9(9)>"
+        },
+        {
+          "program": "CUSTOMERMENU",
+          "line": 2103,
+          "stmt": "DisplayStmt(operands=[\"'ID-NUMRET: '\", 'W9-CUST-ID', \"' TILLHÖR INGEN KUND!'\"], upon=None, loc=SourceLocation(program='CUSTOMERMENU', file='testbeds\\\\wild\\\\xcobol\\\\debinix_pbs\\\\customermenu.cbl', line=2103, column=8))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "CUSTOMERMENU"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "FILLER",
+      "pii_category": "SOCIAL_MEDIA",
+      "source_program": "PBSREADBG",
+      "source_line": 17,
+      "sink_program": "PBSREADBG",
+      "sink_line": 37,
+      "sink_kind": "logging",
+      "flow_path": [
+        {
+          "program": "PBSREADBG",
+          "line": 17,
+          "stmt": "<DataItem 10 FILLER PIC X(1)>"
+        },
+        {
+          "program": "PBSREADBG",
+          "line": 10,
+          "stmt": "<DataItem 05 WR-PROGRAM-ERROR-MESSAGE>"
+        },
+        {
+          "program": "PBSREADBG",
+          "line": 37,
+          "stmt": "DisplayStmt(operands=['WR-PROGRAM-ERROR-MESSAGE'], upon=None, loc=SourceLocation(program='PBSREADBG', file='D:\\\\Risha_cob\\\\COBCheck\\\\testbeds\\\\wild\\\\xcobol\\\\debinix_pbs\\\\Z0900-ERROR-ROUTINE.cpy', line=37, column=8))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "PBSREADBG"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "FILLER",
+      "pii_category": "SOCIAL_MEDIA",
+      "source_program": "PBSREADBG",
+      "source_line": 17,
+      "sink_program": "PBSREADBG",
+      "sink_line": 475,
+      "sink_kind": "file_storage",
+      "flow_path": [
+        {
+          "program": "PBSREADBG",
+          "line": 17,
+          "stmt": "<DataItem 10 FILLER PIC X(1)>"
+        },
+        {
+          "program": "PBSREADBG",
+          "line": 23,
+          "stmt": "<DataItem 01 BGMAXFIL-POST>"
+        },
+        {
+          "program": "PBSREADBG",
+          "line": 28,
+          "stmt": "<DataItem 01 BGFELDATA-POST>"
+        },
+        {
+          "program": "PBSREADBG",
+          "line": 475,
+          "stmt": "WriteStmt(record_name='BGFELDATA-POST', from_field=None, file_name=None, loc=SourceLocation(program='PBSREADBG', file='testbeds\\\\wild\\\\xcobol\\\\debinix_pbs\\\\ReadBG.CBL', line=475, column=4))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "PBSREADBG"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "FILLER",
+      "pii_category": "SOCIAL_MEDIA",
+      "source_program": "PBSREADBG",
+      "source_line": 17,
+      "sink_program": "PBSREADBG",
+      "sink_line": 477,
+      "sink_kind": "file_storage",
+      "flow_path": [
+        {
+          "program": "PBSREADBG",
+          "line": 17,
+          "stmt": "<DataItem 10 FILLER PIC X(1)>"
+        },
+        {
+          "program": "PBSREADBG",
+          "line": 23,
+          "stmt": "<DataItem 01 BGMAXFIL-POST>"
+        },
+        {
+          "program": "PBSREADBG",
+          "line": 28,
+          "stmt": "<DataItem 01 BGFELDATA-POST>"
+        },
+        {
+          "program": "PBSREADBG",
+          "line": 477,
+          "stmt": "WriteStmt(record_name='BGFELDATA-POST', from_field=None, file_name=None, loc=SourceLocation(program='PBSREADBG', file='testbeds\\\\wild\\\\xcobol\\\\debinix_pbs\\\\ReadBG.CBL', line=477, column=4))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "PBSREADBG"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "FILLER",
+      "pii_category": "SOCIAL_MEDIA",
+      "source_program": "PBSREAD",
+      "source_line": 124,
+      "sink_program": "PBSREAD",
+      "sink_line": 576,
+      "sink_kind": "file_storage",
+      "flow_path": [
+        {
+          "program": "PBSREAD",
+          "line": 124,
+          "stmt": "<DataItem 05 FILLER PIC X(279)>"
+        },
+        {
+          "program": "PBSREAD",
+          "line": 25,
+          "stmt": "<DataItem 01 INDATA-POST>"
+        },
+        {
+          "program": "PBSREAD",
+          "line": 30,
+          "stmt": "<DataItem 01 FELDATA-POST>"
+        },
+        {
+          "program": "PBSREAD",
+          "line": 576,
+          "stmt": "WriteStmt(record_name='FELDATA-POST', from_field=None, file_name=None, loc=SourceLocation(program='PBSREAD', file='testbeds\\\\wild\\\\xcobol\\\\debinix_pbs\\\\Readfile.CBL', line=576, column=4))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "PBSREAD"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "FILLER",
+      "pii_category": "SOCIAL_MEDIA",
+      "source_program": "PBSREADBG",
+      "source_line": 17,
+      "sink_program": "SQLLOG",
+      "sink_line": 95,
+      "sink_kind": "logging",
+      "flow_path": [
+        {
+          "program": "PBSREADBG",
+          "line": 17,
+          "stmt": "<DataItem 10 FILLER PIC X(1)>"
+        },
+        {
+          "program": "PBSREADBG",
+          "line": 10,
+          "stmt": "<DataItem 05 WR-PROGRAM-ERROR-MESSAGE>"
+        },
+        {
+          "program": "SQLLOG",
+          "line": 59,
+          "stmt": "<DataItem 01 LC-LOG-TEXT PIC X(80)>"
+        },
+        {
+          "program": "SQLLOG",
+          "line": 39,
+          "stmt": "<DataItem 03 FC-LOG-TEXT PIC X(80)>"
+        },
+        {
+          "program": "SQLLOG",
+          "line": 24,
+          "stmt": "<DataItem 01 FD-SQLLOGFILE-POST>"
+        },
+        {
+          "program": "SQLLOG",
+          "line": 95,
+          "stmt": "WriteStmt(record_name='FD-SQLLOGFILE-POST', from_field=None, file_name=None, loc=SourceLocation(program='SQLLOG', file='testbeds\\\\wild\\\\xcobol\\\\debinix_pbs\\\\sqllog.cbl', line=95, column=4))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "cross_program",
+      "programs_crossed": [
+        "PBSREADBG",
+        "SQLLOG"
+      ],
+      "boundaries": [
+        {
+          "from": "PBSREADBG",
+          "to": "SQLLOG",
+          "at": "PBSREADBG",
+          "line": 33,
+          "edge": "PDG",
+          "transfer": "CALL USING"
+        }
+      ]
+    }
+  ]
+}

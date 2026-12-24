@@ -137,6 +137,104 @@ _LISTING_DIRECTIVE_RE = re.compile(
 )
 
 
+_FORMAT_DIRECTIVE_RE = re.compile(
+    r"^\s*(?:\S{1,6}\s+)?(?:>>\s*SOURCE\s+(?:FORMAT\s+)?(?:IS\s+)?|\$\s*SET\s+SOURCEFORMAT\s*[\"'(]?\s*)(FREE|FIXED)\b",
+    re.IGNORECASE,
+)
+# A line that can only start in column 1-7 in free format: a division/section
+# header, PROGRAM-ID, a level number followed by a name, or a '*>' comment.
+_ANCHOR_RE = re.compile(
+    r"(?:(?:IDENTIFICATION|ID|ENVIRONMENT|DATA|PROCEDURE)\s+DIVISION\b"
+    r"|PROGRAM-ID\b"
+    r"|(?:WORKING-STORAGE|LOCAL-STORAGE|LINKAGE|FILE)\s+SECTION\b"
+    r"|(?:0?[1-9]|[1-4][0-9]|66|77|88)\s+[A-Z]"
+    r"|\*>)",
+    re.IGNORECASE,
+)
+
+
+def detect_source_format(source_text: str) -> str:
+    """'free' or 'fixed', decided per file.
+
+    1. A format directive (``>>SOURCE FORMAT [IS] FREE|FIXED``,
+       ``$SET SOURCEFORMAT"FREE"``) wins; the first one in the file counts.
+    2. Otherwise count anchor lines (division/section headers, PROGRAM-ID,
+       level-number declarations, ``*>`` comments): starting in columns 1-7
+       is free-format evidence, starting in column 8 or later (columns 1-6
+       blank or a sequence number) is fixed-format evidence. Free only when
+       free evidence outweighs fixed evidence, so ties and files without any
+       anchor stay fixed, as before.
+    3. A declaration or header (not a ``*>`` comment) starting in columns 1-6
+       is decisive: fixed format keeps columns 1-6 for sequence numbers, so it
+       cannot happen there. Needed for free-format copybooks whose deeper
+       levels are indented past column 7 and would otherwise outvote the
+       ``01`` line.
+    """
+    free = fixed = 0
+    strong_free = False
+    for raw in source_text.splitlines():
+        m = _FORMAT_DIRECTIVE_RE.match(raw)
+        if m:
+            return m.group(1).lower()
+        stripped = raw.lstrip()
+        if not stripped:
+            continue
+        start = len(raw) - len(stripped)
+        if start <= 6:
+            if _ANCHOR_RE.match(stripped):
+                free += 1
+                if start <= 5 and not stripped.startswith("*>"):
+                    strong_free = True
+        elif _ANCHOR_RE.match(stripped) and (raw[:6].strip() == "" or raw[:6].strip().isdigit()):
+            fixed += 1
+    return "free" if strong_free or free > fixed else "fixed"
+
+
+def _add_missing_id_division(lines: list[str]) -> list[str]:
+    """A program whose first code line is PROGRAM-ID (the IDENTIFICATION
+    DIVISION header omitted, which compilers accept) gets the header put in
+    front of PROGRAM-ID on the same line, so line numbers do not move."""
+    for i, ln in enumerate(lines):
+        if not ln.strip():
+            continue
+        if _PROGRAM_ID_RE.match(ln):
+            lines = list(lines)
+            lines[i] = "IDENTIFICATION DIVISION. " + ln.lstrip()
+        break
+    return lines
+
+
+def normalize_source(source_text: str) -> str:
+    """Normalise one COBOL file, fixed or free format (``detect_source_format``)."""
+    if detect_source_format(source_text) == "free":
+        return normalize_free_format(source_text)
+    return normalize_fixed_format(source_text)
+
+
+def normalize_free_format(source_text: str) -> str:
+    """Free-format source: code may start in column 1 and run past column 72.
+    Lines starting with ``*>`` (or ``*`` in column 1) and ``>>`` directives
+    become empty lines; one output line per input line, as in fixed format."""
+    out_lines: list[str] = []
+    in_header = True
+    for raw_line in source_text.splitlines():
+        stripped = raw_line.strip()
+        if stripped.startswith("*>") or raw_line[:1] == "*" or stripped.startswith(">>"):
+            out_lines.append("")
+            continue
+        if in_header:
+            if _CBL_CARD_RE.match(raw_line):
+                out_lines.append("")
+                continue
+            if stripped:
+                in_header = False
+        if _LISTING_DIRECTIVE_RE.match(raw_line):
+            out_lines.append("")
+            continue
+        out_lines.append(raw_line.rstrip())
+    return "\n".join(_blank_comment_entries(_add_missing_id_division(out_lines)))
+
+
 def normalize_fixed_format(source_text: str) -> str:
     """
     Convert IBM fixed-format COBOL source into free-format text the
@@ -163,7 +261,9 @@ def normalize_fixed_format(source_text: str) -> str:
     in_header = True   # CBL/PROCESS cards can only precede the first real line
     for raw_line in source_text.splitlines():
         indicator = raw_line[6:7] if len(raw_line) > 6 else " "
-        if indicator in ("*", "/"):
+        # '*' in column 1 is a comment card too (a common hand-written slip:
+        # the sequence area is never code, so nothing is lost).
+        if indicator in ("*", "/") or raw_line[:1] == "*":
             out_lines.append("")
             continue
         content = raw_line[7:72] if len(raw_line) > 7 else ""
@@ -177,7 +277,7 @@ def normalize_fixed_format(source_text: str) -> str:
             out_lines.append("")
             continue
         out_lines.append(content.rstrip())
-    return "\n".join(_blank_comment_entries(out_lines))
+    return "\n".join(_blank_comment_entries(_add_missing_id_division(out_lines)))
 
 
 def _nested_statement_contexts(ctx) -> list:

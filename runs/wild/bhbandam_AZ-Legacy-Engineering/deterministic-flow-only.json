@@ -1,0 +1,969 @@
+{
+  "arm": "deterministic-flow-only",
+  "programs_analysed": [
+    "MSCMTICS",
+    "WBGCASH",
+    "WBGETACC",
+    "WBGETBAL",
+    "WBGSTMT",
+    "WBVALUSR",
+    "WBXFER",
+    "WGRVADDA",
+    "WGRVADDC",
+    "WGRVCUSL",
+    "WGRVGACC",
+    "WGRVGBAL",
+    "WGRVGCUS",
+    "WGRVGDET",
+    "WTIADDA",
+    "WTIADDC",
+    "WTIGACC",
+    "WTIGBAL",
+    "WTIGCUSI",
+    "WTIGSTMT",
+    "WTISCUSI"
+  ],
+  "pii_fields_found": 646,
+  "parse": [
+    {
+      "file": "testbeds/wild/xcobol/bhbandam_AZ-Legacy-Engineering/mscmtics.cbl",
+      "program_id": "MSCMTICS",
+      "data_items": 233,
+      "statements": 589,
+      "syntax_errors": 0,
+      "empty": false,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/bhbandam_AZ-Legacy-Engineering/wbgcash.cbl",
+      "program_id": "WBGCASH",
+      "data_items": 90,
+      "statements": 140,
+      "syntax_errors": 0,
+      "empty": false,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/bhbandam_AZ-Legacy-Engineering/wbgetacc.cbl",
+      "program_id": "WBGETACC",
+      "data_items": 84,
+      "statements": 115,
+      "syntax_errors": 0,
+      "empty": false,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/bhbandam_AZ-Legacy-Engineering/wbgetbal.cbl",
+      "program_id": "WBGETBAL",
+      "data_items": 81,
+      "statements": 99,
+      "syntax_errors": 0,
+      "empty": false,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/bhbandam_AZ-Legacy-Engineering/wbgstmt.cbl",
+      "program_id": "WBGSTMT",
+      "data_items": 92,
+      "statements": 141,
+      "syntax_errors": 0,
+      "empty": false,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/bhbandam_AZ-Legacy-Engineering/wbvalusr.cbl",
+      "program_id": "WBVALUSR",
+      "data_items": 82,
+      "statements": 157,
+      "syntax_errors": 0,
+      "empty": false,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/bhbandam_AZ-Legacy-Engineering/wbxfer.cbl",
+      "program_id": "WBXFER",
+      "data_items": 115,
+      "statements": 225,
+      "syntax_errors": 0,
+      "empty": false,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/bhbandam_AZ-Legacy-Engineering/wgrvadda.cbl",
+      "program_id": "WGRVADDA",
+      "data_items": 100,
+      "statements": 369,
+      "syntax_errors": 0,
+      "empty": false,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/bhbandam_AZ-Legacy-Engineering/wgrvaddc.cbl",
+      "program_id": "WGRVADDC",
+      "data_items": 67,
+      "statements": 172,
+      "syntax_errors": 0,
+      "empty": false,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/bhbandam_AZ-Legacy-Engineering/wgrvcusl.cbl",
+      "program_id": "WGRVCUSL",
+      "data_items": 80,
+      "statements": 224,
+      "syntax_errors": 0,
+      "empty": false,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/bhbandam_AZ-Legacy-Engineering/wgrvgacc.cbl",
+      "program_id": "WGRVGACC",
+      "data_items": 58,
+      "statements": 124,
+      "syntax_errors": 0,
+      "empty": false,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/bhbandam_AZ-Legacy-Engineering/wgrvgbal.cbl",
+      "program_id": "WGRVGBAL",
+      "data_items": 61,
+      "statements": 108,
+      "syntax_errors": 0,
+      "empty": false,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/bhbandam_AZ-Legacy-Engineering/wgrvgcus.cbl",
+      "program_id": "WGRVGCUS",
+      "data_items": 58,
+      "statements": 76,
+      "syntax_errors": 0,
+      "empty": false,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/bhbandam_AZ-Legacy-Engineering/wgrvgdet.cbl",
+      "program_id": "WGRVGDET",
+      "data_items": 58,
+      "statements": 134,
+      "syntax_errors": 0,
+      "empty": false,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/bhbandam_AZ-Legacy-Engineering/wtiadda.cbl",
+      "program_id": "WTIADDA",
+      "data_items": 94,
+      "statements": 126,
+      "syntax_errors": 0,
+      "empty": false,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/bhbandam_AZ-Legacy-Engineering/wtiaddc.cbl",
+      "program_id": "WTIADDC",
+      "data_items": 86,
+      "statements": 97,
+      "syntax_errors": 0,
+      "empty": false,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/bhbandam_AZ-Legacy-Engineering/wtigacc.cbl",
+      "program_id": "WTIGACC",
+      "data_items": 104,
+      "statements": 99,
+      "syntax_errors": 0,
+      "empty": false,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/bhbandam_AZ-Legacy-Engineering/wtigbal.cbl",
+      "program_id": "WTIGBAL",
+      "data_items": 73,
+      "statements": 60,
+      "syntax_errors": 0,
+      "empty": false,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/bhbandam_AZ-Legacy-Engineering/wtigcusi.cbl",
+      "program_id": "WTIGCUSI",
+      "data_items": 79,
+      "statements": 31,
+      "syntax_errors": 0,
+      "empty": false,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/bhbandam_AZ-Legacy-Engineering/wtigstmt.cbl",
+      "program_id": "WTIGSTMT",
+      "data_items": 91,
+      "statements": 86,
+      "syntax_errors": 0,
+      "empty": false,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/bhbandam_AZ-Legacy-Engineering/wtiscusi.cbl",
+      "program_id": "WTISCUSI",
+      "data_items": 86,
+      "statements": 46,
+      "syntax_errors": 0,
+      "empty": false,
+      "failed": false
+    }
+  ],
+  "total_flows": 17,
+  "flows": [
+    {
+      "pii_field": "ACCOUNT-SAV-BAL",
+      "pii_category": "ACCOUNT",
+      "source_program": "WBGCASH",
+      "source_line": 59,
+      "sink_program": "WBGCASH",
+      "sink_line": 186,
+      "sink_kind": "network_transfer",
+      "flow_path": [
+        {
+          "program": "WBGCASH",
+          "line": 59,
+          "stmt": "<DataItem 10 ACCOUNT-SAV-BAL PIC S9(13)V99>"
+        },
+        {
+          "program": "WBGCASH",
+          "line": 97,
+          "stmt": "<DataItem 10 OA-BALANCE PIC +9(9).99>"
+        },
+        {
+          "program": "WBGCASH",
+          "line": 96,
+          "stmt": "<DataItem 05 OA-DATA>"
+        },
+        {
+          "program": "WBGCASH",
+          "line": 92,
+          "stmt": "<DataItem 01 OUTPUT-AREA>"
+        },
+        {
+          "program": "WBGCASH",
+          "line": 186,
+          "stmt": "ExecCicsStmt(operation='SEND', operands=['OUTPUT-AREA', 'FMH', 'LAST', 'OUTPUT-AREA-LEN'], raw_text='EXEC CICS SEND FROM(OUTPUT-AREA)\\n                   FMH LAST LENGTH (OUTPUT-AREA-LEN)\\n                   END-EXEC ', loc=SourceLocation(program='WBGCASH', file='testbeds\\\\wild\\\\xcobol\\\\bhbandam_AZ-Legacy-Engineering\\\\wbgcash.cbl', line=186, column=4))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "WBGCASH"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "EC-INVALID-ACCT",
+      "pii_category": "ACCOUNT",
+      "source_program": "WBGCASH",
+      "source_line": 101,
+      "sink_program": "WBGCASH",
+      "sink_line": 186,
+      "sink_kind": "network_transfer",
+      "flow_path": [
+        {
+          "program": "WBGCASH",
+          "line": 101,
+          "stmt": "<DataItem 05 EC-INVALID-ACCT PIC X>"
+        },
+        {
+          "program": "WBGCASH",
+          "line": 95,
+          "stmt": "<DataItem 10 OA-STATUS-CODE PIC X>"
+        },
+        {
+          "program": "WBGCASH",
+          "line": 93,
+          "stmt": "<DataItem 05 OA-HEADER>"
+        },
+        {
+          "program": "WBGCASH",
+          "line": 92,
+          "stmt": "<DataItem 01 OUTPUT-AREA>"
+        },
+        {
+          "program": "WBGCASH",
+          "line": 186,
+          "stmt": "ExecCicsStmt(operation='SEND', operands=['OUTPUT-AREA', 'FMH', 'LAST', 'OUTPUT-AREA-LEN'], raw_text='EXEC CICS SEND FROM(OUTPUT-AREA)\\n                   FMH LAST LENGTH (OUTPUT-AREA-LEN)\\n                   END-EXEC ', loc=SourceLocation(program='WBGCASH', file='testbeds\\\\wild\\\\xcobol\\\\bhbandam_AZ-Legacy-Engineering\\\\wbgcash.cbl', line=186, column=4))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "WBGCASH"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "IA-AMOUNT",
+      "pii_category": "ACCOUNT",
+      "source_program": "WBGCASH",
+      "source_line": 90,
+      "sink_program": "WBGCASH",
+      "sink_line": 186,
+      "sink_kind": "network_transfer",
+      "flow_path": [
+        {
+          "program": "WBGCASH",
+          "line": 90,
+          "stmt": "<DataItem 05 IA-AMOUNT PIC 9(3)>"
+        },
+        {
+          "program": "WBGCASH",
+          "line": 53,
+          "stmt": "<DataItem 10 ACCOUNT-CHK-BAL PIC S9(13)V99>"
+        },
+        {
+          "program": "WBGCASH",
+          "line": 97,
+          "stmt": "<DataItem 10 OA-BALANCE PIC +9(9).99>"
+        },
+        {
+          "program": "WBGCASH",
+          "line": 96,
+          "stmt": "<DataItem 05 OA-DATA>"
+        },
+        {
+          "program": "WBGCASH",
+          "line": 92,
+          "stmt": "<DataItem 01 OUTPUT-AREA>"
+        },
+        {
+          "program": "WBGCASH",
+          "line": 186,
+          "stmt": "ExecCicsStmt(operation='SEND', operands=['OUTPUT-AREA', 'FMH', 'LAST', 'OUTPUT-AREA-LEN'], raw_text='EXEC CICS SEND FROM(OUTPUT-AREA)\\n                   FMH LAST LENGTH (OUTPUT-AREA-LEN)\\n                   END-EXEC ', loc=SourceLocation(program='WBGCASH', file='testbeds\\\\wild\\\\xcobol\\\\bhbandam_AZ-Legacy-Engineering\\\\wbgcash.cbl', line=186, column=4))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "WBGCASH"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "EC-INVALID-ACCT",
+      "pii_category": "ACCOUNT",
+      "source_program": "WBGETACC",
+      "source_line": 96,
+      "sink_program": "WBGETACC",
+      "sink_line": 172,
+      "sink_kind": "network_transfer",
+      "flow_path": [
+        {
+          "program": "WBGETACC",
+          "line": 96,
+          "stmt": "<DataItem 05 EC-INVALID-ACCT PIC X>"
+        },
+        {
+          "program": "WBGETACC",
+          "line": 87,
+          "stmt": "<DataItem 10 OA-STATUS-CODE PIC X>"
+        },
+        {
+          "program": "WBGETACC",
+          "line": 85,
+          "stmt": "<DataItem 05 OA-HEADER>"
+        },
+        {
+          "program": "WBGETACC",
+          "line": 84,
+          "stmt": "<DataItem 01 OUTPUT-AREA>"
+        },
+        {
+          "program": "WBGETACC",
+          "line": 172,
+          "stmt": "ExecCicsStmt(operation='SEND', operands=['OUTPUT-AREA', 'FMH', 'LAST', 'OUTPUT-AREA-LEN'], raw_text='EXEC CICS SEND FROM(OUTPUT-AREA)\\n                   FMH LAST LENGTH (OUTPUT-AREA-LEN)\\n                   END-EXEC ', loc=SourceLocation(program='WBGETACC', file='testbeds\\\\wild\\\\xcobol\\\\bhbandam_AZ-Legacy-Engineering\\\\wbgetacc.cbl', line=172, column=4))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "WBGETACC"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "ACCOUNT-CHK-BAL",
+      "pii_category": "ACCOUNT",
+      "source_program": "WBGETBAL",
+      "source_line": 53,
+      "sink_program": "WBGETBAL",
+      "sink_line": 165,
+      "sink_kind": "network_transfer",
+      "flow_path": [
+        {
+          "program": "WBGETBAL",
+          "line": 53,
+          "stmt": "<DataItem 10 ACCOUNT-CHK-BAL PIC S9(13)V99>"
+        },
+        {
+          "program": "WBGETBAL",
+          "line": 90,
+          "stmt": "<DataItem 10 OA-BALANCE PIC +9(9).99>"
+        },
+        {
+          "program": "WBGETBAL",
+          "line": 89,
+          "stmt": "<DataItem 05 OA-DATA>"
+        },
+        {
+          "program": "WBGETBAL",
+          "line": 85,
+          "stmt": "<DataItem 01 OUTPUT-AREA>"
+        },
+        {
+          "program": "WBGETBAL",
+          "line": 165,
+          "stmt": "ExecCicsStmt(operation='SEND', operands=['OUTPUT-AREA', 'FMH', 'LAST', 'OUTPUT-AREA-LEN'], raw_text='EXEC CICS SEND FROM(OUTPUT-AREA)\\n                   FMH LAST LENGTH (OUTPUT-AREA-LEN)\\n                   END-EXEC ', loc=SourceLocation(program='WBGETBAL', file='testbeds\\\\wild\\\\xcobol\\\\bhbandam_AZ-Legacy-Engineering\\\\wbgetbal.cbl', line=165, column=4))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "WBGETBAL"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "ACCOUNT-SAV-BAL",
+      "pii_category": "ACCOUNT",
+      "source_program": "WBGETBAL",
+      "source_line": 59,
+      "sink_program": "WBGETBAL",
+      "sink_line": 165,
+      "sink_kind": "network_transfer",
+      "flow_path": [
+        {
+          "program": "WBGETBAL",
+          "line": 59,
+          "stmt": "<DataItem 10 ACCOUNT-SAV-BAL PIC S9(13)V99>"
+        },
+        {
+          "program": "WBGETBAL",
+          "line": 90,
+          "stmt": "<DataItem 10 OA-BALANCE PIC +9(9).99>"
+        },
+        {
+          "program": "WBGETBAL",
+          "line": 89,
+          "stmt": "<DataItem 05 OA-DATA>"
+        },
+        {
+          "program": "WBGETBAL",
+          "line": 85,
+          "stmt": "<DataItem 01 OUTPUT-AREA>"
+        },
+        {
+          "program": "WBGETBAL",
+          "line": 165,
+          "stmt": "ExecCicsStmt(operation='SEND', operands=['OUTPUT-AREA', 'FMH', 'LAST', 'OUTPUT-AREA-LEN'], raw_text='EXEC CICS SEND FROM(OUTPUT-AREA)\\n                   FMH LAST LENGTH (OUTPUT-AREA-LEN)\\n                   END-EXEC ', loc=SourceLocation(program='WBGETBAL', file='testbeds\\\\wild\\\\xcobol\\\\bhbandam_AZ-Legacy-Engineering\\\\wbgetbal.cbl', line=165, column=4))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "WBGETBAL"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "EC-INVALID-ACCT",
+      "pii_category": "ACCOUNT",
+      "source_program": "WBGETBAL",
+      "source_line": 94,
+      "sink_program": "WBGETBAL",
+      "sink_line": 165,
+      "sink_kind": "network_transfer",
+      "flow_path": [
+        {
+          "program": "WBGETBAL",
+          "line": 94,
+          "stmt": "<DataItem 05 EC-INVALID-ACCT PIC X>"
+        },
+        {
+          "program": "WBGETBAL",
+          "line": 88,
+          "stmt": "<DataItem 10 OA-STATUS-CODE PIC X>"
+        },
+        {
+          "program": "WBGETBAL",
+          "line": 86,
+          "stmt": "<DataItem 05 OA-HEADER>"
+        },
+        {
+          "program": "WBGETBAL",
+          "line": 85,
+          "stmt": "<DataItem 01 OUTPUT-AREA>"
+        },
+        {
+          "program": "WBGETBAL",
+          "line": 165,
+          "stmt": "ExecCicsStmt(operation='SEND', operands=['OUTPUT-AREA', 'FMH', 'LAST', 'OUTPUT-AREA-LEN'], raw_text='EXEC CICS SEND FROM(OUTPUT-AREA)\\n                   FMH LAST LENGTH (OUTPUT-AREA-LEN)\\n                   END-EXEC ', loc=SourceLocation(program='WBGETBAL', file='testbeds\\\\wild\\\\xcobol\\\\bhbandam_AZ-Legacy-Engineering\\\\wbgetbal.cbl', line=165, column=4))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "WBGETBAL"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "EC-INVALID-ACCT",
+      "pii_category": "ACCOUNT",
+      "source_program": "WBGSTMT",
+      "source_line": 105,
+      "sink_program": "WBGSTMT",
+      "sink_line": 180,
+      "sink_kind": "network_transfer",
+      "flow_path": [
+        {
+          "program": "WBGSTMT",
+          "line": 105,
+          "stmt": "<DataItem 05 EC-INVALID-ACCT PIC X>"
+        },
+        {
+          "program": "WBGSTMT",
+          "line": 91,
+          "stmt": "<DataItem 10 OA-STATUS-CODE PIC X>"
+        },
+        {
+          "program": "WBGSTMT",
+          "line": 89,
+          "stmt": "<DataItem 05 OA-HEADER>"
+        },
+        {
+          "program": "WBGSTMT",
+          "line": 88,
+          "stmt": "<DataItem 01 OUTPUT-AREA>"
+        },
+        {
+          "program": "WBGSTMT",
+          "line": 180,
+          "stmt": "ExecCicsStmt(operation='SEND', operands=['OUTPUT-AREA', 'FMH', 'LAST', 'OUTPUT-AREA-LEN'], raw_text='EXEC CICS SEND FROM(OUTPUT-AREA)\\n                   FMH LAST LENGTH (OUTPUT-AREA-LEN)\\n                   END-EXEC ', loc=SourceLocation(program='WBGSTMT', file='testbeds\\\\wild\\\\xcobol\\\\bhbandam_AZ-Legacy-Engineering\\\\wbgstmt.cbl', line=180, column=4))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "WBGSTMT"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "TXN-ACCT-NUM",
+      "pii_category": "ACCOUNT",
+      "source_program": "WBGSTMT",
+      "source_line": 69,
+      "sink_program": "WBGSTMT",
+      "sink_line": 180,
+      "sink_kind": "network_transfer",
+      "flow_path": [
+        {
+          "program": "WBGSTMT",
+          "line": 69,
+          "stmt": "<DataItem 05 TXN-ACCT-NUM PIC X(10)>"
+        },
+        {
+          "program": "WBGSTMT",
+          "line": 94,
+          "stmt": "<DataItem 15 OA-LR-ACCT-NUM PIC X(10)>"
+        },
+        {
+          "program": "WBGSTMT",
+          "line": 93,
+          "stmt": "<DataItem 10 OA-LAST-REC>"
+        },
+        {
+          "program": "WBGSTMT",
+          "line": 118,
+          "stmt": "<DataItem 01 OUTPUT-AREA-LEN PIC S9(4)>"
+        },
+        {
+          "program": "WBGSTMT",
+          "line": 180,
+          "stmt": "ExecCicsStmt(operation='SEND', operands=['OUTPUT-AREA', 'FMH', 'LAST', 'OUTPUT-AREA-LEN'], raw_text='EXEC CICS SEND FROM(OUTPUT-AREA)\\n                   FMH LAST LENGTH (OUTPUT-AREA-LEN)\\n                   END-EXEC ', loc=SourceLocation(program='WBGSTMT', file='testbeds\\\\wild\\\\xcobol\\\\bhbandam_AZ-Legacy-Engineering\\\\wbgstmt.cbl', line=180, column=4))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "WBGSTMT"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "ACCOUNT-SSN",
+      "pii_category": "ACCOUNT",
+      "source_program": "WBVALUSR",
+      "source_line": 39,
+      "sink_program": "WBVALUSR",
+      "sink_line": 169,
+      "sink_kind": "network_transfer",
+      "flow_path": [
+        {
+          "program": "WBVALUSR",
+          "line": 39,
+          "stmt": "<DataItem 05 ACCOUNT-SSN PIC X(9)>"
+        },
+        {
+          "program": "WBVALUSR",
+          "line": 90,
+          "stmt": "<DataItem 10 OA-SSN PIC X(9)>"
+        },
+        {
+          "program": "WBVALUSR",
+          "line": 89,
+          "stmt": "<DataItem 05 OA-DATA>"
+        },
+        {
+          "program": "WBVALUSR",
+          "line": 85,
+          "stmt": "<DataItem 01 OUTPUT-AREA>"
+        },
+        {
+          "program": "WBVALUSR",
+          "line": 169,
+          "stmt": "ExecCicsStmt(operation='SEND', operands=['OUTPUT-AREA', 'FMH', 'LAST', 'OUTPUT-AREA-LEN'], raw_text='EXEC CICS SEND FROM(OUTPUT-AREA)\\n                   FMH LAST LENGTH (OUTPUT-AREA-LEN)\\n                   END-EXEC ', loc=SourceLocation(program='WBVALUSR', file='testbeds\\\\wild\\\\xcobol\\\\bhbandam_AZ-Legacy-Engineering\\\\wbvalusr.cbl', line=169, column=4))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "WBVALUSR"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "CUSTOMER-NAME",
+      "pii_category": "IDENTIFIER",
+      "source_program": "WBVALUSR",
+      "source_line": 24,
+      "sink_program": "WBVALUSR",
+      "sink_line": 169,
+      "sink_kind": "network_transfer",
+      "flow_path": [
+        {
+          "program": "WBVALUSR",
+          "line": 24,
+          "stmt": "<DataItem 05 CUSTOMER-NAME PIC X(30)>"
+        },
+        {
+          "program": "WBVALUSR",
+          "line": 91,
+          "stmt": "<DataItem 10 OA-NAME PIC X(30)>"
+        },
+        {
+          "program": "WBVALUSR",
+          "line": 89,
+          "stmt": "<DataItem 05 OA-DATA>"
+        },
+        {
+          "program": "WBVALUSR",
+          "line": 85,
+          "stmt": "<DataItem 01 OUTPUT-AREA>"
+        },
+        {
+          "program": "WBVALUSR",
+          "line": 169,
+          "stmt": "ExecCicsStmt(operation='SEND', operands=['OUTPUT-AREA', 'FMH', 'LAST', 'OUTPUT-AREA-LEN'], raw_text='EXEC CICS SEND FROM(OUTPUT-AREA)\\n                   FMH LAST LENGTH (OUTPUT-AREA-LEN)\\n                   END-EXEC ', loc=SourceLocation(program='WBVALUSR', file='testbeds\\\\wild\\\\xcobol\\\\bhbandam_AZ-Legacy-Engineering\\\\wbvalusr.cbl', line=169, column=4))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "WBVALUSR"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "EC-INVALID-ACCT",
+      "pii_category": "ACCOUNT",
+      "source_program": "WBVALUSR",
+      "source_line": 95,
+      "sink_program": "WBVALUSR",
+      "sink_line": 169,
+      "sink_kind": "network_transfer",
+      "flow_path": [
+        {
+          "program": "WBVALUSR",
+          "line": 95,
+          "stmt": "<DataItem 05 EC-INVALID-ACCT PIC X>"
+        },
+        {
+          "program": "WBVALUSR",
+          "line": 88,
+          "stmt": "<DataItem 10 OA-STATUS-CODE PIC X>"
+        },
+        {
+          "program": "WBVALUSR",
+          "line": 86,
+          "stmt": "<DataItem 05 OA-HEADER>"
+        },
+        {
+          "program": "WBVALUSR",
+          "line": 85,
+          "stmt": "<DataItem 01 OUTPUT-AREA>"
+        },
+        {
+          "program": "WBVALUSR",
+          "line": 169,
+          "stmt": "ExecCicsStmt(operation='SEND', operands=['OUTPUT-AREA', 'FMH', 'LAST', 'OUTPUT-AREA-LEN'], raw_text='EXEC CICS SEND FROM(OUTPUT-AREA)\\n                   FMH LAST LENGTH (OUTPUT-AREA-LEN)\\n                   END-EXEC ', loc=SourceLocation(program='WBVALUSR', file='testbeds\\\\wild\\\\xcobol\\\\bhbandam_AZ-Legacy-Engineering\\\\wbvalusr.cbl', line=169, column=4))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "WBVALUSR"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "ACCOUNT-SAV-BAL",
+      "pii_category": "ACCOUNT",
+      "source_program": "WBXFER",
+      "source_line": 59,
+      "sink_program": "WBXFER",
+      "sink_line": 218,
+      "sink_kind": "network_transfer",
+      "flow_path": [
+        {
+          "program": "WBXFER",
+          "line": 59,
+          "stmt": "<DataItem 10 ACCOUNT-SAV-BAL PIC S9(13)V99>"
+        },
+        {
+          "program": "WBXFER",
+          "line": 126,
+          "stmt": "<DataItem 10 OA-BALANCE PIC +9(9).99>"
+        },
+        {
+          "program": "WBXFER",
+          "line": 125,
+          "stmt": "<DataItem 05 OA-DATA>"
+        },
+        {
+          "program": "WBXFER",
+          "line": 121,
+          "stmt": "<DataItem 01 OUTPUT-AREA>"
+        },
+        {
+          "program": "WBXFER",
+          "line": 218,
+          "stmt": "ExecCicsStmt(operation='SEND', operands=['OUTPUT-AREA', 'FMH', 'LAST', 'OUTPUT-AREA-LEN'], raw_text='EXEC CICS SEND FROM(OUTPUT-AREA)\\n                   FMH LAST LENGTH (OUTPUT-AREA-LEN)\\n                   END-EXEC ', loc=SourceLocation(program='WBXFER', file='testbeds\\\\wild\\\\xcobol\\\\bhbandam_AZ-Legacy-Engineering\\\\wbxfer.cbl', line=218, column=4))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "WBXFER"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "EC-INVALID-ACCT",
+      "pii_category": "ACCOUNT",
+      "source_program": "WBXFER",
+      "source_line": 130,
+      "sink_program": "WBXFER",
+      "sink_line": 218,
+      "sink_kind": "network_transfer",
+      "flow_path": [
+        {
+          "program": "WBXFER",
+          "line": 130,
+          "stmt": "<DataItem 05 EC-INVALID-ACCT PIC X>"
+        },
+        {
+          "program": "WBXFER",
+          "line": 124,
+          "stmt": "<DataItem 10 OA-STATUS-CODE PIC X>"
+        },
+        {
+          "program": "WBXFER",
+          "line": 122,
+          "stmt": "<DataItem 05 OA-HEADER>"
+        },
+        {
+          "program": "WBXFER",
+          "line": 121,
+          "stmt": "<DataItem 01 OUTPUT-AREA>"
+        },
+        {
+          "program": "WBXFER",
+          "line": 218,
+          "stmt": "ExecCicsStmt(operation='SEND', operands=['OUTPUT-AREA', 'FMH', 'LAST', 'OUTPUT-AREA-LEN'], raw_text='EXEC CICS SEND FROM(OUTPUT-AREA)\\n                   FMH LAST LENGTH (OUTPUT-AREA-LEN)\\n                   END-EXEC ', loc=SourceLocation(program='WBXFER', file='testbeds\\\\wild\\\\xcobol\\\\bhbandam_AZ-Legacy-Engineering\\\\wbxfer.cbl', line=218, column=4))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "WBXFER"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "EC-INVALID-XFER-ACCT",
+      "pii_category": "ACCOUNT",
+      "source_program": "WBXFER",
+      "source_line": 134,
+      "sink_program": "WBXFER",
+      "sink_line": 218,
+      "sink_kind": "network_transfer",
+      "flow_path": [
+        {
+          "program": "WBXFER",
+          "line": 134,
+          "stmt": "<DataItem 05 EC-INVALID-XFER-ACCT PIC X>"
+        },
+        {
+          "program": "WBXFER",
+          "line": 124,
+          "stmt": "<DataItem 10 OA-STATUS-CODE PIC X>"
+        },
+        {
+          "program": "WBXFER",
+          "line": 122,
+          "stmt": "<DataItem 05 OA-HEADER>"
+        },
+        {
+          "program": "WBXFER",
+          "line": 121,
+          "stmt": "<DataItem 01 OUTPUT-AREA>"
+        },
+        {
+          "program": "WBXFER",
+          "line": 218,
+          "stmt": "ExecCicsStmt(operation='SEND', operands=['OUTPUT-AREA', 'FMH', 'LAST', 'OUTPUT-AREA-LEN'], raw_text='EXEC CICS SEND FROM(OUTPUT-AREA)\\n                   FMH LAST LENGTH (OUTPUT-AREA-LEN)\\n                   END-EXEC ', loc=SourceLocation(program='WBXFER', file='testbeds\\\\wild\\\\xcobol\\\\bhbandam_AZ-Legacy-Engineering\\\\wbxfer.cbl', line=218, column=4))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "WBXFER"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "IA-AMOUNT",
+      "pii_category": "ACCOUNT",
+      "source_program": "WBXFER",
+      "source_line": 118,
+      "sink_program": "WBXFER",
+      "sink_line": 218,
+      "sink_kind": "network_transfer",
+      "flow_path": [
+        {
+          "program": "WBXFER",
+          "line": 118,
+          "stmt": "<DataItem 05 IA-AMOUNT PIC 9(3)>"
+        },
+        {
+          "program": "WBXFER",
+          "line": 53,
+          "stmt": "<DataItem 10 ACCOUNT-CHK-BAL PIC S9(13)V99>"
+        },
+        {
+          "program": "WBXFER",
+          "line": 126,
+          "stmt": "<DataItem 10 OA-BALANCE PIC +9(9).99>"
+        },
+        {
+          "program": "WBXFER",
+          "line": 125,
+          "stmt": "<DataItem 05 OA-DATA>"
+        },
+        {
+          "program": "WBXFER",
+          "line": 121,
+          "stmt": "<DataItem 01 OUTPUT-AREA>"
+        },
+        {
+          "program": "WBXFER",
+          "line": 218,
+          "stmt": "ExecCicsStmt(operation='SEND', operands=['OUTPUT-AREA', 'FMH', 'LAST', 'OUTPUT-AREA-LEN'], raw_text='EXEC CICS SEND FROM(OUTPUT-AREA)\\n                   FMH LAST LENGTH (OUTPUT-AREA-LEN)\\n                   END-EXEC ', loc=SourceLocation(program='WBXFER', file='testbeds\\\\wild\\\\xcobol\\\\bhbandam_AZ-Legacy-Engineering\\\\wbxfer.cbl', line=218, column=4))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "WBXFER"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "FILLER",
+      "pii_category": "ACCOUNT",
+      "source_program": "WTIGACC",
+      "source_line": 143,
+      "sink_program": "WTIGACC",
+      "sink_line": 369,
+      "sink_kind": "logging",
+      "flow_path": [
+        {
+          "program": "WTIGACC",
+          "line": 143,
+          "stmt": "<DataItem 20 FILLER PIC X(12)>"
+        },
+        {
+          "program": "WTIGACC",
+          "line": 86,
+          "stmt": "<DataItem 01 LOG-MSG>"
+        },
+        {
+          "program": "WTIGACC",
+          "line": 369,
+          "stmt": "ExecCicsStmt(operation='WRITEQ', operands=['TD', 'QUEUE', 'CSMT', 'LOG-MSG', 'HW-LENGTH', 'NOHANDLE'], raw_text=\"EXEC CICS WRITEQ TD QUEUE('CSMT')\\n                           FROM(LOG-MSG)\\n                           LENGTH(HW-LENGTH)\\n                           NOHANDLE\\n                           END-EXEC \", loc=SourceLocation(program='WTIGACC', file='testbeds\\\\wild\\\\xcobol\\\\bhbandam_AZ-Legacy-Engineering\\\\wtigacc.cbl', line=369, column=7))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "WTIGACC"
+      ],
+      "boundaries": []
+    }
+  ]
+}

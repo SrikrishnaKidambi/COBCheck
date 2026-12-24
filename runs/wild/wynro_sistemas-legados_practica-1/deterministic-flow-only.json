@@ -1,0 +1,293 @@
+{
+  "arm": "deterministic-flow-only",
+  "programs_analysed": [
+    "BRANCHLIST",
+    "EMPREAD",
+    "EMPWRITE",
+    "MAINHRMS",
+    "TESTS"
+  ],
+  "pii_fields_found": 24,
+  "parse": [
+    {
+      "file": "testbeds/wild/xcobol/wynro_sistemas-legados_practica-1/BRANCHLIST.cob",
+      "program_id": "BRANCHLIST",
+      "data_items": 20,
+      "statements": 17,
+      "syntax_errors": 61,
+      "empty": false,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/wynro_sistemas-legados_practica-1/EMPREAD.cob",
+      "program_id": "EMPREAD",
+      "data_items": 134,
+      "statements": 276,
+      "syntax_errors": 407,
+      "empty": false,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/wynro_sistemas-legados_practica-1/EMPWRITE.cob",
+      "program_id": "EMPWRITE",
+      "data_items": 133,
+      "statements": 43,
+      "syntax_errors": 361,
+      "empty": false,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/wynro_sistemas-legados_practica-1/main.cob",
+      "program_id": "MAINHRMS",
+      "data_items": 2,
+      "statements": 27,
+      "syntax_errors": 7,
+      "empty": false,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/wynro_sistemas-legados_practica-1/TEST.cob",
+      "program_id": "TESTS",
+      "data_items": 13,
+      "statements": 6,
+      "syntax_errors": 7,
+      "empty": false,
+      "failed": false
+    }
+  ],
+  "total_flows": 8,
+  "flows": [
+    {
+      "pii_field": "EEMPNAME",
+      "pii_category": "CONTACT",
+      "source_program": "EMPREAD",
+      "source_line": 98,
+      "sink_program": "EMPREAD",
+      "sink_line": 325,
+      "sink_kind": "logging",
+      "flow_path": [
+        {
+          "program": "EMPREAD",
+          "line": 98,
+          "stmt": "<DataItem 02 EEMPNAME PIC X(25)>"
+        },
+        {
+          "program": "EMPREAD",
+          "line": 325,
+          "stmt": "DisplayStmt(operands=['\" NAME                 :\"', 'EEMPNAME'], upon=None, loc=SourceLocation(program='EMPREAD', file='testbeds\\\\wild\\\\xcobol\\\\wynro_sistemas-legados_practica-1\\\\EMPREAD.cob', line=325, column=4))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "EMPREAD"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "EEMPADDR",
+      "pii_category": "CONTACT",
+      "source_program": "EMPREAD",
+      "source_line": 99,
+      "sink_program": "EMPREAD",
+      "sink_line": 326,
+      "sink_kind": "logging",
+      "flow_path": [
+        {
+          "program": "EMPREAD",
+          "line": 99,
+          "stmt": "<DataItem 02 EEMPADDR PIC X(30)>"
+        },
+        {
+          "program": "EMPREAD",
+          "line": 326,
+          "stmt": "DisplayStmt(operands=['\" ADDRESS              :\"', 'EEMPADDR'], upon=None, loc=SourceLocation(program='EMPREAD', file='testbeds\\\\wild\\\\xcobol\\\\wynro_sistemas-legados_practica-1\\\\EMPREAD.cob', line=326, column=4))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "EMPREAD"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "EPHONE",
+      "pii_category": "CONTACT",
+      "source_program": "EMPREAD",
+      "source_line": 100,
+      "sink_program": "EMPREAD",
+      "sink_line": 327,
+      "sink_kind": "logging",
+      "flow_path": [
+        {
+          "program": "EMPREAD",
+          "line": 100,
+          "stmt": "<DataItem 02 EPHONE PIC X(10)>"
+        },
+        {
+          "program": "EMPREAD",
+          "line": 327,
+          "stmt": "DisplayStmt(operands=['\" PHONE                :\"', 'EPHONE'], upon=None, loc=SourceLocation(program='EMPREAD', file='testbeds\\\\wild\\\\xcobol\\\\wynro_sistemas-legados_practica-1\\\\EMPREAD.cob', line=327, column=4))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "EMPREAD"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "DEPNAME",
+      "pii_category": "CONTACT",
+      "source_program": "EMPREAD",
+      "source_line": 136,
+      "sink_program": "EMPREAD",
+      "sink_line": 388,
+      "sink_kind": "logging",
+      "flow_path": [
+        {
+          "program": "EMPREAD",
+          "line": 136,
+          "stmt": "<DataItem 02 DEPNAME PIC X(20)>"
+        },
+        {
+          "program": "EMPREAD",
+          "line": 388,
+          "stmt": "DisplayStmt(operands=['\" DEPARTMENT NAME :\"', 'DEPNAME'], upon=None, loc=SourceLocation(program='EMPREAD', file='testbeds\\\\wild\\\\xcobol\\\\wynro_sistemas-legados_practica-1\\\\EMPREAD.cob', line=388, column=4))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "EMPREAD"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "EPDOB",
+      "pii_category": "DATE_OF_BIRTH",
+      "source_program": "EMPREAD",
+      "source_line": 218,
+      "sink_program": "EMPREAD",
+      "sink_line": 534,
+      "sink_kind": "logging",
+      "flow_path": [
+        {
+          "program": "EMPREAD",
+          "line": 218,
+          "stmt": "<DataItem 02 EPDOB PIC X(10)>"
+        },
+        {
+          "program": "EMPREAD",
+          "line": 534,
+          "stmt": "DisplayStmt(operands=['\" DOB               :\"', 'EPDOB'], upon=None, loc=SourceLocation(program='EMPREAD', file='testbeds\\\\wild\\\\xcobol\\\\wynro_sistemas-legados_practica-1\\\\EMPREAD.cob', line=534, column=4))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "EMPREAD"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "EPDOBF",
+      "pii_category": "DATE_OF_BIRTH",
+      "source_program": "EMPREAD",
+      "source_line": 226,
+      "sink_program": "EMPREAD",
+      "sink_line": 542,
+      "sink_kind": "logging",
+      "flow_path": [
+        {
+          "program": "EMPREAD",
+          "line": 226,
+          "stmt": "<DataItem 02 EPDOBF PIC X(10)>"
+        },
+        {
+          "program": "EMPREAD",
+          "line": 542,
+          "stmt": "DisplayStmt(operands=['\" DOB OF FATHER    :\"', 'EPDOBF'], upon=None, loc=SourceLocation(program='EMPREAD', file='testbeds\\\\wild\\\\xcobol\\\\wynro_sistemas-legados_practica-1\\\\EMPREAD.cob', line=542, column=4))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "EMPREAD"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "EPDOBM",
+      "pii_category": "DATE_OF_BIRTH",
+      "source_program": "EMPREAD",
+      "source_line": 228,
+      "sink_program": "EMPREAD",
+      "sink_line": 544,
+      "sink_kind": "logging",
+      "flow_path": [
+        {
+          "program": "EMPREAD",
+          "line": 228,
+          "stmt": "<DataItem 02 EPDOBM PIC X(10)>"
+        },
+        {
+          "program": "EMPREAD",
+          "line": 544,
+          "stmt": "DisplayStmt(operands=['\" DOB OF MOTHER    :\"', 'EPDOBM'], upon=None, loc=SourceLocation(program='EMPREAD', file='testbeds\\\\wild\\\\xcobol\\\\wynro_sistemas-legados_practica-1\\\\EMPREAD.cob', line=544, column=4))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "EMPREAD"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "EPDOBC",
+      "pii_category": "DATE_OF_BIRTH",
+      "source_program": "EMPREAD",
+      "source_line": 231,
+      "sink_program": "EMPREAD",
+      "sink_line": 547,
+      "sink_kind": "logging",
+      "flow_path": [
+        {
+          "program": "EMPREAD",
+          "line": 231,
+          "stmt": "<DataItem 02 EPDOBC PIC X(10)>"
+        },
+        {
+          "program": "EMPREAD",
+          "line": 547,
+          "stmt": "DisplayStmt(operands=['\" DOB OF CHILD     :\"', 'EPDOBC'], upon=None, loc=SourceLocation(program='EMPREAD', file='testbeds\\\\wild\\\\xcobol\\\\wynro_sistemas-legados_practica-1\\\\EMPREAD.cob', line=547, column=4))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "EMPREAD"
+      ],
+      "boundaries": []
+    }
+  ]
+}
