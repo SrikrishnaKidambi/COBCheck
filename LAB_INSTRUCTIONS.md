@@ -1,13 +1,7 @@
-# COBCheck: running the LLM jobs on the lab L40
+# COBCheck: running the LLM jobs on the lab L40 instructions
 
-Thanks for helping! You will run a local AI model on the lab GPU, run three
-scripts and push the results. **Don't change any code.** If any step fails,
+Run a local AI model on the lab GPU, run three scripts and push the results. **Don't change any code.** If any step fails,
 stop and send the error to Srikrishna.
-
-Before you start:
-- accept the GitHub invite to `SrikrishnaKidambi/COBCheck`
-- be able to log in to the lab machine (VPN + `ssh`)
-- the machine needs internet (for GitHub and the model download)
 
 ## 1. Log in and open tmux
 ```bash
@@ -47,16 +41,16 @@ It must end with `[fetch] ALL DONE`.
 ```bash
 ARMS="llm-only" SYSTEMS="genapp" bash scripts/lab/run_llm_arms.sh
 ```
-Send Srikrishna the last 10 lines of the output and the file
-`runs/llm_lab_status.tsv`. **Wait for his OK** before step 6.
+Anna send the last 10 lines of the output and the file
+`runs/llm_lab_status.tsv` once I will check if it is good and then i will text you, then you can continue with 6.
 
 ## 6. Full run (several hours)
 ```bash
 bash scripts/lab/run_llm_arms.sh
 ```
 You can detach and come back later. When it finishes:
-- `ALL DONE`: go to step 7.
-- `DONE WITH FAILURES`: run the same command again; it only redoes the
+- If you see `ALL DONE`: go to step 7.
+- If you see `DONE WITH FAILURES`: run the same command again; it only redoes the
   missing parts.
 
 ## 7. Push the results
@@ -67,10 +61,6 @@ git add runs/
 git commit -m "LLM arm runs on lab L40"
 git push origin decfeatureimp
 ```
-If git asks you to log in, use **your own** GitHub username and a personal
-access token from your account (GitHub no longer accepts passwords here).
-Only add `runs/`, and push only to `decfeatureimp`, **never `main`**.
-Then tell Srikrishna it's pushed.
+Push only to `decfeatureimp`, **never `main`**. I will merge them later.
 
-## 8. Clean up
-Stop the model in window 1 with `Ctrl+C`, then type `exit` in each tmux window.
+Once done text me anna I will check and say if any further things need to be ran.
