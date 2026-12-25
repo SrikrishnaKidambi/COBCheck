@@ -218,9 +218,12 @@ def run_llm_flow_only_arm(
         pid, path, bundle, _ = programs[i]
         cfile = cache_dir / f"{pid}_{flow_cache_key(model, bundle)}.json"
         rec = {"program": pid, "file": path.as_posix()}
+        tfile = cfile.with_suffix(".truncated")
         if cfile.exists():
             raw = json.loads(cfile.read_text(encoding="utf-8"))
             rec["status"] = "cached"
+            if tfile.exists():
+                rec["truncated"] = True
         else:
             ts = time.time()
             try:
@@ -231,6 +234,9 @@ def run_llm_flow_only_arm(
                 raw = None
             else:
                 # Cache empty results too: [] is a valid answer, not a failure.
+                if getattr(raw, "truncated", False):
+                    tfile.write_text("", encoding="utf-8")
+                    rec["truncated"] = True
                 cfile.write_text(json.dumps(raw), encoding="utf-8")
                 rec.update(status="sent", seconds=round(time.time() - ts, 1))
                 if pause_s:
@@ -280,6 +286,8 @@ def run_llm_flow_only_arm(
         "failed": failed,
         "complete": not failed,
         "malformed_answers": malformed,
+        "truncation_retry_max_tokens": llm_client.LOCAL_RETRY_MAX_TOKENS,
+        "truncated_answers": [r["program"] for r in records if r.get("truncated")],
         "total_flows": len(flows),
         "flows": flows,
     }

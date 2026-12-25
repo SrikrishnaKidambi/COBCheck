@@ -41,12 +41,14 @@ class FakeServer:
         reply = self.replies.pop(0) if self.replies else (200, "[]")
         if callable(reply):
             reply = reply(json)
-        status, content = reply
+        status, content, *rest = reply          # optional third item: finish_reason
+        finish = rest[0] if rest else "stop"
         req = httpx.Request("POST", url)
         if status != 200:
             return httpx.Response(status, text=str(content), request=req)
         return httpx.Response(200, request=req, json={
-            "choices": [{"message": {"role": "assistant", "content": content}}]})
+            "choices": [{"message": {"role": "assistant", "content": content},
+                         "finish_reason": finish}]})
 
 
 @pytest.fixture
@@ -186,3 +188,37 @@ def test_flow_only_workers_keep_program_order(server):
     server.replies = [lambda b: (200, json.dumps([_flow(evidence=b["messages"][1]["content"][:30])]))] * 2
     rep = flow_runner.run_llm_flow_only_arm([SAMPLE], [SAMPLE], workers=2)
     assert [f["analysed_program"] for f in rep["flows"]] == ["PROGA", "PROGB"]
+
+
+# ─── Replies cut at max_tokens ─────────────────────────────────────────────
+
+CUT = '[{"verdict": "VIOLATION", "pii_field": "A"}, {"verdict": "VIOLATION", "pii_field": "B"}, {"verdict": "VIO'
+
+
+def test_salvage_keeps_only_complete_objects():
+    assert [f["pii_field"] for f in client.salvage_json_objects(CUT)] == ["A", "B"]
+    assert client.salvage_json_objects("no array here") == []
+
+
+def test_cut_reply_is_resent_once_with_larger_budget(server):
+    server.replies = [(200, CUT, "length"), (200, '[{"verdict": "VIOLATION", "pii_field": "A"}]')]
+    out = client.call_llm_json("sys", "user", "", MODEL, tag="R3")
+    assert [f["pii_field"] for f in out] == ["A"] and not getattr(out, "truncated", False)
+    assert server.posts[0]["max_tokens"] == client.LOCAL_SETTINGS["max_tokens"]
+    assert server.posts[1]["max_tokens"] == client.LOCAL_RETRY_MAX_TOKENS
+    assert len(server.posts) == 2
+
+
+def test_cut_twice_keeps_complete_answers_and_is_reported(server):
+    server.replies = [lambda body: (200, CUT, "length")] * 40
+    out = runner.run_llm_only_arm([SAMPLE], [SAMPLE], rules=["R1"], api_key=None, model=MODEL)
+    md = out["metadata"]
+    assert md["complete"] and md["requests"]["failed"] == 0
+    assert md["truncated_answers"] and all(t.endswith(":R1") for t in md["truncated_answers"])
+    assert md["truncation_retry_max_tokens"] == client.LOCAL_RETRY_MAX_TOKENS
+    assert {v.pii_field for v in out["violations"]} == {"A", "B"}
+    # a rerun reads the cache and still reports the truncation, with no request sent
+    n = len(server.posts)
+    again = runner.run_llm_only_arm([SAMPLE], [SAMPLE], rules=["R1"], api_key=None, model=MODEL)
+    assert len(server.posts) == n
+    assert again["metadata"]["truncated_answers"] == md["truncated_answers"]

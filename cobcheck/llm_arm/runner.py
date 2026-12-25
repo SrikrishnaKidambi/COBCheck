@@ -238,9 +238,12 @@ def run_rule_arm(
         entry = CODEBOOK[rule]
         cfile = cache_dir / f"{pid}_{rule}_{cache_key(model, entry, bundle, system_prompt, prompt_version)}.json"
         rec = {"program": pid, "file": path.as_posix(), "rule": rule}
+        tfile = cfile.with_suffix(".truncated")
         if cfile.exists():
             answer = json.loads(cfile.read_text(encoding="utf-8"))
             rec["status"] = "cached"
+            if tfile.exists():
+                rec["truncated"] = True
         else:
             ts = time.time()
             try:
@@ -250,6 +253,9 @@ def run_rule_arm(
                 rec.update(status="failed", error=str(exc)[:300])
                 answer = None
             else:
+                if getattr(answer, "truncated", False):
+                    tfile.write_text("", encoding="utf-8")
+                    rec["truncated"] = True
                 cfile.write_text(json.dumps(answer), encoding="utf-8")   # [] is cached too
                 rec.update(status="sent", seconds=round(time.time() - ts, 1))
                 if pause_s:
@@ -297,7 +303,11 @@ def run_rule_arm(
 
     records = [rec for rec, _ in results]
     failed = [f"{r['program']}:{r['rule']}" for r in records if r["status"] == "failed"]
+    truncated = [f"{r['program']}:{r['rule']}" for r in records if r.get("truncated")]
     count = {s: sum(r["status"] == s for r in records) for s in ("sent", "cached", "failed")}
+    if truncated:
+        _say(f"  {len(truncated)} answer(s) cut at max_tokens even after the retry "
+             f"(complete objects kept): " + ", ".join(truncated[:20]))
     _say(f"\n[{arm}] sent={count['sent']} cached={count['cached']} failed={count['failed']} "
          f"violations={len(violations)} insufficient={len(insufficient)} malformed={malformed} "
          f"elapsed={time.time() - t0:.0f}s")
@@ -321,6 +331,8 @@ def run_rule_arm(
         "failed": failed,
         "complete": not failed,
         "malformed_answers": malformed,
+        "truncation_retry_max_tokens": llm_client.LOCAL_RETRY_MAX_TOKENS,
+        "truncated_answers": truncated,
         "total_insufficient_evidence": len(insufficient),
         **(extra_metadata or {}),
     }

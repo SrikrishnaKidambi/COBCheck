@@ -49,6 +49,10 @@ LOCAL_SETTINGS = {
     "seed": 0,
 }
 
+# A local reply cut off at max_tokens (finish_reason "length") is resent once
+# with this larger budget. Not part of the cache key: the first budget is.
+LOCAL_RETRY_MAX_TOKENS = 16000
+
 DEFAULT_GROQ_MODEL = "openai/gpt-oss-120b"
 DEFAULT_LOCAL_URL = "http://127.0.0.1:8000/v1"
 
@@ -155,6 +159,41 @@ def _strip_fences(reply: str) -> str:
     return reply
 
 
+class ReplyTruncated(RuntimeError):
+    """The server stopped the reply at max_tokens; .content holds what came."""
+
+    def __init__(self, content: str):
+        super().__init__("reply truncated at max_tokens")
+        self.content = content
+
+
+class Answers(list):
+    """A parsed answer list; .truncated is True when it was salvaged from a
+    reply cut off at max_tokens (only the complete objects are kept)."""
+    truncated = False
+
+
+def salvage_json_objects(reply: str) -> list:
+    """The complete top-level objects of a JSON array cut off mid-way."""
+    text = _strip_fences(reply)
+    start = text.find("[")
+    if start < 0:
+        return []
+    dec = json.JSONDecoder()
+    out, i = [], start + 1
+    while True:
+        while i < len(text) and text[i] in " \t\r\n,":
+            i += 1
+        if i >= len(text) or text[i] != "{":
+            break
+        try:
+            obj, i = dec.raw_decode(text, i)
+        except json.JSONDecodeError:
+            break
+        out.append(obj)
+    return out
+
+
 def parse_json_array(reply: str) -> list:
     """The JSON array in a model reply. Accepts a bare array, an array inside
     fences or surrounded by prose, an object wrapping one array (e.g.
@@ -201,16 +240,20 @@ def _send_groq(system_prompt: str, user_msg: str, api_key: str, model: str) -> s
     return response.choices[0].message.content or ""
 
 
-def _send_local(system_prompt: str, user_msg: str, api_key: str, model: str) -> str:
+def _send_local(system_prompt: str, user_msg: str, api_key: str, model: str,
+                max_tokens: Optional[int] = None) -> str:
     import httpx
     headers = {"Authorization": f"Bearer {api_key}"} if api_key else {}
+    settings = dict(LOCAL_SETTINGS)
+    if max_tokens:
+        settings["max_tokens"] = max_tokens
     try:
         r = httpx.post(
             _BACKEND["base_url"] + "/chat/completions",
             json={"model": model,
                   "messages": [{"role": "system", "content": system_prompt},
                                {"role": "user", "content": user_msg}],
-                  **LOCAL_SETTINGS},
+                  **settings},
             headers=headers, timeout=httpx.Timeout(1800.0, connect=10.0),
         )
     except httpx.TimeoutException as exc:
@@ -221,7 +264,11 @@ def _send_local(system_prompt: str, user_msg: str, api_key: str, model: str) -> 
         # 429/5xx are retried (markers); 400 (e.g. prompt longer than the
         # server's context) is not.
         raise RuntimeError(f"HTTP {r.status_code}: {r.text[:300]}")
-    return r.json()["choices"][0]["message"].get("content") or ""
+    choice = r.json()["choices"][0]
+    content = choice["message"].get("content") or ""
+    if choice.get("finish_reason") == "length":
+        raise ReplyTruncated(content)
+    return content
 
 
 def call_llm_json(
@@ -240,7 +287,23 @@ def call_llm_json(
 
     for attempt in range(1, max_retries + 1):
         try:
-            reply = send(system_prompt, user_msg, api_key, model)
+            try:
+                reply = send(system_prompt, user_msg, api_key, model)
+            except ReplyTruncated as cut:
+                # Temperature 0: resending the same request gives the same cut.
+                # Resend once with a larger budget; if that is cut too, keep
+                # the complete objects and mark the answer truncated.
+                logger.warning("%s: reply cut at max_tokens, resending with %d",
+                               tag, LOCAL_RETRY_MAX_TOKENS)
+                try:
+                    reply = send(system_prompt, user_msg, api_key, model,
+                                 max_tokens=LOCAL_RETRY_MAX_TOKENS)
+                except ReplyTruncated as cut2:
+                    answers = Answers(salvage_json_objects(cut2.content))
+                    answers.truncated = True
+                    logger.warning("%s: reply cut again; kept %d complete answers",
+                                   tag, len(answers))
+                    return answers
             if not reply.strip():
                 raise RuntimeError(f"{tag}: empty response body")
             try:

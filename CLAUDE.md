@@ -16,7 +16,7 @@ Target venue: EMSE (TOSEM if the hybrid arm clearly wins on cross-program rules)
 | # | Decision |
 |---|----------|
 | D1 | **R1 and R1B, and R4 and R4B, count as separate detections.** Each finding is scored against its own rule's article: R1 and R4 against Art. 5(1)(f), R1B and R4B against Art. 32. State this in every results table. |
-| D2 | **Groq is the LLM provider** for every LLM arm, on a paid tier. Record model, settings and prompt version in every output. |
+| D2 | **Local Qwen2.5-Coder-32B-Instruct-AWQ on vLLM** (lab L40) for every LLM arm; changed from Groq with supervisor approval (2026-12-25). Settings: temperature 0, seed 0, 6000 output tokens (one resend at 16000 if cut off), 128K context via YaRN. Record model, settings, prompt version and vLLM/Transformers versions in every output. |
 | D3 | **There are five arms:** `llm-only` (Arm 1), `deterministic-flow-only` (Arm 2), `full` (Arm 3), `hybrid` (Arm 4, to be built), plus `llm-flow-only`, kept as an extra labelled arm. |
 | D4 | **The raters are Srikrishna and Sai Krishna.** They label independently, and kappa is computed before any discussion. |
 | D5 | **GDPR only.** DPDP is out of scope. |
