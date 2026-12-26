@@ -1,0 +1,1183 @@
+{
+  "arm": "llm-flow-only",
+  "model": "Qwen/Qwen2.5-Coder-32B-Instruct-AWQ",
+  "provider": "local",
+  "settings": {
+    "temperature": 0.0,
+    "max_tokens": 6000,
+    "seed": 0
+  },
+  "backend": {
+    "provider": "local",
+    "model": "Qwen/Qwen2.5-Coder-32B-Instruct-AWQ",
+    "settings": {
+      "temperature": 0.0,
+      "max_tokens": 6000,
+      "seed": 0
+    },
+    "base_url": "http://127.0.0.1:8000/v1",
+    "server": {
+      "models": [
+        {
+          "id": "Qwen/Qwen2.5-Coder-32B-Instruct-AWQ",
+          "root": "Qwen/Qwen2.5-Coder-32B-Instruct-AWQ",
+          "max_model_len": 131072,
+          "owned_by": "vllm"
+        }
+      ],
+      "server_version": "0.35.0"
+    }
+  },
+  "prompt_version": "flow-v2",
+  "programs_analysed": [
+    "BRANCHLIST",
+    "EMPREAD",
+    "EMPWRITE",
+    "TEST",
+    "MAIN"
+  ],
+  "skipped_programs": [],
+  "requests": {
+    "total": 5,
+    "sent": 5,
+    "cached": 0,
+    "failed": 0
+  },
+  "request_log": [
+    {
+      "program": "BRANCHLIST",
+      "file": "testbeds/wild/xcobol/wynro_sistemas-legados_practica-1/BRANCHLIST.cob",
+      "status": "sent",
+      "seconds": 44.7,
+      "answers": 5
+    },
+    {
+      "program": "EMPREAD",
+      "file": "testbeds/wild/xcobol/wynro_sistemas-legados_practica-1/EMPREAD.cob",
+      "status": "sent",
+      "seconds": 130.9,
+      "answers": 22
+    },
+    {
+      "program": "EMPWRITE",
+      "file": "testbeds/wild/xcobol/wynro_sistemas-legados_practica-1/EMPWRITE.cob",
+      "status": "sent",
+      "seconds": 98.3,
+      "answers": 15
+    },
+    {
+      "program": "TEST",
+      "file": "testbeds/wild/xcobol/wynro_sistemas-legados_practica-1/TEST.cob",
+      "status": "sent",
+      "seconds": 3.6,
+      "answers": 0
+    },
+    {
+      "program": "MAIN",
+      "file": "testbeds/wild/xcobol/wynro_sistemas-legados_practica-1/main.cob",
+      "status": "sent",
+      "seconds": 3.6,
+      "answers": 0
+    }
+  ],
+  "failed": [],
+  "complete": true,
+  "malformed_answers": 0,
+  "truncation_retry_max_tokens": 16000,
+  "truncated_answers": [],
+  "total_flows": 42,
+  "flows": [
+    {
+      "pii_field": "BBRNAME",
+      "pii_category": "names",
+      "source_program": "BRANCHLIST",
+      "source_copybook": "",
+      "source_line": 25,
+      "sink_program": "BRANCHLIST",
+      "sink_line": 87,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "BRANCHLIST",
+          "line": 100,
+          "statement": "READ BRANCHFILE NEXT RECORD INTO BRANCHREC"
+        },
+        {
+          "program": "BRANCHLIST",
+          "line": 87,
+          "statement": "DISPLAY ROW END-DISPLAY"
+        }
+      ],
+      "evidence": "BBRNAME is read from BRANCHFILE and then displayed in ROW.",
+      "analysed_program": "BRANCHLIST",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "BBRADD",
+      "pii_category": "contact_details",
+      "source_program": "BRANCHLIST",
+      "source_copybook": "",
+      "source_line": 26,
+      "sink_program": "BRANCHLIST",
+      "sink_line": 108,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "BRANCHLIST",
+          "line": 100,
+          "statement": "READ BRANCHFILE NEXT RECORD INTO BRANCHREC"
+        },
+        {
+          "program": "BRANCHLIST",
+          "line": 108,
+          "statement": "DISPLAY BBRADD AT 2101"
+        }
+      ],
+      "evidence": "BBRADD is read from BRANCHFILE and then displayed at position 2101.",
+      "analysed_program": "BRANCHLIST",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "BBRPH",
+      "pii_category": "contact_details",
+      "source_program": "BRANCHLIST",
+      "source_copybook": "",
+      "source_line": 27,
+      "sink_program": "BRANCHLIST",
+      "sink_line": 87,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "BRANCHLIST",
+          "line": 100,
+          "statement": "READ BRANCHFILE NEXT RECORD INTO BRANCHREC"
+        },
+        {
+          "program": "BRANCHLIST",
+          "line": 87,
+          "statement": "DISPLAY ROW END-DISPLAY"
+        }
+      ],
+      "evidence": "BBRPH is read from BRANCHFILE and then displayed in ROW.",
+      "analysed_program": "BRANCHLIST",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "BEMAIL",
+      "pii_category": "contact_details",
+      "source_program": "BRANCHLIST",
+      "source_copybook": "",
+      "source_line": 28,
+      "sink_program": "BRANCHLIST",
+      "sink_line": 87,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "BRANCHLIST",
+          "line": 100,
+          "statement": "READ BRANCHFILE NEXT RECORD INTO BRANCHREC"
+        },
+        {
+          "program": "BRANCHLIST",
+          "line": 87,
+          "statement": "DISPLAY ROW END-DISPLAY"
+        }
+      ],
+      "evidence": "BEMAIL is read from BRANCHFILE and then displayed in ROW.",
+      "analysed_program": "BRANCHLIST",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "BMGRNAME",
+      "pii_category": "names",
+      "source_program": "BRANCHLIST",
+      "source_copybook": "",
+      "source_line": 29,
+      "sink_program": "BRANCHLIST",
+      "sink_line": 87,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "BRANCHLIST",
+          "line": 100,
+          "statement": "READ BRANCHFILE NEXT RECORD INTO BRANCHREC"
+        },
+        {
+          "program": "BRANCHLIST",
+          "line": 87,
+          "statement": "DISPLAY ROW END-DISPLAY"
+        }
+      ],
+      "evidence": "BMGRNAME is read from BRANCHFILE and then displayed in ROW.",
+      "analysed_program": "BRANCHLIST",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "EEMPNAME",
+      "pii_category": "names",
+      "source_program": "EMPREAD",
+      "source_copybook": "",
+      "source_line": 125,
+      "sink_program": "EMPREAD",
+      "sink_line": 325,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "EMPREAD",
+          "line": 319,
+          "statement": "OPEN INPUT EMPFILE."
+        },
+        {
+          "program": "EMPREAD",
+          "line": 323,
+          "statement": "READ EMPFILE INVALID KEY GO TO ERROR-EMP-PARA."
+        }
+      ],
+      "evidence": "EEMPNAME is read from EMPFILE and displayed.",
+      "analysed_program": "EMPREAD",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "EEMPADDR",
+      "pii_category": "contact_details",
+      "source_program": "EMPREAD",
+      "source_copybook": "",
+      "source_line": 126,
+      "sink_program": "EMPREAD",
+      "sink_line": 326,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "EMPREAD",
+          "line": 319,
+          "statement": "OPEN INPUT EMPFILE."
+        },
+        {
+          "program": "EMPREAD",
+          "line": 323,
+          "statement": "READ EMPFILE INVALID KEY GO TO ERROR-EMP-PARA."
+        }
+      ],
+      "evidence": "EEMPADDR is read from EMPFILE and displayed.",
+      "analysed_program": "EMPREAD",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "EPHONE",
+      "pii_category": "contact_details",
+      "source_program": "EMPREAD",
+      "source_copybook": "",
+      "source_line": 127,
+      "sink_program": "EMPREAD",
+      "sink_line": 327,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "EMPREAD",
+          "line": 319,
+          "statement": "OPEN INPUT EMPFILE."
+        },
+        {
+          "program": "EMPREAD",
+          "line": 323,
+          "statement": "READ EMPFILE INVALID KEY GO TO ERROR-EMP-PARA."
+        }
+      ],
+      "evidence": "EPHONE is read from EMPFILE and displayed.",
+      "analysed_program": "EMPREAD",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "EDOJ",
+      "pii_category": "dates_of_birth",
+      "source_program": "EMPREAD",
+      "source_copybook": "",
+      "source_line": 128,
+      "sink_program": "EMPREAD",
+      "sink_line": 328,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "EMPREAD",
+          "line": 319,
+          "statement": "OPEN INPUT EMPFILE."
+        },
+        {
+          "program": "EMPREAD",
+          "line": 323,
+          "statement": "READ EMPFILE INVALID KEY GO TO ERROR-EMP-PARA."
+        }
+      ],
+      "evidence": "EDOJ is read from EMPFILE and displayed.",
+      "analysed_program": "EMPREAD",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "LFMDATE",
+      "pii_category": "dates_of_birth",
+      "source_program": "EMPREAD",
+      "source_copybook": "",
+      "source_line": 142,
+      "sink_program": "EMPREAD",
+      "sink_line": 350,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "EMPREAD",
+          "line": 344,
+          "statement": "OPEN INPUT LEAVEFILE."
+        },
+        {
+          "program": "EMPREAD",
+          "line": 348,
+          "statement": "READ LEAVEFILE INVALID KEY GO TO ERROR-LEAVE-PARA."
+        }
+      ],
+      "evidence": "LFMDATE is read from LEAVEFILE and displayed.",
+      "analysed_program": "EMPREAD",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "LTODATE",
+      "pii_category": "dates_of_birth",
+      "source_program": "EMPREAD",
+      "source_copybook": "",
+      "source_line": 143,
+      "sink_program": "EMPREAD",
+      "sink_line": 351,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "EMPREAD",
+          "line": 344,
+          "statement": "OPEN INPUT LEAVEFILE."
+        },
+        {
+          "program": "EMPREAD",
+          "line": 348,
+          "statement": "READ LEAVEFILE INVALID KEY GO TO ERROR-LEAVE-PARA."
+        }
+      ],
+      "evidence": "LTODATE is read from LEAVEFILE and displayed.",
+      "analysed_program": "EMPREAD",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "REMPID",
+      "pii_category": "identifiers",
+      "source_program": "EMPREAD",
+      "source_copybook": "",
+      "source_line": 159,
+      "sink_program": "EMPREAD",
+      "sink_line": 403,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "EMPREAD",
+          "line": 396,
+          "statement": "OPEN INPUT REVISIONFILE."
+        },
+        {
+          "program": "EMPREAD",
+          "line": 400,
+          "statement": "READ REVISIONFILE INVALID KEY GO TO ERROR-REVISION-PARA."
+        }
+      ],
+      "evidence": "REMPID is read from REVISIONFILE and displayed.",
+      "analysed_program": "EMPREAD",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "PEMPID",
+      "pii_category": "identifiers",
+      "source_program": "EMPREAD",
+      "source_copybook": "",
+      "source_line": 158,
+      "sink_program": "EMPREAD",
+      "sink_line": 430,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "EMPREAD",
+          "line": 425,
+          "statement": "OPEN INPUT PAYMENTFILE."
+        },
+        {
+          "program": "EMPREAD",
+          "line": 429,
+          "statement": "READ PAYMENTFILE INVALID KEY GO TO ERROR-PAYMENT-PARA."
+        }
+      ],
+      "evidence": "PEMPID is read from PAYMENTFILE and displayed.",
+      "analysed_program": "EMPREAD",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CEMPID",
+      "pii_category": "identifiers",
+      "source_program": "EMPREAD",
+      "source_copybook": "",
+      "source_line": 197,
+      "sink_program": "EMPREAD",
+      "sink_line": 480,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "EMPREAD",
+          "line": 473,
+          "statement": "OPEN INPUT CONFIRMATIONFILE."
+        },
+        {
+          "program": "EMPREAD",
+          "line": 477,
+          "statement": "READ CONFIRMATIONFILE INVALID KEY GO TO ERROR-CONFIRMATION-PARA."
+        }
+      ],
+      "evidence": "CEMPID is read from CONFIRMATIONFILE and displayed.",
+      "analysed_program": "EMPREAD",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "TEMPID",
+      "pii_category": "identifiers",
+      "source_program": "EMPREAD",
+      "source_copybook": "",
+      "source_line": 208,
+      "sink_program": "EMPREAD",
+      "sink_line": 515,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "EMPREAD",
+          "line": 509,
+          "statement": "OPEN INPUT TRANSFERFILE."
+        },
+        {
+          "program": "EMPREAD",
+          "line": 513,
+          "statement": "READ TRANSFERFILE INVALID KEY GO TO ERROR-TRANSFER-PARA."
+        }
+      ],
+      "evidence": "TEMPID is read from TRANSFERFILE and displayed.",
+      "analysed_program": "EMPREAD",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "EPEMPID",
+      "pii_category": "identifiers",
+      "source_program": "EMPREAD",
+      "source_copybook": "",
+      "source_line": 215,
+      "sink_program": "EMPREAD",
+      "sink_line": 531,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "EMPREAD",
+          "line": 525,
+          "statement": "OPEN INPUT EMPPERSONALFILE."
+        },
+        {
+          "program": "EMPREAD",
+          "line": 529,
+          "statement": "READ EMPPERSONALFILE INVALID KEY GO TO ERROR-EMPPERSONAL-PARA."
+        }
+      ],
+      "evidence": "EPEMPID is read from EMPPERSONALFILE and displayed.",
+      "analysed_program": "EMPREAD",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "EPTADD",
+      "pii_category": "contact_details",
+      "source_program": "EMPREAD",
+      "source_copybook": "",
+      "source_line": 216,
+      "sink_program": "EMPREAD",
+      "sink_line": 532,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "EMPREAD",
+          "line": 525,
+          "statement": "OPEN INPUT EMPPERSONALFILE."
+        },
+        {
+          "program": "EMPREAD",
+          "line": 529,
+          "statement": "READ EMPPERSONALFILE INVALID KEY GO TO ERROR-EMPPERSONAL-PARA."
+        }
+      ],
+      "evidence": "EPTADD is read from EMPPERSONALFILE and displayed.",
+      "analysed_program": "EMPREAD",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "EPTPH",
+      "pii_category": "contact_details",
+      "source_program": "EMPREAD",
+      "source_copybook": "",
+      "source_line": 217,
+      "sink_program": "EMPREAD",
+      "sink_line": 533,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "EMPREAD",
+          "line": 525,
+          "statement": "OPEN INPUT EMPPERSONALFILE."
+        },
+        {
+          "program": "EMPREAD",
+          "line": 529,
+          "statement": "READ EMPPERSONALFILE INVALID KEY GO TO ERROR-EMPPERSONAL-PARA."
+        }
+      ],
+      "evidence": "EPTPH is read from EMPPERSONALFILE and displayed.",
+      "analysed_program": "EMPREAD",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "EPDOB",
+      "pii_category": "dates_of_birth",
+      "source_program": "EMPREAD",
+      "source_copybook": "",
+      "source_line": 218,
+      "sink_program": "EMPREAD",
+      "sink_line": 534,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "EMPREAD",
+          "line": 525,
+          "statement": "OPEN INPUT EMPPERSONALFILE."
+        },
+        {
+          "program": "EMPREAD",
+          "line": 529,
+          "statement": "READ EMPPERSONALFILE INVALID KEY GO TO ERROR-EMPPERSONAL-PARA."
+        }
+      ],
+      "evidence": "EPDOB is read from EMPPERSONALFILE and displayed.",
+      "analysed_program": "EMPREAD",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "EPPOB",
+      "pii_category": "contact_details",
+      "source_program": "EMPREAD",
+      "source_copybook": "",
+      "source_line": 219,
+      "sink_program": "EMPREAD",
+      "sink_line": 535,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "EMPREAD",
+          "line": 525,
+          "statement": "OPEN INPUT EMPPERSONALFILE."
+        },
+        {
+          "program": "EMPREAD",
+          "line": 529,
+          "statement": "READ EMPPERSONALFILE INVALID KEY GO TO ERROR-EMPPERSONAL-PARA."
+        }
+      ],
+      "evidence": "EPPOB is read from EMPPERSONALFILE and displayed.",
+      "analysed_program": "EMPREAD",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "EPFATHER",
+      "pii_category": "names",
+      "source_program": "EMPREAD",
+      "source_copybook": "",
+      "source_line": 224,
+      "sink_program": "EMPREAD",
+      "sink_line": 541,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "EMPREAD",
+          "line": 525,
+          "statement": "OPEN INPUT EMPPERSONALFILE."
+        },
+        {
+          "program": "EMPREAD",
+          "line": 529,
+          "statement": "READ EMPPERSONALFILE INVALID KEY GO TO ERROR-EMPPERSONAL-PARA."
+        }
+      ],
+      "evidence": "EPFATHER is read from EMPPERSONALFILE and displayed.",
+      "analysed_program": "EMPREAD",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "EPDOBF",
+      "pii_category": "dates_of_birth",
+      "source_program": "EMPREAD",
+      "source_copybook": "",
+      "source_line": 225,
+      "sink_program": "EMPREAD",
+      "sink_line": 542,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "EMPREAD",
+          "line": 525,
+          "statement": "OPEN INPUT EMPPERSONALFILE."
+        },
+        {
+          "program": "EMPREAD",
+          "line": 529,
+          "statement": "READ EMPPERSONALFILE INVALID KEY GO TO ERROR-EMPPERSONAL-PARA."
+        }
+      ],
+      "evidence": "EPDOBF is read from EMPPERSONALFILE and displayed.",
+      "analysed_program": "EMPREAD",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "EPMOTHER",
+      "pii_category": "names",
+      "source_program": "EMPREAD",
+      "source_copybook": "",
+      "source_line": 226,
+      "sink_program": "EMPREAD",
+      "sink_line": 543,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "EMPREAD",
+          "line": 525,
+          "statement": "OPEN INPUT EMPPERSONALFILE."
+        },
+        {
+          "program": "EMPREAD",
+          "line": 529,
+          "statement": "READ EMPPERSONALFILE INVALID KEY GO TO ERROR-EMPPERSONAL-PARA."
+        }
+      ],
+      "evidence": "EPMOTHER is read from EMPPERSONALFILE and displayed.",
+      "analysed_program": "EMPREAD",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "EPDOBM",
+      "pii_category": "dates_of_birth",
+      "source_program": "EMPREAD",
+      "source_copybook": "",
+      "source_line": 228,
+      "sink_program": "EMPREAD",
+      "sink_line": 544,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "EMPREAD",
+          "line": 525,
+          "statement": "OPEN INPUT EMPPERSONALFILE."
+        },
+        {
+          "program": "EMPREAD",
+          "line": 529,
+          "statement": "READ EMPPERSONALFILE INVALID KEY GO TO ERROR-EMPPERSONAL-PARA."
+        }
+      ],
+      "evidence": "EPDOBM is read from EMPPERSONALFILE and displayed.",
+      "analysed_program": "EMPREAD",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "EPSPOUSE",
+      "pii_category": "names",
+      "source_program": "EMPREAD",
+      "source_copybook": "",
+      "source_line": 229,
+      "sink_program": "EMPREAD",
+      "sink_line": 545,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "EMPREAD",
+          "line": 525,
+          "statement": "OPEN INPUT EMPPERSONALFILE."
+        },
+        {
+          "program": "EMPREAD",
+          "line": 529,
+          "statement": "READ EMPPERSONALFILE INVALID KEY GO TO ERROR-EMPPERSONAL-PARA."
+        }
+      ],
+      "evidence": "EPSPOUSE is read from EMPPERSONALFILE and displayed.",
+      "analysed_program": "EMPREAD",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "EPCHILD",
+      "pii_category": "names",
+      "source_program": "EMPREAD",
+      "source_copybook": "",
+      "source_line": 230,
+      "sink_program": "EMPREAD",
+      "sink_line": 546,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "EMPREAD",
+          "line": 525,
+          "statement": "OPEN INPUT EMPPERSONALFILE."
+        },
+        {
+          "program": "EMPREAD",
+          "line": 529,
+          "statement": "READ EMPPERSONALFILE INVALID KEY GO TO ERROR-EMPPERSONAL-PARA."
+        }
+      ],
+      "evidence": "EPCHILD is read from EMPPERSONALFILE and displayed.",
+      "analysed_program": "EMPREAD",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "EPDOBC",
+      "pii_category": "dates_of_birth",
+      "source_program": "EMPREAD",
+      "source_copybook": "",
+      "source_line": 231,
+      "sink_program": "EMPREAD",
+      "sink_line": 547,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "EMPREAD",
+          "line": 525,
+          "statement": "OPEN INPUT EMPPERSONALFILE."
+        },
+        {
+          "program": "EMPREAD",
+          "line": 529,
+          "statement": "READ EMPPERSONALFILE INVALID KEY GO TO ERROR-EMPPERSONAL-PARA."
+        }
+      ],
+      "evidence": "EPDOBC is read from EMPPERSONALFILE and displayed.",
+      "analysed_program": "EMPREAD",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "EEMPNAME",
+      "pii_category": "names",
+      "source_program": "EMPWRITE",
+      "source_copybook": "",
+      "source_line": 375,
+      "sink_program": "EMPWRITE",
+      "sink_line": 398,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "EMPWRITE",
+          "line": 375,
+          "statement": "ACCEPT EEMPNAME AT 0235."
+        },
+        {
+          "program": "EMPWRITE",
+          "line": 398,
+          "statement": "WRITE EMPREC."
+        }
+      ],
+      "evidence": "The employee name (EEMPNAME) is accepted and then written to EMPFILE.",
+      "analysed_program": "EMPWRITE",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "EEMPADDR",
+      "pii_category": "contact_details",
+      "source_program": "EMPWRITE",
+      "source_copybook": "",
+      "source_line": 377,
+      "sink_program": "EMPWRITE",
+      "sink_line": 398,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "EMPWRITE",
+          "line": 377,
+          "statement": "ACCEPT EEMPADDR AT 0335."
+        },
+        {
+          "program": "EMPWRITE",
+          "line": 398,
+          "statement": "WRITE EMPREC."
+        }
+      ],
+      "evidence": "The employee address (EEMPADDR) is accepted and then written to EMPFILE.",
+      "analysed_program": "EMPWRITE",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "EPHONE",
+      "pii_category": "contact_details",
+      "source_program": "EMPWRITE",
+      "source_copybook": "",
+      "source_line": 379,
+      "sink_program": "EMPWRITE",
+      "sink_line": 398,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "EMPWRITE",
+          "line": 379,
+          "statement": "ACCEPT EPHONE AT 0435."
+        },
+        {
+          "program": "EMPWRITE",
+          "line": 398,
+          "statement": "WRITE EMPREC."
+        }
+      ],
+      "evidence": "The employee phone number (EPHONE) is accepted and then written to EMPFILE.",
+      "analysed_program": "EMPWRITE",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "EDOJ",
+      "pii_category": "dates_of_birth",
+      "source_program": "EMPWRITE",
+      "source_copybook": "",
+      "source_line": 381,
+      "sink_program": "EMPWRITE",
+      "sink_line": 398,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "EMPWRITE",
+          "line": 381,
+          "statement": "ACCEPT EDOJ AT 0535."
+        },
+        {
+          "program": "EMPWRITE",
+          "line": 398,
+          "statement": "WRITE EMPREC."
+        }
+      ],
+      "evidence": "The date of join (EDOJ) is accepted and then written to EMPFILE.",
+      "analysed_program": "EMPWRITE",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "EPDOB",
+      "pii_category": "dates_of_birth",
+      "source_program": "EMPWRITE",
+      "source_copybook": "",
+      "source_line": 632,
+      "sink_program": "EMPWRITE",
+      "sink_line": 659,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "EMPWRITE",
+          "line": 632,
+          "statement": "ACCEPT EPDOB AT 0435."
+        },
+        {
+          "program": "EMPWRITE",
+          "line": 659,
+          "statement": "WRITE EMPPERSONALREC."
+        }
+      ],
+      "evidence": "The employee's date of birth (EPDOB) is accepted and then written to EMPPERSONALFILE.",
+      "analysed_program": "EMPWRITE",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "EPPOB",
+      "pii_category": "contact_details",
+      "source_program": "EMPWRITE",
+      "source_copybook": "",
+      "source_line": 634,
+      "sink_program": "EMPWRITE",
+      "sink_line": 659,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "EMPWRITE",
+          "line": 634,
+          "statement": "ACCEPT EPPOB AT 0535."
+        },
+        {
+          "program": "EMPWRITE",
+          "line": 659,
+          "statement": "WRITE EMPPERSONALREC."
+        }
+      ],
+      "evidence": "The employee's place of birth (EPPOB) is accepted and then written to EMPPERSONALFILE.",
+      "analysed_program": "EMPWRITE",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "EPLANG",
+      "pii_category": "other",
+      "source_program": "EMPWRITE",
+      "source_copybook": "",
+      "source_line": 636,
+      "sink_program": "EMPWRITE",
+      "sink_line": 659,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "EMPWRITE",
+          "line": 636,
+          "statement": "ACCEPT EPLANG AT 0635."
+        },
+        {
+          "program": "EMPWRITE",
+          "line": 659,
+          "statement": "WRITE EMPPERSONALREC."
+        }
+      ],
+      "evidence": "The language known by the employee (EPLANG) is accepted and then written to EMPPERSONALFILE.",
+      "analysed_program": "EMPWRITE",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "EPBLOOD",
+      "pii_category": "health_data",
+      "source_program": "EMPWRITE",
+      "source_copybook": "",
+      "source_line": 638,
+      "sink_program": "EMPWRITE",
+      "sink_line": 659,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "EMPWRITE",
+          "line": 638,
+          "statement": "ACCEPT EPBLOOD AT 0735."
+        },
+        {
+          "program": "EMPWRITE",
+          "line": 659,
+          "statement": "WRITE EMPPERSONALREC."
+        }
+      ],
+      "evidence": "The employee's blood group (EPBLOOD) is accepted and then written to EMPPERSONALFILE.",
+      "analysed_program": "EMPWRITE",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "EPFATHER",
+      "pii_category": "names",
+      "source_program": "EMPWRITE",
+      "source_copybook": "",
+      "source_line": 646,
+      "sink_program": "EMPWRITE",
+      "sink_line": 659,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "EMPWRITE",
+          "line": 646,
+          "statement": "ACCEPT EPFATHER AT 1135."
+        },
+        {
+          "program": "EMPWRITE",
+          "line": 659,
+          "statement": "WRITE EMPPERSONALREC."
+        }
+      ],
+      "evidence": "The father's name (EPFATHER) is accepted and then written to EMPPERSONALFILE.",
+      "analysed_program": "EMPWRITE",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "EPDOBF",
+      "pii_category": "dates_of_birth",
+      "source_program": "EMPWRITE",
+      "source_copybook": "",
+      "source_line": 648,
+      "sink_program": "EMPWRITE",
+      "sink_line": 659,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "EMPWRITE",
+          "line": 648,
+          "statement": "ACCEPT EPDOBF AT 1235."
+        },
+        {
+          "program": "EMPWRITE",
+          "line": 659,
+          "statement": "WRITE EMPPERSONALREC."
+        }
+      ],
+      "evidence": "The date of birth of the father (EPDOBF) is accepted and then written to EMPPERSONALFILE.",
+      "analysed_program": "EMPWRITE",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "EPMOTHER",
+      "pii_category": "names",
+      "source_program": "EMPWRITE",
+      "source_copybook": "",
+      "source_line": 650,
+      "sink_program": "EMPWRITE",
+      "sink_line": 659,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "EMPWRITE",
+          "line": 650,
+          "statement": "ACCEPT EPMOTHER AT 1335."
+        },
+        {
+          "program": "EMPWRITE",
+          "line": 659,
+          "statement": "WRITE EMPPERSONALREC."
+        }
+      ],
+      "evidence": "The mother's name (EPMOTHER) is accepted and then written to EMPPERSONALFILE.",
+      "analysed_program": "EMPWRITE",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "EPDOBM",
+      "pii_category": "dates_of_birth",
+      "source_program": "EMPWRITE",
+      "source_copybook": "",
+      "source_line": 652,
+      "sink_program": "EMPWRITE",
+      "sink_line": 659,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "EMPWRITE",
+          "line": 652,
+          "statement": "ACCEPT EPDOBM AT 1435."
+        },
+        {
+          "program": "EMPWRITE",
+          "line": 659,
+          "statement": "WRITE EMPPERSONALREC."
+        }
+      ],
+      "evidence": "The date of birth of the mother (EPDOBM) is accepted and then written to EMPPERSONALFILE.",
+      "analysed_program": "EMPWRITE",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "EPSPOUSE",
+      "pii_category": "names",
+      "source_program": "EMPWRITE",
+      "source_copybook": "",
+      "source_line": 654,
+      "sink_program": "EMPWRITE",
+      "sink_line": 659,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "EMPWRITE",
+          "line": 654,
+          "statement": "ACCEPT EPSPOUSE AT 1535."
+        },
+        {
+          "program": "EMPWRITE",
+          "line": 659,
+          "statement": "WRITE EMPPERSONALREC."
+        }
+      ],
+      "evidence": "The spouse's name (EPSPOUSE) is accepted and then written to EMPPERSONALFILE.",
+      "analysed_program": "EMPWRITE",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "EPCHILD",
+      "pii_category": "names",
+      "source_program": "EMPWRITE",
+      "source_copybook": "",
+      "source_line": 656,
+      "sink_program": "EMPWRITE",
+      "sink_line": 659,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "EMPWRITE",
+          "line": 656,
+          "statement": "ACCEPT EPCHILD AT 1635."
+        },
+        {
+          "program": "EMPWRITE",
+          "line": 659,
+          "statement": "WRITE EMPPERSONALREC."
+        }
+      ],
+      "evidence": "The child's name (EPCHILD) is accepted and then written to EMPPERSONALFILE.",
+      "analysed_program": "EMPWRITE",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "EPDOBC",
+      "pii_category": "dates_of_birth",
+      "source_program": "EMPWRITE",
+      "source_copybook": "",
+      "source_line": 658,
+      "sink_program": "EMPWRITE",
+      "sink_line": 659,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "EMPWRITE",
+          "line": 658,
+          "statement": "ACCEPT EPDOBC AT 1735."
+        },
+        {
+          "program": "EMPWRITE",
+          "line": 659,
+          "statement": "WRITE EMPPERSONALREC."
+        }
+      ],
+      "evidence": "The date of birth of the child (EPDOBC) is accepted and then written to EMPPERSONALFILE.",
+      "analysed_program": "EMPWRITE",
+      "locality": "intra_program"
+    }
+  ]
+}

@@ -1,0 +1,4285 @@
+{
+  "arm": "llm-flow-only",
+  "model": "Qwen/Qwen2.5-Coder-32B-Instruct-AWQ",
+  "provider": "local",
+  "settings": {
+    "temperature": 0.0,
+    "max_tokens": 6000,
+    "seed": 0
+  },
+  "backend": {
+    "provider": "local",
+    "model": "Qwen/Qwen2.5-Coder-32B-Instruct-AWQ",
+    "settings": {
+      "temperature": 0.0,
+      "max_tokens": 6000,
+      "seed": 0
+    },
+    "base_url": "http://127.0.0.1:8000/v1",
+    "server": {
+      "models": [
+        {
+          "id": "Qwen/Qwen2.5-Coder-32B-Instruct-AWQ",
+          "root": "Qwen/Qwen2.5-Coder-32B-Instruct-AWQ",
+          "max_model_len": 131072,
+          "owned_by": "vllm"
+        }
+      ],
+      "server_version": "0.35.0"
+    }
+  },
+  "prompt_version": "flow-v2",
+  "programs_analysed": [
+    "ANSLUTDB",
+    "BKTORT",
+    "CGI-ADD-BETYG",
+    "CGI-ADD-LOCAL",
+    "CGI-ADD-USER",
+    "CGI-EDIT-BETYG",
+    "CGI-EDIT-LOCAL",
+    "CGI-EDIT-PROFILE",
+    "CGI-EDIT-USER",
+    "CGI-LIST-BETYGALLA",
+    "CGI-LIST-BETYGELEV",
+    "CGI-LIST-LOCAL",
+    "CGI-LIST-USERS",
+    "CGI-REMOVE-LOCAL",
+    "CGI-REMOVE-USER",
+    "ERROR-PRINTSCR",
+    "GET-POST-VALUE",
+    "OK-PRINTSCR",
+    "READTBLTORT",
+    "STOP-PRINTSCR",
+    "TEST-PHP-UNLINK",
+    "TEST-UTF8",
+    "TOOLCHAINDISPLAYTEST",
+    "TOOLCHAINTEST",
+    "URL-CHARCONV",
+    "WRITE-POST-STRING",
+    "WUI-END-HTML",
+    "WUI-PRINT-HEADER",
+    "WUI-START-HTML"
+  ],
+  "skipped_programs": [],
+  "requests": {
+    "total": 29,
+    "sent": 29,
+    "cached": 0,
+    "failed": 0
+  },
+  "request_log": [
+    {
+      "program": "ANSLUTDB",
+      "file": "testbeds/wild/xcobol/debinix_openjensen/anslutdb.cbl",
+      "status": "sent",
+      "seconds": 43.0,
+      "answers": 4
+    },
+    {
+      "program": "BKTORT",
+      "file": "testbeds/wild/xcobol/debinix_openjensen/bktort.cbl",
+      "status": "sent",
+      "seconds": 33.2,
+      "answers": 2
+    },
+    {
+      "program": "CGI-ADD-BETYG",
+      "file": "testbeds/wild/xcobol/debinix_openjensen/cgi-add-betyg.cbl",
+      "status": "sent",
+      "seconds": 55.2,
+      "answers": 4
+    },
+    {
+      "program": "CGI-ADD-LOCAL",
+      "file": "testbeds/wild/xcobol/debinix_openjensen/cgi-add-local.cbl",
+      "status": "sent",
+      "seconds": 76.3,
+      "answers": 6
+    },
+    {
+      "program": "CGI-ADD-USER",
+      "file": "testbeds/wild/xcobol/debinix_openjensen/cgi-add-user.cbl",
+      "status": "sent",
+      "seconds": 152.7,
+      "answers": 13
+    },
+    {
+      "program": "CGI-EDIT-BETYG",
+      "file": "testbeds/wild/xcobol/debinix_openjensen/cgi-edit-betyg.cbl",
+      "status": "sent",
+      "seconds": 124.7,
+      "answers": 10
+    },
+    {
+      "program": "CGI-EDIT-LOCAL",
+      "file": "testbeds/wild/xcobol/debinix_openjensen/cgi-edit-local.cbl",
+      "status": "sent",
+      "seconds": 91.8,
+      "answers": 7
+    },
+    {
+      "program": "CGI-EDIT-PROFILE",
+      "file": "testbeds/wild/xcobol/debinix_openjensen/cgi-edit-profile.cbl",
+      "status": "sent",
+      "seconds": 140.2,
+      "answers": 12
+    },
+    {
+      "program": "CGI-EDIT-USER",
+      "file": "testbeds/wild/xcobol/debinix_openjensen/cgi-edit-user.cbl",
+      "status": "sent",
+      "seconds": 121.6,
+      "answers": 13
+    },
+    {
+      "program": "CGI-LIST-BETYGALLA",
+      "file": "testbeds/wild/xcobol/debinix_openjensen/cgi-list-betygalla.cbl",
+      "status": "sent",
+      "seconds": 40.9,
+      "answers": 3
+    },
+    {
+      "program": "CGI-LIST-BETYGELEV",
+      "file": "testbeds/wild/xcobol/debinix_openjensen/cgi-list-betygelev.cbl",
+      "status": "sent",
+      "seconds": 110.2,
+      "answers": 7
+    },
+    {
+      "program": "CGI-LIST-LOCAL",
+      "file": "testbeds/wild/xcobol/debinix_openjensen/cgi-list-local.cbl",
+      "status": "sent",
+      "seconds": 39.4,
+      "answers": 3
+    },
+    {
+      "program": "CGI-LIST-USERS",
+      "file": "testbeds/wild/xcobol/debinix_openjensen/cgi-list-users.cbl",
+      "status": "sent",
+      "seconds": 87.2,
+      "answers": 12
+    },
+    {
+      "program": "CGI-REMOVE-LOCAL",
+      "file": "testbeds/wild/xcobol/debinix_openjensen/cgi-remove-local.cbl",
+      "status": "sent",
+      "seconds": 34.3,
+      "answers": 4
+    },
+    {
+      "program": "CGI-REMOVE-USER",
+      "file": "testbeds/wild/xcobol/debinix_openjensen/cgi-remove-user.cbl",
+      "status": "sent",
+      "seconds": 73.2,
+      "answers": 9
+    },
+    {
+      "program": "ERROR-PRINTSCR",
+      "file": "testbeds/wild/xcobol/debinix_openjensen/error-printscr.cbl",
+      "status": "sent",
+      "seconds": 78.2,
+      "answers": 11
+    },
+    {
+      "program": "GET-POST-VALUE",
+      "file": "testbeds/wild/xcobol/debinix_openjensen/get-post-value.cbl",
+      "status": "sent",
+      "seconds": 1.5,
+      "answers": 0
+    },
+    {
+      "program": "OK-PRINTSCR",
+      "file": "testbeds/wild/xcobol/debinix_openjensen/ok-printscr.cbl",
+      "status": "sent",
+      "seconds": 6.0,
+      "answers": 1
+    },
+    {
+      "program": "READTBLTORT",
+      "file": "testbeds/wild/xcobol/debinix_openjensen/readtbltort.cbl",
+      "status": "sent",
+      "seconds": 16.1,
+      "answers": 2
+    },
+    {
+      "program": "STOP-PRINTSCR",
+      "file": "testbeds/wild/xcobol/debinix_openjensen/stop-printscr.cbl",
+      "status": "sent",
+      "seconds": 23.3,
+      "answers": 2
+    },
+    {
+      "program": "TEST-PHP-UNLINK",
+      "file": "testbeds/wild/xcobol/debinix_openjensen/test-php-unlink.cbl",
+      "status": "sent",
+      "seconds": 0.5,
+      "answers": 0
+    },
+    {
+      "program": "TEST-UTF8",
+      "file": "testbeds/wild/xcobol/debinix_openjensen/test-utf8.cbl",
+      "status": "sent",
+      "seconds": 6.9,
+      "answers": 1
+    },
+    {
+      "program": "TOOLCHAINDISPLAYTEST",
+      "file": "testbeds/wild/xcobol/debinix_openjensen/toolchaindisplaytest.cbl",
+      "status": "sent",
+      "seconds": 8.2,
+      "answers": 1
+    },
+    {
+      "program": "TOOLCHAINTEST",
+      "file": "testbeds/wild/xcobol/debinix_openjensen/toolchaintest.cbl",
+      "status": "sent",
+      "seconds": 13.3,
+      "answers": 2
+    },
+    {
+      "program": "URL-CHARCONV",
+      "file": "testbeds/wild/xcobol/debinix_openjensen/url-charconv.cbl",
+      "status": "sent",
+      "seconds": 0.8,
+      "answers": 0
+    },
+    {
+      "program": "WRITE-POST-STRING",
+      "file": "testbeds/wild/xcobol/debinix_openjensen/write-post-string.cbl",
+      "status": "sent",
+      "seconds": 33.9,
+      "answers": 3
+    },
+    {
+      "program": "WUI-END-HTML",
+      "file": "testbeds/wild/xcobol/debinix_openjensen/wui-end-html.cbl",
+      "status": "sent",
+      "seconds": 0.3,
+      "answers": 0
+    },
+    {
+      "program": "WUI-PRINT-HEADER",
+      "file": "testbeds/wild/xcobol/debinix_openjensen/wui-print-header.cbl",
+      "status": "sent",
+      "seconds": 0.3,
+      "answers": 0
+    },
+    {
+      "program": "WUI-START-HTML",
+      "file": "testbeds/wild/xcobol/debinix_openjensen/wui-start-html.cbl",
+      "status": "sent",
+      "seconds": 6.0,
+      "answers": 1
+    }
+  ],
+  "failed": [],
+  "complete": true,
+  "malformed_answers": 0,
+  "truncation_retry_max_tokens": 16000,
+  "truncated_answers": [],
+  "total_flows": 133,
+  "flows": [
+    {
+      "pii_field": "username",
+      "pii_category": "identifiers",
+      "source_program": "ANSLUTDB",
+      "source_copybook": "",
+      "source_line": 43,
+      "sink_program": "ANSLUTDB",
+      "sink_line": 47,
+      "sink_kind": "network_transfer",
+      "sink_kind_raw": "network_transfer",
+      "flow_path": [
+        {
+          "program": "anslutdb",
+          "line": 43,
+          "statement": "MOVE  \"jensen\"        TO   username"
+        },
+        {
+          "program": "anslutdb",
+          "line": 47,
+          "statement": "CONNECT :username IDENTIFIED BY :dbpasswd USING :dbname"
+        }
+      ],
+      "evidence": "The username field is moved to the CONNECT statement in line 47, which transfers personal data to the database.",
+      "analysed_program": "ANSLUTDB",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "SQLSTATE",
+      "pii_category": "error_codes",
+      "source_program": "ANSLUTDB",
+      "source_copybook": "",
+      "source_line": 53,
+      "sink_program": "ANSLUTDB",
+      "sink_line": 83,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "anslutdb",
+          "line": 53,
+          "statement": "DISPLAY \"SQLSTATE: \" SQLSTATE"
+        },
+        {
+          "program": "anslutdb",
+          "line": 83,
+          "statement": "DISPLAY \"SQLSTATE: \" SQLSTATE"
+        }
+      ],
+      "evidence": "The SQLSTATE field is displayed in line 53 and again in line 83, logging error codes that could include personal data.",
+      "analysed_program": "ANSLUTDB",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "SQLCODE",
+      "pii_category": "error_codes",
+      "source_program": "ANSLUTDB",
+      "source_copybook": "",
+      "source_line": 97,
+      "sink_program": "ANSLUTDB",
+      "sink_line": 97,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "anslutdb",
+          "line": 97,
+          "statement": "DISPLAY \"SQLCODE: \"   SQLCODE"
+        }
+      ],
+      "evidence": "The SQLCODE field is displayed in line 97, logging error codes that could include personal data.",
+      "analysed_program": "ANSLUTDB",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "SQLERRMC",
+      "pii_category": "error_messages",
+      "source_program": "ANSLUTDB",
+      "source_copybook": "",
+      "source_line": 98,
+      "sink_program": "ANSLUTDB",
+      "sink_line": 98,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "anslutdb",
+          "line": 98,
+          "statement": "DISPLAY \"SQLERRMC: \"  SQLERRMC"
+        }
+      ],
+      "evidence": "The SQLERRMC field is displayed in line 98, logging error messages that could include personal data.",
+      "analysed_program": "ANSLUTDB",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "ws-tort-ort",
+      "pii_category": "names",
+      "source_program": "BKTORT",
+      "source_copybook": "",
+      "source_line": 18,
+      "sink_program": "BKTORT",
+      "sink_line": 83,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "bktort",
+          "line": 18,
+          "statement": "05  ws-tort-ort         PIC  X(40)."
+        },
+        {
+          "program": "bktort",
+          "line": 80,
+          "statement": "MOVE  tort-ort      TO    ws-tort-ort"
+        },
+        {
+          "program": "bktort",
+          "line": 83,
+          "statement": "DISPLAY ws-tort-rec"
+        }
+      ],
+      "evidence": "The field ws-tort-ort, which can contain names, is moved from tort-ort and then displayed.",
+      "analysed_program": "BKTORT",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "ws-tort-postnummer",
+      "pii_category": "identifiers",
+      "source_program": "BKTORT",
+      "source_copybook": "",
+      "source_line": 20,
+      "sink_program": "BKTORT",
+      "sink_line": 83,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "bktort",
+          "line": 20,
+          "statement": "05  ws-tort-postnummer  PIC  X(5)."
+        },
+        {
+          "program": "bktort",
+          "line": 81,
+          "statement": "MOVE  tort-postnr   TO    ws-tort-postnummer"
+        },
+        {
+          "program": "bktort",
+          "line": 83,
+          "statement": "DISPLAY ws-tort-rec"
+        }
+      ],
+      "evidence": "The field ws-tort-postnummer, which can contain post numbers, is moved from tort-postnr and then displayed.",
+      "analysed_program": "BKTORT",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wc-grade-grade-grade",
+      "pii_category": "contact_details",
+      "source_program": "CGI-ADD-BETYG",
+      "source_copybook": "",
+      "source_line": 129,
+      "sink_program": "CGI-ADD-BETYG",
+      "sink_line": 310,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "CGI-ADD-BETYG",
+          "line": 129,
+          "statement": "MOVE wc-post-value TO wc-grade-grade-grade"
+        },
+        {
+          "program": "CGI-ADD-BETYG",
+          "line": 310,
+          "statement": "MOVE wc-grade-grade-grade TO tbl-grade-grade-grade"
+        }
+      ],
+      "evidence": "The field wc-grade-grade-grade, which could contain personal data such as contact details, is moved from wc-post-value to tbl-grade-grade-grade and then inserted into the database.",
+      "analysed_program": "CGI-ADD-BETYG",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wc-grade-grade-comment",
+      "pii_category": "contact_details",
+      "source_program": "CGI-ADD-BETYG",
+      "source_copybook": "",
+      "source_line": 129,
+      "sink_program": "CGI-ADD-BETYG",
+      "sink_line": 311,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "CGI-ADD-BETYG",
+          "line": 129,
+          "statement": "MOVE wc-post-value TO wc-grade-grade-comment"
+        },
+        {
+          "program": "CGI-ADD-BETYG",
+          "line": 311,
+          "statement": "MOVE wc-grade-grade-comment TO tbl-grade-grade-comment"
+        }
+      ],
+      "evidence": "The field wc-grade-grade-comment, which could contain personal data such as contact details, is moved from wc-post-value to tbl-grade-grade-comment and then inserted into the database.",
+      "analysed_program": "CGI-ADD-BETYG",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wn-grade-user-id",
+      "pii_category": "identifiers",
+      "source_program": "CGI-ADD-BETYG",
+      "source_copybook": "",
+      "source_line": 150,
+      "sink_program": "CGI-ADD-BETYG",
+      "sink_line": 312,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "CGI-ADD-BETYG",
+          "line": 150,
+          "statement": "MOVE FUNCTION NUMVAL(wc-post-value) TO wn-grade-user-id"
+        },
+        {
+          "program": "CGI-ADD-BETYG",
+          "line": 312,
+          "statement": "MOVE wn-grade-user-id TO tbl-grade-user-id"
+        }
+      ],
+      "evidence": "The field wn-grade-user-id, which is an identifier for a student, is moved from wc-post-value to tbl-grade-user-id and then inserted into the database.",
+      "analysed_program": "CGI-ADD-BETYG",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wn-grade-course-id",
+      "pii_category": "identifiers",
+      "source_program": "CGI-ADD-BETYG",
+      "source_copybook": "",
+      "source_line": 167,
+      "sink_program": "CGI-ADD-BETYG",
+      "sink_line": 313,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "CGI-ADD-BETYG",
+          "line": 167,
+          "statement": "MOVE FUNCTION NUMVAL(wc-post-value) TO wn-grade-course-id"
+        },
+        {
+          "program": "CGI-ADD-BETYG",
+          "line": 313,
+          "statement": "MOVE wn-grade-course-id TO tbl-grade-course-id"
+        }
+      ],
+      "evidence": "The field wn-grade-course-id, which is an identifier for a course, is moved from wc-post-value to tbl-grade-course-id and then inserted into the database.",
+      "analysed_program": "CGI-ADD-BETYG",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wc-lokalnamn",
+      "pii_category": "names",
+      "source_program": "CGI-ADD-LOCAL",
+      "source_copybook": "",
+      "source_line": 113,
+      "sink_program": "CGI-ADD-LOCAL",
+      "sink_line": 300,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "CGI-ADD-LOCAL",
+          "line": 110,
+          "statement": "CALL 'get-post-value'"
+        },
+        {
+          "program": "CGI-ADD-LOCAL",
+          "line": 113,
+          "statement": "MOVE wc-post-value TO wc-lokalnamn"
+        },
+        {
+          "program": "CGI-ADD-LOCAL",
+          "line": 293,
+          "statement": "MOVE wc-lokalnamn TO jlokal-lokalnamn"
+        },
+        {
+          "program": "CGI-ADD-LOCAL",
+          "line": 300,
+          "statement": "INSERT INTO T_JLOKAL"
+        }
+      ],
+      "evidence": "The value of wc-lokalnamn, which is a name, is moved from wc-post-value and then inserted into the database table T_JLOKAL.",
+      "analysed_program": "CGI-ADD-LOCAL",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wc-lokalnamn",
+      "pii_category": "names",
+      "source_program": "CGI-ADD-LOCAL",
+      "source_copybook": "",
+      "source_line": 125,
+      "sink_program": "CGI-ADD-LOCAL",
+      "sink_line": 300,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "CGI-ADD-LOCAL",
+          "line": 122,
+          "statement": "CALL 'get-post-value'"
+        },
+        {
+          "program": "CGI-ADD-LOCAL",
+          "line": 125,
+          "statement": "MOVE wc-post-value TO wc-lokalnamn"
+        },
+        {
+          "program": "CGI-ADD-LOCAL",
+          "line": 293,
+          "statement": "MOVE wc-lokalnamn TO jlokal-lokalnamn"
+        },
+        {
+          "program": "CGI-ADD-LOCAL",
+          "line": 300,
+          "statement": "INSERT INTO T_JLOKAL"
+        }
+      ],
+      "evidence": "The value of wc-lokalnamn, which is a name, is moved from wc-post-value and then inserted into the database table T_JLOKAL.",
+      "analysed_program": "CGI-ADD-LOCAL",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wc-lokalnamn",
+      "pii_category": "names",
+      "source_program": "CGI-ADD-LOCAL",
+      "source_copybook": "",
+      "source_line": 214,
+      "sink_program": "CGI-ADD-LOCAL",
+      "sink_line": 225,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "CGI-ADD-LOCAL",
+          "line": 214,
+          "statement": "MOVE wc-lokalnamn TO jlokal-lokalnamn"
+        },
+        {
+          "program": "CGI-ADD-LOCAL",
+          "line": 225,
+          "statement": "IF FUNCTION UPPER-CASE (wc-lokalnamn) = FUNCTION UPPER-CASE (jlokal-lokalnamn)"
+        }
+      ],
+      "evidence": "The value of wc-lokalnamn, which is a name, is compared with jlokal-lokalnamn, indicating a potential logging or comparison operation involving personal data.",
+      "analysed_program": "CGI-ADD-LOCAL",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wc-lokalnamn",
+      "pii_category": "names",
+      "source_program": "CGI-ADD-LOCAL",
+      "source_copybook": "",
+      "source_line": 307,
+      "sink_program": "CGI-ADD-LOCAL",
+      "sink_line": 308,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "CGI-ADD-LOCAL",
+          "line": 307,
+          "statement": "MOVE 'Lokal adderad' TO wc-printscr-string"
+        },
+        {
+          "program": "CGI-ADD-LOCAL",
+          "line": 308,
+          "statement": "CALL 'ok-printscr' USING wc-printscr-string"
+        }
+      ],
+      "evidence": "The value of wc-lokalnamn, which is a name, is used to generate a success message that is then passed to another service via 'ok-printscr'.",
+      "analysed_program": "CGI-ADD-LOCAL",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wc-lokalnamn",
+      "pii_category": "names",
+      "source_program": "CGI-ADD-LOCAL",
+      "source_copybook": "",
+      "source_line": 131,
+      "sink_program": "CGI-ADD-LOCAL",
+      "sink_line": 131,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "CGI-ADD-LOCAL",
+          "line": 131,
+          "statement": "CALL 'stop-printscr' USING wc-printscr-string"
+        }
+      ],
+      "evidence": "The value of wc-lokalnamn, which is a name, is used to generate an error message that is then passed to another service via 'stop-printscr'.",
+      "analysed_program": "CGI-ADD-LOCAL",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wc-lokalnamn",
+      "pii_category": "names",
+      "source_program": "CGI-ADD-LOCAL",
+      "source_copybook": "",
+      "source_line": 194,
+      "sink_program": "CGI-ADD-LOCAL",
+      "sink_line": 194,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "CGI-ADD-LOCAL",
+          "line": 194,
+          "statement": "CALL 'stop-printscr' USING wc-printscr-string"
+        }
+      ],
+      "evidence": "The value of wc-lokalnamn, which is a name, is used to generate an error message that is then passed to another service via 'stop-printscr'.",
+      "analysed_program": "CGI-ADD-LOCAL",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wc-firstname",
+      "pii_category": "names",
+      "source_program": "CGI-ADD-USER",
+      "source_copybook": "",
+      "source_line": 120,
+      "sink_program": "CGI-ADD-USER",
+      "sink_line": 337,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "CGI-ADD-USER",
+          "line": 116,
+          "statement": "CALL 'get-post-value' USING wn-rtn-code wc-post-name wc-post-value"
+        },
+        {
+          "program": "CGI-ADD-USER",
+          "line": 120,
+          "statement": "MOVE wc-post-value TO wc-firstname"
+        },
+        {
+          "program": "CGI-ADD-USER",
+          "line": 337,
+          "statement": "MOVE wc-firstname TO t-user-firstname"
+        }
+      ],
+      "evidence": "The firstname is read from a POST request and moved to the database.",
+      "analysed_program": "CGI-ADD-USER",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wc-lastname",
+      "pii_category": "names",
+      "source_program": "CGI-ADD-USER",
+      "source_copybook": "",
+      "source_line": 131,
+      "sink_program": "CGI-ADD-USER",
+      "sink_line": 338,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "CGI-ADD-USER",
+          "line": 127,
+          "statement": "CALL 'get-post-value' USING wn-rtn-code wc-post-name wc-post-value"
+        },
+        {
+          "program": "CGI-ADD-USER",
+          "line": 131,
+          "statement": "MOVE wc-post-value TO wc-lastname"
+        },
+        {
+          "program": "CGI-ADD-USER",
+          "line": 338,
+          "statement": "MOVE wc-lastname TO t-user-lastname"
+        }
+      ],
+      "evidence": "The lastname is read from a POST request and moved to the database.",
+      "analysed_program": "CGI-ADD-USER",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wc-user-email",
+      "pii_category": "contact_details",
+      "source_program": "CGI-ADD-USER",
+      "source_copybook": "",
+      "source_line": 142,
+      "sink_program": "CGI-ADD-USER",
+      "sink_line": 339,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "CGI-ADD-USER",
+          "line": 138,
+          "statement": "CALL 'get-post-value' USING wn-rtn-code wc-post-name wc-post-value"
+        },
+        {
+          "program": "CGI-ADD-USER",
+          "line": 142,
+          "statement": "MOVE wc-post-value TO wc-user-email"
+        },
+        {
+          "program": "CGI-ADD-USER",
+          "line": 339,
+          "statement": "MOVE wc-user-email TO t-user-email"
+        }
+      ],
+      "evidence": "The email is read from a POST request and moved to the database.",
+      "analysed_program": "CGI-ADD-USER",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wc-user-phonenumber",
+      "pii_category": "contact_details",
+      "source_program": "CGI-ADD-USER",
+      "source_copybook": "",
+      "source_line": 153,
+      "sink_program": "CGI-ADD-USER",
+      "sink_line": 340,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "CGI-ADD-USER",
+          "line": 149,
+          "statement": "CALL 'get-post-value' USING wn-rtn-code wc-post-name wc-post-value"
+        },
+        {
+          "program": "CGI-ADD-USER",
+          "line": 153,
+          "statement": "MOVE wc-post-value TO wc-user-phonenumber"
+        },
+        {
+          "program": "CGI-ADD-USER",
+          "line": 340,
+          "statement": "MOVE wc-user-phonenumber TO t-user-phonenumber"
+        }
+      ],
+      "evidence": "The phone number is read from a POST request and moved to the database.",
+      "analysed_program": "CGI-ADD-USER",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wc-user-username",
+      "pii_category": "identifiers",
+      "source_program": "CGI-ADD-USER",
+      "source_copybook": "",
+      "source_line": 164,
+      "sink_program": "CGI-ADD-USER",
+      "sink_line": 341,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "CGI-ADD-USER",
+          "line": 160,
+          "statement": "CALL 'get-post-value' USING wn-rtn-code wc-post-name wc-post-value"
+        },
+        {
+          "program": "CGI-ADD-USER",
+          "line": 164,
+          "statement": "MOVE wc-post-value TO wc-user-username"
+        },
+        {
+          "program": "CGI-ADD-USER",
+          "line": 341,
+          "statement": "MOVE wc-user-username TO t-user-username"
+        }
+      ],
+      "evidence": "The username is read from a POST request and moved to the database.",
+      "analysed_program": "CGI-ADD-USER",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wc-user-password",
+      "pii_category": "identifiers",
+      "source_program": "CGI-ADD-USER",
+      "source_copybook": "",
+      "source_line": 175,
+      "sink_program": "CGI-ADD-USER",
+      "sink_line": 342,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "CGI-ADD-USER",
+          "line": 171,
+          "statement": "CALL 'get-post-value' USING wn-rtn-code wc-post-name wc-post-value"
+        },
+        {
+          "program": "CGI-ADD-USER",
+          "line": 175,
+          "statement": "MOVE wc-post-value TO wc-user-password"
+        },
+        {
+          "program": "CGI-ADD-USER",
+          "line": 342,
+          "statement": "MOVE wc-user-password TO t-user-password"
+        }
+      ],
+      "evidence": "The password is read from a POST request and moved to the database.",
+      "analysed_program": "CGI-ADD-USER",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wc-printscr-string",
+      "pii_category": "content_or_service",
+      "source_program": "CGI-ADD-USER",
+      "source_copybook": "",
+      "source_line": 359,
+      "sink_program": "CGI-ADD-USER",
+      "sink_line": 360,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "CGI-ADD-USER",
+          "line": 359,
+          "statement": "MOVE 'anvÃ¤ndare adderad' TO wc-printscr-string"
+        },
+        {
+          "program": "CGI-ADD-USER",
+          "line": 360,
+          "statement": "CALL 'ok-printscr' USING wc-printscr-string"
+        }
+      ],
+      "evidence": "The success message is moved to a print screen string and then called to be printed on the screen.",
+      "analysed_program": "CGI-ADD-USER",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wc-printscr-string",
+      "pii_category": "content_or_service",
+      "source_program": "CGI-ADD-USER",
+      "source_copybook": "",
+      "source_line": 233,
+      "sink_program": "CGI-ADD-USER",
+      "sink_line": 235,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "CGI-ADD-USER",
+          "line": 233,
+          "statement": "MOVE 'det finns redan anvÃ¤ndare med detta anvÃ¤ndarnamn' TO wc-printscr-string"
+        },
+        {
+          "program": "CGI-ADD-USER",
+          "line": 235,
+          "statement": "CALL 'stop-printscr' USING wc-printscr-string"
+        }
+      ],
+      "evidence": "The error message indicating the username already exists is moved to a print screen string and then called to be printed on the screen.",
+      "analysed_program": "CGI-ADD-USER",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wc-printscr-string",
+      "pii_category": "content_or_service",
+      "source_program": "CGI-ADD-USER",
+      "source_copybook": "Z0100-ERROR-ROUTINE",
+      "source_line": 8,
+      "sink_program": "CGI-ADD-USER",
+      "sink_line": 0,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "CGI-ADD-USER",
+          "line": "[Z0100-ERROR-ROUTINE:8]",
+          "statement": "MOVE 'Data Ã¥terfinns ej i databasen' TO wc-printscr-string"
+        },
+        {
+          "program": "CGI-ADD-USER",
+          "line": "[Z0100-ERROR-ROUTINE:9]",
+          "statement": "CALL 'stop-printscr' USING wc-printscr-string"
+        }
+      ],
+      "evidence": "The error message indicating data does not exist in the database is moved to a print screen string and then called to be printed on the screen.",
+      "analysed_program": "CGI-ADD-USER",
+      "source_copybook_path": "/home/ms_venkat/snap/snapd-desktop-integration/391/Documents/Github/COLLAB/COBCheck/testbeds/wild/xcobol/debinix_openjensen/z0100-error-routine.cpy",
+      "sink_copybook": "Z0100-ERROR-ROUTINE",
+      "sink_copybook_line": 9,
+      "sink_copybook_path": "/home/ms_venkat/snap/snapd-desktop-integration/391/Documents/Github/COLLAB/COBCheck/testbeds/wild/xcobol/debinix_openjensen/z0100-error-routine.cpy",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wc-printscr-string",
+      "pii_category": "content_or_service",
+      "source_program": "CGI-ADD-USER",
+      "source_copybook": "Z0100-ERROR-ROUTINE",
+      "source_line": 12,
+      "sink_program": "CGI-ADD-USER",
+      "sink_line": 0,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "CGI-ADD-USER",
+          "line": "[Z0100-ERROR-ROUTINE:12]",
+          "statement": "MOVE 'Anslutning till databas misslyckades' TO wc-printscr-string"
+        },
+        {
+          "program": "CGI-ADD-USER",
+          "line": "[Z0100-ERROR-ROUTINE:13]",
+          "statement": "CALL 'stop-printscr' USING wc-printscr-string"
+        }
+      ],
+      "evidence": "The error message indicating database connection failure is moved to a print screen string and then called to be printed on the screen.",
+      "analysed_program": "CGI-ADD-USER",
+      "source_copybook_path": "/home/ms_venkat/snap/snapd-desktop-integration/391/Documents/Github/COLLAB/COBCheck/testbeds/wild/xcobol/debinix_openjensen/z0100-error-routine.cpy",
+      "sink_copybook": "Z0100-ERROR-ROUTINE",
+      "sink_copybook_line": 13,
+      "sink_copybook_path": "/home/ms_venkat/snap/snapd-desktop-integration/391/Documents/Github/COLLAB/COBCheck/testbeds/wild/xcobol/debinix_openjensen/z0100-error-routine.cpy",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wc-printscr-string",
+      "pii_category": "content_or_service",
+      "source_program": "CGI-ADD-USER",
+      "source_copybook": "Z0100-ERROR-ROUTINE",
+      "source_line": 16,
+      "sink_program": "CGI-ADD-USER",
+      "sink_line": 0,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "CGI-ADD-USER",
+          "line": "[Z0100-ERROR-ROUTINE:16]",
+          "statement": "MOVE 'Kan ej ta bort data - pga tabellberoenden' TO wc-printscr-string"
+        },
+        {
+          "program": "CGI-ADD-USER",
+          "line": "[Z0100-ERROR-ROUTINE:17]",
+          "statement": "CALL 'stop-printscr' USING wc-printscr-string"
+        }
+      ],
+      "evidence": "The error message indicating data cannot be deleted due to table dependencies is moved to a print screen string and then called to be printed on the screen.",
+      "analysed_program": "CGI-ADD-USER",
+      "source_copybook_path": "/home/ms_venkat/snap/snapd-desktop-integration/391/Documents/Github/COLLAB/COBCheck/testbeds/wild/xcobol/debinix_openjensen/z0100-error-routine.cpy",
+      "sink_copybook": "Z0100-ERROR-ROUTINE",
+      "sink_copybook_line": 17,
+      "sink_copybook_path": "/home/ms_venkat/snap/snapd-desktop-integration/391/Documents/Github/COLLAB/COBCheck/testbeds/wild/xcobol/debinix_openjensen/z0100-error-routine.cpy",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wc-printscr-string",
+      "pii_category": "content_or_service",
+      "source_program": "CGI-ADD-USER",
+      "source_copybook": "Z0100-ERROR-ROUTINE",
+      "source_line": 20,
+      "sink_program": "CGI-ADD-USER",
+      "sink_line": 0,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "CGI-ADD-USER",
+          "line": "[Z0100-ERROR-ROUTINE:20]",
+          "statement": "MOVE 'Obekant fel - kontakta leverantÃ¶ren' TO wc-printscr-string"
+        },
+        {
+          "program": "CGI-ADD-USER",
+          "line": "[Z0100-ERROR-ROUTINE:21]",
+          "statement": "CALL 'stop-printscr' USING wc-printscr-string"
+        }
+      ],
+      "evidence": "The error message indicating an unknown error is moved to a print screen string and then called to be printed on the screen.",
+      "analysed_program": "CGI-ADD-USER",
+      "source_copybook_path": "/home/ms_venkat/snap/snapd-desktop-integration/391/Documents/Github/COLLAB/COBCheck/testbeds/wild/xcobol/debinix_openjensen/z0100-error-routine.cpy",
+      "sink_copybook": "Z0100-ERROR-ROUTINE",
+      "sink_copybook_line": 21,
+      "sink_copybook_path": "/home/ms_venkat/snap/snapd-desktop-integration/391/Documents/Github/COLLAB/COBCheck/testbeds/wild/xcobol/debinix_openjensen/z0100-error-routine.cpy",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "SQLSTATE",
+      "pii_category": "identifiers",
+      "source_program": "CGI-ADD-USER",
+      "source_copybook": "",
+      "source_line": 212,
+      "sink_program": "CGI-ADD-USER",
+      "sink_line": 0,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "CGI-ADD-USER",
+          "line": 212,
+          "statement": "END-EXEC"
+        },
+        {
+          "program": "CGI-ADD-USER",
+          "line": 214,
+          "statement": "IF SQLSTATE NOT = ZERO"
+        },
+        {
+          "program": "CGI-ADD-USER",
+          "line": 215,
+          "statement": "PERFORM Z0100-error-routine"
+        },
+        {
+          "program": "CGI-ADD-USER",
+          "line": "[Z0100-ERROR-ROUTINE:24]",
+          "statement": "CALL 'error-printscr' USING SQLSTATE SQLERRMC"
+        }
+      ],
+      "evidence": "The SQLSTATE is checked after a database connection attempt and passed to an error handling routine which uses it to print an error message.",
+      "analysed_program": "CGI-ADD-USER",
+      "sink_copybook": "Z0100-ERROR-ROUTINE",
+      "sink_copybook_line": 24,
+      "sink_copybook_path": "/home/ms_venkat/snap/snapd-desktop-integration/391/Documents/Github/COLLAB/COBCheck/testbeds/wild/xcobol/debinix_openjensen/z0100-error-routine.cpy",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wc-grade",
+      "pii_category": "account or card numbers",
+      "source_program": "CGI-EDIT-BETYG",
+      "source_copybook": "",
+      "source_line": 131,
+      "sink_program": "CGI-EDIT-BETYG",
+      "sink_line": 277,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "CGI-EDIT-BETYG",
+          "line": 131,
+          "statement": "MOVE wc-post-value TO wc-grade"
+        },
+        {
+          "program": "CGI-EDIT-BETYG",
+          "line": 262,
+          "statement": "MOVE wc-grade TO tbl-grade-grade"
+        },
+        {
+          "program": "CGI-EDIT-BETYG",
+          "line": 277,
+          "statement": "EXEC SQL UPDATE tbl_grade SET grade_grade = :tbl-grade-grade"
+        }
+      ],
+      "evidence": "The field wc-grade, which could contain personal data related to a grade or account, is moved to tbl-grade-grade and then updated in the database.",
+      "analysed_program": "CGI-EDIT-BETYG",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wc-comment",
+      "pii_category": "health data",
+      "source_program": "CGI-EDIT-BETYG",
+      "source_copybook": "",
+      "source_line": 141,
+      "sink_program": "CGI-EDIT-BETYG",
+      "sink_line": 277,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "CGI-EDIT-BETYG",
+          "line": 141,
+          "statement": "MOVE wc-post-value TO wc-comment"
+        },
+        {
+          "program": "CGI-EDIT-BETYG",
+          "line": 269,
+          "statement": "MOVE wc-comment TO tbl-grade-comment"
+        },
+        {
+          "program": "CGI-EDIT-BETYG",
+          "line": 277,
+          "statement": "EXEC SQL UPDATE tbl_grade SET grade_comment = :tbl-grade-comment"
+        }
+      ],
+      "evidence": "The field wc-comment, which could contain personal data such as health-related comments, is moved to tbl-grade-comment and then updated in the database.",
+      "analysed_program": "CGI-EDIT-BETYG",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wc-printscr-string",
+      "pii_category": "contact details",
+      "source_program": "CGI-EDIT-BETYG",
+      "source_copybook": "",
+      "source_line": 117,
+      "sink_program": "CGI-EDIT-BETYG",
+      "sink_line": 119,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "CGI-EDIT-BETYG",
+          "line": 117,
+          "statement": "MOVE 'Saknar ett angivet grade id' TO wc-printscr-string"
+        },
+        {
+          "program": "CGI-EDIT-BETYG",
+          "line": 119,
+          "statement": "CALL 'stop-printscr' USING wc-printscr-string"
+        }
+      ],
+      "evidence": "The field wc-printscr-string, which could contain contact details or other personal information, is used to display an error message via the 'stop-printscr' service.",
+      "analysed_program": "CGI-EDIT-BETYG",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wc-printscr-string",
+      "pii_category": "contact details",
+      "source_program": "CGI-EDIT-BETYG",
+      "source_copybook": "",
+      "source_line": 147,
+      "sink_program": "CGI-EDIT-BETYG",
+      "sink_line": 149,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "CGI-EDIT-BETYG",
+          "line": 147,
+          "statement": "MOVE 'Ingen kolumn att uppdatera' TO wc-printscr-string"
+        },
+        {
+          "program": "CGI-EDIT-BETYG",
+          "line": 149,
+          "statement": "CALL 'stop-printscr' USING wc-printscr-string"
+        }
+      ],
+      "evidence": "The field wc-printscr-string, which could contain contact details or other personal information, is used to display an error message via the 'stop-printscr' service.",
+      "analysed_program": "CGI-EDIT-BETYG",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wc-printscr-string",
+      "pii_category": "contact details",
+      "source_program": "CGI-EDIT-BETYG",
+      "source_copybook": "",
+      "source_line": 287,
+      "sink_program": "CGI-EDIT-BETYG",
+      "sink_line": 288,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "CGI-EDIT-BETYG",
+          "line": 287,
+          "statement": "MOVE 'Betyg data ändrad' TO wc-printscr-string"
+        },
+        {
+          "program": "CGI-EDIT-BETYG",
+          "line": 288,
+          "statement": "CALL 'ok-printscr' USING wc-printscr-string"
+        }
+      ],
+      "evidence": "The field wc-printscr-string, which could contain contact details or other personal information, is used to display a success message via the 'ok-printscr' service.",
+      "analysed_program": "CGI-EDIT-BETYG",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wc-printscr-string",
+      "pii_category": "contact details",
+      "source_program": "CGI-EDIT-BETYG",
+      "source_copybook": "Z0100-ERROR-ROUTINE",
+      "source_line": 8,
+      "sink_program": "CGI-EDIT-BETYG",
+      "sink_line": 0,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "CGI-EDIT-BETYG",
+          "line": "Z0100-ERROR-ROUTINE:8",
+          "statement": "MOVE 'Data återfinns ej i databasen' TO wc-printscr-string"
+        },
+        {
+          "program": "CGI-EDIT-BETYG",
+          "line": "Z0100-ERROR-ROUTINE:9",
+          "statement": "CALL 'stop-printscr' USING wc-printscr-string"
+        }
+      ],
+      "evidence": "The field wc-printscr-string, which could contain contact details or other personal information, is used to display an error message via the 'stop-printscr' service.",
+      "analysed_program": "CGI-EDIT-BETYG",
+      "source_copybook_path": "/home/ms_venkat/snap/snapd-desktop-integration/391/Documents/Github/COLLAB/COBCheck/testbeds/wild/xcobol/debinix_openjensen/z0100-error-routine.cpy",
+      "sink_copybook": "Z0100-ERROR-ROUTINE",
+      "sink_copybook_line": 9,
+      "sink_copybook_path": "/home/ms_venkat/snap/snapd-desktop-integration/391/Documents/Github/COLLAB/COBCheck/testbeds/wild/xcobol/debinix_openjensen/z0100-error-routine.cpy",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wc-printscr-string",
+      "pii_category": "contact details",
+      "source_program": "CGI-EDIT-BETYG",
+      "source_copybook": "Z0100-ERROR-ROUTINE",
+      "source_line": 13,
+      "sink_program": "CGI-EDIT-BETYG",
+      "sink_line": 0,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "CGI-EDIT-BETYG",
+          "line": "Z0100-ERROR-ROUTINE:13",
+          "statement": "MOVE 'Anslutning till databas misslyckades' TO wc-printscr-string"
+        },
+        {
+          "program": "CGI-EDIT-BETYG",
+          "line": "Z0100-ERROR-ROUTINE:14",
+          "statement": "CALL 'stop-printscr' USING wc-printscr-string"
+        }
+      ],
+      "evidence": "The field wc-printscr-string, which could contain contact details or other personal information, is used to display an error message via the 'stop-printscr' service.",
+      "analysed_program": "CGI-EDIT-BETYG",
+      "source_copybook_path": "/home/ms_venkat/snap/snapd-desktop-integration/391/Documents/Github/COLLAB/COBCheck/testbeds/wild/xcobol/debinix_openjensen/z0100-error-routine.cpy",
+      "sink_copybook": "Z0100-ERROR-ROUTINE",
+      "sink_copybook_line": 14,
+      "sink_copybook_path": "/home/ms_venkat/snap/snapd-desktop-integration/391/Documents/Github/COLLAB/COBCheck/testbeds/wild/xcobol/debinix_openjensen/z0100-error-routine.cpy",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wc-printscr-string",
+      "pii_category": "contact details",
+      "source_program": "CGI-EDIT-BETYG",
+      "source_copybook": "Z0100-ERROR-ROUTINE",
+      "source_line": 18,
+      "sink_program": "CGI-EDIT-BETYG",
+      "sink_line": 0,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "CGI-EDIT-BETYG",
+          "line": "Z0100-ERROR-ROUTINE:18",
+          "statement": "MOVE 'Kan ej ta bort data - pga tabellberoenden' TO wc-printscr-string"
+        },
+        {
+          "program": "CGI-EDIT-BETYG",
+          "line": "Z0100-ERROR-ROUTINE:19",
+          "statement": "CALL 'stop-printscr' USING wc-printscr-string"
+        }
+      ],
+      "evidence": "The field wc-printscr-string, which could contain contact details or other personal information, is used to display an error message via the 'stop-printscr' service.",
+      "analysed_program": "CGI-EDIT-BETYG",
+      "source_copybook_path": "/home/ms_venkat/snap/snapd-desktop-integration/391/Documents/Github/COLLAB/COBCheck/testbeds/wild/xcobol/debinix_openjensen/z0100-error-routine.cpy",
+      "sink_copybook": "Z0100-ERROR-ROUTINE",
+      "sink_copybook_line": 19,
+      "sink_copybook_path": "/home/ms_venkat/snap/snapd-desktop-integration/391/Documents/Github/COLLAB/COBCheck/testbeds/wild/xcobol/debinix_openjensen/z0100-error-routine.cpy",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wc-printscr-string",
+      "pii_category": "contact details",
+      "source_program": "CGI-EDIT-BETYG",
+      "source_copybook": "Z0100-ERROR-ROUTINE",
+      "source_line": 21,
+      "sink_program": "CGI-EDIT-BETYG",
+      "sink_line": 0,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "CGI-EDIT-BETYG",
+          "line": "Z0100-ERROR-ROUTINE:21",
+          "statement": "MOVE 'Obekant fel - kontakta leverantören' TO wc-printscr-string"
+        },
+        {
+          "program": "CGI-EDIT-BETYG",
+          "line": "Z0100-ERROR-ROUTINE:22",
+          "statement": "CALL 'stop-printscr' USING wc-printscr-string"
+        }
+      ],
+      "evidence": "The field wc-printscr-string, which could contain contact details or other personal information, is used to display an error message via the 'stop-printscr' service.",
+      "analysed_program": "CGI-EDIT-BETYG",
+      "source_copybook_path": "/home/ms_venkat/snap/snapd-desktop-integration/391/Documents/Github/COLLAB/COBCheck/testbeds/wild/xcobol/debinix_openjensen/z0100-error-routine.cpy",
+      "sink_copybook": "Z0100-ERROR-ROUTINE",
+      "sink_copybook_line": 22,
+      "sink_copybook_path": "/home/ms_venkat/snap/snapd-desktop-integration/391/Documents/Github/COLLAB/COBCheck/testbeds/wild/xcobol/debinix_openjensen/z0100-error-routine.cpy",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "SQLERRMC",
+      "pii_category": "contact details",
+      "source_program": "CGI-EDIT-BETYG",
+      "source_copybook": "SQLCA",
+      "source_line": 10,
+      "sink_program": "CGI-EDIT-BETYG",
+      "sink_line": 0,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "CGI-EDIT-BETYG",
+          "line": "SQLCA:10",
+          "statement": "05  SQLERRMC              PIC X(70)."
+        },
+        {
+          "program": "CGI-EDIT-BETYG",
+          "line": "Z0100-ERROR-ROUTINE:25",
+          "statement": "CALL 'error-printscr' USING SQLSTATE SQLERRMC"
+        }
+      ],
+      "evidence": "The field SQLERRMC, which could contain contact details or other personal information, is used to display an error message via the 'error-printscr' service.",
+      "analysed_program": "CGI-EDIT-BETYG",
+      "source_copybook_path": "/home/ms_venkat/snap/snapd-desktop-integration/391/Documents/Github/COLLAB/COBCheck/testbeds/wild/xcobol/debinix_openjensen/sqlca.cpy",
+      "sink_copybook": "Z0100-ERROR-ROUTINE",
+      "sink_copybook_line": 25,
+      "sink_copybook_path": "/home/ms_venkat/snap/snapd-desktop-integration/391/Documents/Github/COLLAB/COBCheck/testbeds/wild/xcobol/debinix_openjensen/z0100-error-routine.cpy",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wc-lokalnamn",
+      "pii_category": "names",
+      "source_program": "CGI-EDIT-LOCAL",
+      "source_copybook": "",
+      "source_line": 136,
+      "sink_program": "CGI-EDIT-LOCAL",
+      "sink_line": 300,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "CGI-EDIT-LOCAL",
+          "line": 136,
+          "statement": "MOVE wc-post-value TO wc-lokalnamn"
+        },
+        {
+          "program": "CGI-EDIT-LOCAL",
+          "line": 277,
+          "statement": "MOVE wc-lokalnamn TO jlokal-lokalnamn"
+        },
+        {
+          "program": "CGI-EDIT-LOCAL",
+          "line": 300,
+          "statement": "SET Lokalnamn = :jlokal-lokalnamn"
+        }
+      ],
+      "evidence": "The field wc-lokalnamn, which can contain a name, is moved to jlokal-lokalnamn and then updated in the database.",
+      "analysed_program": "CGI-EDIT-LOCAL",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wc-vaningsplan",
+      "pii_category": "content_or_service",
+      "source_program": "CGI-EDIT-LOCAL",
+      "source_copybook": "",
+      "source_line": 146,
+      "sink_program": "CGI-EDIT-LOCAL",
+      "sink_line": 301,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "CGI-EDIT-LOCAL",
+          "line": 146,
+          "statement": "MOVE wc-post-value TO wc-vaningsplan"
+        },
+        {
+          "program": "CGI-EDIT-LOCAL",
+          "line": 284,
+          "statement": "MOVE wc-vaningsplan TO jlokal-vaningsplan"
+        },
+        {
+          "program": "CGI-EDIT-LOCAL",
+          "line": 301,
+          "statement": "SET Vaningsplan = :jlokal-vaningsplan"
+        }
+      ],
+      "evidence": "The field wc-vaningsplan, which can contain a floor plan description, is moved to jlokal-vaningsplan and then updated in the database.",
+      "analysed_program": "CGI-EDIT-LOCAL",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wc-maxdeltagare",
+      "pii_category": "content_or_service",
+      "source_program": "CGI-EDIT-LOCAL",
+      "source_copybook": "",
+      "source_line": 155,
+      "sink_program": "CGI-EDIT-LOCAL",
+      "sink_line": 302,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "CGI-EDIT-LOCAL",
+          "line": 155,
+          "statement": "MOVE wc-post-value TO wc-maxdeltagare"
+        },
+        {
+          "program": "CGI-EDIT-LOCAL",
+          "line": 293,
+          "statement": "MOVE wc-cur-maxdeltagare TO jlokal-maxdeltagare"
+        },
+        {
+          "program": "CGI-EDIT-LOCAL",
+          "line": 302,
+          "statement": "SET Maxdeltagare = :jlokal-maxdeltagare"
+        }
+      ],
+      "evidence": "The field wc-maxdeltagare, which can contain the maximum number of people, is moved to jlokal-maxdeltagare and then updated in the database.",
+      "analysed_program": "CGI-EDIT-LOCAL",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wc-printscr-string",
+      "pii_category": "content_or_service",
+      "source_program": "CGI-EDIT-LOCAL",
+      "source_copybook": "",
+      "source_line": 123,
+      "sink_program": "CGI-EDIT-LOCAL",
+      "sink_line": 124,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "CGI-EDIT-LOCAL",
+          "line": 123,
+          "statement": "MOVE 'Saknar ett angivet lokal id' TO wc-printscr-string"
+        },
+        {
+          "program": "CGI-EDIT-LOCAL",
+          "line": 124,
+          "statement": "CALL 'stop-printscr' USING wc-printscr-string"
+        }
+      ],
+      "evidence": "The field wc-printscr-string, which can contain an error message, is used to display an error message using the stop-printscr subroutine.",
+      "analysed_program": "CGI-EDIT-LOCAL",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wc-printscr-string",
+      "pii_category": "content_or_service",
+      "source_program": "CGI-EDIT-LOCAL",
+      "source_copybook": "",
+      "source_line": 163,
+      "sink_program": "CGI-EDIT-LOCAL",
+      "sink_line": 164,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "CGI-EDIT-LOCAL",
+          "line": 163,
+          "statement": "MOVE 'Ingen kolumn att uppdatera' TO wc-printscr-string"
+        },
+        {
+          "program": "CGI-EDIT-LOCAL",
+          "line": 164,
+          "statement": "CALL 'stop-printscr' USING wc-printscr-string"
+        }
+      ],
+      "evidence": "The field wc-printscr-string, which can contain an error message, is used to display an error message using the stop-printscr subroutine.",
+      "analysed_program": "CGI-EDIT-LOCAL",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wc-printscr-string",
+      "pii_category": "content_or_service",
+      "source_program": "CGI-EDIT-LOCAL",
+      "source_copybook": "",
+      "source_line": 203,
+      "sink_program": "CGI-EDIT-LOCAL",
+      "sink_line": 204,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "CGI-EDIT-LOCAL",
+          "line": 203,
+          "statement": "MOVE 'Denna lokal finns ej' TO wc-printscr-string"
+        },
+        {
+          "program": "CGI-EDIT-LOCAL",
+          "line": 204,
+          "statement": "CALL 'stop-printscr' USING wc-printscr-string"
+        }
+      ],
+      "evidence": "The field wc-printscr-string, which can contain an error message, is used to display an error message using the stop-printscr subroutine.",
+      "analysed_program": "CGI-EDIT-LOCAL",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wc-printscr-string",
+      "pii_category": "content_or_service",
+      "source_program": "CGI-EDIT-LOCAL",
+      "source_copybook": "",
+      "source_line": 311,
+      "sink_program": "CGI-EDIT-LOCAL",
+      "sink_line": 311,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "CGI-EDIT-LOCAL",
+          "line": 311,
+          "statement": "MOVE 'Lokal Ã¤ndrad' TO wc-printscr-string"
+        },
+        {
+          "program": "CGI-EDIT-LOCAL",
+          "line": 311,
+          "statement": "CALL 'ok-printscr' USING wc-printscr-string"
+        }
+      ],
+      "evidence": "The field wc-printscr-string, which can contain a confirmation message, is used to display a confirmation message using the ok-printscr subroutine.",
+      "analysed_program": "CGI-EDIT-LOCAL",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wc-user-firstname",
+      "pii_category": "names",
+      "source_program": "CGI-EDIT-PROFILE",
+      "source_copybook": "",
+      "source_line": 132,
+      "sink_program": "CGI-EDIT-PROFILE",
+      "sink_line": 284,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "CGI-EDIT-PROFILE",
+          "line": 132,
+          "statement": "CALL 'get-post-value'"
+        },
+        {
+          "program": "CGI-EDIT-PROFILE",
+          "line": 136,
+          "statement": "MOVE wc-post-value TO wc-user-firstname"
+        },
+        {
+          "program": "CGI-EDIT-PROFILE",
+          "line": 256,
+          "statement": "MOVE wc-user-firstname TO t-user-firstname"
+        },
+        {
+          "program": "CGI-EDIT-PROFILE",
+          "line": 284,
+          "statement": "user_firstname = :t-user-firstname"
+        }
+      ],
+      "evidence": "The first name is read from a POST request and then updated in the database.",
+      "analysed_program": "CGI-EDIT-PROFILE",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wc-user-lastname",
+      "pii_category": "names",
+      "source_program": "CGI-EDIT-PROFILE",
+      "source_copybook": "",
+      "source_line": 143,
+      "sink_program": "CGI-EDIT-PROFILE",
+      "sink_line": 285,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "CGI-EDIT-PROFILE",
+          "line": 143,
+          "statement": "CALL 'get-post-value'"
+        },
+        {
+          "program": "CGI-EDIT-PROFILE",
+          "line": 147,
+          "statement": "MOVE wc-post-value TO wc-user-lastname"
+        },
+        {
+          "program": "CGI-EDIT-PROFILE",
+          "line": 262,
+          "statement": "MOVE wc-user-lastname TO t-user-lastname"
+        },
+        {
+          "program": "CGI-EDIT-PROFILE",
+          "line": 285,
+          "statement": "user_lastname = :t-user-lastname"
+        }
+      ],
+      "evidence": "The last name is read from a POST request and then updated in the database.",
+      "analysed_program": "CGI-EDIT-PROFILE",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wc-user-email",
+      "pii_category": "contact_details",
+      "source_program": "CGI-EDIT-PROFILE",
+      "source_copybook": "",
+      "source_line": 165,
+      "sink_program": "CGI-EDIT-PROFILE",
+      "sink_line": 286,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "CGI-EDIT-PROFILE",
+          "line": 165,
+          "statement": "CALL 'get-post-value'"
+        },
+        {
+          "program": "CGI-EDIT-PROFILE",
+          "line": 169,
+          "statement": "MOVE wc-post-value TO wc-user-email"
+        },
+        {
+          "program": "CGI-EDIT-PROFILE",
+          "line": 268,
+          "statement": "MOVE wc-user-email TO t-user-email"
+        },
+        {
+          "program": "CGI-EDIT-PROFILE",
+          "line": 286,
+          "statement": "user_email = :t-user-email"
+        }
+      ],
+      "evidence": "The email is read from a POST request and then updated in the database.",
+      "analysed_program": "CGI-EDIT-PROFILE",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wc-user-phonenumber",
+      "pii_category": "contact_details",
+      "source_program": "CGI-EDIT-PROFILE",
+      "source_copybook": "",
+      "source_line": 165,
+      "sink_program": "CGI-EDIT-PROFILE",
+      "sink_line": 287,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "CGI-EDIT-PROFILE",
+          "line": 165,
+          "statement": "CALL 'get-post-value'"
+        },
+        {
+          "program": "CGI-EDIT-PROFILE",
+          "line": 169,
+          "statement": "MOVE wc-post-value TO wc-user-phonenumber"
+        },
+        {
+          "program": "CGI-EDIT-PROFILE",
+          "line": 274,
+          "statement": "MOVE wc-user-phonenumber TO t-user-phonenumber"
+        },
+        {
+          "program": "CGI-EDIT-PROFILE",
+          "line": 287,
+          "statement": "user_phonenumber = :t-user-phonenumber"
+        }
+      ],
+      "evidence": "The phone number is read from a POST request and then updated in the database.",
+      "analysed_program": "CGI-EDIT-PROFILE",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wc-printscr-string",
+      "pii_category": "other",
+      "source_program": "CGI-EDIT-PROFILE",
+      "source_copybook": "",
+      "source_line": 125,
+      "sink_program": "CGI-EDIT-PROFILE",
+      "sink_line": 126,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "CGI-EDIT-PROFILE",
+          "line": 125,
+          "statement": "MOVE 'Saknar ett angivet anvÃ¤ndar id' TO wc-printscr-string"
+        },
+        {
+          "program": "CGI-EDIT-PROFILE",
+          "line": 126,
+          "statement": "CALL 'stop-printscr' USING wc-printscr-string"
+        }
+      ],
+      "evidence": "The error message indicating a missing user ID is logged using the stop-printscr subroutine.",
+      "analysed_program": "CGI-EDIT-PROFILE",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wc-printscr-string",
+      "pii_category": "other",
+      "source_program": "CGI-EDIT-PROFILE",
+      "source_copybook": "",
+      "source_line": 208,
+      "sink_program": "CGI-EDIT-PROFILE",
+      "sink_line": 209,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "CGI-EDIT-PROFILE",
+          "line": 208,
+          "statement": "MOVE 'Denna anvÃ¤ndare finns ej' TO wc-printscr-string"
+        },
+        {
+          "program": "CGI-EDIT-PROFILE",
+          "line": 209,
+          "statement": "CALL 'stop-printscr' USING wc-printscr-string"
+        }
+      ],
+      "evidence": "The error message indicating the user does not exist is logged using the stop-printscr subroutine.",
+      "analysed_program": "CGI-EDIT-PROFILE",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wc-printscr-string",
+      "pii_category": "other",
+      "source_program": "CGI-EDIT-PROFILE",
+      "source_copybook": "",
+      "source_line": 295,
+      "sink_program": "CGI-EDIT-PROFILE",
+      "sink_line": 296,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "CGI-EDIT-PROFILE",
+          "line": 295,
+          "statement": "MOVE 'AnvÃ¤ndar profilen Ã¤ndrad' TO wc-printscr-string"
+        },
+        {
+          "program": "CGI-EDIT-PROFILE",
+          "line": 296,
+          "statement": "CALL 'ok-printscr' USING wc-printscr-string"
+        }
+      ],
+      "evidence": "The success message indicating the user profile has been changed is logged using the ok-printscr subroutine.",
+      "analysed_program": "CGI-EDIT-PROFILE",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wc-printscr-string",
+      "pii_category": "other",
+      "source_program": "CGI-EDIT-PROFILE",
+      "source_copybook": "Z0100-ERROR-ROUTINE",
+      "source_line": 8,
+      "sink_program": "CGI-EDIT-PROFILE",
+      "sink_line": 0,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "CGI-EDIT-PROFILE",
+          "line": "Z0100-ERROR-ROUTINE:8",
+          "statement": "MOVE 'Data Ã¥terfinns ej i databasen' TO wc-printscr-string"
+        },
+        {
+          "program": "CGI-EDIT-PROFILE",
+          "line": "Z0100-ERROR-ROUTINE:9",
+          "statement": "CALL 'stop-printscr' USING wc-printscr-string"
+        }
+      ],
+      "evidence": "The error message indicating data does not exist in the database is logged using the stop-printscr subroutine.",
+      "analysed_program": "CGI-EDIT-PROFILE",
+      "source_copybook_path": "/home/ms_venkat/snap/snapd-desktop-integration/391/Documents/Github/COLLAB/COBCheck/testbeds/wild/xcobol/debinix_openjensen/z0100-error-routine.cpy",
+      "sink_copybook": "Z0100-ERROR-ROUTINE",
+      "sink_copybook_line": 9,
+      "sink_copybook_path": "/home/ms_venkat/snap/snapd-desktop-integration/391/Documents/Github/COLLAB/COBCheck/testbeds/wild/xcobol/debinix_openjensen/z0100-error-routine.cpy",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wc-printscr-string",
+      "pii_category": "other",
+      "source_program": "CGI-EDIT-PROFILE",
+      "source_copybook": "Z0100-ERROR-ROUTINE",
+      "source_line": 13,
+      "sink_program": "CGI-EDIT-PROFILE",
+      "sink_line": 0,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "CGI-EDIT-PROFILE",
+          "line": "Z0100-ERROR-ROUTINE:13",
+          "statement": "MOVE 'Anslutning till databas misslyckades' TO wc-printscr-string"
+        },
+        {
+          "program": "CGI-EDIT-PROFILE",
+          "line": "Z0100-ERROR-ROUTINE:14",
+          "statement": "CALL 'stop-printscr' USING wc-printscr-string"
+        }
+      ],
+      "evidence": "The error message indicating database connection failure is logged using the stop-printscr subroutine.",
+      "analysed_program": "CGI-EDIT-PROFILE",
+      "source_copybook_path": "/home/ms_venkat/snap/snapd-desktop-integration/391/Documents/Github/COLLAB/COBCheck/testbeds/wild/xcobol/debinix_openjensen/z0100-error-routine.cpy",
+      "sink_copybook": "Z0100-ERROR-ROUTINE",
+      "sink_copybook_line": 14,
+      "sink_copybook_path": "/home/ms_venkat/snap/snapd-desktop-integration/391/Documents/Github/COLLAB/COBCheck/testbeds/wild/xcobol/debinix_openjensen/z0100-error-routine.cpy",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wc-printscr-string",
+      "pii_category": "other",
+      "source_program": "CGI-EDIT-PROFILE",
+      "source_copybook": "Z0100-ERROR-ROUTINE",
+      "source_line": 18,
+      "sink_program": "CGI-EDIT-PROFILE",
+      "sink_line": 0,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "CGI-EDIT-PROFILE",
+          "line": "Z0100-ERROR-ROUTINE:18",
+          "statement": "MOVE 'Kan ej ta bort data - pga tabellberoenden' TO wc-printscr-string"
+        },
+        {
+          "program": "CGI-EDIT-PROFILE",
+          "line": "Z0100-ERROR-ROUTINE:19",
+          "statement": "CALL 'stop-printscr' USING wc-printscr-string"
+        }
+      ],
+      "evidence": "The error message indicating data cannot be deleted due to table dependencies is logged using the stop-printscr subroutine.",
+      "analysed_program": "CGI-EDIT-PROFILE",
+      "source_copybook_path": "/home/ms_venkat/snap/snapd-desktop-integration/391/Documents/Github/COLLAB/COBCheck/testbeds/wild/xcobol/debinix_openjensen/z0100-error-routine.cpy",
+      "sink_copybook": "Z0100-ERROR-ROUTINE",
+      "sink_copybook_line": 19,
+      "sink_copybook_path": "/home/ms_venkat/snap/snapd-desktop-integration/391/Documents/Github/COLLAB/COBCheck/testbeds/wild/xcobol/debinix_openjensen/z0100-error-routine.cpy",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wc-printscr-string",
+      "pii_category": "other",
+      "source_program": "CGI-EDIT-PROFILE",
+      "source_copybook": "Z0100-ERROR-ROUTINE",
+      "source_line": 22,
+      "sink_program": "CGI-EDIT-PROFILE",
+      "sink_line": 0,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "CGI-EDIT-PROFILE",
+          "line": "Z0100-ERROR-ROUTINE:22",
+          "statement": "MOVE 'Obekant fel - kontakta leverantÃ¶ren' TO wc-printscr-string"
+        },
+        {
+          "program": "CGI-EDIT-PROFILE",
+          "line": "Z0100-ERROR-ROUTINE:23",
+          "statement": "CALL 'stop-printscr' USING wc-printscr-string"
+        }
+      ],
+      "evidence": "The error message indicating an unknown error is logged using the stop-printscr subroutine.",
+      "analysed_program": "CGI-EDIT-PROFILE",
+      "source_copybook_path": "/home/ms_venkat/snap/snapd-desktop-integration/391/Documents/Github/COLLAB/COBCheck/testbeds/wild/xcobol/debinix_openjensen/z0100-error-routine.cpy",
+      "sink_copybook": "Z0100-ERROR-ROUTINE",
+      "sink_copybook_line": 23,
+      "sink_copybook_path": "/home/ms_venkat/snap/snapd-desktop-integration/391/Documents/Github/COLLAB/COBCheck/testbeds/wild/xcobol/debinix_openjensen/z0100-error-routine.cpy",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wc-printscr-string",
+      "pii_category": "other",
+      "source_program": "CGI-EDIT-PROFILE",
+      "source_copybook": "Z0100-ERROR-ROUTINE",
+      "source_line": 25,
+      "sink_program": "CGI-EDIT-PROFILE",
+      "sink_line": 0,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "CGI-EDIT-PROFILE",
+          "line": "Z0100-ERROR-ROUTINE:25",
+          "statement": "CALL 'error-printscr' USING SQLSTATE SQLERRMC"
+        }
+      ],
+      "evidence": "The detailed error message is logged using the error-printscr subroutine.",
+      "analysed_program": "CGI-EDIT-PROFILE",
+      "source_copybook_path": "/home/ms_venkat/snap/snapd-desktop-integration/391/Documents/Github/COLLAB/COBCheck/testbeds/wild/xcobol/debinix_openjensen/z0100-error-routine.cpy",
+      "sink_copybook": "Z0100-ERROR-ROUTINE",
+      "sink_copybook_line": 25,
+      "sink_copybook_path": "/home/ms_venkat/snap/snapd-desktop-integration/391/Documents/Github/COLLAB/COBCheck/testbeds/wild/xcobol/debinix_openjensen/z0100-error-routine.cpy",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wc-user-firstname",
+      "pii_category": "names",
+      "source_program": "CGI-EDIT-USER",
+      "source_copybook": "",
+      "source_line": 147,
+      "sink_program": "CGI-EDIT-USER",
+      "sink_line": 355,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "CGI-EDIT-USER",
+          "line": 147,
+          "statement": "MOVE wc-post-value TO wc-user-firstname"
+        },
+        {
+          "program": "CGI-EDIT-USER",
+          "line": 309,
+          "statement": "MOVE wc-user-firstname TO t-user-firstname"
+        },
+        {
+          "program": "CGI-EDIT-USER",
+          "line": 355,
+          "statement": "user_firstname = :t-user-firstname"
+        }
+      ],
+      "evidence": "The first name is read from a POST request and then moved to the database.",
+      "analysed_program": "CGI-EDIT-USER",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wc-user-lastname",
+      "pii_category": "names",
+      "source_program": "CGI-EDIT-USER",
+      "source_copybook": "",
+      "source_line": 158,
+      "sink_program": "CGI-EDIT-USER",
+      "sink_line": 356,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "CGI-EDIT-USER",
+          "line": 158,
+          "statement": "MOVE wc-post-value TO wc-user-lastname"
+        },
+        {
+          "program": "CGI-EDIT-USER",
+          "line": 315,
+          "statement": "MOVE wc-user-lastname TO t-user-lastname"
+        },
+        {
+          "program": "CGI-EDIT-USER",
+          "line": 356,
+          "statement": "user_lastname = :t-user-lastname"
+        }
+      ],
+      "evidence": "The last name is read from a POST request and then moved to the database.",
+      "analysed_program": "CGI-EDIT-USER",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wc-user-email",
+      "pii_category": "contact_details",
+      "source_program": "CGI-EDIT-USER",
+      "source_copybook": "",
+      "source_line": 169,
+      "sink_program": "CGI-EDIT-USER",
+      "sink_line": 357,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "CGI-EDIT-USER",
+          "line": 169,
+          "statement": "MOVE wc-post-value TO wc-user-email"
+        },
+        {
+          "program": "CGI-EDIT-USER",
+          "line": 321,
+          "statement": "MOVE wc-user-email TO t-user-email"
+        },
+        {
+          "program": "CGI-EDIT-USER",
+          "line": 357,
+          "statement": "user_email = :t-user-email"
+        }
+      ],
+      "evidence": "The email is read from a POST request and then moved to the database.",
+      "analysed_program": "CGI-EDIT-USER",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wc-user-phonenumber",
+      "pii_category": "contact_details",
+      "source_program": "CGI-EDIT-USER",
+      "source_copybook": "",
+      "source_line": 180,
+      "sink_program": "CGI-EDIT-USER",
+      "sink_line": 358,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "CGI-EDIT-USER",
+          "line": 180,
+          "statement": "MOVE wc-post-value TO wc-user-phonenumber"
+        },
+        {
+          "program": "CGI-EDIT-USER",
+          "line": 327,
+          "statement": "MOVE wc-user-phonenumber TO t-user-phonenumber"
+        },
+        {
+          "program": "CGI-EDIT-USER",
+          "line": 358,
+          "statement": "user_phonenumber = :t-user-phonenumber"
+        }
+      ],
+      "evidence": "The phone number is read from a POST request and then moved to the database.",
+      "analysed_program": "CGI-EDIT-USER",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wc-user-username",
+      "pii_category": "identifiers",
+      "source_program": "CGI-EDIT-USER",
+      "source_copybook": "",
+      "source_line": 191,
+      "sink_program": "CGI-EDIT-USER",
+      "sink_line": 359,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "CGI-EDIT-USER",
+          "line": 191,
+          "statement": "MOVE wc-post-value TO wc-user-username"
+        },
+        {
+          "program": "CGI-EDIT-USER",
+          "line": 333,
+          "statement": "MOVE wc-user-username TO t-user-username"
+        },
+        {
+          "program": "CGI-EDIT-USER",
+          "line": 359,
+          "statement": "user_username = :t-user-username"
+        }
+      ],
+      "evidence": "The username is read from a POST request and then moved to the database.",
+      "analysed_program": "CGI-EDIT-USER",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wc-user-password",
+      "pii_category": "identifiers",
+      "source_program": "CGI-EDIT-USER",
+      "source_copybook": "",
+      "source_line": 202,
+      "sink_program": "CGI-EDIT-USER",
+      "sink_line": 360,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "CGI-EDIT-USER",
+          "line": 202,
+          "statement": "MOVE wc-post-value TO wc-user-password"
+        },
+        {
+          "program": "CGI-EDIT-USER",
+          "line": 339,
+          "statement": "MOVE wc-user-password TO t-user-password"
+        },
+        {
+          "program": "CGI-EDIT-USER",
+          "line": 360,
+          "statement": "user_password = :t-user-password"
+        }
+      ],
+      "evidence": "The password is read from a POST request and then moved to the database.",
+      "analysed_program": "CGI-EDIT-USER",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wc-printscr-string",
+      "pii_category": "content_or_service",
+      "source_program": "CGI-EDIT-USER",
+      "source_copybook": "",
+      "source_line": 136,
+      "sink_program": "CGI-EDIT-USER",
+      "sink_line": 137,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "CGI-EDIT-USER",
+          "line": 136,
+          "statement": "MOVE 'Saknar ett angivet anvÃ¤ndar id' TO wc-printscr-string"
+        },
+        {
+          "program": "CGI-EDIT-USER",
+          "line": 137,
+          "statement": "CALL 'stop-printscr' USING wc-printscr-string"
+        }
+      ],
+      "evidence": "The error message is moved to wc-printscr-string and then used in a call to stop-printscr.",
+      "analysed_program": "CGI-EDIT-USER",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wc-printscr-string",
+      "pii_category": "content_or_service",
+      "source_program": "CGI-EDIT-USER",
+      "source_copybook": "",
+      "source_line": 252,
+      "sink_program": "CGI-EDIT-USER",
+      "sink_line": 253,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "CGI-EDIT-USER",
+          "line": 252,
+          "statement": "MOVE 'Denna anvÃ¤ndare finns ej' TO wc-printscr-string"
+        },
+        {
+          "program": "CGI-EDIT-USER",
+          "line": 253,
+          "statement": "CALL 'stop-printscr' USING wc-printscr-string"
+        }
+      ],
+      "evidence": "The error message is moved to wc-printscr-string and then used in a call to stop-printscr.",
+      "analysed_program": "CGI-EDIT-USER",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wc-printscr-string",
+      "pii_category": "content_or_service",
+      "source_program": "CGI-EDIT-USER",
+      "source_copybook": "",
+      "source_line": 392,
+      "sink_program": "CGI-EDIT-USER",
+      "sink_line": 396,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "CGI-EDIT-USER",
+          "line": 392,
+          "statement": "EVALUATE SQLSTATE"
+        },
+        {
+          "program": "CGI-EDIT-USER",
+          "line": 396,
+          "statement": "CALL 'stop-printscr' USING wc-printscr-string"
+        }
+      ],
+      "evidence": "The error message is moved to wc-printscr-string and then used in a call to stop-printscr.",
+      "analysed_program": "CGI-EDIT-USER",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wc-printscr-string",
+      "pii_category": "content_or_service",
+      "source_program": "CGI-EDIT-USER",
+      "source_copybook": "",
+      "source_line": 398,
+      "sink_program": "CGI-EDIT-USER",
+      "sink_line": 396,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "CGI-EDIT-USER",
+          "line": 398,
+          "statement": "MOVE 'Anslutning till databas misslyckades' TO wc-printscr-string"
+        },
+        {
+          "program": "CGI-EDIT-USER",
+          "line": 396,
+          "statement": "CALL 'stop-printscr' USING wc-printscr-string"
+        }
+      ],
+      "evidence": "The error message is moved to wc-printscr-string and then used in a call to stop-printscr.",
+      "analysed_program": "CGI-EDIT-USER",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wc-printscr-string",
+      "pii_category": "content_or_service",
+      "source_program": "CGI-EDIT-USER",
+      "source_copybook": "",
+      "source_line": 400,
+      "sink_program": "CGI-EDIT-USER",
+      "sink_line": 396,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "CGI-EDIT-USER",
+          "line": 400,
+          "statement": "MOVE 'Kan ej ta bort data - pga tabellberoenden' TO wc-printscr-string"
+        },
+        {
+          "program": "CGI-EDIT-USER",
+          "line": 396,
+          "statement": "CALL 'stop-printscr' USING wc-printscr-string"
+        }
+      ],
+      "evidence": "The error message is moved to wc-printscr-string and then used in a call to stop-printscr.",
+      "analysed_program": "CGI-EDIT-USER",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wc-printscr-string",
+      "pii_category": "content_or_service",
+      "source_program": "CGI-EDIT-USER",
+      "source_copybook": "",
+      "source_line": 402,
+      "sink_program": "CGI-EDIT-USER",
+      "sink_line": 396,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "CGI-EDIT-USER",
+          "line": 402,
+          "statement": "MOVE 'Obekant fel - kontakta leverantÃ¶ren' TO wc-printscr-string"
+        },
+        {
+          "program": "CGI-EDIT-USER",
+          "line": 396,
+          "statement": "CALL 'stop-printscr' USING wc-printscr-string"
+        }
+      ],
+      "evidence": "The error message is moved to wc-printscr-string and then used in a call to stop-printscr.",
+      "analysed_program": "CGI-EDIT-USER",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wc-printscr-string",
+      "pii_category": "content_or_service",
+      "source_program": "CGI-EDIT-USER",
+      "source_copybook": "",
+      "source_line": 370,
+      "sink_program": "CGI-EDIT-USER",
+      "sink_line": 370,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "CGI-EDIT-USER",
+          "line": 370,
+          "statement": "CALL 'ok-printscr' USING wc-printscr-string"
+        }
+      ],
+      "evidence": "The success message is moved to wc-printscr-string and then used in a call to ok-printscr.",
+      "analysed_program": "CGI-EDIT-USER",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "tbl_user-user_firstname",
+      "pii_category": "names",
+      "source_program": "CGI-LIST-BETYGALLA",
+      "source_copybook": "",
+      "source_line": 110,
+      "sink_program": "CGI-LIST-BETYGALLA",
+      "sink_line": 492,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "CGI-LIST-BETYGALLA",
+          "line": 396,
+          "statement": "FETCH cursall INTO :tbl_course-course_name, :tbl_user-user_firstname, :tbl_user-user_lastname, :tbl_user-user_id, :tbl_course-course_id, :tbl_user-user_program"
+        },
+        {
+          "program": "CGI-LIST-BETYGALLA",
+          "line": 406,
+          "statement": "MOVE tbl_user-user_firstname TO wc-user_firstname"
+        },
+        {
+          "program": "CGI-LIST-BETYGALLA",
+          "line": 492,
+          "statement": "MOVE wc-user_firstname TO fc-user-firstname"
+        }
+      ],
+      "evidence": "The field tbl_user-user_firstname is fetched from the database and then moved to wc-user_firstname, which is subsequently written to the fileout file.",
+      "analysed_program": "CGI-LIST-BETYGALLA",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "tbl_user-user_lastname",
+      "pii_category": "names",
+      "source_program": "CGI-LIST-BETYGALLA",
+      "source_copybook": "",
+      "source_line": 111,
+      "sink_program": "CGI-LIST-BETYGALLA",
+      "sink_line": 494,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "CGI-LIST-BETYGALLA",
+          "line": 397,
+          "statement": "FETCH cursall INTO :tbl_course-course_name, :tbl_user-user_firstname, :tbl_user-user_lastname, :tbl_user-user_id, :tbl_course-course_id, :tbl_user-user_program"
+        },
+        {
+          "program": "CGI-LIST-BETYGALLA",
+          "line": 407,
+          "statement": "MOVE tbl_user-user_lastname TO wc-user_lastname"
+        },
+        {
+          "program": "CGI-LIST-BETYGALLA",
+          "line": 494,
+          "statement": "MOVE wc-user_lastname TO fc-user-lastname"
+        }
+      ],
+      "evidence": "The field tbl_user-user_lastname is fetched from the database and then moved to wc-user_lastname, which is subsequently written to the fileout file.",
+      "analysed_program": "CGI-LIST-BETYGALLA",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "tbl_user-user_id",
+      "pii_category": "identifiers",
+      "source_program": "CGI-LIST-BETYGALLA",
+      "source_copybook": "",
+      "source_line": 109,
+      "sink_program": "CGI-LIST-BETYGALLA",
+      "sink_line": 500,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "CGI-LIST-BETYGALLA",
+          "line": 398,
+          "statement": "FETCH cursall INTO :tbl_course-course_name, :tbl_user-user_firstname, :tbl_user-user_lastname, :tbl_user-user_id, :tbl_course-course_id, :tbl_user-user_program"
+        },
+        {
+          "program": "CGI-LIST-BETYGALLA",
+          "line": 408,
+          "statement": "MOVE tbl_user-user_id TO wn-user_id"
+        },
+        {
+          "program": "CGI-LIST-BETYGALLA",
+          "line": 500,
+          "statement": "MOVE wn-user_id TO fc-user-id"
+        }
+      ],
+      "evidence": "The field tbl_user-user_id is fetched from the database and then moved to wn-user_id, which is subsequently written to the fileout file.",
+      "analysed_program": "CGI-LIST-BETYGALLA",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wn-user_id",
+      "pii_category": "identifier",
+      "source_program": "CGI-LIST-BETYGELEV",
+      "source_copybook": "",
+      "source_line": 130,
+      "sink_program": "CGI-LIST-BETYGELEV",
+      "sink_line": 347,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "CGI-LIST-BETYGELEV",
+          "line": 196,
+          "statement": "CALL 'get-post-value' USING wn-rtn-code wc-post-name wc-post-value"
+        },
+        {
+          "program": "CGI-LIST-BETYGELEV",
+          "line": 200,
+          "statement": "MOVE FUNCTION NUMVAL(wc-post-value) TO wn-user_id"
+        },
+        {
+          "program": "CGI-LIST-BETYGELEV",
+          "line": 261,
+          "statement": "MOVE wn-user_id TO wn-grade-user_id"
+        },
+        {
+          "program": "CGI-LIST-BETYGELEV",
+          "line": 283,
+          "statement": "FETCH cursgrade INTO :tbl_grade-course_id, :tbl_course-course_name, :tbl_course-course_startdate, :tbl_course-course_enddate, :tbl_grade-grade_grade, :tbl_grade-grade_comment"
+        },
+        {
+          "program": "CGI-LIST-BETYGELEV",
+          "line": 294,
+          "statement": "MOVE tbl_course-course_name TO wc-course_name"
+        },
+        {
+          "program": "CGI-LIST-BETYGELEV",
+          "line": 295,
+          "statement": "MOVE tbl_course-course_startdate TO wc-course_startdate"
+        },
+        {
+          "program": "CGI-LIST-BETYGELEV",
+          "line": 296,
+          "statement": "MOVE tbl_course-course_enddate TO wc-course_enddate"
+        },
+        {
+          "program": "CGI-LIST-BETYGELEV",
+          "line": 297,
+          "statement": "MOVE tbl_grade-grade_grade TO wc-grade_grade"
+        },
+        {
+          "program": "CGI-LIST-BETYGELEV",
+          "line": 298,
+          "statement": "MOVE tbl_grade-grade_comment TO wc-grade_comment"
+        },
+        {
+          "program": "CGI-LIST-BETYGELEV",
+          "line": 331,
+          "statement": "MOVE wc-course_name TO fc-course-name"
+        },
+        {
+          "program": "CGI-LIST-BETYGELEV",
+          "line": 333,
+          "statement": "MOVE wc-course_startdate TO fc-course-start"
+        },
+        {
+          "program": "CGI-LIST-BETYGELEV",
+          "line": 335,
+          "statement": "MOVE wc-course_enddate TO fc-course-end"
+        },
+        {
+          "program": "CGI-LIST-BETYGELEV",
+          "line": 337,
+          "statement": "MOVE wc-grade_grade TO fc-grade"
+        },
+        {
+          "program": "CGI-LIST-BETYGELEV",
+          "line": 339,
+          "statement": "MOVE wc-grade_comment TO fc-grade-comment"
+        },
+        {
+          "program": "CGI-LIST-BETYGELEV",
+          "line": 343,
+          "statement": "MOVE wc-magic-number TO fc-magic-number"
+        },
+        {
+          "program": "CGI-LIST-BETYGELEV",
+          "line": 347,
+          "statement": "WRITE fd-fileout-post"
+        }
+      ],
+      "evidence": "The user_id is read from POST data, used in SQL queries, and then written to a file.",
+      "analysed_program": "CGI-LIST-BETYGELEV",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "tbl_course-course_name",
+      "pii_category": "name",
+      "source_program": "CGI-LIST-BETYGELEV",
+      "source_copybook": "",
+      "source_line": 267,
+      "sink_program": "CGI-LIST-BETYGELEV",
+      "sink_line": 347,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "CGI-LIST-BETYGELEV",
+          "line": 283,
+          "statement": "FETCH cursgrade INTO :tbl_grade-course_id, :tbl_course-course_name, :tbl_course-course_startdate, :tbl_course-course_enddate, :tbl_grade-grade_grade, :tbl_grade-grade_comment"
+        },
+        {
+          "program": "CGI-LIST-BETYGELEV",
+          "line": 294,
+          "statement": "MOVE tbl_course-course_name TO wc-course_name"
+        },
+        {
+          "program": "CGI-LIST-BETYGELEV",
+          "line": 331,
+          "statement": "MOVE wc-course_name TO fc-course-name"
+        },
+        {
+          "program": "CGI-LIST-BETYGELEV",
+          "line": 347,
+          "statement": "WRITE fd-fileout-post"
+        }
+      ],
+      "evidence": "The course_name is fetched from the database and written to a file.",
+      "analysed_program": "CGI-LIST-BETYGELEV",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "tbl_course-course_startdate",
+      "pii_category": "date_of_birth",
+      "source_program": "CGI-LIST-BETYGELEV",
+      "source_copybook": "",
+      "source_line": 268,
+      "sink_program": "CGI-LIST-BETYGELEV",
+      "sink_line": 347,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "CGI-LIST-BETYGELEV",
+          "line": 283,
+          "statement": "FETCH cursgrade INTO :tbl_grade-course_id, :tbl_course-course_name, :tbl_course-course_startdate, :tbl_course-course_enddate, :tbl_grade-grade_grade, :tbl_grade-grade_comment"
+        },
+        {
+          "program": "CGI-LIST-BETYGELEV",
+          "line": 295,
+          "statement": "MOVE tbl_course-course_startdate TO wc-course_startdate"
+        },
+        {
+          "program": "CGI-LIST-BETYGELEV",
+          "line": 333,
+          "statement": "MOVE wc-course_startdate TO fc-course-start"
+        },
+        {
+          "program": "CGI-LIST-BETYGELEV",
+          "line": 347,
+          "statement": "WRITE fd-fileout-post"
+        }
+      ],
+      "evidence": "The course_startdate is fetched from the database and written to a file.",
+      "analysed_program": "CGI-LIST-BETYGELEV",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "tbl_course-course_enddate",
+      "pii_category": "date_of_birth",
+      "source_program": "CGI-LIST-BETYGELEV",
+      "source_copybook": "",
+      "source_line": 269,
+      "sink_program": "CGI-LIST-BETYGELEV",
+      "sink_line": 347,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "CGI-LIST-BETYGELEV",
+          "line": 283,
+          "statement": "FETCH cursgrade INTO :tbl_grade-course_id, :tbl_course-course_name, :tbl_course-course_startdate, :tbl_course-course_enddate, :tbl_grade-grade_grade, :tbl_grade-grade_comment"
+        },
+        {
+          "program": "CGI-LIST-BETYGELEV",
+          "line": 296,
+          "statement": "MOVE tbl_course-course_enddate TO wc-course_enddate"
+        },
+        {
+          "program": "CGI-LIST-BETYGELEV",
+          "line": 335,
+          "statement": "MOVE wc-course_enddate TO fc-course-end"
+        },
+        {
+          "program": "CGI-LIST-BETYGELEV",
+          "line": 347,
+          "statement": "WRITE fd-fileout-post"
+        }
+      ],
+      "evidence": "The course_enddate is fetched from the database and written to a file.",
+      "analysed_program": "CGI-LIST-BETYGELEV",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "tbl_grade-grade_grade",
+      "pii_category": "account_or_card_numbers",
+      "source_program": "CGI-LIST-BETYGELEV",
+      "source_copybook": "",
+      "source_line": 270,
+      "sink_program": "CGI-LIST-BETYGELEV",
+      "sink_line": 347,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "CGI-LIST-BETYGELEV",
+          "line": 283,
+          "statement": "FETCH cursgrade INTO :tbl_grade-course_id, :tbl_course-course_name, :tbl_course-course_startdate, :tbl_course-course_enddate, :tbl_grade-grade_grade, :tbl_grade-grade_comment"
+        },
+        {
+          "program": "CGI-LIST-BETYGELEV",
+          "line": 297,
+          "statement": "MOVE tbl_grade-grade_grade TO wc-grade_grade"
+        },
+        {
+          "program": "CGI-LIST-BETYGELEV",
+          "line": 337,
+          "statement": "MOVE wc-grade_grade TO fc-grade"
+        },
+        {
+          "program": "CGI-LIST-BETYGELEV",
+          "line": 347,
+          "statement": "WRITE fd-fileout-post"
+        }
+      ],
+      "evidence": "The grade_grade is fetched from the database and written to a file.",
+      "analysed_program": "CGI-LIST-BETYGELEV",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "tbl_grade-grade_comment",
+      "pii_category": "health_data",
+      "source_program": "CGI-LIST-BETYGELEV",
+      "source_copybook": "",
+      "source_line": 271,
+      "sink_program": "CGI-LIST-BETYGELEV",
+      "sink_line": 347,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "CGI-LIST-BETYGELEV",
+          "line": 283,
+          "statement": "FETCH cursgrade INTO :tbl_grade-course_id, :tbl_course-course_name, :tbl_course-course_startdate, :tbl_course-course_enddate, :tbl_grade-grade_grade, :tbl_grade-grade_comment"
+        },
+        {
+          "program": "CGI-LIST-BETYGELEV",
+          "line": 298,
+          "statement": "MOVE tbl_grade-grade_comment TO wc-grade_comment"
+        },
+        {
+          "program": "CGI-LIST-BETYGELEV",
+          "line": 339,
+          "statement": "MOVE wc-grade_comment TO fc-grade-comment"
+        },
+        {
+          "program": "CGI-LIST-BETYGELEV",
+          "line": 347,
+          "statement": "WRITE fd-fileout-post"
+        }
+      ],
+      "evidence": "The grade_comment is fetched from the database and written to a file.",
+      "analysed_program": "CGI-LIST-BETYGELEV",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wc-magic-number",
+      "pii_category": "account_or_card_numbers",
+      "source_program": "CGI-LIST-BETYGELEV",
+      "source_copybook": "",
+      "source_line": 131,
+      "sink_program": "CGI-LIST-BETYGELEV",
+      "sink_line": 347,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "CGI-LIST-BETYGELEV",
+          "line": 208,
+          "statement": "CALL 'get-post-value' USING wn-rtn-code wc-post-name wc-post-value"
+        },
+        {
+          "program": "CGI-LIST-BETYGELEV",
+          "line": 212,
+          "statement": "MOVE wc-post-value TO wc-magic-number"
+        },
+        {
+          "program": "CGI-LIST-BETYGELEV",
+          "line": 341,
+          "statement": "MOVE wc-magic-number TO fc-magic-number"
+        },
+        {
+          "program": "CGI-LIST-BETYGELEV",
+          "line": 347,
+          "statement": "WRITE fd-fileout-post"
+        }
+      ],
+      "evidence": "The magic_number is read from POST data and written to a file.",
+      "analysed_program": "CGI-LIST-BETYGELEV",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wc-lokalnamn",
+      "pii_category": "names",
+      "source_program": "CGI-LIST-LOCAL",
+      "source_copybook": "",
+      "source_line": 52,
+      "sink_program": "CGI-LIST-LOCAL",
+      "sink_line": 284,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "CGI-LIST-LOCAL",
+          "line": 162,
+          "statement": "FETCH curslocal INTO :jlokal-lokal-id,:jlokal-lokalnamn,:jlokal-vaningsplan,:jlokal-maxdeltagare"
+        },
+        {
+          "program": "CGI-LIST-LOCAL",
+          "line": 169,
+          "statement": "MOVE  jlokal-lokalnamn     TO    wc-lokalnamn"
+        },
+        {
+          "program": "CGI-LIST-LOCAL",
+          "line": 284,
+          "statement": "DISPLAY \"<br>|\" wn-lokal-id \"|\" wc-lokalnamn \"|\""
+        }
+      ],
+      "evidence": "The field wc-lokalnamn, which holds the name of a local, is fetched from the database and then displayed to STDOUT.",
+      "analysed_program": "CGI-LIST-LOCAL",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wc-vaningsplan",
+      "pii_category": "contact_details",
+      "source_program": "CGI-LIST-LOCAL",
+      "source_copybook": "",
+      "source_line": 53,
+      "sink_program": "CGI-LIST-LOCAL",
+      "sink_line": 284,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "CGI-LIST-LOCAL",
+          "line": 162,
+          "statement": "FETCH curslocal INTO :jlokal-lokal-id,:jlokal-lokalnamn,:jlokal-vaningsplan,:jlokal-maxdeltagare"
+        },
+        {
+          "program": "CGI-LIST-LOCAL",
+          "line": 170,
+          "statement": "MOVE  jlokal-vaningsplan   TO    wc-vaningsplan"
+        },
+        {
+          "program": "CGI-LIST-LOCAL",
+          "line": 284,
+          "statement": "DISPLAY \"<br>|\" wn-lokal-id \"|\" wc-lokalnamn \"|\" wc-vaningsplan \"|\" wc-maxdeltagare \"|\""
+        }
+      ],
+      "evidence": "The field wc-vaningsplan, which could contain contact details, is fetched from the database and then displayed to STDOUT.",
+      "analysed_program": "CGI-LIST-LOCAL",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wc-maxdeltagare",
+      "pii_category": "account_or_card_numbers",
+      "source_program": "CGI-LIST-LOCAL",
+      "source_copybook": "",
+      "source_line": 54,
+      "sink_program": "CGI-LIST-LOCAL",
+      "sink_line": 284,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "CGI-LIST-LOCAL",
+          "line": 162,
+          "statement": "FETCH curslocal INTO :jlokal-lokal-id,:jlokal-lokalnamn,:jlokal-vaningsplan,:jlokal-maxdeltagare"
+        },
+        {
+          "program": "CGI-LIST-LOCAL",
+          "line": 171,
+          "statement": "MOVE  jlokal-maxdeltagare  TO    wc-maxdeltagare"
+        },
+        {
+          "program": "CGI-LIST-LOCAL",
+          "line": 284,
+          "statement": "DISPLAY \"<br>|\" wn-lokal-id \"|\" wc-lokalnamn \"|\" wc-vaningsplan \"|\" wc-maxdeltagare \"|\""
+        }
+      ],
+      "evidence": "The field wc-maxdeltagare, which could represent account or card numbers, is fetched from the database and then displayed to STDOUT.",
+      "analysed_program": "CGI-LIST-LOCAL",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "t-user-firstname",
+      "pii_category": "names",
+      "source_program": "CGI-LIST-USERS",
+      "source_copybook": "",
+      "source_line": 384,
+      "sink_program": "CGI-LIST-USERS",
+      "sink_line": 337,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "CGI-LIST-USERS",
+          "line": 384,
+          "statement": "FETCH curpupil INTO"
+        },
+        {
+          "program": "CGI-LIST-USERS",
+          "line": 337,
+          "statement": "DISPLAY t-user-firstname"
+        }
+      ],
+      "evidence": "The field t-user-firstname is fetched from the database and then displayed.",
+      "analysed_program": "CGI-LIST-USERS",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "t-user-lastname",
+      "pii_category": "names",
+      "source_program": "CGI-LIST-USERS",
+      "source_copybook": "",
+      "source_line": 385,
+      "sink_program": "CGI-LIST-USERS",
+      "sink_line": 340,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "CGI-LIST-USERS",
+          "line": 385,
+          "statement": "FETCH curpupil INTO"
+        },
+        {
+          "program": "CGI-LIST-USERS",
+          "line": 340,
+          "statement": "DISPLAY t-user-lastname"
+        }
+      ],
+      "evidence": "The field t-user-lastname is fetched from the database and then displayed.",
+      "analysed_program": "CGI-LIST-USERS",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "t-user-email",
+      "pii_category": "contact_details",
+      "source_program": "CGI-LIST-USERS",
+      "source_copybook": "",
+      "source_line": 386,
+      "sink_program": "CGI-LIST-USERS",
+      "sink_line": 346,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "CGI-LIST-USERS",
+          "line": 386,
+          "statement": "FETCH curpupil INTO"
+        },
+        {
+          "program": "CGI-LIST-USERS",
+          "line": 346,
+          "statement": "DISPLAY t-user-email"
+        }
+      ],
+      "evidence": "The field t-user-email is fetched from the database and then displayed.",
+      "analysed_program": "CGI-LIST-USERS",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "t-user-phonenumber",
+      "pii_category": "contact_details",
+      "source_program": "CGI-LIST-USERS",
+      "source_copybook": "",
+      "source_line": 387,
+      "sink_program": "CGI-LIST-USERS",
+      "sink_line": 349,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "CGI-LIST-USERS",
+          "line": 387,
+          "statement": "FETCH curpupil INTO"
+        },
+        {
+          "program": "CGI-LIST-USERS",
+          "line": 349,
+          "statement": "DISPLAY t-user-phonenumber"
+        }
+      ],
+      "evidence": "The field t-user-phonenumber is fetched from the database and then displayed.",
+      "analysed_program": "CGI-LIST-USERS",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "t-user-lastlogin",
+      "pii_category": "dates_of_birth",
+      "source_program": "CGI-LIST-USERS",
+      "source_copybook": "",
+      "source_line": 390,
+      "sink_program": "CGI-LIST-USERS",
+      "sink_line": 352,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "CGI-LIST-USERS",
+          "line": 390,
+          "statement": "FETCH curpupil INTO"
+        },
+        {
+          "program": "CGI-LIST-USERS",
+          "line": 352,
+          "statement": "DISPLAY t-user-lastlogin"
+        }
+      ],
+      "evidence": "The field t-user-lastlogin is fetched from the database and then displayed.",
+      "analysed_program": "CGI-LIST-USERS",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "t-user-firstname",
+      "pii_category": "names",
+      "source_program": "CGI-LIST-USERS",
+      "source_copybook": "",
+      "source_line": 398,
+      "sink_program": "CGI-LIST-USERS",
+      "sink_line": 337,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "CGI-LIST-USERS",
+          "line": 398,
+          "statement": "FETCH curall INTO"
+        },
+        {
+          "program": "CGI-LIST-USERS",
+          "line": 337,
+          "statement": "DISPLAY t-user-firstname"
+        }
+      ],
+      "evidence": "The field t-user-firstname is fetched from the database and then displayed.",
+      "analysed_program": "CGI-LIST-USERS",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "t-user-lastname",
+      "pii_category": "names",
+      "source_program": "CGI-LIST-USERS",
+      "source_copybook": "",
+      "source_line": 399,
+      "sink_program": "CGI-LIST-USERS",
+      "sink_line": 340,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "CGI-LIST-USERS",
+          "line": 399,
+          "statement": "FETCH curall INTO"
+        },
+        {
+          "program": "CGI-LIST-USERS",
+          "line": 340,
+          "statement": "DISPLAY t-user-lastname"
+        }
+      ],
+      "evidence": "The field t-user-lastname is fetched from the database and then displayed.",
+      "analysed_program": "CGI-LIST-USERS",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "t-user-email",
+      "pii_category": "contact_details",
+      "source_program": "CGI-LIST-USERS",
+      "source_copybook": "",
+      "source_line": 400,
+      "sink_program": "CGI-LIST-USERS",
+      "sink_line": 346,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "CGI-LIST-USERS",
+          "line": 400,
+          "statement": "FETCH curall INTO"
+        },
+        {
+          "program": "CGI-LIST-USERS",
+          "line": 346,
+          "statement": "DISPLAY t-user-email"
+        }
+      ],
+      "evidence": "The field t-user-email is fetched from the database and then displayed.",
+      "analysed_program": "CGI-LIST-USERS",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "t-user-phonenumber",
+      "pii_category": "contact_details",
+      "source_program": "CGI-LIST-USERS",
+      "source_copybook": "",
+      "source_line": 401,
+      "sink_program": "CGI-LIST-USERS",
+      "sink_line": 349,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "CGI-LIST-USERS",
+          "line": 401,
+          "statement": "FETCH curall INTO"
+        },
+        {
+          "program": "CGI-LIST-USERS",
+          "line": 349,
+          "statement": "DISPLAY t-user-phonenumber"
+        }
+      ],
+      "evidence": "The field t-user-phonenumber is fetched from the database and then displayed.",
+      "analysed_program": "CGI-LIST-USERS",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "t-user-lastlogin",
+      "pii_category": "dates_of_birth",
+      "source_program": "CGI-LIST-USERS",
+      "source_copybook": "",
+      "source_line": 404,
+      "sink_program": "CGI-LIST-USERS",
+      "sink_line": 352,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "CGI-LIST-USERS",
+          "line": 404,
+          "statement": "FETCH curall INTO"
+        },
+        {
+          "program": "CGI-LIST-USERS",
+          "line": 352,
+          "statement": "DISPLAY t-user-lastlogin"
+        }
+      ],
+      "evidence": "The field t-user-lastlogin is fetched from the database and then displayed.",
+      "analysed_program": "CGI-LIST-USERS",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "t-user-id",
+      "pii_category": "identifiers",
+      "source_program": "CGI-LIST-USERS",
+      "source_copybook": "",
+      "source_line": 383,
+      "sink_program": "CGI-LIST-USERS",
+      "sink_line": 414,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "CGI-LIST-USERS",
+          "line": 383,
+          "statement": "FETCH curpupil INTO"
+        },
+        {
+          "program": "CGI-LIST-USERS",
+          "line": 414,
+          "statement": "FUNCTION trim (wn-user-id-edit)"
+        }
+      ],
+      "evidence": "The field t-user-id is fetched from the database and then used in a display statement.",
+      "analysed_program": "CGI-LIST-USERS",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "t-user-id",
+      "pii_category": "identifiers",
+      "source_program": "CGI-LIST-USERS",
+      "source_copybook": "",
+      "source_line": 397,
+      "sink_program": "CGI-LIST-USERS",
+      "sink_line": 414,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "CGI-LIST-USERS",
+          "line": 397,
+          "statement": "FETCH curall INTO"
+        },
+        {
+          "program": "CGI-LIST-USERS",
+          "line": 414,
+          "statement": "FUNCTION trim (wn-user-id-edit)"
+        }
+      ],
+      "evidence": "The field t-user-id is fetched from the database and then used in a display statement.",
+      "analysed_program": "CGI-LIST-USERS",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wc-post-value",
+      "pii_category": "identifiers",
+      "source_program": "CGI-REMOVE-LOCAL",
+      "source_copybook": "",
+      "source_line": 106,
+      "sink_program": "CGI-REMOVE-LOCAL",
+      "sink_line": 166,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "CGI-REMOVE-LOCAL",
+          "line": 106,
+          "statement": "CALL 'get-post-value' USING wn-rtn-code wc-post-name wc-post-value"
+        },
+        {
+          "program": "CGI-REMOVE-LOCAL",
+          "line": 166,
+          "statement": "CALL 'ok-printscr' USING wc-printscr-string"
+        }
+      ],
+      "evidence": "The value of wc-post-value, which could contain a personal identifier (local-id), is moved to wc-printscr-string and then used in a call to 'ok-printscr'.",
+      "analysed_program": "CGI-REMOVE-LOCAL",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wc-printscr-string",
+      "pii_category": "contact_details",
+      "source_program": "CGI-REMOVE-LOCAL",
+      "source_copybook": "",
+      "source_line": 114,
+      "sink_program": "CGI-REMOVE-LOCAL",
+      "sink_line": 116,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "CGI-REMOVE-LOCAL",
+          "line": 114,
+          "statement": "MOVE 'Saknar lokalens identifikation' TO wc-printscr-string"
+        },
+        {
+          "program": "CGI-REMOVE-LOCAL",
+          "line": 116,
+          "statement": "CALL 'stop-printscr' USING wc-printscr-string"
+        }
+      ],
+      "evidence": "The value 'Saknar lokalens identifikation' is moved to wc-printscr-string and then used in a call to 'stop-printscr'.",
+      "analysed_program": "CGI-REMOVE-LOCAL",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wc-printscr-string",
+      "pii_category": "contact_details",
+      "source_program": "CGI-REMOVE-LOCAL",
+      "source_copybook": "",
+      "source_line": 164,
+      "sink_program": "CGI-REMOVE-LOCAL",
+      "sink_line": 166,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "CGI-REMOVE-LOCAL",
+          "line": 164,
+          "statement": "MOVE 'Lokal bortagen' TO wc-printscr-string"
+        },
+        {
+          "program": "CGI-REMOVE-LOCAL",
+          "line": 166,
+          "statement": "CALL 'ok-printscr' USING wc-printscr-string"
+        }
+      ],
+      "evidence": "The value 'Lokal bortagen' is moved to wc-printscr-string and then used in a call to 'ok-printscr'.",
+      "analysed_program": "CGI-REMOVE-LOCAL",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wc-printscr-string",
+      "pii_category": "contact_details",
+      "source_program": "CGI-REMOVE-LOCAL",
+      "source_copybook": "",
+      "source_line": 236,
+      "sink_program": "CGI-REMOVE-LOCAL",
+      "sink_line": 239,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "CGI-REMOVE-LOCAL",
+          "line": 236,
+          "statement": "EVALUATE SQLSTATE"
+        },
+        {
+          "program": "CGI-REMOVE-LOCAL",
+          "line": 239,
+          "statement": "END-EVALUATE"
+        }
+      ],
+      "evidence": "The value of wc-printscr-string, which could contain personal data related to database errors, is used in various calls within the error routine.",
+      "analysed_program": "CGI-REMOVE-LOCAL",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wc-username",
+      "pii_category": "identifier",
+      "source_program": "CGI-REMOVE-USER",
+      "source_copybook": "",
+      "source_line": 137,
+      "sink_program": "CGI-REMOVE-USER",
+      "sink_line": 141,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "CGI-REMOVE-USER",
+          "line": 137,
+          "statement": "MOVE  \"jensen\"        TO   wc-username"
+        },
+        {
+          "program": "CGI-REMOVE-USER",
+          "line": 141,
+          "statement": "CONNECT :wc-username IDENTIFIED BY :wc-passwd USING :wc-database"
+        }
+      ],
+      "evidence": "The username 'wc-username' is moved to a variable and then used in a database connection statement.",
+      "analysed_program": "CGI-REMOVE-USER",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wc-post-value",
+      "pii_category": "identifier",
+      "source_program": "CGI-REMOVE-USER",
+      "source_copybook": "",
+      "source_line": 115,
+      "sink_program": "CGI-REMOVE-USER",
+      "sink_line": 160,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "CGI-REMOVE-USER",
+          "line": 115,
+          "statement": "CALL 'get-post-value' USING wn-rtn-code wc-post-name wc-post-value"
+        },
+        {
+          "program": "CGI-REMOVE-USER",
+          "line": 118,
+          "statement": "MOVE function numval(wc-post-value) TO wn-user-id"
+        },
+        {
+          "program": "CGI-REMOVE-USER",
+          "line": 160,
+          "statement": "MOVE wn-user-id TO t-user-id"
+        }
+      ],
+      "evidence": "The user ID is obtained from a POST request and used in a database DELETE statement.",
+      "analysed_program": "CGI-REMOVE-USER",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wc-printscr-string",
+      "pii_category": "contact_details",
+      "source_program": "CGI-REMOVE-USER",
+      "source_copybook": "",
+      "source_line": 123,
+      "sink_program": "CGI-REMOVE-USER",
+      "sink_line": 125,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "CGI-REMOVE-USER",
+          "line": 123,
+          "statement": "MOVE 'Saknar användarens identifikation' TO wc-printscr-string"
+        },
+        {
+          "program": "CGI-REMOVE-USER",
+          "line": 125,
+          "statement": "CALL 'stop-printscr' USING wc-printscr-string"
+        }
+      ],
+      "evidence": "The error message containing contact details is moved to a variable and then used in a call to 'stop-printscr'.",
+      "analysed_program": "CGI-REMOVE-USER",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wc-printscr-string",
+      "pii_category": "contact_details",
+      "source_program": "CGI-REMOVE-USER",
+      "source_copybook": "",
+      "source_line": 176,
+      "sink_program": "CGI-REMOVE-USER",
+      "sink_line": 178,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "CGI-REMOVE-USER",
+          "line": 176,
+          "statement": "MOVE 'Användaren bortagen' TO wc-printscr-string"
+        },
+        {
+          "program": "CGI-REMOVE-USER",
+          "line": 178,
+          "statement": "CALL 'ok-printscr' USING wc-printscr-string"
+        }
+      ],
+      "evidence": "The success message is moved to a variable and then used in a call to 'ok-printscr'.",
+      "analysed_program": "CGI-REMOVE-USER",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wc-printscr-string",
+      "pii_category": "contact_details",
+      "source_program": "CGI-REMOVE-USER",
+      "source_copybook": "Z0100-ERROR-ROUTINE",
+      "source_line": 8,
+      "sink_program": "CGI-REMOVE-USER",
+      "sink_line": 0,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "CGI-REMOVE-USER",
+          "line": "[Z0100-ERROR-ROUTINE:8]",
+          "statement": "MOVE 'Data Ã¥terfinns ej i databasen' TO wc-printscr-string"
+        },
+        {
+          "program": "CGI-REMOVE-USER",
+          "line": "[Z0100-ERROR-ROUTINE:9]",
+          "statement": "CALL 'stop-printscr' USING wc-printscr-string"
+        }
+      ],
+      "evidence": "The error message is moved to a variable and then used in a call to 'stop-printscr'.",
+      "analysed_program": "CGI-REMOVE-USER",
+      "source_copybook_path": "/home/ms_venkat/snap/snapd-desktop-integration/391/Documents/Github/COLLAB/COBCheck/testbeds/wild/xcobol/debinix_openjensen/z0100-error-routine.cpy",
+      "sink_copybook": "Z0100-ERROR-ROUTINE",
+      "sink_copybook_line": 9,
+      "sink_copybook_path": "/home/ms_venkat/snap/snapd-desktop-integration/391/Documents/Github/COLLAB/COBCheck/testbeds/wild/xcobol/debinix_openjensen/z0100-error-routine.cpy",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wc-printscr-string",
+      "pii_category": "contact_details",
+      "source_program": "CGI-REMOVE-USER",
+      "source_copybook": "Z0100-ERROR-ROUTINE",
+      "source_line": 13,
+      "sink_program": "CGI-REMOVE-USER",
+      "sink_line": 0,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "CGI-REMOVE-USER",
+          "line": "[Z0100-ERROR-ROUTINE:13]",
+          "statement": "MOVE 'Anslutning till databas misslyckades' TO wc-printscr-string"
+        },
+        {
+          "program": "CGI-REMOVE-USER",
+          "line": "[Z0100-ERROR-ROUTINE:14]",
+          "statement": "CALL 'stop-printscr' USING wc-printscr-string"
+        }
+      ],
+      "evidence": "The error message is moved to a variable and then used in a call to 'stop-printscr'.",
+      "analysed_program": "CGI-REMOVE-USER",
+      "source_copybook_path": "/home/ms_venkat/snap/snapd-desktop-integration/391/Documents/Github/COLLAB/COBCheck/testbeds/wild/xcobol/debinix_openjensen/z0100-error-routine.cpy",
+      "sink_copybook": "Z0100-ERROR-ROUTINE",
+      "sink_copybook_line": 14,
+      "sink_copybook_path": "/home/ms_venkat/snap/snapd-desktop-integration/391/Documents/Github/COLLAB/COBCheck/testbeds/wild/xcobol/debinix_openjensen/z0100-error-routine.cpy",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wc-printscr-string",
+      "pii_category": "contact_details",
+      "source_program": "CGI-REMOVE-USER",
+      "source_copybook": "Z0100-ERROR-ROUTINE",
+      "source_line": 18,
+      "sink_program": "CGI-REMOVE-USER",
+      "sink_line": 0,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "CGI-REMOVE-USER",
+          "line": "[Z0100-ERROR-ROUTINE:18]",
+          "statement": "MOVE 'Kan ej ta bort data - pga tabellberoenden' TO wc-printscr-string"
+        },
+        {
+          "program": "CGI-REMOVE-USER",
+          "line": "[Z0100-ERROR-ROUTINE:19]",
+          "statement": "CALL 'stop-printscr' USING wc-printscr-string"
+        }
+      ],
+      "evidence": "The error message is moved to a variable and then used in a call to 'stop-printscr'.",
+      "analysed_program": "CGI-REMOVE-USER",
+      "source_copybook_path": "/home/ms_venkat/snap/snapd-desktop-integration/391/Documents/Github/COLLAB/COBCheck/testbeds/wild/xcobol/debinix_openjensen/z0100-error-routine.cpy",
+      "sink_copybook": "Z0100-ERROR-ROUTINE",
+      "sink_copybook_line": 19,
+      "sink_copybook_path": "/home/ms_venkat/snap/snapd-desktop-integration/391/Documents/Github/COLLAB/COBCheck/testbeds/wild/xcobol/debinix_openjensen/z0100-error-routine.cpy",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wc-printscr-string",
+      "pii_category": "contact_details",
+      "source_program": "CGI-REMOVE-USER",
+      "source_copybook": "Z0100-ERROR-ROUTINE",
+      "source_line": 21,
+      "sink_program": "CGI-REMOVE-USER",
+      "sink_line": 0,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "CGI-REMOVE-USER",
+          "line": "[Z0100-ERROR-ROUTINE:21]",
+          "statement": "MOVE 'Obekant fel - kontakta leverantÃ¶ren' TO wc-printscr-string"
+        },
+        {
+          "program": "CGI-REMOVE-USER",
+          "line": "[Z0100-ERROR-ROUTINE:22]",
+          "statement": "CALL 'stop-printscr' USING wc-printscr-string"
+        }
+      ],
+      "evidence": "The error message containing contact details is moved to a variable and then used in a call to 'stop-printscr'.",
+      "analysed_program": "CGI-REMOVE-USER",
+      "source_copybook_path": "/home/ms_venkat/snap/snapd-desktop-integration/391/Documents/Github/COLLAB/COBCheck/testbeds/wild/xcobol/debinix_openjensen/z0100-error-routine.cpy",
+      "sink_copybook": "Z0100-ERROR-ROUTINE",
+      "sink_copybook_line": 22,
+      "sink_copybook_path": "/home/ms_venkat/snap/snapd-desktop-integration/391/Documents/Github/COLLAB/COBCheck/testbeds/wild/xcobol/debinix_openjensen/z0100-error-routine.cpy",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wc-printscr-string",
+      "pii_category": "contact_details",
+      "source_program": "CGI-REMOVE-USER",
+      "source_copybook": "Z0100-ERROR-ROUTINE",
+      "source_line": 24,
+      "sink_program": "CGI-REMOVE-USER",
+      "sink_line": 0,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "CGI-REMOVE-USER",
+          "line": "[Z0100-ERROR-ROUTINE:24]",
+          "statement": "CALL 'error-printscr' USING SQLSTATE SQLERRMC"
+        }
+      ],
+      "evidence": "The error message is used in a call to 'error-printscr'.",
+      "analysed_program": "CGI-REMOVE-USER",
+      "source_copybook_path": "/home/ms_venkat/snap/snapd-desktop-integration/391/Documents/Github/COLLAB/COBCheck/testbeds/wild/xcobol/debinix_openjensen/z0100-error-routine.cpy",
+      "sink_copybook": "Z0100-ERROR-ROUTINE",
+      "sink_copybook_line": 25,
+      "sink_copybook_path": "/home/ms_venkat/snap/snapd-desktop-integration/391/Documents/Github/COLLAB/COBCheck/testbeds/wild/xcobol/debinix_openjensen/z0100-error-routine.cpy",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "lc-err-state",
+      "pii_category": "identifiers",
+      "source_program": "ERROR-PRINTSCR",
+      "source_copybook": "",
+      "source_line": 57,
+      "sink_program": "ERROR-PRINTSCR",
+      "sink_line": 68,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "error-printscr",
+          "line": 57,
+          "statement": "01  lc-err-state         PIC X(5)."
+        },
+        {
+          "program": "error-printscr",
+          "line": 61,
+          "statement": "PROCEDURE DIVISION USING lc-err-state lc-err-msg."
+        },
+        {
+          "program": "error-printscr",
+          "line": 68,
+          "statement": "DISPLAY '<br>ERROR: |' lc-err-state '|' lc-err-msg"
+        }
+      ],
+      "evidence": "The lc-err-state field is used in the DISPLAY statement to log error information.",
+      "analysed_program": "ERROR-PRINTSCR",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "lc-err-msg",
+      "pii_category": "identifiers",
+      "source_program": "ERROR-PRINTSCR",
+      "source_copybook": "",
+      "source_line": 58,
+      "sink_program": "ERROR-PRINTSCR",
+      "sink_line": 68,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "error-printscr",
+          "line": 58,
+          "statement": "01  lc-err-msg           PIC X(70)."
+        },
+        {
+          "program": "error-printscr",
+          "line": 61,
+          "statement": "PROCEDURE DIVISION USING lc-err-state lc-err-msg."
+        },
+        {
+          "program": "error-printscr",
+          "line": 68,
+          "statement": "DISPLAY '<br>ERROR: |' lc-err-state '|' lc-err-msg"
+        }
+      ],
+      "evidence": "The lc-err-msg field is used in the DISPLAY statement to log error information.",
+      "analysed_program": "ERROR-PRINTSCR",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wn-year",
+      "pii_category": "dates_of_birth",
+      "source_program": "ERROR-PRINTSCR",
+      "source_copybook": "",
+      "source_line": 43,
+      "sink_program": "ERROR-PRINTSCR",
+      "sink_line": 89,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "error-printscr",
+          "line": 43,
+          "statement": "05 wn-year     PIC 9(4) VALUE ZERO."
+        },
+        {
+          "program": "error-printscr",
+          "line": 84,
+          "statement": "MOVE FUNCTION CURRENT-DATE TO wr-log-date-time"
+        },
+        {
+          "program": "error-printscr",
+          "line": 89,
+          "statement": "MOVE wn-year TO fc-yyyy"
+        }
+      ],
+      "evidence": "The wn-year field, which is part of the date, is moved to fc-yyyy and written to the error log file.",
+      "analysed_program": "ERROR-PRINTSCR",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wn-month",
+      "pii_category": "dates_of_birth",
+      "source_program": "ERROR-PRINTSCR",
+      "source_copybook": "",
+      "source_line": 44,
+      "sink_program": "ERROR-PRINTSCR",
+      "sink_line": 91,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "error-printscr",
+          "line": 44,
+          "statement": "05 wn-month    PIC 9(2) VALUE ZERO."
+        },
+        {
+          "program": "error-printscr",
+          "line": 84,
+          "statement": "MOVE FUNCTION CURRENT-DATE TO wr-log-date-time"
+        },
+        {
+          "program": "error-printscr",
+          "line": 91,
+          "statement": "MOVE wn-month TO fc-monthmonth"
+        }
+      ],
+      "evidence": "The wn-month field, which is part of the date, is moved to fc-monthmonth and written to the error log file.",
+      "analysed_program": "ERROR-PRINTSCR",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wn-day",
+      "pii_category": "dates_of_birth",
+      "source_program": "ERROR-PRINTSCR",
+      "source_copybook": "",
+      "source_line": 45,
+      "sink_program": "ERROR-PRINTSCR",
+      "sink_line": 93,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "error-printscr",
+          "line": 45,
+          "statement": "05 wn-day      PIC 9(2) VALUE ZERO."
+        },
+        {
+          "program": "error-printscr",
+          "line": 84,
+          "statement": "MOVE FUNCTION CURRENT-DATE TO wr-log-date-time"
+        },
+        {
+          "program": "error-printscr",
+          "line": 93,
+          "statement": "MOVE wn-day TO fc-dd"
+        }
+      ],
+      "evidence": "The wn-day field, which is part of the date, is moved to fc-dd and written to the error log file.",
+      "analysed_program": "ERROR-PRINTSCR",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wn-hour",
+      "pii_category": "dates_of_birth",
+      "source_program": "ERROR-PRINTSCR",
+      "source_copybook": "",
+      "source_line": 47,
+      "sink_program": "ERROR-PRINTSCR",
+      "sink_line": 95,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "error-printscr",
+          "line": 47,
+          "statement": "05 wn-hour     PIC 9(2) VALUE ZERO."
+        },
+        {
+          "program": "error-printscr",
+          "line": 84,
+          "statement": "MOVE FUNCTION CURRENT-DATE TO wr-log-date-time"
+        },
+        {
+          "program": "error-printscr",
+          "line": 95,
+          "statement": "MOVE wn-hour TO fc-hh"
+        }
+      ],
+      "evidence": "The wn-hour field, which is part of the time, is moved to fc-hh and written to the error log file.",
+      "analysed_program": "ERROR-PRINTSCR",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wn-minute",
+      "pii_category": "dates_of_birth",
+      "source_program": "ERROR-PRINTSCR",
+      "source_copybook": "",
+      "source_line": 48,
+      "sink_program": "ERROR-PRINTSCR",
+      "sink_line": 97,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "error-printscr",
+          "line": 48,
+          "statement": "05 wn-minute   PIC 9(2) VALUE ZERO."
+        },
+        {
+          "program": "error-printscr",
+          "line": 84,
+          "statement": "MOVE FUNCTION CURRENT-DATE TO wr-log-date-time"
+        },
+        {
+          "program": "error-printscr",
+          "line": 97,
+          "statement": "MOVE wn-minute TO fc-mm"
+        }
+      ],
+      "evidence": "The wn-minute field, which is part of the time, is moved to fc-mm and written to the error log file.",
+      "analysed_program": "ERROR-PRINTSCR",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wn-second",
+      "pii_category": "dates_of_birth",
+      "source_program": "ERROR-PRINTSCR",
+      "source_copybook": "",
+      "source_line": 49,
+      "sink_program": "ERROR-PRINTSCR",
+      "sink_line": 99,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "error-printscr",
+          "line": 49,
+          "statement": "05 wn-second   PIC 9(2) VALUE ZERO."
+        },
+        {
+          "program": "error-printscr",
+          "line": 84,
+          "statement": "MOVE FUNCTION CURRENT-DATE TO wr-log-date-time"
+        },
+        {
+          "program": "error-printscr",
+          "line": 99,
+          "statement": "MOVE wn-second TO fc-ss"
+        }
+      ],
+      "evidence": "The wn-second field, which is part of the time, is moved to fc-ss and written to the error log file.",
+      "analysed_program": "ERROR-PRINTSCR",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wn-hundred",
+      "pii_category": "dates_of_birth",
+      "source_program": "ERROR-PRINTSCR",
+      "source_copybook": "",
+      "source_line": 50,
+      "sink_program": "ERROR-PRINTSCR",
+      "sink_line": 101,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "error-printscr",
+          "line": 50,
+          "statement": "05 wn-hundred  PIC 9(2) VALUE ZERO."
+        },
+        {
+          "program": "error-printscr",
+          "line": 84,
+          "statement": "MOVE FUNCTION CURRENT-DATE TO wr-log-date-time"
+        },
+        {
+          "program": "error-printscr",
+          "line": 101,
+          "statement": "MOVE wn-hundred TO fc-tt"
+        }
+      ],
+      "evidence": "The wn-hundred field, which is part of the time, is moved to fc-tt and written to the error log file.",
+      "analysed_program": "ERROR-PRINTSCR",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "lc-err-state",
+      "pii_category": "identifiers",
+      "source_program": "ERROR-PRINTSCR",
+      "source_copybook": "",
+      "source_line": 57,
+      "sink_program": "ERROR-PRINTSCR",
+      "sink_line": 103,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "error-printscr",
+          "line": 57,
+          "statement": "01  lc-err-state         PIC X(5)."
+        },
+        {
+          "program": "error-printscr",
+          "line": 61,
+          "statement": "PROCEDURE DIVISION USING lc-err-state lc-err-msg."
+        },
+        {
+          "program": "error-printscr",
+          "line": 103,
+          "statement": "MOVE lc-err-state TO fc-err-state"
+        }
+      ],
+      "evidence": "The lc-err-state field is moved to fc-err-state and written to the error log file.",
+      "analysed_program": "ERROR-PRINTSCR",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "lc-err-msg",
+      "pii_category": "identifiers",
+      "source_program": "ERROR-PRINTSCR",
+      "source_copybook": "",
+      "source_line": 58,
+      "sink_program": "ERROR-PRINTSCR",
+      "sink_line": 105,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "error-printscr",
+          "line": 58,
+          "statement": "01  lc-err-msg           PIC X(70)."
+        },
+        {
+          "program": "error-printscr",
+          "line": 61,
+          "statement": "PROCEDURE DIVISION USING lc-err-state lc-err-msg."
+        },
+        {
+          "program": "error-printscr",
+          "line": 105,
+          "statement": "MOVE lc-err-msg TO fc-err-msg"
+        }
+      ],
+      "evidence": "The lc-err-msg field is moved to fc-err-msg and written to the error log file.",
+      "analysed_program": "ERROR-PRINTSCR",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "lc-string",
+      "pii_category": "contact_details",
+      "source_program": "OK-PRINTSCR",
+      "source_copybook": "",
+      "source_line": 17,
+      "sink_program": "OK-PRINTSCR",
+      "sink_line": 26,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "ok-printscr",
+          "line": 19,
+          "statement": "PROCEDURE DIVISION USING lc-string."
+        },
+        {
+          "program": "ok-printscr",
+          "line": 26,
+          "statement": "DISPLAY '<br>OK: ' lc-string"
+        }
+      ],
+      "evidence": "The field lc-string, which could contain personal data, is displayed in line 26.",
+      "analysed_program": "OK-PRINTSCR",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "ws-email",
+      "pii_category": "contact_details",
+      "source_program": "READTBLTORT",
+      "source_copybook": "",
+      "source_line": 49,
+      "sink_program": "READTBLTORT",
+      "sink_line": 193,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "READTBLTORT",
+          "line": 180,
+          "statement": "MOVE gatunummer TO ws-gatunummer"
+        },
+        {
+          "program": "READTBLTORT",
+          "line": 193,
+          "statement": "DISPLAY \"<br>\" ws-tort-rec-vars"
+        }
+      ],
+      "evidence": "The field ws-email, which can contain personal data such as an email address, is moved from gatunummer and then displayed.",
+      "analysed_program": "READTBLTORT",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "email",
+      "pii_category": "contact_details",
+      "source_program": "READTBLTORT",
+      "source_copybook": "",
+      "source_line": 64,
+      "sink_program": "READTBLTORT",
+      "sink_line": 193,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "READTBLTORT",
+          "line": 180,
+          "statement": "MOVE gatunummer TO ws-gatunummer"
+        },
+        {
+          "program": "READTBLTORT",
+          "line": 193,
+          "statement": "DISPLAY \"<br>\" ws-tort-rec-vars"
+        }
+      ],
+      "evidence": "The field email, which can contain personal data such as an email address, is moved from gatunummer and then displayed.",
+      "analysed_program": "READTBLTORT",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "lc-err-msg",
+      "pii_category": "error_message",
+      "source_program": "STOP-PRINTSCR",
+      "source_copybook": "",
+      "source_line": 57,
+      "sink_program": "STOP-PRINTSCR",
+      "sink_line": 67,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "stop-printscr",
+          "line": 60,
+          "statement": "PROCEDURE DIVISION USING lc-err-msg."
+        },
+        {
+          "program": "stop-printscr",
+          "line": 64,
+          "statement": "ACCEPT wc-is-debug FROM ENVIRONMENT 'OJ_DBG'"
+        },
+        {
+          "program": "stop-printscr",
+          "line": 66,
+          "statement": "IF wc-is-debug = '1'"
+        },
+        {
+          "program": "stop-printscr",
+          "line": 67,
+          "statement": "DISPLAY '<br>STOP: ' lc-err-msg"
+        }
+      ],
+      "evidence": "The error message in lc-err-msg is displayed using the DISPLAY statement when the debug environment is set.",
+      "analysed_program": "STOP-PRINTSCR",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "lc-err-msg",
+      "pii_category": "error_message",
+      "source_program": "STOP-PRINTSCR",
+      "source_copybook": "",
+      "source_line": 57,
+      "sink_program": "STOP-PRINTSCR",
+      "sink_line": 104,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "stop-printscr",
+          "line": 60,
+          "statement": "PROCEDURE DIVISION USING lc-err-msg."
+        },
+        {
+          "program": "stop-printscr",
+          "line": 70,
+          "statement": "IF wc-is-errlog = '1'"
+        },
+        {
+          "program": "stop-printscr",
+          "line": 71,
+          "statement": "PERFORM A0100-append-msg-to-error-file"
+        },
+        {
+          "program": "stop-printscr",
+          "line": 80,
+          "statement": "MOVE FUNCTION CURRENT-DATE TO wr-log-date-time"
+        },
+        {
+          "program": "stop-printscr",
+          "line": 83,
+          "statement": "OPEN EXTEND ojlogfile"
+        },
+        {
+          "program": "stop-printscr",
+          "line": 101,
+          "statement": "MOVE lc-err-msg TO fc-err-msg"
+        },
+        {
+          "program": "stop-printscr",
+          "line": 104,
+          "statement": "WRITE fd-ojlogfile-post"
+        }
+      ],
+      "evidence": "The error message in lc-err-msg is written to the file ojlogfile when the errlog environment is set.",
+      "analysed_program": "STOP-PRINTSCR",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wc-post-value",
+      "pii_category": "contact_details",
+      "source_program": "TEST-UTF8",
+      "source_copybook": "",
+      "source_line": 48,
+      "sink_program": "TEST-UTF8",
+      "sink_line": 51,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "TEST-UTF8",
+          "line": 48,
+          "statement": "CALL 'get-post-value' USING wn-rtn-code wc-post-name wc-post-value"
+        },
+        {
+          "program": "TEST-UTF8",
+          "line": 51,
+          "statement": "DISPLAY wc-post-value"
+        }
+      ],
+      "evidence": "The field wc-post-value, which could contain personal data, is displayed in the program.",
+      "analysed_program": "TEST-UTF8",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "username",
+      "pii_category": "names",
+      "source_program": "TOOLCHAINDISPLAYTEST",
+      "source_copybook": "",
+      "source_line": 17,
+      "sink_program": "TOOLCHAINDISPLAYTEST",
+      "sink_line": 22,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "TOOLCHAINDISPLAYTEST",
+          "line": 19,
+          "statement": "PROCEDURE DIVISION USING username."
+        },
+        {
+          "program": "TOOLCHAINDISPLAYTEST",
+          "line": 22,
+          "statement": "DISPLAY '[sub justdisplay] You passed: ' username"
+        }
+      ],
+      "evidence": "The username field, which can contain personal data such as names, is displayed in line 22.",
+      "analysed_program": "TOOLCHAINDISPLAYTEST",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "ws-user-name",
+      "pii_category": "names",
+      "source_program": "TOOLCHAINTEST",
+      "source_copybook": "",
+      "source_line": 55,
+      "sink_program": "TOOLCHAINTEST",
+      "sink_line": 77,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "TOOLCHAINTEST",
+          "line": 55,
+          "statement": "ACCEPT ws-user-name"
+        },
+        {
+          "program": "TOOLCHAINTEST",
+          "line": 77,
+          "statement": "CALL 'toolchaindisplaytest' USING BY CONTENT ws-user-name"
+        }
+      ],
+      "evidence": "The user's name is accepted into ws-user-name and then passed to another program via a CALL statement.",
+      "analysed_program": "TOOLCHAINTEST",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "ws-user-name",
+      "pii_category": "names",
+      "source_program": "TOOLCHAINTEST",
+      "source_copybook": "",
+      "source_line": 55,
+      "sink_program": "TOOLCHAINTEST",
+      "sink_line": 56,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "TOOLCHAINTEST",
+          "line": 55,
+          "statement": "ACCEPT ws-user-name"
+        },
+        {
+          "program": "TOOLCHAINTEST",
+          "line": 56,
+          "statement": "DISPLAY 'Thank you ' ws-user-name"
+        }
+      ],
+      "evidence": "The user's name is accepted into ws-user-name and then displayed, which can be considered logging.",
+      "analysed_program": "TOOLCHAINTEST",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wc-raw-post-string",
+      "pii_category": "contact_details",
+      "source_program": "WRITE-POST-STRING",
+      "source_copybook": "",
+      "source_line": 76,
+      "sink_program": "WRITE-POST-STRING",
+      "sink_line": 143,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "write-post-string",
+          "line": 76,
+          "statement": "OPEN INPUT webinput"
+        },
+        {
+          "program": "write-post-string",
+          "line": 80,
+          "statement": "END-READ"
+        },
+        {
+          "program": "write-post-string",
+          "line": 87,
+          "statement": "MOVE fd-chunk-of-posts(1:wn-content-length) TO wc-raw-post-string"
+        },
+        {
+          "program": "write-post-string",
+          "line": 130,
+          "statement": "UNSTRING wc-raw-post-string DELIMITED BY '&' INTO wc-tmp-name-value WITH POINTER wn-unstring-next-position END-UNSTRING"
+        },
+        {
+          "program": "write-post-string",
+          "line": 137,
+          "statement": "UNSTRING wc-tmp-name-value DELIMITED BY '=' INTO wc-tmp-name wc-tmp-value END-UNSTRING"
+        },
+        {
+          "program": "write-post-string",
+          "line": 140,
+          "statement": "MOVE wc-tmp-name TO fc-post-name"
+        },
+        {
+          "program": "write-post-string",
+          "line": 142,
+          "statement": "MOVE wc-tmp-value TO fc-post-value"
+        },
+        {
+          "program": "write-post-string",
+          "line": 143,
+          "statement": "WRITE fd-postfile-post"
+        }
+      ],
+      "evidence": "The raw POST string from the web input is read into wc-raw-post-string and then written to a sequential file postfileout.",
+      "analysed_program": "WRITE-POST-STRING",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "fc-post-name",
+      "pii_category": "contact_details",
+      "source_program": "WRITE-POST-STRING",
+      "source_copybook": "",
+      "source_line": 140,
+      "sink_program": "WRITE-POST-STRING",
+      "sink_line": 143,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "write-post-string",
+          "line": 76,
+          "statement": "OPEN INPUT webinput"
+        },
+        {
+          "program": "write-post-string",
+          "line": 80,
+          "statement": "END-READ"
+        },
+        {
+          "program": "write-post-string",
+          "line": 87,
+          "statement": "MOVE fd-chunk-of-posts(1:wn-content-length) TO wc-raw-post-string"
+        },
+        {
+          "program": "write-post-string",
+          "line": 130,
+          "statement": "UNSTRING wc-raw-post-string DELIMITED BY '&' INTO wc-tmp-name-value WITH POINTER wn-unstring-next-position END-UNSTRING"
+        },
+        {
+          "program": "write-post-string",
+          "line": 137,
+          "statement": "UNSTRING wc-tmp-name-value DELIMITED BY '=' INTO wc-tmp-name wc-tmp-value END-UNSTRING"
+        },
+        {
+          "program": "write-post-string",
+          "line": 140,
+          "statement": "MOVE wc-tmp-name TO fc-post-name"
+        },
+        {
+          "program": "write-post-string",
+          "line": 143,
+          "statement": "WRITE fd-postfile-post"
+        }
+      ],
+      "evidence": "The name part of the POST string is moved to fc-post-name and then written to a sequential file postfileout.",
+      "analysed_program": "WRITE-POST-STRING",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "fc-post-value",
+      "pii_category": "contact_details",
+      "source_program": "WRITE-POST-STRING",
+      "source_copybook": "",
+      "source_line": 142,
+      "sink_program": "WRITE-POST-STRING",
+      "sink_line": 143,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "write-post-string",
+          "line": 76,
+          "statement": "OPEN INPUT webinput"
+        },
+        {
+          "program": "write-post-string",
+          "line": 80,
+          "statement": "END-READ"
+        },
+        {
+          "program": "write-post-string",
+          "line": 87,
+          "statement": "MOVE fd-chunk-of-posts(1:wn-content-length) TO wc-raw-post-string"
+        },
+        {
+          "program": "write-post-string",
+          "line": 130,
+          "statement": "UNSTRING wc-raw-post-string DELIMITED BY '&' INTO wc-tmp-name-value WITH POINTER wn-unstring-next-position END-UNSTRING"
+        },
+        {
+          "program": "write-post-string",
+          "line": 137,
+          "statement": "UNSTRING wc-tmp-name-value DELIMITED BY '=' INTO wc-tmp-name wc-tmp-value END-UNSTRING"
+        },
+        {
+          "program": "write-post-string",
+          "line": 142,
+          "statement": "MOVE wc-tmp-value TO fc-post-value"
+        },
+        {
+          "program": "write-post-string",
+          "line": 143,
+          "statement": "WRITE fd-postfile-post"
+        }
+      ],
+      "evidence": "The value part of the POST string is moved to fc-post-value and then written to a sequential file postfileout.",
+      "analysed_program": "WRITE-POST-STRING",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wc-pagetitle",
+      "pii_category": "names",
+      "source_program": "WUI-START-HTML",
+      "source_copybook": "",
+      "source_line": 17,
+      "sink_program": "WUI-START-HTML",
+      "sink_line": 33,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "wui-start-html",
+          "line": 17,
+          "statement": "01  wc-pagetitle        PIC X(20)."
+        },
+        {
+          "program": "wui-start-html",
+          "line": 33,
+          "statement": "wc-pagetitle"
+        }
+      ],
+      "evidence": "The field wc-pagetitle, which could contain personal data such as names, is used in the DISPLAY statement on line 33.",
+      "analysed_program": "WUI-START-HTML",
+      "locality": "intra_program"
+    }
+  ]
+}

@@ -1,0 +1,1189 @@
+{
+  "arm": "llm-flow-only",
+  "model": "Qwen/Qwen2.5-Coder-32B-Instruct-AWQ",
+  "provider": "local",
+  "settings": {
+    "temperature": 0.0,
+    "max_tokens": 6000,
+    "seed": 0
+  },
+  "backend": {
+    "provider": "local",
+    "model": "Qwen/Qwen2.5-Coder-32B-Instruct-AWQ",
+    "settings": {
+      "temperature": 0.0,
+      "max_tokens": 6000,
+      "seed": 0
+    },
+    "base_url": "http://127.0.0.1:8000/v1",
+    "server": {
+      "models": [
+        {
+          "id": "Qwen/Qwen2.5-Coder-32B-Instruct-AWQ",
+          "root": "Qwen/Qwen2.5-Coder-32B-Instruct-AWQ",
+          "max_model_len": 131072,
+          "owned_by": "vllm"
+        }
+      ],
+      "server_version": "0.35.0"
+    }
+  },
+  "prompt_version": "flow-v2",
+  "programs_analysed": [
+    "GAM0VII",
+    "GAM0VMI",
+    "GAM0VMM",
+    "GAM0VSI"
+  ],
+  "skipped_programs": [
+    {
+      "program": "GAM0VDB",
+      "file": "testbeds/wild/xcobol/IBM_idz-utilities/GAM0VDB.cbl",
+      "reason": "excluded by --skip-programs"
+    }
+  ],
+  "requests": {
+    "total": 4,
+    "sent": 4,
+    "cached": 0,
+    "failed": 0
+  },
+  "request_log": [
+    {
+      "program": "GAM0VII",
+      "file": "testbeds/wild/xcobol/IBM_idz-utilities/GAM0VII.cbl",
+      "status": "sent",
+      "seconds": 184.1,
+      "answers": 34
+    },
+    {
+      "program": "GAM0VMI",
+      "file": "testbeds/wild/xcobol/IBM_idz-utilities/GAM0VMI.cbl",
+      "status": "sent",
+      "seconds": 60.6,
+      "answers": 8
+    },
+    {
+      "program": "GAM0VMM",
+      "file": "testbeds/wild/xcobol/IBM_idz-utilities/GAM0VMM.cbl",
+      "status": "sent",
+      "seconds": 3.6,
+      "answers": 0
+    },
+    {
+      "program": "GAM0VSI",
+      "file": "testbeds/wild/xcobol/IBM_idz-utilities/GAM0VSI.cbl",
+      "status": "sent",
+      "seconds": 24.4,
+      "answers": 2
+    }
+  ],
+  "failed": [],
+  "complete": true,
+  "malformed_answers": 0,
+  "truncation_retry_max_tokens": 16000,
+  "truncated_answers": [],
+  "total_flows": 44,
+  "flows": [
+    {
+      "pii_field": "SHOWMAKE",
+      "pii_category": "content_or_service",
+      "source_program": "GAM0VII",
+      "source_copybook": "",
+      "source_line": 98,
+      "sink_program": "GAM0VSI",
+      "sink_line": 193,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "GAM0VII",
+          "line": 193,
+          "statement": "EXEC CICS LINK PROGRAM('GAM0VSI')"
+        },
+        {
+          "program": "GAM0VII",
+          "line": 194,
+          "statement": "COMMAREA(INPUTS-OUTPUTS)"
+        }
+      ],
+      "evidence": "SHOWMAKE is moved to INPUTS-OUTPUTS which is then used as COMMAREA in a CICS LINK to GAM0VSI.",
+      "analysed_program": "GAM0VII",
+      "locality": "cross_program"
+    },
+    {
+      "pii_field": "SHOWMODEL",
+      "pii_category": "content_or_service",
+      "source_program": "GAM0VII",
+      "source_copybook": "",
+      "source_line": 99,
+      "sink_program": "GAM0VSI",
+      "sink_line": 193,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "GAM0VII",
+          "line": 193,
+          "statement": "EXEC CICS LINK PROGRAM('GAM0VSI')"
+        },
+        {
+          "program": "GAM0VII",
+          "line": 194,
+          "statement": "COMMAREA(INPUTS-OUTPUTS)"
+        }
+      ],
+      "evidence": "SHOWMODEL is moved to INPUTS-OUTPUTS which is then used as COMMAREA in a CICS LINK to GAM0VSI.",
+      "analysed_program": "GAM0VII",
+      "locality": "cross_program"
+    },
+    {
+      "pii_field": "SHOWVINO",
+      "pii_category": "content_or_service",
+      "source_program": "GAM0VII",
+      "source_copybook": "",
+      "source_line": 105,
+      "sink_program": "GAM0VSI",
+      "sink_line": 193,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "GAM0VII",
+          "line": 193,
+          "statement": "EXEC CICS LINK PROGRAM('GAM0VSI')"
+        },
+        {
+          "program": "GAM0VII",
+          "line": 194,
+          "statement": "COMMAREA(INPUTS-OUTPUTS)"
+        }
+      ],
+      "evidence": "SHOWVINO is moved to INPUTS-OUTPUTS which is then used as COMMAREA in a CICS LINK to GAM0VSI.",
+      "analysed_program": "GAM0VII",
+      "locality": "cross_program"
+    },
+    {
+      "pii_field": "SHOWYEARO",
+      "pii_category": "content_or_service",
+      "source_program": "GAM0VII",
+      "source_copybook": "",
+      "source_line": 106,
+      "sink_program": "GAM0VSI",
+      "sink_line": 193,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "GAM0VII",
+          "line": 193,
+          "statement": "EXEC CICS LINK PROGRAM('GAM0VSI')"
+        },
+        {
+          "program": "GAM0VII",
+          "line": 194,
+          "statement": "COMMAREA(INPUTS-OUTPUTS)"
+        }
+      ],
+      "evidence": "SHOWYEARO is moved to INPUTS-OUTPUTS which is then used as COMMAREA in a CICS LINK to GAM0VSI.",
+      "analysed_program": "GAM0VII",
+      "locality": "cross_program"
+    },
+    {
+      "pii_field": "SHOWMODELO",
+      "pii_category": "content_or_service",
+      "source_program": "GAM0VII",
+      "source_copybook": "",
+      "source_line": 107,
+      "sink_program": "GAM0VSI",
+      "sink_line": 193,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "GAM0VII",
+          "line": 193,
+          "statement": "EXEC CICS LINK PROGRAM('GAM0VSI')"
+        },
+        {
+          "program": "GAM0VII",
+          "line": 194,
+          "statement": "COMMAREA(INPUTS-OUTPUTS)"
+        }
+      ],
+      "evidence": "SHOWMODELO is moved to INPUTS-OUTPUTS which is then used as COMMAREA in a CICS LINK to GAM0VSI.",
+      "analysed_program": "GAM0VII",
+      "locality": "cross_program"
+    },
+    {
+      "pii_field": "SHOWPRICEO",
+      "pii_category": "content_or_service",
+      "source_program": "GAM0VII",
+      "source_copybook": "",
+      "source_line": 108,
+      "sink_program": "GAM0VSI",
+      "sink_line": 193,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "GAM0VII",
+          "line": 193,
+          "statement": "EXEC CICS LINK PROGRAM('GAM0VSI')"
+        },
+        {
+          "program": "GAM0VII",
+          "line": 194,
+          "statement": "COMMAREA(INPUTS-OUTPUTS)"
+        }
+      ],
+      "evidence": "SHOWPRICEO is moved to INPUTS-OUTPUTS which is then used as COMMAREA in a CICS LINK to GAM0VSI.",
+      "analysed_program": "GAM0VII",
+      "locality": "cross_program"
+    },
+    {
+      "pii_field": "SHOWNEWAUTOO",
+      "pii_category": "content_or_service",
+      "source_program": "GAM0VII",
+      "source_copybook": "",
+      "source_line": 109,
+      "sink_program": "GAM0VSI",
+      "sink_line": 193,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "GAM0VII",
+          "line": 193,
+          "statement": "EXEC CICS LINK PROGRAM('GAM0VSI')"
+        },
+        {
+          "program": "GAM0VII",
+          "line": 194,
+          "statement": "COMMAREA(INPUTS-OUTPUTS)"
+        }
+      ],
+      "evidence": "SHOWNEWAUTOO is moved to INPUTS-OUTPUTS which is then used as COMMAREA in a CICS LINK to GAM0VSI.",
+      "analysed_program": "GAM0VII",
+      "locality": "cross_program"
+    },
+    {
+      "pii_field": "SHOWMAKE",
+      "pii_category": "content_or_service",
+      "source_program": "GAM0VII",
+      "source_copybook": "",
+      "source_line": 98,
+      "sink_program": "GAM0VSI",
+      "sink_line": 283,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "GAM0VII",
+          "line": 283,
+          "statement": "EXEC CICS LINK PROGRAM('GAM0VSI')"
+        },
+        {
+          "program": "GAM0VII",
+          "line": 284,
+          "statement": "COMMAREA(INPUTS-OUTPUTS)"
+        }
+      ],
+      "evidence": "SHOWMAKE is moved to INPUTS-OUTPUTS which is then used as COMMAREA in a CICS LINK to GAM0VSI.",
+      "analysed_program": "GAM0VII",
+      "locality": "cross_program"
+    },
+    {
+      "pii_field": "SHOWMODEL",
+      "pii_category": "content_or_service",
+      "source_program": "GAM0VII",
+      "source_copybook": "",
+      "source_line": 99,
+      "sink_program": "GAM0VSI",
+      "sink_line": 283,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "GAM0VII",
+          "line": 283,
+          "statement": "EXEC CICS LINK PROGRAM('GAM0VSI')"
+        },
+        {
+          "program": "GAM0VII",
+          "line": 284,
+          "statement": "COMMAREA(INPUTS-OUTPUTS)"
+        }
+      ],
+      "evidence": "SHOWMODEL is moved to INPUTS-OUTPUTS which is then used as COMMAREA in a CICS LINK to GAM0VSI.",
+      "analysed_program": "GAM0VII",
+      "locality": "cross_program"
+    },
+    {
+      "pii_field": "SHOWVINO",
+      "pii_category": "content_or_service",
+      "source_program": "GAM0VII",
+      "source_copybook": "",
+      "source_line": 105,
+      "sink_program": "GAM0VSI",
+      "sink_line": 283,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "GAM0VII",
+          "line": 283,
+          "statement": "EXEC CICS LINK PROGRAM('GAM0VSI')"
+        },
+        {
+          "program": "GAM0VII",
+          "line": 284,
+          "statement": "COMMAREA(INPUTS-OUTPUTS)"
+        }
+      ],
+      "evidence": "SHOWVINO is moved to INPUTS-OUTPUTS which is then used as COMMAREA in a CICS LINK to GAM0VSI.",
+      "analysed_program": "GAM0VII",
+      "locality": "cross_program"
+    },
+    {
+      "pii_field": "SHOWYEARO",
+      "pii_category": "content_or_service",
+      "source_program": "GAM0VII",
+      "source_copybook": "",
+      "source_line": 106,
+      "sink_program": "GAM0VSI",
+      "sink_line": 283,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "GAM0VII",
+          "line": 283,
+          "statement": "EXEC CICS LINK PROGRAM('GAM0VSI')"
+        },
+        {
+          "program": "GAM0VII",
+          "line": 284,
+          "statement": "COMMAREA(INPUTS-OUTPUTS)"
+        }
+      ],
+      "evidence": "SHOWYEARO is moved to INPUTS-OUTPUTS which is then used as COMMAREA in a CICS LINK to GAM0VSI.",
+      "analysed_program": "GAM0VII",
+      "locality": "cross_program"
+    },
+    {
+      "pii_field": "SHOWMODELO",
+      "pii_category": "content_or_service",
+      "source_program": "GAM0VII",
+      "source_copybook": "",
+      "source_line": 107,
+      "sink_program": "GAM0VSI",
+      "sink_line": 283,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "GAM0VII",
+          "line": 283,
+          "statement": "EXEC CICS LINK PROGRAM('GAM0VSI')"
+        },
+        {
+          "program": "GAM0VII",
+          "line": 284,
+          "statement": "COMMAREA(INPUTS-OUTPUTS)"
+        }
+      ],
+      "evidence": "SHOWMODELO is moved to INPUTS-OUTPUTS which is then used as COMMAREA in a CICS LINK to GAM0VSI.",
+      "analysed_program": "GAM0VII",
+      "locality": "cross_program"
+    },
+    {
+      "pii_field": "SHOWPRICEO",
+      "pii_category": "content_or_service",
+      "source_program": "GAM0VII",
+      "source_copybook": "",
+      "source_line": 108,
+      "sink_program": "GAM0VSI",
+      "sink_line": 283,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "GAM0VII",
+          "line": 283,
+          "statement": "EXEC CICS LINK PROGRAM('GAM0VSI')"
+        },
+        {
+          "program": "GAM0VII",
+          "line": 284,
+          "statement": "COMMAREA(INPUTS-OUTPUTS)"
+        }
+      ],
+      "evidence": "SHOWPRICEO is moved to INPUTS-OUTPUTS which is then used as COMMAREA in a CICS LINK to GAM0VSI.",
+      "analysed_program": "GAM0VII",
+      "locality": "cross_program"
+    },
+    {
+      "pii_field": "SHOWNEWAUTOO",
+      "pii_category": "content_or_service",
+      "source_program": "GAM0VII",
+      "source_copybook": "",
+      "source_line": 109,
+      "sink_program": "GAM0VSI",
+      "sink_line": 283,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "GAM0VII",
+          "line": 283,
+          "statement": "EXEC CICS LINK PROGRAM('GAM0VSI')"
+        },
+        {
+          "program": "GAM0VII",
+          "line": 284,
+          "statement": "COMMAREA(INPUTS-OUTPUTS)"
+        }
+      ],
+      "evidence": "SHOWNEWAUTOO is moved to INPUTS-OUTPUTS which is then used as COMMAREA in a CICS LINK to GAM0VSI.",
+      "analysed_program": "GAM0VII",
+      "locality": "cross_program"
+    },
+    {
+      "pii_field": "SHOWVINO",
+      "pii_category": "network_transfer",
+      "source_program": "GAM0VII",
+      "source_copybook": "",
+      "source_line": 105,
+      "sink_program": "GAM0VII",
+      "sink_line": 139,
+      "sink_kind": "network_transfer",
+      "sink_kind_raw": "network_transfer",
+      "flow_path": [
+        {
+          "program": "GAM0VII",
+          "line": 139,
+          "statement": "EXEC CICS RETURN TRANSID('GBII')"
+        },
+        {
+          "program": "GAM0VII",
+          "line": 140,
+          "statement": "COMMAREA(INPUTS-OUTPUTS)"
+        }
+      ],
+      "evidence": "SHOWVINO is moved to INPUTS-OUTPUTS which is then used as COMMAREA in a CICS RETURN.",
+      "analysed_program": "GAM0VII",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "SHOWYEARO",
+      "pii_category": "network_transfer",
+      "source_program": "GAM0VII",
+      "source_copybook": "",
+      "source_line": 106,
+      "sink_program": "GAM0VII",
+      "sink_line": 139,
+      "sink_kind": "network_transfer",
+      "sink_kind_raw": "network_transfer",
+      "flow_path": [
+        {
+          "program": "GAM0VII",
+          "line": 139,
+          "statement": "EXEC CICS RETURN TRANSID('GBII')"
+        },
+        {
+          "program": "GAM0VII",
+          "line": 140,
+          "statement": "COMMAREA(INPUTS-OUTPUTS)"
+        }
+      ],
+      "evidence": "SHOWYEARO is moved to INPUTS-OUTPUTS which is then used as COMMAREA in a CICS RETURN.",
+      "analysed_program": "GAM0VII",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "SHOWMODELO",
+      "pii_category": "network_transfer",
+      "source_program": "GAM0VII",
+      "source_copybook": "",
+      "source_line": 107,
+      "sink_program": "GAM0VII",
+      "sink_line": 139,
+      "sink_kind": "network_transfer",
+      "sink_kind_raw": "network_transfer",
+      "flow_path": [
+        {
+          "program": "GAM0VII",
+          "line": 139,
+          "statement": "EXEC CICS RETURN TRANSID('GBII')"
+        },
+        {
+          "program": "GAM0VII",
+          "line": 140,
+          "statement": "COMMAREA(INPUTS-OUTPUTS)"
+        }
+      ],
+      "evidence": "SHOWMODELO is moved to INPUTS-OUTPUTS which is then used as COMMAREA in a CICS RETURN.",
+      "analysed_program": "GAM0VII",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "SHOWPRICEO",
+      "pii_category": "network_transfer",
+      "source_program": "GAM0VII",
+      "source_copybook": "",
+      "source_line": 108,
+      "sink_program": "GAM0VII",
+      "sink_line": 139,
+      "sink_kind": "network_transfer",
+      "sink_kind_raw": "network_transfer",
+      "flow_path": [
+        {
+          "program": "GAM0VII",
+          "line": 139,
+          "statement": "EXEC CICS RETURN TRANSID('GBII')"
+        },
+        {
+          "program": "GAM0VII",
+          "line": 140,
+          "statement": "COMMAREA(INPUTS-OUTPUTS)"
+        }
+      ],
+      "evidence": "SHOWPRICEO is moved to INPUTS-OUTPUTS which is then used as COMMAREA in a CICS RETURN.",
+      "analysed_program": "GAM0VII",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "SHOWNEWAUTOO",
+      "pii_category": "network_transfer",
+      "source_program": "GAM0VII",
+      "source_copybook": "",
+      "source_line": 109,
+      "sink_program": "GAM0VII",
+      "sink_line": 139,
+      "sink_kind": "network_transfer",
+      "sink_kind_raw": "network_transfer",
+      "flow_path": [
+        {
+          "program": "GAM0VII",
+          "line": 139,
+          "statement": "EXEC CICS RETURN TRANSID('GBII')"
+        },
+        {
+          "program": "GAM0VII",
+          "line": 140,
+          "statement": "COMMAREA(INPUTS-OUTPUTS)"
+        }
+      ],
+      "evidence": "SHOWNEWAUTOO is moved to INPUTS-OUTPUTS which is then used as COMMAREA in a CICS RETURN.",
+      "analysed_program": "GAM0VII",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "SHOWVINO",
+      "pii_category": "network_transfer",
+      "source_program": "GAM0VII",
+      "source_copybook": "",
+      "source_line": 105,
+      "sink_program": "GAM0VII",
+      "sink_line": 173,
+      "sink_kind": "network_transfer",
+      "sink_kind_raw": "network_transfer",
+      "flow_path": [
+        {
+          "program": "GAM0VII",
+          "line": 173,
+          "statement": "EXEC CICS RETURN"
+        }
+      ],
+      "evidence": "SHOWVINO is moved to INPUTS-OUTPUTS which is then used as COMMAREA in a CICS RETURN.",
+      "analysed_program": "GAM0VII",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "SHOWYEARO",
+      "pii_category": "network_transfer",
+      "source_program": "GAM0VII",
+      "source_copybook": "",
+      "source_line": 106,
+      "sink_program": "GAM0VII",
+      "sink_line": 173,
+      "sink_kind": "network_transfer",
+      "sink_kind_raw": "network_transfer",
+      "flow_path": [
+        {
+          "program": "GAM0VII",
+          "line": 173,
+          "statement": "EXEC CICS RETURN"
+        }
+      ],
+      "evidence": "SHOWYEARO is moved to INPUTS-OUTPUTS which is then used as COMMAREA in a CICS RETURN.",
+      "analysed_program": "GAM0VII",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "SHOWMODELO",
+      "pii_category": "network_transfer",
+      "source_program": "GAM0VII",
+      "source_copybook": "",
+      "source_line": 107,
+      "sink_program": "GAM0VII",
+      "sink_line": 173,
+      "sink_kind": "network_transfer",
+      "sink_kind_raw": "network_transfer",
+      "flow_path": [
+        {
+          "program": "GAM0VII",
+          "line": 173,
+          "statement": "EXEC CICS RETURN"
+        }
+      ],
+      "evidence": "SHOWMODELO is moved to INPUTS-OUTPUTS which is then used as COMMAREA in a CICS RETURN.",
+      "analysed_program": "GAM0VII",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "SHOWPRICEO",
+      "pii_category": "network_transfer",
+      "source_program": "GAM0VII",
+      "source_copybook": "",
+      "source_line": 108,
+      "sink_program": "GAM0VII",
+      "sink_line": 173,
+      "sink_kind": "network_transfer",
+      "sink_kind_raw": "network_transfer",
+      "flow_path": [
+        {
+          "program": "GAM0VII",
+          "line": 173,
+          "statement": "EXEC CICS RETURN"
+        }
+      ],
+      "evidence": "SHOWPRICEO is moved to INPUTS-OUTPUTS which is then used as COMMAREA in a CICS RETURN.",
+      "analysed_program": "GAM0VII",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "SHOWNEWAUTOO",
+      "pii_category": "network_transfer",
+      "source_program": "GAM0VII",
+      "source_copybook": "",
+      "source_line": 109,
+      "sink_program": "GAM0VII",
+      "sink_line": 173,
+      "sink_kind": "network_transfer",
+      "sink_kind_raw": "network_transfer",
+      "flow_path": [
+        {
+          "program": "GAM0VII",
+          "line": 173,
+          "statement": "EXEC CICS RETURN"
+        }
+      ],
+      "evidence": "SHOWNEWAUTOO is moved to INPUTS-OUTPUTS which is then used as COMMAREA in a CICS RETURN.",
+      "analysed_program": "GAM0VII",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "SHOWVINO",
+      "pii_category": "network_transfer",
+      "source_program": "GAM0VII",
+      "source_copybook": "",
+      "source_line": 105,
+      "sink_program": "GAM0VII",
+      "sink_line": 263,
+      "sink_kind": "network_transfer",
+      "sink_kind_raw": "network_transfer",
+      "flow_path": [
+        {
+          "program": "GAM0VII",
+          "line": 263,
+          "statement": "EXEC CICS RETURN"
+        }
+      ],
+      "evidence": "SHOWVINO is moved to INPUTS-OUTPUTS which is then used as COMMAREA in a CICS RETURN.",
+      "analysed_program": "GAM0VII",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "SHOWYEARO",
+      "pii_category": "network_transfer",
+      "source_program": "GAM0VII",
+      "source_copybook": "",
+      "source_line": 106,
+      "sink_program": "GAM0VII",
+      "sink_line": 263,
+      "sink_kind": "network_transfer",
+      "sink_kind_raw": "network_transfer",
+      "flow_path": [
+        {
+          "program": "GAM0VII",
+          "line": 263,
+          "statement": "EXEC CICS RETURN"
+        }
+      ],
+      "evidence": "SHOWYEARO is moved to INPUTS-OUTPUTS which is then used as COMMAREA in a CICS RETURN.",
+      "analysed_program": "GAM0VII",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "SHOWMODELO",
+      "pii_category": "network_transfer",
+      "source_program": "GAM0VII",
+      "source_copybook": "",
+      "source_line": 107,
+      "sink_program": "GAM0VII",
+      "sink_line": 263,
+      "sink_kind": "network_transfer",
+      "sink_kind_raw": "network_transfer",
+      "flow_path": [
+        {
+          "program": "GAM0VII",
+          "line": 263,
+          "statement": "EXEC CICS RETURN"
+        }
+      ],
+      "evidence": "SHOWMODELO is moved to INPUTS-OUTPUTS which is then used as COMMAREA in a CICS RETURN.",
+      "analysed_program": "GAM0VII",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "SHOWPRICEO",
+      "pii_category": "network_transfer",
+      "source_program": "GAM0VII",
+      "source_copybook": "",
+      "source_line": 108,
+      "sink_program": "GAM0VII",
+      "sink_line": 263,
+      "sink_kind": "network_transfer",
+      "sink_kind_raw": "network_transfer",
+      "flow_path": [
+        {
+          "program": "GAM0VII",
+          "line": 263,
+          "statement": "EXEC CICS RETURN"
+        }
+      ],
+      "evidence": "SHOWPRICEO is moved to INPUTS-OUTPUTS which is then used as COMMAREA in a CICS RETURN.",
+      "analysed_program": "GAM0VII",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "SHOWNEWAUTOO",
+      "pii_category": "network_transfer",
+      "source_program": "GAM0VII",
+      "source_copybook": "",
+      "source_line": 109,
+      "sink_program": "GAM0VII",
+      "sink_line": 263,
+      "sink_kind": "network_transfer",
+      "sink_kind_raw": "network_transfer",
+      "flow_path": [
+        {
+          "program": "GAM0VII",
+          "line": 263,
+          "statement": "EXEC CICS RETURN"
+        }
+      ],
+      "evidence": "SHOWNEWAUTOO is moved to INPUTS-OUTPUTS which is then used as COMMAREA in a CICS RETURN.",
+      "analysed_program": "GAM0VII",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "SHOWVINO",
+      "pii_category": "content_or_service",
+      "source_program": "GAM0VII",
+      "source_copybook": "",
+      "source_line": 105,
+      "sink_program": "GAM0VDI",
+      "sink_line": 349,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "GAM0VII",
+          "line": 349,
+          "statement": "EXEC CICS XCTL PROGRAM('GAM0VDI')"
+        },
+        {
+          "program": "GAM0VII",
+          "line": 350,
+          "statement": "COMMAREA( INPUTS-OUTPUTS )"
+        }
+      ],
+      "evidence": "SHOWVINO is moved to INPUTS-OUTPUTS which is then used as COMMAREA in a CICS XCTL to GAM0VDI.",
+      "analysed_program": "GAM0VII",
+      "locality": "cross_program"
+    },
+    {
+      "pii_field": "SHOWYEARO",
+      "pii_category": "content_or_service",
+      "source_program": "GAM0VII",
+      "source_copybook": "",
+      "source_line": 106,
+      "sink_program": "GAM0VDI",
+      "sink_line": 349,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "GAM0VII",
+          "line": 349,
+          "statement": "EXEC CICS XCTL PROGRAM('GAM0VDI')"
+        },
+        {
+          "program": "GAM0VII",
+          "line": 350,
+          "statement": "COMMAREA( INPUTS-OUTPUTS )"
+        }
+      ],
+      "evidence": "SHOWYEARO is moved to INPUTS-OUTPUTS which is then used as COMMAREA in a CICS XCTL to GAM0VDI.",
+      "analysed_program": "GAM0VII",
+      "locality": "cross_program"
+    },
+    {
+      "pii_field": "SHOWMODELO",
+      "pii_category": "content_or_service",
+      "source_program": "GAM0VII",
+      "source_copybook": "",
+      "source_line": 107,
+      "sink_program": "GAM0VDI",
+      "sink_line": 349,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "GAM0VII",
+          "line": 349,
+          "statement": "EXEC CICS XCTL PROGRAM('GAM0VDI')"
+        },
+        {
+          "program": "GAM0VII",
+          "line": 350,
+          "statement": "COMMAREA( INPUTS-OUTPUTS )"
+        }
+      ],
+      "evidence": "SHOWMODELO is moved to INPUTS-OUTPUTS which is then used as COMMAREA in a CICS XCTL to GAM0VDI.",
+      "analysed_program": "GAM0VII",
+      "locality": "cross_program"
+    },
+    {
+      "pii_field": "SHOWPRICEO",
+      "pii_category": "content_or_service",
+      "source_program": "GAM0VII",
+      "source_copybook": "",
+      "source_line": 108,
+      "sink_program": "GAM0VDI",
+      "sink_line": 349,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "GAM0VII",
+          "line": 349,
+          "statement": "EXEC CICS XCTL PROGRAM('GAM0VDI')"
+        },
+        {
+          "program": "GAM0VII",
+          "line": 350,
+          "statement": "COMMAREA( INPUTS-OUTPUTS )"
+        }
+      ],
+      "evidence": "SHOWPRICEO is moved to INPUTS-OUTPUTS which is then used as COMMAREA in a CICS XCTL to GAM0VDI.",
+      "analysed_program": "GAM0VII",
+      "locality": "cross_program"
+    },
+    {
+      "pii_field": "SHOWNEWAUTOO",
+      "pii_category": "content_or_service",
+      "source_program": "GAM0VII",
+      "source_copybook": "",
+      "source_line": 109,
+      "sink_program": "GAM0VDI",
+      "sink_line": 349,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "GAM0VII",
+          "line": 349,
+          "statement": "EXEC CICS XCTL PROGRAM('GAM0VDI')"
+        },
+        {
+          "program": "GAM0VII",
+          "line": 350,
+          "statement": "COMMAREA( INPUTS-OUTPUTS )"
+        }
+      ],
+      "evidence": "SHOWNEWAUTOO is moved to INPUTS-OUTPUTS which is then used as COMMAREA in a CICS XCTL to GAM0VDI.",
+      "analysed_program": "GAM0VII",
+      "locality": "cross_program"
+    },
+    {
+      "pii_field": "CA-MAKE",
+      "pii_category": "account or card numbers",
+      "source_program": "GAM0VMI",
+      "source_copybook": "",
+      "source_line": 106,
+      "sink_program": "GAM0VMI",
+      "sink_line": 243,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "GAM0VMI",
+          "line": 152,
+          "statement": "MOVE DFHCOMMAREA TO COMMAREA"
+        },
+        {
+          "program": "GAM0VMI",
+          "line": 243,
+          "statement": "MOVE CA-MAKE (TEMP-INDEX) TO VALIDMAKE (TEMP-INDEX)"
+        }
+      ],
+      "evidence": "The field CA-MAKE is moved from the COMMAREA to VALIDMAKE within the program.",
+      "analysed_program": "GAM0VMI",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CA-MODEL",
+      "pii_category": "account or card numbers",
+      "source_program": "GAM0VMI",
+      "source_copybook": "",
+      "source_line": 109,
+      "sink_program": "GAM0VMI",
+      "sink_line": 301,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "GAM0VMI",
+          "line": 152,
+          "statement": "MOVE DFHCOMMAREA TO COMMAREA"
+        },
+        {
+          "program": "GAM0VMI",
+          "line": 301,
+          "statement": "MOVE CA-MODEL (TEMP-INDEX) TO VALIDMODEL (TEMP-INDEX)"
+        }
+      ],
+      "evidence": "The field CA-MODEL is moved from the COMMAREA to VALIDMODEL within the program.",
+      "analysed_program": "GAM0VMI",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CA-MAKE-OUTPUT",
+      "pii_category": "contact details",
+      "source_program": "GAM0VMI",
+      "source_copybook": "",
+      "source_line": 107,
+      "sink_program": "GAM0VMI",
+      "sink_line": 248,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "GAM0VMI",
+          "line": 152,
+          "statement": "MOVE DFHCOMMAREA TO COMMAREA"
+        },
+        {
+          "program": "GAM0VMI",
+          "line": 248,
+          "statement": "MOVE CA-MAKE-OUTPUT TO OUTPUTMESSAGE"
+        }
+      ],
+      "evidence": "The field CA-MAKE-OUTPUT is moved from the COMMAREA to OUTPUTMESSAGE within the program.",
+      "analysed_program": "GAM0VMI",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CA-MODEL-OUTPUT",
+      "pii_category": "contact details",
+      "source_program": "GAM0VMI",
+      "source_copybook": "",
+      "source_line": 110,
+      "sink_program": "GAM0VMI",
+      "sink_line": 306,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "GAM0VMI",
+          "line": 152,
+          "statement": "MOVE DFHCOMMAREA TO COMMAREA"
+        },
+        {
+          "program": "GAM0VMI",
+          "line": 306,
+          "statement": "MOVE CA-MODEL-OUTPUT TO OUTPUTMESSAGE2"
+        }
+      ],
+      "evidence": "The field CA-MODEL-OUTPUT is moved from the COMMAREA to OUTPUTMESSAGE2 within the program.",
+      "analysed_program": "GAM0VMI",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CA-GAMMAKE",
+      "pii_category": "account or card numbers",
+      "source_program": "GAM0VMI",
+      "source_copybook": "",
+      "source_line": 112,
+      "sink_program": "GAM0VMI",
+      "sink_line": 280,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "GAM0VMI",
+          "line": 152,
+          "statement": "MOVE DFHCOMMAREA TO COMMAREA"
+        },
+        {
+          "program": "GAM0VMI",
+          "line": 280,
+          "statement": "MOVE CA-MAKE (SELECTIONNUMBER) TO CA-GAMMAKE"
+        }
+      ],
+      "evidence": "The field CA-GAMMAKE is moved from the COMMAREA to CA-GAMMAKE within the program.",
+      "analysed_program": "GAM0VMI",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CA-GAMMODEL",
+      "pii_category": "account or card numbers",
+      "source_program": "GAM0VMI",
+      "source_copybook": "",
+      "source_line": 113,
+      "sink_program": "GAM0VMI",
+      "sink_line": 339,
+      "sink_kind": "network_transfer",
+      "sink_kind_raw": "network_transfer",
+      "flow_path": [
+        {
+          "program": "GAM0VMI",
+          "line": 152,
+          "statement": "MOVE DFHCOMMAREA TO COMMAREA"
+        },
+        {
+          "program": "GAM0VMI",
+          "line": 339,
+          "statement": "MOVE CA-MODEL(SELECTIONNUMBER) TO CA-GAMMODEL"
+        },
+        {
+          "program": "GAM0VMI",
+          "line": 341,
+          "statement": "EXEC CICS XCTL PROGRAM ('GAM0VII')"
+        }
+      ],
+      "evidence": "The field CA-GAMMODEL is moved from the COMMAREA to CA-GAMMODEL and then passed to another program via XCTL.",
+      "analysed_program": "GAM0VMI",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CA-GAMMAKE",
+      "pii_category": "account or card numbers",
+      "source_program": "GAM0VMI",
+      "source_copybook": "",
+      "source_line": 112,
+      "sink_program": "GAM0VMI",
+      "sink_line": 455,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "GAM0VMI",
+          "line": 152,
+          "statement": "MOVE DFHCOMMAREA TO COMMAREA"
+        },
+        {
+          "program": "GAM0VMI",
+          "line": 455,
+          "statement": "MOVE CA-MAKE (SELECTIONNUMBER) TO CA-GAMMAKE"
+        }
+      ],
+      "evidence": "The field CA-GAMMAKE is moved from the COMMAREA to CA-GAMMAKE within the program.",
+      "analysed_program": "GAM0VMI",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CA-GAMMODEL",
+      "pii_category": "account or card numbers",
+      "source_program": "GAM0VMI",
+      "source_copybook": "",
+      "source_line": 113,
+      "sink_program": "GAM0VMI",
+      "sink_line": 516,
+      "sink_kind": "network_transfer",
+      "sink_kind_raw": "network_transfer",
+      "flow_path": [
+        {
+          "program": "GAM0VMI",
+          "line": 152,
+          "statement": "MOVE DFHCOMMAREA TO COMMAREA"
+        },
+        {
+          "program": "GAM0VMI",
+          "line": 516,
+          "statement": "MOVE CA-MODEL(SELECTIONNUMBER) TO CA-GAMMODEL"
+        },
+        {
+          "program": "GAM0VMI",
+          "line": 518,
+          "statement": "EXEC CICS XCTL PROGRAM ('GAM0VII')"
+        }
+      ],
+      "evidence": "The field CA-GAMMODEL is moved from the COMMAREA to CA-GAMMODEL and then passed to another program via XCTL.",
+      "analysed_program": "GAM0VMI",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "VIN-TEXT",
+      "pii_category": "identifier",
+      "source_program": "GAM0VSI",
+      "source_copybook": "GAM0BET",
+      "source_line": 60,
+      "sink_program": "GAM0VSI",
+      "sink_line": 244,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "GAM0VSI",
+          "line": "GAM0BET:60",
+          "statement": "FETCH ICURSOR INTO :VIN-TEXT"
+        },
+        {
+          "program": "GAM0VSI",
+          "line": "158",
+          "statement": "MOVE VIN-TEXT TO VINO (POS-INDEX)"
+        },
+        {
+          "program": "GAM0VSI",
+          "line": "244",
+          "statement": "MOVE INANDOUTS TO DFHCOMMAREA"
+        }
+      ],
+      "evidence": "VIN-TEXT is fetched from the database and moved to VINO in INANDOUTS, which is then sent to DFHCOMMAREA via a CICS RETURN.",
+      "analysed_program": "GAM0VSI",
+      "source_copybook_path": "/home/ms_venkat/snap/snapd-desktop-integration/391/Documents/Github/COLLAB/COBCheck/testbeds/wild/xcobol/IBM_idz-utilities/GAM0BET.cpy",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "DATEADDED",
+      "pii_category": "date_of_birth",
+      "source_program": "GAM0VSI",
+      "source_copybook": "GAM0BET",
+      "source_line": 91,
+      "sink_program": "GAM0VSI",
+      "sink_line": 0,
+      "sink_kind": "unknown",
+      "sink_kind_raw": "null",
+      "flow_path": [],
+      "evidence": "DATEADDED is declared but not used in the provided code.",
+      "analysed_program": "GAM0VSI",
+      "source_copybook_path": "/home/ms_venkat/snap/snapd-desktop-integration/391/Documents/Github/COLLAB/COBCheck/testbeds/wild/xcobol/IBM_idz-utilities/GAM0BET.cpy",
+      "locality": "intra_program"
+    }
+  ]
+}

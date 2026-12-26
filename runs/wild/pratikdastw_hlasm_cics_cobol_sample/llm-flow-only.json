@@ -1,0 +1,460 @@
+{
+  "arm": "llm-flow-only",
+  "model": "Qwen/Qwen2.5-Coder-32B-Instruct-AWQ",
+  "provider": "local",
+  "settings": {
+    "temperature": 0.0,
+    "max_tokens": 6000,
+    "seed": 0
+  },
+  "backend": {
+    "provider": "local",
+    "model": "Qwen/Qwen2.5-Coder-32B-Instruct-AWQ",
+    "settings": {
+      "temperature": 0.0,
+      "max_tokens": 6000,
+      "seed": 0
+    },
+    "base_url": "http://127.0.0.1:8000/v1",
+    "server": {
+      "models": [
+        {
+          "id": "Qwen/Qwen2.5-Coder-32B-Instruct-AWQ",
+          "root": "Qwen/Qwen2.5-Coder-32B-Instruct-AWQ",
+          "max_model_len": 131072,
+          "owned_by": "vllm"
+        }
+      ],
+      "server_version": "0.35.0"
+    }
+  },
+  "prompt_version": "flow-v2",
+  "programs_analysed": [
+    "CUSTDB2",
+    "CUSTMAIN"
+  ],
+  "skipped_programs": [],
+  "requests": {
+    "total": 2,
+    "sent": 2,
+    "cached": 0,
+    "failed": 0
+  },
+  "request_log": [
+    {
+      "program": "CUSTDB2",
+      "file": "testbeds/wild/pratikdastw_hlasm_cics_cobol_sample/CUSTDB2.CBL",
+      "status": "sent",
+      "seconds": 51.0,
+      "answers": 7
+    },
+    {
+      "program": "CUSTMAIN",
+      "file": "testbeds/wild/pratikdastw_hlasm_cics_cobol_sample/CUSTMAIN.CBL",
+      "status": "sent",
+      "seconds": 26.7,
+      "answers": 5
+    }
+  ],
+  "failed": [],
+  "complete": true,
+  "malformed_answers": 0,
+  "truncation_retry_max_tokens": 16000,
+  "truncated_answers": [],
+  "total_flows": 12,
+  "flows": [
+    {
+      "pii_field": "CUST-ID",
+      "pii_category": "identifier",
+      "source_program": "CUSTDB2",
+      "source_copybook": "CUSTDEF",
+      "source_line": 7,
+      "sink_program": "CUSTDB2",
+      "sink_line": 34,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "CUSTDB2",
+          "line": "CUSTDEF:7",
+          "statement": "05  CUST-ID             PIC X(6)."
+        },
+        {
+          "program": "CUSTDB2",
+          "line": "34",
+          "statement": "MOVE CUST-ID TO DB-ID."
+        }
+      ],
+      "evidence": "The customer identifier (CUST-ID) is moved to DB-ID and used in a SQL query to fetch customer data.",
+      "analysed_program": "CUSTDB2",
+      "source_copybook_path": "/home/ms_venkat/snap/snapd-desktop-integration/391/Documents/Github/COLLAB/COBCheck/testbeds/wild/pratikdastw_hlasm_cics_cobol_sample/CUSTDEF.CPY",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUST-NAME",
+      "pii_category": "name",
+      "source_program": "CUSTDB2",
+      "source_copybook": "CUSTDEF",
+      "source_line": 8,
+      "sink_program": "CUSTDB2",
+      "sink_line": 48,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "CUSTDB2",
+          "line": "CUSTDEF:8",
+          "statement": "05  CUST-NAME           PIC X(30)."
+        },
+        {
+          "program": "CUSTDB2",
+          "line": "37",
+          "statement": "SELECT CUST_NAME, CUST_ADDRESS, CUST_BALANCE,"
+        },
+        {
+          "program": "CUSTDB2",
+          "line": "39",
+          "statement": "INTO :DB-NAME, :DB-ADDRESS, :DB-BALANCE,"
+        },
+        {
+          "program": "CUSTDB2",
+          "line": "48",
+          "statement": "MOVE DB-NAME TO CUST-NAME"
+        }
+      ],
+      "evidence": "The customer name (CUST-NAME) is fetched from the database and moved to CUST-NAME.",
+      "analysed_program": "CUSTDB2",
+      "source_copybook_path": "/home/ms_venkat/snap/snapd-desktop-integration/391/Documents/Github/COLLAB/COBCheck/testbeds/wild/pratikdastw_hlasm_cics_cobol_sample/CUSTDEF.CPY",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUST-ADDRESS",
+      "pii_category": "contact_details",
+      "source_program": "CUSTDB2",
+      "source_copybook": "CUSTDEF",
+      "source_line": 9,
+      "sink_program": "CUSTDB2",
+      "sink_line": 49,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "CUSTDB2",
+          "line": "CUSTDEF:9",
+          "statement": "05  CUST-ADDRESS        PIC X(50)."
+        },
+        {
+          "program": "CUSTDB2",
+          "line": "37",
+          "statement": "SELECT CUST_NAME, CUST_ADDRESS, CUST_BALANCE,"
+        },
+        {
+          "program": "CUSTDB2",
+          "line": "39",
+          "statement": "INTO :DB-NAME, :DB-ADDRESS, :DB-BALANCE,"
+        },
+        {
+          "program": "CUSTDB2",
+          "line": "49",
+          "statement": "MOVE DB-ADDRESS TO CUST-ADDRESS"
+        }
+      ],
+      "evidence": "The customer address (CUST-ADDRESS) is fetched from the database and moved to CUST-ADDRESS.",
+      "analysed_program": "CUSTDB2",
+      "source_copybook_path": "/home/ms_venkat/snap/snapd-desktop-integration/391/Documents/Github/COLLAB/COBCheck/testbeds/wild/pratikdastw_hlasm_cics_cobol_sample/CUSTDEF.CPY",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUST-BALANCE",
+      "pii_category": "account_or_card_numbers",
+      "source_program": "CUSTDB2",
+      "source_copybook": "CUSTDEF",
+      "source_line": 10,
+      "sink_program": "CUSTDB2",
+      "sink_line": 50,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "CUSTDB2",
+          "line": "CUSTDEF:10",
+          "statement": "05  CUST-BALANCE        PIC S9(9)V99 COMP-3."
+        },
+        {
+          "program": "CUSTDB2",
+          "line": "37",
+          "statement": "SELECT CUST_NAME, CUST_ADDRESS, CUST_BALANCE,"
+        },
+        {
+          "program": "CUSTDB2",
+          "line": "39",
+          "statement": "INTO :DB-NAME, :DB-ADDRESS, :DB-BALANCE,"
+        },
+        {
+          "program": "CUSTDB2",
+          "line": "50",
+          "statement": "MOVE DB-BALANCE TO CUST-BALANCE"
+        }
+      ],
+      "evidence": "The customer balance (CUST-BALANCE) is fetched from the database and moved to CUST-BALANCE.",
+      "analysed_program": "CUSTDB2",
+      "source_copybook_path": "/home/ms_venkat/snap/snapd-desktop-integration/391/Documents/Github/COLLAB/COBCheck/testbeds/wild/pratikdastw_hlasm_cics_cobol_sample/CUSTDEF.CPY",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUST-LAST-PAYMENT",
+      "pii_category": "account_or_card_numbers",
+      "source_program": "CUSTDB2",
+      "source_copybook": "CUSTDEF",
+      "source_line": 11,
+      "sink_program": "CUSTDB2",
+      "sink_line": 51,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "CUSTDB2",
+          "line": "CUSTDEF:11",
+          "statement": "05  CUST-LAST-PAYMENT   PIC S9(9)V99 COMP-3."
+        },
+        {
+          "program": "CUSTDB2",
+          "line": "37",
+          "statement": "SELECT CUST_NAME, CUST_ADDRESS, CUST_BALANCE,"
+        },
+        {
+          "program": "CUSTDB2",
+          "line": "39",
+          "statement": "INTO :DB-NAME, :DB-ADDRESS, :DB-BALANCE,"
+        },
+        {
+          "program": "CUSTDB2",
+          "line": "51",
+          "statement": "MOVE DB-LAST-PAYMENT TO CUST-LAST-PAYMENT"
+        }
+      ],
+      "evidence": "The last payment amount (CUST-LAST-PAYMENT) is fetched from the database and moved to CUST-LAST-PAYMENT.",
+      "analysed_program": "CUSTDB2",
+      "source_copybook_path": "/home/ms_venkat/snap/snapd-desktop-integration/391/Documents/Github/COLLAB/COBCheck/testbeds/wild/pratikdastw_hlasm_cics_cobol_sample/CUSTDEF.CPY",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUST-ACCOUNT-TYPE",
+      "pii_category": "account_or_card_numbers",
+      "source_program": "CUSTDB2",
+      "source_copybook": "CUSTDEF",
+      "source_line": 12,
+      "sink_program": "CUSTDB2",
+      "sink_line": 52,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "CUSTDB2",
+          "line": "CUSTDEF:12",
+          "statement": "05  CUST-ACCOUNT-TYPE   PIC X(1)."
+        },
+        {
+          "program": "CUSTDB2",
+          "line": "37",
+          "statement": "SELECT CUST_NAME, CUST_ADDRESS, CUST_BALANCE,"
+        },
+        {
+          "program": "CUSTDB2",
+          "line": "39",
+          "statement": "INTO :DB-NAME, :DB-ADDRESS, :DB-BALANCE,"
+        },
+        {
+          "program": "CUSTDB2",
+          "line": "52",
+          "statement": "MOVE DB-ACCOUNT-TYPE TO CUST-ACCOUNT-TYPE"
+        }
+      ],
+      "evidence": "The customer account type (CUST-ACCOUNT-TYPE) is fetched from the database and moved to CUST-ACCOUNT-TYPE.",
+      "analysed_program": "CUSTDB2",
+      "source_copybook_path": "/home/ms_venkat/snap/snapd-desktop-integration/391/Documents/Github/COLLAB/COBCheck/testbeds/wild/pratikdastw_hlasm_cics_cobol_sample/CUSTDEF.CPY",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUST-CREDIT-LIMIT",
+      "pii_category": "account_or_card_numbers",
+      "source_program": "CUSTDB2",
+      "source_copybook": "CUSTDEF",
+      "source_line": 13,
+      "sink_program": "CUSTDB2",
+      "sink_line": 53,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "CUSTDB2",
+          "line": "CUSTDEF:13",
+          "statement": "05  CUST-CREDIT-LIMIT   PIC S9(9)V99 COMP-3."
+        },
+        {
+          "program": "CUSTDB2",
+          "line": "37",
+          "statement": "SELECT CUST_NAME, CUST_ADDRESS, CUST_BALANCE,"
+        },
+        {
+          "program": "CUSTDB2",
+          "line": "39",
+          "statement": "INTO :DB-NAME, :DB-ADDRESS, :DB-BALANCE,"
+        },
+        {
+          "program": "CUSTDB2",
+          "line": "53",
+          "statement": "MOVE DB-CREDIT-LIMIT TO CUST-CREDIT-LIMIT"
+        }
+      ],
+      "evidence": "The customer credit limit (CUST-CREDIT-LIMIT) is fetched from the database and moved to CUST-CREDIT-LIMIT.",
+      "analysed_program": "CUSTDB2",
+      "source_copybook_path": "/home/ms_venkat/snap/snapd-desktop-integration/391/Documents/Github/COLLAB/COBCheck/testbeds/wild/pratikdastw_hlasm_cics_cobol_sample/CUSTDEF.CPY",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "IN-CUSTOMER-ID",
+      "pii_category": "identifier",
+      "source_program": "CUSTMAIN",
+      "source_copybook": "",
+      "source_line": 42,
+      "sink_program": "CUSTMAIN",
+      "sink_line": 63,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "CUSTMAIN",
+          "line": 42,
+          "statement": "RECEIVE MAP('CUSTMAP')"
+        },
+        {
+          "program": "CUSTMAIN",
+          "line": 63,
+          "statement": "MOVE IN-CUSTOMER-ID TO CA-CUSTOMER-ID"
+        },
+        {
+          "program": "CUSTMAIN",
+          "line": 66,
+          "statement": "LINK PROGRAM('CUSTDB2')"
+        }
+      ],
+      "evidence": "The customer ID is received from the map and then moved to the communication area before being linked to another program.",
+      "analysed_program": "CUSTMAIN",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUST-NAME",
+      "pii_category": "name",
+      "source_program": "CUSTMAIN",
+      "source_copybook": "CUSTDEF",
+      "source_line": 8,
+      "sink_program": "CUSTMAIN",
+      "sink_line": 72,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "CUSTMAIN",
+          "line": 66,
+          "statement": "LINK PROGRAM('CUSTDB2')"
+        },
+        {
+          "program": "CUSTMAIN",
+          "line": 72,
+          "statement": "MOVE CUST-NAME TO OUT-CUSTOMER-NAME"
+        }
+      ],
+      "evidence": "The customer name is moved to the output field after being retrieved from the database.",
+      "analysed_program": "CUSTMAIN",
+      "source_copybook_path": "/home/ms_venkat/snap/snapd-desktop-integration/391/Documents/Github/COLLAB/COBCheck/testbeds/wild/pratikdastw_hlasm_cics_cobol_sample/CUSTDEF.CPY",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUST-ADDRESS",
+      "pii_category": "contact_details",
+      "source_program": "CUSTMAIN",
+      "source_copybook": "CUSTDEF",
+      "source_line": 9,
+      "sink_program": "CUSTMAIN",
+      "sink_line": 73,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "CUSTMAIN",
+          "line": 66,
+          "statement": "LINK PROGRAM('CUSTDB2')"
+        },
+        {
+          "program": "CUSTMAIN",
+          "line": 73,
+          "statement": "MOVE CUST-ADDRESS TO OUT-CUSTOMER-ADDRESS"
+        }
+      ],
+      "evidence": "The customer address is moved to the output field after being retrieved from the database.",
+      "analysed_program": "CUSTMAIN",
+      "source_copybook_path": "/home/ms_venkat/snap/snapd-desktop-integration/391/Documents/Github/COLLAB/COBCheck/testbeds/wild/pratikdastw_hlasm_cics_cobol_sample/CUSTDEF.CPY",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUST-BALANCE",
+      "pii_category": "account_or_card_numbers",
+      "source_program": "CUSTMAIN",
+      "source_copybook": "CUSTDEF",
+      "source_line": 10,
+      "sink_program": "CUSTMAIN",
+      "sink_line": 74,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "CUSTMAIN",
+          "line": 66,
+          "statement": "LINK PROGRAM('CUSTDB2')"
+        },
+        {
+          "program": "CUSTMAIN",
+          "line": 74,
+          "statement": "MOVE CUST-BALANCE TO OUT-CUSTOMER-BALANCE"
+        }
+      ],
+      "evidence": "The customer balance is moved to the output field after being retrieved from the database.",
+      "analysed_program": "CUSTMAIN",
+      "source_copybook_path": "/home/ms_venkat/snap/snapd-desktop-integration/391/Documents/Github/COLLAB/COBCheck/testbeds/wild/pratikdastw_hlasm_cics_cobol_sample/CUSTDEF.CPY",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUST-BALANCE",
+      "pii_category": "account_or_card_numbers",
+      "source_program": "CUSTMAIN",
+      "source_copybook": "CUSTDEF",
+      "source_line": 10,
+      "sink_program": "CUSTMAIN",
+      "sink_line": 77,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "CUSTMAIN",
+          "line": 66,
+          "statement": "LINK PROGRAM('CUSTDB2')"
+        },
+        {
+          "program": "CUSTMAIN",
+          "line": 77,
+          "statement": "MOVE CUST-BALANCE TO WS-BASE-AMOUNT"
+        },
+        {
+          "program": "CUSTMAIN",
+          "line": 78,
+          "statement": "CALL 'CUSTHLPR'"
+        }
+      ],
+      "evidence": "The customer balance is used in a call to an HLASM routine for complex calculations.",
+      "analysed_program": "CUSTMAIN",
+      "source_copybook_path": "/home/ms_venkat/snap/snapd-desktop-integration/391/Documents/Github/COLLAB/COBCheck/testbeds/wild/pratikdastw_hlasm_cics_cobol_sample/CUSTDEF.CPY",
+      "locality": "intra_program"
+    }
+  ]
+}

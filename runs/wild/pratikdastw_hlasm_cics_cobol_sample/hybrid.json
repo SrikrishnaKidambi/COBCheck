@@ -1,0 +1,2845 @@
+{
+  "cobcheck_version": "0.1.0",
+  "generated_at": "2026-12-26T08:25:42.688668+00:00",
+  "total_violations": 59,
+  "violations": [
+    {
+      "violation_id": "HYB-00001",
+      "rule_id": "R1",
+      "gdpr_article": "Art. 5(1)(f)",
+      "severity": "high",
+      "pii_field": "DB-NAME",
+      "pii_category": "names",
+      "source": {
+        "program": "CUSTDB2",
+        "copybook": "",
+        "line": 19
+      },
+      "sink": {
+        "kind": "display",
+        "program": "CUSTDB2",
+        "line": 48
+      },
+      "flow_path": [
+        {
+          "program": "CUSTDB2",
+          "line": 19,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CUSTDB2",
+          "line": 48,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CUSTDB2"
+      ],
+      "boundaries": [],
+      "rationale": "The field DB-NAME, which contains personal data (names), is moved to CUST-NAME and then potentially displayed or logged via the CICS RETURN statement without any masking or encryption.",
+      "remediation": "Apply a masking or encryption operation to DB-NAME before moving it to CUST-NAME or ensure that the CICS RETURN statement does not log or display personal data."
+    },
+    {
+      "violation_id": "HYB-00002",
+      "rule_id": "R1",
+      "gdpr_article": "Art. 5(1)(f)",
+      "severity": "high",
+      "pii_field": "DB-ADDRESS",
+      "pii_category": "contact details",
+      "source": {
+        "program": "CUSTDB2",
+        "copybook": "",
+        "line": 20
+      },
+      "sink": {
+        "kind": "display",
+        "program": "CUSTDB2",
+        "line": 49
+      },
+      "flow_path": [
+        {
+          "program": "CUSTDB2",
+          "line": 20,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CUSTDB2",
+          "line": 49,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CUSTDB2"
+      ],
+      "boundaries": [],
+      "rationale": "The field DB-ADDRESS, which contains personal data (contact details), is moved to CUST-ADDRESS and then potentially displayed or logged via the CICS RETURN statement without any masking or encryption.",
+      "remediation": "Apply a masking or encryption operation to DB-ADDRESS before moving it to CUST-ADDRESS or ensure that the CICS RETURN statement does not log or display personal data."
+    },
+    {
+      "violation_id": "HYB-00003",
+      "rule_id": "R1",
+      "gdpr_article": "Art. 5(1)(f)",
+      "severity": "high",
+      "pii_field": "DB-BALANCE",
+      "pii_category": "financial data",
+      "source": {
+        "program": "CUSTDB2",
+        "copybook": "",
+        "line": 21
+      },
+      "sink": {
+        "kind": "display",
+        "program": "CUSTDB2",
+        "line": 50
+      },
+      "flow_path": [
+        {
+          "program": "CUSTDB2",
+          "line": 21,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CUSTDB2",
+          "line": 50,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CUSTDB2"
+      ],
+      "boundaries": [],
+      "rationale": "The field DB-BALANCE, which contains personal data (financial data), is moved to CUST-BALANCE and then potentially displayed or logged via the CICS RETURN statement without any masking or encryption.",
+      "remediation": "Apply a masking or encryption operation to DB-BALANCE before moving it to CUST-BALANCE or ensure that the CICS RETURN statement does not log or display personal data."
+    },
+    {
+      "violation_id": "HYB-00004",
+      "rule_id": "R1",
+      "gdpr_article": "Art. 5(1)(f)",
+      "severity": "high",
+      "pii_field": "DB-LAST-PAYMENT",
+      "pii_category": "financial data",
+      "source": {
+        "program": "CUSTDB2",
+        "copybook": "",
+        "line": 22
+      },
+      "sink": {
+        "kind": "display",
+        "program": "CUSTDB2",
+        "line": 51
+      },
+      "flow_path": [
+        {
+          "program": "CUSTDB2",
+          "line": 22,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CUSTDB2",
+          "line": 51,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CUSTDB2"
+      ],
+      "boundaries": [],
+      "rationale": "The field DB-LAST-PAYMENT, which contains personal data (financial data), is moved to CUST-LAST-PAYMENT and then potentially displayed or logged via the CICS RETURN statement without any masking or encryption.",
+      "remediation": "Apply a masking or encryption operation to DB-LAST-PAYMENT before moving it to CUST-LAST-PAYMENT or ensure that the CICS RETURN statement does not log or display personal data."
+    },
+    {
+      "violation_id": "HYB-00005",
+      "rule_id": "R1",
+      "gdpr_article": "Art. 5(1)(f)",
+      "severity": "high",
+      "pii_field": "DB-ACCOUNT-TYPE",
+      "pii_category": "employment or health data",
+      "source": {
+        "program": "CUSTDB2",
+        "copybook": "",
+        "line": 23
+      },
+      "sink": {
+        "kind": "display",
+        "program": "CUSTDB2",
+        "line": 52
+      },
+      "flow_path": [
+        {
+          "program": "CUSTDB2",
+          "line": 23,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CUSTDB2",
+          "line": 52,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CUSTDB2"
+      ],
+      "boundaries": [],
+      "rationale": "The field DB-ACCOUNT-TYPE, which could contain personal data (employment or health data), is moved to CUST-ACCOUNT-TYPE and then potentially displayed or logged via the CICS RETURN statement without any masking or encryption.",
+      "remediation": "Apply a masking or encryption operation to DB-ACCOUNT-TYPE before moving it to CUST-ACCOUNT-TYPE or ensure that the CICS RETURN statement does not log or display personal data."
+    },
+    {
+      "violation_id": "HYB-00006",
+      "rule_id": "R1",
+      "gdpr_article": "Art. 5(1)(f)",
+      "severity": "high",
+      "pii_field": "DB-CREDIT-LIMIT",
+      "pii_category": "financial data",
+      "source": {
+        "program": "CUSTDB2",
+        "copybook": "",
+        "line": 24
+      },
+      "sink": {
+        "kind": "display",
+        "program": "CUSTDB2",
+        "line": 53
+      },
+      "flow_path": [
+        {
+          "program": "CUSTDB2",
+          "line": 24,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CUSTDB2",
+          "line": 53,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CUSTDB2"
+      ],
+      "boundaries": [],
+      "rationale": "The field DB-CREDIT-LIMIT, which contains personal data (financial data), is moved to CUST-CREDIT-LIMIT and then potentially displayed or logged via the CICS RETURN statement without any masking or encryption.",
+      "remediation": "Apply a masking or encryption operation to DB-CREDIT-LIMIT before moving it to CUST-CREDIT-LIMIT or ensure that the CICS RETURN statement does not log or display personal data."
+    },
+    {
+      "violation_id": "HYB-00007",
+      "rule_id": "R1B",
+      "gdpr_article": "Art. 32",
+      "severity": "high",
+      "pii_field": "DB-NAME",
+      "pii_category": "name",
+      "source": {
+        "program": "CUSTDB2",
+        "copybook": "",
+        "line": 19
+      },
+      "sink": {
+        "kind": "display",
+        "program": "CUSTDB2",
+        "line": 48
+      },
+      "flow_path": [
+        {
+          "program": "CUSTDB2",
+          "line": 19,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CUSTDB2",
+          "line": 48,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CUSTDB2"
+      ],
+      "boundaries": [],
+      "rationale": "The field DB-NAME, which contains personal data (name), is moved to CUST-NAME and then potentially displayed via the CICS RETURN statement.",
+      "remediation": "Mask or encrypt the DB-NAME field before moving it to CUST-NAME or ensure that the CICS RETURN statement does not display personal data."
+    },
+    {
+      "violation_id": "HYB-00008",
+      "rule_id": "R1B",
+      "gdpr_article": "Art. 32",
+      "severity": "high",
+      "pii_field": "DB-ADDRESS",
+      "pii_category": "contact details",
+      "source": {
+        "program": "CUSTDB2",
+        "copybook": "",
+        "line": 20
+      },
+      "sink": {
+        "kind": "display",
+        "program": "CUSTDB2",
+        "line": 49
+      },
+      "flow_path": [
+        {
+          "program": "CUSTDB2",
+          "line": 20,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CUSTDB2",
+          "line": 49,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CUSTDB2"
+      ],
+      "boundaries": [],
+      "rationale": "The field DB-ADDRESS, which contains personal data (contact details), is moved to CUST-ADDRESS and then potentially displayed via the CICS RETURN statement.",
+      "remediation": "Mask or encrypt the DB-ADDRESS field before moving it to CUST-ADDRESS or ensure that the CICS RETURN statement does not display personal data."
+    },
+    {
+      "violation_id": "HYB-00009",
+      "rule_id": "R1B",
+      "gdpr_article": "Art. 32",
+      "severity": "high",
+      "pii_field": "DB-BALANCE",
+      "pii_category": "financial data",
+      "source": {
+        "program": "CUSTDB2",
+        "copybook": "",
+        "line": 21
+      },
+      "sink": {
+        "kind": "display",
+        "program": "CUSTDB2",
+        "line": 50
+      },
+      "flow_path": [
+        {
+          "program": "CUSTDB2",
+          "line": 21,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CUSTDB2",
+          "line": 50,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CUSTDB2"
+      ],
+      "boundaries": [],
+      "rationale": "The field DB-BALANCE, which contains personal data (financial data), is moved to CUST-BALANCE and then potentially displayed via the CICS RETURN statement.",
+      "remediation": "Mask or encrypt the DB-BALANCE field before moving it to CUST-BALANCE or ensure that the CICS RETURN statement does not display personal data."
+    },
+    {
+      "violation_id": "HYB-00010",
+      "rule_id": "R1B",
+      "gdpr_article": "Art. 32",
+      "severity": "high",
+      "pii_field": "DB-LAST-PAYMENT",
+      "pii_category": "financial data",
+      "source": {
+        "program": "CUSTDB2",
+        "copybook": "",
+        "line": 22
+      },
+      "sink": {
+        "kind": "display",
+        "program": "CUSTDB2",
+        "line": 51
+      },
+      "flow_path": [
+        {
+          "program": "CUSTDB2",
+          "line": 22,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CUSTDB2",
+          "line": 51,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CUSTDB2"
+      ],
+      "boundaries": [],
+      "rationale": "The field DB-LAST-PAYMENT, which contains personal data (financial data), is moved to CUST-LAST-PAYMENT and then potentially displayed via the CICS RETURN statement.",
+      "remediation": "Mask or encrypt the DB-LAST-PAYMENT field before moving it to CUST-LAST-PAYMENT or ensure that the CICS RETURN statement does not display personal data."
+    },
+    {
+      "violation_id": "HYB-00011",
+      "rule_id": "R1B",
+      "gdpr_article": "Art. 32",
+      "severity": "high",
+      "pii_field": "DB-ACCOUNT-TYPE",
+      "pii_category": "employment or health data",
+      "source": {
+        "program": "CUSTDB2",
+        "copybook": "",
+        "line": 23
+      },
+      "sink": {
+        "kind": "display",
+        "program": "CUSTDB2",
+        "line": 52
+      },
+      "flow_path": [
+        {
+          "program": "CUSTDB2",
+          "line": 23,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CUSTDB2",
+          "line": 52,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CUSTDB2"
+      ],
+      "boundaries": [],
+      "rationale": "The field DB-ACCOUNT-TYPE, which could contain personal data (employment or health data), is moved to CUST-ACCOUNT-TYPE and then potentially displayed via the CICS RETURN statement.",
+      "remediation": "Mask or encrypt the DB-ACCOUNT-TYPE field before moving it to CUST-ACCOUNT-TYPE or ensure that the CICS RETURN statement does not display personal data."
+    },
+    {
+      "violation_id": "HYB-00012",
+      "rule_id": "R1B",
+      "gdpr_article": "Art. 32",
+      "severity": "high",
+      "pii_field": "DB-CREDIT-LIMIT",
+      "pii_category": "financial data",
+      "source": {
+        "program": "CUSTDB2",
+        "copybook": "",
+        "line": 24
+      },
+      "sink": {
+        "kind": "display",
+        "program": "CUSTDB2",
+        "line": 53
+      },
+      "flow_path": [
+        {
+          "program": "CUSTDB2",
+          "line": 24,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CUSTDB2",
+          "line": 53,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CUSTDB2"
+      ],
+      "boundaries": [],
+      "rationale": "The field DB-CREDIT-LIMIT, which contains personal data (financial data), is moved to CUST-CREDIT-LIMIT and then potentially displayed via the CICS RETURN statement.",
+      "remediation": "Mask or encrypt the DB-CREDIT-LIMIT field before moving it to CUST-CREDIT-LIMIT or ensure that the CICS RETURN statement does not display personal data."
+    },
+    {
+      "violation_id": "HYB-00013",
+      "rule_id": "R2",
+      "gdpr_article": "Art. 6(1)",
+      "severity": "medium",
+      "pii_field": "DB-NAME",
+      "pii_category": "name",
+      "source": {
+        "program": "CUSTDB2",
+        "copybook": "",
+        "line": 38
+      },
+      "sink": {
+        "kind": "move",
+        "program": "CUSTDB2",
+        "line": 48
+      },
+      "flow_path": [
+        {
+          "program": "CUSTDB2",
+          "line": 38,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CUSTDB2",
+          "line": 48,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CUSTDB2"
+      ],
+      "boundaries": [],
+      "rationale": "The field DB-NAME, which contains personal data (name), is moved to CUST-NAME without any consent/permission check being performed.",
+      "remediation": "Ensure that a consent/permission check is performed before processing the personal data field DB-NAME."
+    },
+    {
+      "violation_id": "HYB-00014",
+      "rule_id": "R2",
+      "gdpr_article": "Art. 6(1)",
+      "severity": "medium",
+      "pii_field": "DB-ADDRESS",
+      "pii_category": "contact details",
+      "source": {
+        "program": "CUSTDB2",
+        "copybook": "",
+        "line": 38
+      },
+      "sink": {
+        "kind": "move",
+        "program": "CUSTDB2",
+        "line": 49
+      },
+      "flow_path": [
+        {
+          "program": "CUSTDB2",
+          "line": 38,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CUSTDB2",
+          "line": 49,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CUSTDB2"
+      ],
+      "boundaries": [],
+      "rationale": "The field DB-ADDRESS, which contains personal data (contact details), is moved to CUST-ADDRESS without any consent/permission check being performed.",
+      "remediation": "Ensure that a consent/permission check is performed before processing the personal data field DB-ADDRESS."
+    },
+    {
+      "violation_id": "HYB-00015",
+      "rule_id": "R2",
+      "gdpr_article": "Art. 6(1)",
+      "severity": "medium",
+      "pii_field": "DB-BALANCE",
+      "pii_category": "financial data",
+      "source": {
+        "program": "CUSTDB2",
+        "copybook": "",
+        "line": 38
+      },
+      "sink": {
+        "kind": "move",
+        "program": "CUSTDB2",
+        "line": 50
+      },
+      "flow_path": [
+        {
+          "program": "CUSTDB2",
+          "line": 38,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CUSTDB2",
+          "line": 50,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CUSTDB2"
+      ],
+      "boundaries": [],
+      "rationale": "The field DB-BALANCE, which contains personal data (financial data), is moved to CUST-BALANCE without any consent/permission check being performed.",
+      "remediation": "Ensure that a consent/permission check is performed before processing the personal data field DB-BALANCE."
+    },
+    {
+      "violation_id": "HYB-00016",
+      "rule_id": "R2",
+      "gdpr_article": "Art. 6(1)",
+      "severity": "medium",
+      "pii_field": "DB-LAST-PAYMENT",
+      "pii_category": "financial data",
+      "source": {
+        "program": "CUSTDB2",
+        "copybook": "",
+        "line": 38
+      },
+      "sink": {
+        "kind": "move",
+        "program": "CUSTDB2",
+        "line": 51
+      },
+      "flow_path": [
+        {
+          "program": "CUSTDB2",
+          "line": 38,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CUSTDB2",
+          "line": 51,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CUSTDB2"
+      ],
+      "boundaries": [],
+      "rationale": "The field DB-LAST-PAYMENT, which contains personal data (financial data), is moved to CUST-LAST-PAYMENT without any consent/permission check being performed.",
+      "remediation": "Ensure that a consent/permission check is performed before processing the personal data field DB-LAST-PAYMENT."
+    },
+    {
+      "violation_id": "HYB-00017",
+      "rule_id": "R2",
+      "gdpr_article": "Art. 6(1)",
+      "severity": "medium",
+      "pii_field": "DB-ACCOUNT-TYPE",
+      "pii_category": "employment or health data",
+      "source": {
+        "program": "CUSTDB2",
+        "copybook": "",
+        "line": 38
+      },
+      "sink": {
+        "kind": "move",
+        "program": "CUSTDB2",
+        "line": 52
+      },
+      "flow_path": [
+        {
+          "program": "CUSTDB2",
+          "line": 38,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CUSTDB2",
+          "line": 52,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CUSTDB2"
+      ],
+      "boundaries": [],
+      "rationale": "The field DB-ACCOUNT-TYPE, which contains personal data (employment or health data), is moved to CUST-ACCOUNT-TYPE without any consent/permission check being performed.",
+      "remediation": "Ensure that a consent/permission check is performed before processing the personal data field DB-ACCOUNT-TYPE."
+    },
+    {
+      "violation_id": "HYB-00018",
+      "rule_id": "R2",
+      "gdpr_article": "Art. 6(1)",
+      "severity": "medium",
+      "pii_field": "DB-CREDIT-LIMIT",
+      "pii_category": "financial data",
+      "source": {
+        "program": "CUSTDB2",
+        "copybook": "",
+        "line": 38
+      },
+      "sink": {
+        "kind": "move",
+        "program": "CUSTDB2",
+        "line": 53
+      },
+      "flow_path": [
+        {
+          "program": "CUSTDB2",
+          "line": 38,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CUSTDB2",
+          "line": 53,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CUSTDB2"
+      ],
+      "boundaries": [],
+      "rationale": "The field DB-CREDIT-LIMIT, which contains personal data (financial data), is moved to CUST-CREDIT-LIMIT without any consent/permission check being performed.",
+      "remediation": "Ensure that a consent/permission check is performed before processing the personal data field DB-CREDIT-LIMIT."
+    },
+    {
+      "violation_id": "HYB-00019",
+      "rule_id": "R3",
+      "gdpr_article": "Art. 44",
+      "severity": "critical",
+      "pii_field": "DB-NAME",
+      "pii_category": "names",
+      "source": {
+        "program": "CUSTDB2",
+        "copybook": "",
+        "line": 19
+      },
+      "sink": {
+        "kind": "external_sink",
+        "program": "CUSTDB2",
+        "line": 48
+      },
+      "flow_path": [
+        {
+          "program": "CUSTDB2",
+          "line": 19,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CUSTDB2",
+          "line": 48,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CUSTDB2"
+      ],
+      "boundaries": [],
+      "rationale": "The personal data field DB-NAME is moved to CUST-NAME, which is part of the CUSTOMER-RECORD that is returned via CICS RETURN. This indicates a transfer of personal data to an external system.",
+      "remediation": "Ensure that the transfer of personal data via CICS RETURN complies with Article 44 of the GDPR, including checking the transfer mechanism and ensuring appropriate safeguards are in place."
+    },
+    {
+      "violation_id": "HYB-00020",
+      "rule_id": "R3",
+      "gdpr_article": "Art. 44",
+      "severity": "critical",
+      "pii_field": "DB-ADDRESS",
+      "pii_category": "contact_details",
+      "source": {
+        "program": "CUSTDB2",
+        "copybook": "",
+        "line": 20
+      },
+      "sink": {
+        "kind": "external_sink",
+        "program": "CUSTDB2",
+        "line": 49
+      },
+      "flow_path": [
+        {
+          "program": "CUSTDB2",
+          "line": 20,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CUSTDB2",
+          "line": 49,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CUSTDB2"
+      ],
+      "boundaries": [],
+      "rationale": "The personal data field DB-ADDRESS is moved to CUST-ADDRESS, which is part of the CUSTOMER-RECORD that is returned via CICS RETURN. This indicates a transfer of personal data to an external system.",
+      "remediation": "Ensure that the transfer of personal data via CICS RETURN complies with Article 44 of the GDPR, including checking the transfer mechanism and ensuring appropriate safeguards are in place."
+    },
+    {
+      "violation_id": "HYB-00021",
+      "rule_id": "R3",
+      "gdpr_article": "Art. 44",
+      "severity": "critical",
+      "pii_field": "DB-BALANCE",
+      "pii_category": "financial_data",
+      "source": {
+        "program": "CUSTDB2",
+        "copybook": "",
+        "line": 21
+      },
+      "sink": {
+        "kind": "external_sink",
+        "program": "CUSTDB2",
+        "line": 50
+      },
+      "flow_path": [
+        {
+          "program": "CUSTDB2",
+          "line": 21,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CUSTDB2",
+          "line": 50,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CUSTDB2"
+      ],
+      "boundaries": [],
+      "rationale": "The personal data field DB-BALANCE is moved to CUST-BALANCE, which is part of the CUSTOMER-RECORD that is returned via CICS RETURN. This indicates a transfer of personal data to an external system.",
+      "remediation": "Ensure that the transfer of personal data via CICS RETURN complies with Article 44 of the GDPR, including checking the transfer mechanism and ensuring appropriate safeguards are in place."
+    },
+    {
+      "violation_id": "HYB-00022",
+      "rule_id": "R3",
+      "gdpr_article": "Art. 44",
+      "severity": "critical",
+      "pii_field": "DB-LAST-PAYMENT",
+      "pii_category": "financial_data",
+      "source": {
+        "program": "CUSTDB2",
+        "copybook": "",
+        "line": 22
+      },
+      "sink": {
+        "kind": "external_sink",
+        "program": "CUSTDB2",
+        "line": 51
+      },
+      "flow_path": [
+        {
+          "program": "CUSTDB2",
+          "line": 22,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CUSTDB2",
+          "line": 51,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CUSTDB2"
+      ],
+      "boundaries": [],
+      "rationale": "The personal data field DB-LAST-PAYMENT is moved to CUST-LAST-PAYMENT, which is part of the CUSTOMER-RECORD that is returned via CICS RETURN. This indicates a transfer of personal data to an external system.",
+      "remediation": "Ensure that the transfer of personal data via CICS RETURN complies with Article 44 of the GDPR, including checking the transfer mechanism and ensuring appropriate safeguards are in place."
+    },
+    {
+      "violation_id": "HYB-00023",
+      "rule_id": "R3",
+      "gdpr_article": "Art. 44",
+      "severity": "critical",
+      "pii_field": "DB-ACCOUNT-TYPE",
+      "pii_category": "employment_or_health_data",
+      "source": {
+        "program": "CUSTDB2",
+        "copybook": "",
+        "line": 23
+      },
+      "sink": {
+        "kind": "external_sink",
+        "program": "CUSTDB2",
+        "line": 52
+      },
+      "flow_path": [
+        {
+          "program": "CUSTDB2",
+          "line": 23,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CUSTDB2",
+          "line": 52,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CUSTDB2"
+      ],
+      "boundaries": [],
+      "rationale": "The personal data field DB-ACCOUNT-TYPE is moved to CUST-ACCOUNT-TYPE, which is part of the CUSTOMER-RECORD that is returned via CICS RETURN. This indicates a transfer of personal data to an external system.",
+      "remediation": "Ensure that the transfer of personal data via CICS RETURN complies with Article 44 of the GDPR, including checking the transfer mechanism and ensuring appropriate safeguards are in place."
+    },
+    {
+      "violation_id": "HYB-00024",
+      "rule_id": "R3",
+      "gdpr_article": "Art. 44",
+      "severity": "critical",
+      "pii_field": "DB-CREDIT-LIMIT",
+      "pii_category": "financial_data",
+      "source": {
+        "program": "CUSTDB2",
+        "copybook": "",
+        "line": 24
+      },
+      "sink": {
+        "kind": "external_sink",
+        "program": "CUSTDB2",
+        "line": 53
+      },
+      "flow_path": [
+        {
+          "program": "CUSTDB2",
+          "line": 24,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CUSTDB2",
+          "line": 53,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CUSTDB2"
+      ],
+      "boundaries": [],
+      "rationale": "The personal data field DB-CREDIT-LIMIT is moved to CUST-CREDIT-LIMIT, which is part of the CUSTOMER-RECORD that is returned via CICS RETURN. This indicates a transfer of personal data to an external system.",
+      "remediation": "Ensure that the transfer of personal data via CICS RETURN complies with Article 44 of the GDPR, including checking the transfer mechanism and ensuring appropriate safeguards are in place."
+    },
+    {
+      "violation_id": "HYB-00025",
+      "rule_id": "R4",
+      "gdpr_article": "Art. 5(1)(f)",
+      "severity": "high",
+      "pii_field": "DB-NAME",
+      "pii_category": "names",
+      "source": {
+        "program": "CUSTDB2",
+        "copybook": "",
+        "line": 19
+      },
+      "sink": {
+        "kind": "database",
+        "program": "CUSTDB2",
+        "line": 48
+      },
+      "flow_path": [
+        {
+          "program": "CUSTDB2",
+          "line": 19,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CUSTDB2",
+          "line": 48,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CUSTDB2"
+      ],
+      "boundaries": [],
+      "rationale": "The field DB-NAME, which contains personal data (names), is moved to CUST-NAME and then used in an SQL SELECT statement without any sanitisation or encryption.",
+      "remediation": "Apply encryption or masking to the field DB-NAME before it is moved to CUST-NAME or ensure that the data is stored securely after retrieval."
+    },
+    {
+      "violation_id": "HYB-00026",
+      "rule_id": "R4",
+      "gdpr_article": "Art. 5(1)(f)",
+      "severity": "high",
+      "pii_field": "DB-ADDRESS",
+      "pii_category": "contact details",
+      "source": {
+        "program": "CUSTDB2",
+        "copybook": "",
+        "line": 20
+      },
+      "sink": {
+        "kind": "database",
+        "program": "CUSTDB2",
+        "line": 49
+      },
+      "flow_path": [
+        {
+          "program": "CUSTDB2",
+          "line": 20,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CUSTDB2",
+          "line": 49,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CUSTDB2"
+      ],
+      "boundaries": [],
+      "rationale": "The field DB-ADDRESS, which contains personal data (contact details), is moved to CUST-ADDRESS and then used in an SQL SELECT statement without any sanitisation or encryption.",
+      "remediation": "Apply encryption or masking to the field DB-ADDRESS before it is moved to CUST-ADDRESS or ensure that the data is stored securely after retrieval."
+    },
+    {
+      "violation_id": "HYB-00027",
+      "rule_id": "R4B",
+      "gdpr_article": "Art. 32",
+      "severity": "high",
+      "pii_field": "DB-NAME",
+      "pii_category": "names",
+      "source": {
+        "program": "CUSTDB2",
+        "copybook": "",
+        "line": 19
+      },
+      "sink": {
+        "kind": "database",
+        "program": "CUSTDB2",
+        "line": 47
+      },
+      "flow_path": [
+        {
+          "program": "CUSTDB2",
+          "line": 19,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CUSTDB2",
+          "line": 47,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CUSTDB2"
+      ],
+      "boundaries": [],
+      "rationale": "The field DB-NAME, which contains personal data (names), is moved to CUST-NAME and then used in an SQL SELECT statement without any encryption or masking.",
+      "remediation": "Encrypt or mask the DB-NAME field before using it in the SQL SELECT statement."
+    },
+    {
+      "violation_id": "HYB-00028",
+      "rule_id": "R4B",
+      "gdpr_article": "Art. 32",
+      "severity": "high",
+      "pii_field": "DB-ADDRESS",
+      "pii_category": "contact details",
+      "source": {
+        "program": "CUSTDB2",
+        "copybook": "",
+        "line": 20
+      },
+      "sink": {
+        "kind": "database",
+        "program": "CUSTDB2",
+        "line": 48
+      },
+      "flow_path": [
+        {
+          "program": "CUSTDB2",
+          "line": 20,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CUSTDB2",
+          "line": 48,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CUSTDB2"
+      ],
+      "boundaries": [],
+      "rationale": "The field DB-ADDRESS, which contains personal data (contact details), is moved to CUST-ADDRESS and then used in an SQL SELECT statement without any encryption or masking.",
+      "remediation": "Encrypt or mask the DB-ADDRESS field before using it in the SQL SELECT statement."
+    },
+    {
+      "violation_id": "HYB-00029",
+      "rule_id": "R7",
+      "gdpr_article": "Art. 5(1)(e)",
+      "severity": "medium",
+      "pii_field": "DB-NAME",
+      "pii_category": "names",
+      "source": {
+        "program": "CUSTDB2",
+        "copybook": "",
+        "line": 38
+      },
+      "sink": {
+        "kind": "variable",
+        "program": "CUSTDB2",
+        "line": 48
+      },
+      "flow_path": [
+        {
+          "program": "CUSTDB2",
+          "line": 38,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CUSTDB2",
+          "line": 48,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CUSTDB2"
+      ],
+      "boundaries": [],
+      "rationale": "The program moves personal data (DB-NAME) into a variable (CUST-NAME) without any indication of a retention or expiry period.",
+      "remediation": "Ensure that a retention or expiry marker is set on the path or in the stored record before writing personal data to persistent storage."
+    },
+    {
+      "violation_id": "HYB-00030",
+      "rule_id": "R7",
+      "gdpr_article": "Art. 5(1)(e)",
+      "severity": "medium",
+      "pii_field": "DB-ADDRESS",
+      "pii_category": "contact details",
+      "source": {
+        "program": "CUSTDB2",
+        "copybook": "",
+        "line": 38
+      },
+      "sink": {
+        "kind": "variable",
+        "program": "CUSTDB2",
+        "line": 49
+      },
+      "flow_path": [
+        {
+          "program": "CUSTDB2",
+          "line": 38,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CUSTDB2",
+          "line": 49,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CUSTDB2"
+      ],
+      "boundaries": [],
+      "rationale": "The program moves personal data (DB-ADDRESS) into a variable (CUST-ADDRESS) without any indication of a retention or expiry period.",
+      "remediation": "Ensure that a retention or expiry marker is set on the path or in the stored record before writing personal data to persistent storage."
+    },
+    {
+      "violation_id": "HYB-00031",
+      "rule_id": "R8",
+      "gdpr_article": "Art. 6(4)",
+      "severity": "medium",
+      "pii_field": "DB-NAME",
+      "pii_category": "names",
+      "source": {
+        "program": "CUSTDB2",
+        "copybook": "",
+        "line": 37
+      },
+      "sink": {
+        "kind": "record-keeping",
+        "program": "CUSTDB2",
+        "line": 48
+      },
+      "flow_path": [
+        {
+          "program": "CUSTDB2",
+          "line": 37,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CUSTDB2",
+          "line": 48,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CUSTDB2"
+      ],
+      "boundaries": [],
+      "rationale": "The field DB-NAME, which contains personal data (name), is moved from the SQL SELECT statement to the CUST-NAME field in the LINKAGE SECTION. This movement suggests that personal data is being transferred to a different part of the program, potentially for a different purpose.",
+      "remediation": "Assess the purpose compatibility of the data transfer from DB-NAME to CUST-NAME. If the data is being used for a different purpose, ensure that the transfer complies with Art. 6(4) of the GDPR."
+    },
+    {
+      "violation_id": "HYB-00032",
+      "rule_id": "R8",
+      "gdpr_article": "Art. 6(4)",
+      "severity": "medium",
+      "pii_field": "DB-ADDRESS",
+      "pii_category": "contact details",
+      "source": {
+        "program": "CUSTDB2",
+        "copybook": "",
+        "line": 37
+      },
+      "sink": {
+        "kind": "record-keeping",
+        "program": "CUSTDB2",
+        "line": 49
+      },
+      "flow_path": [
+        {
+          "program": "CUSTDB2",
+          "line": 37,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CUSTDB2",
+          "line": 49,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CUSTDB2"
+      ],
+      "boundaries": [],
+      "rationale": "The field DB-ADDRESS, which contains personal data (contact details), is moved from the SQL SELECT statement to the CUST-ADDRESS field in the LINKAGE SECTION. This movement suggests that personal data is being transferred to a different part of the program, potentially for a different purpose.",
+      "remediation": "Assess the purpose compatibility of the data transfer from DB-ADDRESS to CUST-ADDRESS. If the data is being used for a different purpose, ensure that the transfer complies with Art. 6(4) of the GDPR."
+    },
+    {
+      "violation_id": "HYB-00033",
+      "rule_id": "R8",
+      "gdpr_article": "Art. 6(4)",
+      "severity": "medium",
+      "pii_field": "DB-BALANCE",
+      "pii_category": "financial data",
+      "source": {
+        "program": "CUSTDB2",
+        "copybook": "",
+        "line": 37
+      },
+      "sink": {
+        "kind": "record-keeping",
+        "program": "CUSTDB2",
+        "line": 50
+      },
+      "flow_path": [
+        {
+          "program": "CUSTDB2",
+          "line": 37,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CUSTDB2",
+          "line": 50,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CUSTDB2"
+      ],
+      "boundaries": [],
+      "rationale": "The field DB-BALANCE, which contains personal data (financial data), is moved from the SQL SELECT statement to the CUST-BALANCE field in the LINKAGE SECTION. This movement suggests that personal data is being transferred to a different part of the program, potentially for a different purpose.",
+      "remediation": "Assess the purpose compatibility of the data transfer from DB-BALANCE to CUST-BALANCE. If the data is being used for a different purpose, ensure that the transfer complies with Art. 6(4) of the GDPR."
+    },
+    {
+      "violation_id": "HYB-00034",
+      "rule_id": "R8",
+      "gdpr_article": "Art. 6(4)",
+      "severity": "medium",
+      "pii_field": "DB-LAST-PAYMENT",
+      "pii_category": "financial data",
+      "source": {
+        "program": "CUSTDB2",
+        "copybook": "",
+        "line": 37
+      },
+      "sink": {
+        "kind": "record-keeping",
+        "program": "CUSTDB2",
+        "line": 51
+      },
+      "flow_path": [
+        {
+          "program": "CUSTDB2",
+          "line": 37,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CUSTDB2",
+          "line": 51,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CUSTDB2"
+      ],
+      "boundaries": [],
+      "rationale": "The field DB-LAST-PAYMENT, which contains personal data (financial data), is moved from the SQL SELECT statement to the CUST-LAST-PAYMENT field in the LINKAGE SECTION. This movement suggests that personal data is being transferred to a different part of the program, potentially for a different purpose.",
+      "remediation": "Assess the purpose compatibility of the data transfer from DB-LAST-PAYMENT to CUST-LAST-PAYMENT. If the data is being used for a different purpose, ensure that the transfer complies with Art. 6(4) of the GDPR."
+    },
+    {
+      "violation_id": "HYB-00035",
+      "rule_id": "R8",
+      "gdpr_article": "Art. 6(4)",
+      "severity": "medium",
+      "pii_field": "DB-ACCOUNT-TYPE",
+      "pii_category": "employment or health data",
+      "source": {
+        "program": "CUSTDB2",
+        "copybook": "",
+        "line": 37
+      },
+      "sink": {
+        "kind": "record-keeping",
+        "program": "CUSTDB2",
+        "line": 52
+      },
+      "flow_path": [
+        {
+          "program": "CUSTDB2",
+          "line": 37,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CUSTDB2",
+          "line": 52,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CUSTDB2"
+      ],
+      "boundaries": [],
+      "rationale": "The field DB-ACCOUNT-TYPE, which contains personal data (employment or health data), is moved from the SQL SELECT statement to the CUST-ACCOUNT-TYPE field in the LINKAGE SECTION. This movement suggests that personal data is being transferred to a different part of the program, potentially for a different purpose.",
+      "remediation": "Assess the purpose compatibility of the data transfer from DB-ACCOUNT-TYPE to CUST-ACCOUNT-TYPE. If the data is being used for a different purpose, ensure that the transfer complies with Art. 6(4) of the GDPR."
+    },
+    {
+      "violation_id": "HYB-00036",
+      "rule_id": "R8",
+      "gdpr_article": "Art. 6(4)",
+      "severity": "medium",
+      "pii_field": "DB-CREDIT-LIMIT",
+      "pii_category": "financial data",
+      "source": {
+        "program": "CUSTDB2",
+        "copybook": "",
+        "line": 37
+      },
+      "sink": {
+        "kind": "record-keeping",
+        "program": "CUSTDB2",
+        "line": 53
+      },
+      "flow_path": [
+        {
+          "program": "CUSTDB2",
+          "line": 37,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CUSTDB2",
+          "line": 53,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CUSTDB2"
+      ],
+      "boundaries": [],
+      "rationale": "The field DB-CREDIT-LIMIT, which contains personal data (financial data), is moved from the SQL SELECT statement to the CUST-CREDIT-LIMIT field in the LINKAGE SECTION. This movement suggests that personal data is being transferred to a different part of the program, potentially for a different purpose.",
+      "remediation": "Assess the purpose compatibility of the data transfer from DB-CREDIT-LIMIT to CUST-CREDIT-LIMIT. If the data is being used for a different purpose, ensure that the transfer complies with Art. 6(4) of the GDPR."
+    },
+    {
+      "violation_id": "HYB-00037",
+      "rule_id": "R9",
+      "gdpr_article": "Art. 5(1)(c)",
+      "severity": "medium",
+      "pii_field": "CUST-STATUS",
+      "pii_category": "other",
+      "source": {
+        "program": "CUSTDB2",
+        "copybook": "",
+        "line": 32
+      },
+      "sink": {
+        "kind": "return",
+        "program": "CUSTDB2",
+        "line": 0
+      },
+      "flow_path": [
+        {
+          "program": "CUSTDB2",
+          "line": 32,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CUSTDB2",
+          "line": 0,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CUSTDB2"
+      ],
+      "boundaries": [],
+      "rationale": "The field CUST-STATUS is part of the CUSTOMER-RECORD passed to CUSTDB2 but is never used within the procedure body of CUSTDB2.",
+      "remediation": "Ensure that all fields in the CUSTOMER-RECORD are used within the procedure body of CUSTDB2 or remove unused fields from the record before passing it."
+    },
+    {
+      "violation_id": "HYB-00038",
+      "rule_id": "R9",
+      "gdpr_article": "Art. 5(1)(c)",
+      "severity": "medium",
+      "pii_field": "CUST-ERROR-CODE",
+      "pii_category": "other",
+      "source": {
+        "program": "CUSTDB2",
+        "copybook": "",
+        "line": 32
+      },
+      "sink": {
+        "kind": "return",
+        "program": "CUSTDB2",
+        "line": 0
+      },
+      "flow_path": [
+        {
+          "program": "CUSTDB2",
+          "line": 32,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CUSTDB2",
+          "line": 0,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CUSTDB2"
+      ],
+      "boundaries": [],
+      "rationale": "The field CUST-ERROR-CODE is part of the CUSTOMER-RECORD passed to CUSTDB2 but is never used within the procedure body of CUSTDB2.",
+      "remediation": "Ensure that all fields in the CUSTOMER-RECORD are used within the procedure body of CUSTDB2 or remove unused fields from the record before passing it."
+    },
+    {
+      "violation_id": "HYB-00039",
+      "rule_id": "R1",
+      "gdpr_article": "Art. 5(1)(f)",
+      "severity": "high",
+      "pii_field": "CUST-NAME",
+      "pii_category": "name",
+      "source": {
+        "program": "CUSTMAIN",
+        "copybook": "",
+        "line": 72
+      },
+      "sink": {
+        "kind": "send map",
+        "program": "CUSTMAIN",
+        "line": 51
+      },
+      "flow_path": [
+        {
+          "program": "CUSTMAIN",
+          "line": 72,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CUSTMAIN",
+          "line": 51,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CUSTMAIN"
+      ],
+      "boundaries": [],
+      "rationale": "The CUST-NAME field, which contains personal data (name), is moved to OUT-CUSTOMER-NAME and then sent via a CICS SEND MAP statement without any masking or encryption.",
+      "remediation": "Mask or encrypt the CUST-NAME field before sending it via the CICS SEND MAP statement."
+    },
+    {
+      "violation_id": "HYB-00040",
+      "rule_id": "R1",
+      "gdpr_article": "Art. 5(1)(f)",
+      "severity": "high",
+      "pii_field": "CUST-ADDRESS",
+      "pii_category": "contact details",
+      "source": {
+        "program": "CUSTMAIN",
+        "copybook": "",
+        "line": 73
+      },
+      "sink": {
+        "kind": "send map",
+        "program": "CUSTMAIN",
+        "line": 51
+      },
+      "flow_path": [
+        {
+          "program": "CUSTMAIN",
+          "line": 73,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CUSTMAIN",
+          "line": 51,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CUSTMAIN"
+      ],
+      "boundaries": [],
+      "rationale": "The CUST-ADDRESS field, which contains personal data (contact details), is moved to OUT-CUSTOMER-ADDRESS and then sent via a CICS SEND MAP statement without any masking or encryption.",
+      "remediation": "Mask or encrypt the CUST-ADDRESS field before sending it via the CICS SEND MAP statement."
+    },
+    {
+      "violation_id": "HYB-00041",
+      "rule_id": "R1",
+      "gdpr_article": "Art. 5(1)(f)",
+      "severity": "high",
+      "pii_field": "CUST-BALANCE",
+      "pii_category": "financial data",
+      "source": {
+        "program": "CUSTMAIN",
+        "copybook": "",
+        "line": 74
+      },
+      "sink": {
+        "kind": "send map",
+        "program": "CUSTMAIN",
+        "line": 51
+      },
+      "flow_path": [
+        {
+          "program": "CUSTMAIN",
+          "line": 74,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CUSTMAIN",
+          "line": 51,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CUSTMAIN"
+      ],
+      "boundaries": [],
+      "rationale": "The CUST-BALANCE field, which contains personal data (financial data), is moved to OUT-CUSTOMER-BALANCE and then sent via a CICS SEND MAP statement without any masking or encryption.",
+      "remediation": "Mask or encrypt the CUST-BALANCE field before sending it via the CICS SEND MAP statement."
+    },
+    {
+      "violation_id": "HYB-00042",
+      "rule_id": "R1B",
+      "gdpr_article": "Art. 32",
+      "severity": "high",
+      "pii_field": "CUST-NAME",
+      "pii_category": "name",
+      "source": {
+        "program": "CUSTMAIN",
+        "copybook": "",
+        "line": 72
+      },
+      "sink": {
+        "kind": "send map",
+        "program": "CUSTMAIN",
+        "line": 51
+      },
+      "flow_path": [
+        {
+          "program": "CUSTMAIN",
+          "line": 72,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CUSTMAIN",
+          "line": 51,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CUSTMAIN"
+      ],
+      "boundaries": [],
+      "rationale": "The personal data field CUST-NAME is moved to OUT-CUSTOMER-NAME and then sent via a CICS SEND MAP statement without any masking or encryption.",
+      "remediation": "Mask or encrypt the CUST-NAME field before sending it via the CICS SEND MAP statement."
+    },
+    {
+      "violation_id": "HYB-00043",
+      "rule_id": "R1B",
+      "gdpr_article": "Art. 32",
+      "severity": "high",
+      "pii_field": "CUST-ADDRESS",
+      "pii_category": "contact details",
+      "source": {
+        "program": "CUSTMAIN",
+        "copybook": "",
+        "line": 73
+      },
+      "sink": {
+        "kind": "send map",
+        "program": "CUSTMAIN",
+        "line": 51
+      },
+      "flow_path": [
+        {
+          "program": "CUSTMAIN",
+          "line": 73,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CUSTMAIN",
+          "line": 51,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CUSTMAIN"
+      ],
+      "boundaries": [],
+      "rationale": "The personal data field CUST-ADDRESS is moved to OUT-CUSTOMER-ADDRESS and then sent via a CICS SEND MAP statement without any masking or encryption.",
+      "remediation": "Mask or encrypt the CUST-ADDRESS field before sending it via the CICS SEND MAP statement."
+    },
+    {
+      "violation_id": "HYB-00044",
+      "rule_id": "R1B",
+      "gdpr_article": "Art. 32",
+      "severity": "high",
+      "pii_field": "CUST-BALANCE",
+      "pii_category": "financial data",
+      "source": {
+        "program": "CUSTMAIN",
+        "copybook": "",
+        "line": 74
+      },
+      "sink": {
+        "kind": "send map",
+        "program": "CUSTMAIN",
+        "line": 51
+      },
+      "flow_path": [
+        {
+          "program": "CUSTMAIN",
+          "line": 74,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CUSTMAIN",
+          "line": 51,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CUSTMAIN"
+      ],
+      "boundaries": [],
+      "rationale": "The personal data field CUST-BALANCE is moved to OUT-CUSTOMER-BALANCE and then sent via a CICS SEND MAP statement without any masking or encryption.",
+      "remediation": "Mask or encrypt the CUST-BALANCE field before sending it via the CICS SEND MAP statement."
+    },
+    {
+      "violation_id": "HYB-00045",
+      "rule_id": "R2",
+      "gdpr_article": "Art. 6(1)",
+      "severity": "medium",
+      "pii_field": "CUST-NAME",
+      "pii_category": "name",
+      "source": {
+        "program": "CUSTMAIN",
+        "copybook": "CUSTDEF",
+        "line": 8
+      },
+      "sink": {
+        "kind": "display",
+        "program": "CUSTMAIN",
+        "line": 0
+      },
+      "flow_path": [
+        {
+          "program": "CUSTMAIN",
+          "line": 8,
+          "copybook": "CUSTDEF",
+          "copybook_path": "/home/ms_venkat/snap/snapd-desktop-integration/391/Documents/Github/COLLAB/COBCheck/testbeds/wild/pratikdastw_hlasm_cics_cobol_sample/CUSTDEF.CPY",
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CUSTMAIN",
+          "line": 0,
+          "copybook": "CUSTDEF",
+          "copybook_line": 29,
+          "copybook_path": "/home/ms_venkat/snap/snapd-desktop-integration/391/Documents/Github/COLLAB/COBCheck/testbeds/wild/pratikdastw_hlasm_cics_cobol_sample/CUSTDEF.CPY",
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CUSTMAIN"
+      ],
+      "boundaries": [],
+      "rationale": "The program moves CUST-NAME to OUT-CUSTOMER-NAME without checking a consent/permission indicator first.",
+      "remediation": "Add a consent/permission check before moving CUST-NAME to OUT-CUSTOMER-NAME."
+    },
+    {
+      "violation_id": "HYB-00046",
+      "rule_id": "R2",
+      "gdpr_article": "Art. 6(1)",
+      "severity": "medium",
+      "pii_field": "CUST-ADDRESS",
+      "pii_category": "contact details",
+      "source": {
+        "program": "CUSTMAIN",
+        "copybook": "CUSTDEF",
+        "line": 9
+      },
+      "sink": {
+        "kind": "display",
+        "program": "CUSTMAIN",
+        "line": 0
+      },
+      "flow_path": [
+        {
+          "program": "CUSTMAIN",
+          "line": 9,
+          "copybook": "CUSTDEF",
+          "copybook_path": "/home/ms_venkat/snap/snapd-desktop-integration/391/Documents/Github/COLLAB/COBCheck/testbeds/wild/pratikdastw_hlasm_cics_cobol_sample/CUSTDEF.CPY",
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CUSTMAIN",
+          "line": 0,
+          "copybook": "CUSTDEF",
+          "copybook_line": 30,
+          "copybook_path": "/home/ms_venkat/snap/snapd-desktop-integration/391/Documents/Github/COLLAB/COBCheck/testbeds/wild/pratikdastw_hlasm_cics_cobol_sample/CUSTDEF.CPY",
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CUSTMAIN"
+      ],
+      "boundaries": [],
+      "rationale": "The program moves CUST-ADDRESS to OUT-CUSTOMER-ADDRESS without checking a consent/permission indicator first.",
+      "remediation": "Add a consent/permission check before moving CUST-ADDRESS to OUT-CUSTOMER-ADDRESS."
+    },
+    {
+      "violation_id": "HYB-00047",
+      "rule_id": "R2",
+      "gdpr_article": "Art. 6(1)",
+      "severity": "medium",
+      "pii_field": "CUST-BALANCE",
+      "pii_category": "financial data",
+      "source": {
+        "program": "CUSTMAIN",
+        "copybook": "CUSTDEF",
+        "line": 10
+      },
+      "sink": {
+        "kind": "display",
+        "program": "CUSTMAIN",
+        "line": 0
+      },
+      "flow_path": [
+        {
+          "program": "CUSTMAIN",
+          "line": 10,
+          "copybook": "CUSTDEF",
+          "copybook_path": "/home/ms_venkat/snap/snapd-desktop-integration/391/Documents/Github/COLLAB/COBCheck/testbeds/wild/pratikdastw_hlasm_cics_cobol_sample/CUSTDEF.CPY",
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CUSTMAIN",
+          "line": 0,
+          "copybook": "CUSTDEF",
+          "copybook_line": 31,
+          "copybook_path": "/home/ms_venkat/snap/snapd-desktop-integration/391/Documents/Github/COLLAB/COBCheck/testbeds/wild/pratikdastw_hlasm_cics_cobol_sample/CUSTDEF.CPY",
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CUSTMAIN"
+      ],
+      "boundaries": [],
+      "rationale": "The program moves CUST-BALANCE to OUT-CUSTOMER-BALANCE without checking a consent/permission indicator first.",
+      "remediation": "Add a consent/permission check before moving CUST-BALANCE to OUT-CUSTOMER-BALANCE."
+    },
+    {
+      "violation_id": "HYB-00048",
+      "rule_id": "R2",
+      "gdpr_article": "Art. 6(1)",
+      "severity": "medium",
+      "pii_field": "CUST-BALANCE",
+      "pii_category": "financial data",
+      "source": {
+        "program": "CUSTMAIN",
+        "copybook": "CUSTDEF",
+        "line": 10
+      },
+      "sink": {
+        "kind": "display",
+        "program": "CUSTMAIN",
+        "line": 0
+      },
+      "flow_path": [
+        {
+          "program": "CUSTMAIN",
+          "line": 10,
+          "copybook": "CUSTDEF",
+          "copybook_path": "/home/ms_venkat/snap/snapd-desktop-integration/391/Documents/Github/COLLAB/COBCheck/testbeds/wild/pratikdastw_hlasm_cics_cobol_sample/CUSTDEF.CPY",
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CUSTMAIN",
+          "line": 0,
+          "copybook": "CUSTDEF",
+          "copybook_line": 32,
+          "copybook_path": "/home/ms_venkat/snap/snapd-desktop-integration/391/Documents/Github/COLLAB/COBCheck/testbeds/wild/pratikdastw_hlasm_cics_cobol_sample/CUSTDEF.CPY",
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CUSTMAIN"
+      ],
+      "boundaries": [],
+      "rationale": "The program moves CUST-BALANCE to WS-BASE-AMOUNT, which is then used in a calculation and moved to OUT-CALC-AMOUNT without checking a consent/permission indicator first.",
+      "remediation": "Add a consent/permission check before moving CUST-BALANCE to WS-BASE-AMOUNT."
+    },
+    {
+      "violation_id": "HYB-00049",
+      "rule_id": "R3",
+      "gdpr_article": "Art. 44",
+      "severity": "critical",
+      "pii_field": "CUST-NAME",
+      "pii_category": "name",
+      "source": {
+        "program": "CUSTMAIN",
+        "copybook": "",
+        "line": 72
+      },
+      "sink": {
+        "kind": "external system",
+        "program": "CUSTMAIN",
+        "line": 51
+      },
+      "flow_path": [
+        {
+          "program": "CUSTMAIN",
+          "line": 72,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CUSTMAIN",
+          "line": 51,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CUSTMAIN"
+      ],
+      "boundaries": [],
+      "rationale": "The CUST-NAME field, which contains personal data, is moved to OUT-CUSTOMER-NAME and then sent via a CICS SEND MAP command, which transfers the data to an external system.",
+      "remediation": "Ensure that an appropriate mechanism (as per Article 45-49) is in place for transferring personal data to the external system."
+    },
+    {
+      "violation_id": "HYB-00050",
+      "rule_id": "R3",
+      "gdpr_article": "Art. 44",
+      "severity": "critical",
+      "pii_field": "CUST-ADDRESS",
+      "pii_category": "contact details",
+      "source": {
+        "program": "CUSTMAIN",
+        "copybook": "",
+        "line": 73
+      },
+      "sink": {
+        "kind": "external system",
+        "program": "CUSTMAIN",
+        "line": 51
+      },
+      "flow_path": [
+        {
+          "program": "CUSTMAIN",
+          "line": 73,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CUSTMAIN",
+          "line": 51,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CUSTMAIN"
+      ],
+      "boundaries": [],
+      "rationale": "The CUST-ADDRESS field, which contains personal data, is moved to OUT-CUSTOMER-ADDRESS and then sent via a CICS SEND MAP command, which transfers the data to an external system.",
+      "remediation": "Ensure that an appropriate mechanism (as per Article 45-49) is in place for transferring personal data to the external system."
+    },
+    {
+      "violation_id": "HYB-00051",
+      "rule_id": "R3",
+      "gdpr_article": "Art. 44",
+      "severity": "critical",
+      "pii_field": "CUST-BALANCE",
+      "pii_category": "financial data",
+      "source": {
+        "program": "CUSTMAIN",
+        "copybook": "",
+        "line": 74
+      },
+      "sink": {
+        "kind": "external system",
+        "program": "CUSTMAIN",
+        "line": 51
+      },
+      "flow_path": [
+        {
+          "program": "CUSTMAIN",
+          "line": 74,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CUSTMAIN",
+          "line": 51,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CUSTMAIN"
+      ],
+      "boundaries": [],
+      "rationale": "The CUST-BALANCE field, which contains personal data, is moved to OUT-CUSTOMER-BALANCE and then sent via a CICS SEND MAP command, which transfers the data to an external system.",
+      "remediation": "Ensure that an appropriate mechanism (as per Article 45-49) is in place for transferring personal data to the external system."
+    },
+    {
+      "violation_id": "HYB-00052",
+      "rule_id": "R7",
+      "gdpr_article": "Art. 5(1)(e)",
+      "severity": "medium",
+      "pii_field": "CUST-NAME",
+      "pii_category": "name",
+      "source": {
+        "program": "CUSTMAIN",
+        "copybook": "",
+        "line": 72
+      },
+      "sink": {
+        "kind": "send map",
+        "program": "CUSTMAIN",
+        "line": 51
+      },
+      "flow_path": [
+        {
+          "program": "CUSTMAIN",
+          "line": 72,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CUSTMAIN",
+          "line": 51,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CUSTMAIN"
+      ],
+      "boundaries": [],
+      "rationale": "The CUST-NAME field, which contains personal data (name), is moved to OUT-CUSTOMER-NAME and then sent via a CICS SEND MAP operation without any indication of a retention or expiry period.",
+      "remediation": "Ensure that a retention or expiry marker is included in the record before it is sent via the CICS SEND MAP operation."
+    },
+    {
+      "violation_id": "HYB-00053",
+      "rule_id": "R7",
+      "gdpr_article": "Art. 5(1)(e)",
+      "severity": "medium",
+      "pii_field": "CUST-ADDRESS",
+      "pii_category": "contact details",
+      "source": {
+        "program": "CUSTMAIN",
+        "copybook": "",
+        "line": 73
+      },
+      "sink": {
+        "kind": "send map",
+        "program": "CUSTMAIN",
+        "line": 51
+      },
+      "flow_path": [
+        {
+          "program": "CUSTMAIN",
+          "line": 73,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CUSTMAIN",
+          "line": 51,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CUSTMAIN"
+      ],
+      "boundaries": [],
+      "rationale": "The CUST-ADDRESS field, which contains personal data (contact details), is moved to OUT-CUSTOMER-ADDRESS and then sent via a CICS SEND MAP operation without any indication of a retention or expiry period.",
+      "remediation": "Ensure that a retention or expiry marker is included in the record before it is sent via the CICS SEND MAP operation."
+    },
+    {
+      "violation_id": "HYB-00054",
+      "rule_id": "R7",
+      "gdpr_article": "Art. 5(1)(e)",
+      "severity": "medium",
+      "pii_field": "CUST-BALANCE",
+      "pii_category": "financial data",
+      "source": {
+        "program": "CUSTMAIN",
+        "copybook": "",
+        "line": 74
+      },
+      "sink": {
+        "kind": "send map",
+        "program": "CUSTMAIN",
+        "line": 51
+      },
+      "flow_path": [
+        {
+          "program": "CUSTMAIN",
+          "line": 74,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CUSTMAIN",
+          "line": 51,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CUSTMAIN"
+      ],
+      "boundaries": [],
+      "rationale": "The CUST-BALANCE field, which contains personal data (financial data), is moved to OUT-CUSTOMER-BALANCE and then sent via a CICS SEND MAP operation without any indication of a retention or expiry period.",
+      "remediation": "Ensure that a retention or expiry marker is included in the record before it is sent via the CICS SEND MAP operation."
+    },
+    {
+      "violation_id": "HYB-00055",
+      "rule_id": "R8",
+      "gdpr_article": "Art. 6(4)",
+      "severity": "medium",
+      "pii_field": "CUST-NAME",
+      "pii_category": "names",
+      "source": {
+        "program": "CUSTMAIN",
+        "copybook": "CUSTDEF",
+        "line": 8
+      },
+      "sink": {
+        "kind": "external_transfer",
+        "program": "CUSTDB2",
+        "line": 0
+      },
+      "flow_path": [
+        {
+          "program": "CUSTMAIN",
+          "line": 8,
+          "copybook": "CUSTDEF",
+          "copybook_path": "/home/ms_venkat/snap/snapd-desktop-integration/391/Documents/Github/COLLAB/COBCheck/testbeds/wild/pratikdastw_hlasm_cics_cobol_sample/CUSTDEF.CPY",
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CUSTDB2",
+          "line": 0,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "cross_program",
+      "boundary_crossings": [
+        "CUSTMAIN -> CUSTDB2"
+      ],
+      "programs_crossed": [
+        "CUSTMAIN",
+        "CUSTDB2"
+      ],
+      "boundaries": [],
+      "rationale": "CUST-NAME is moved to the COMMAREA and passed to the CUSTDB2 program, which is likely to perform a different purpose with this data.",
+      "remediation": "Assess the purpose compatibility of the data transfer to CUSTDB2. Ensure that the processing of CUST-NAME in CUSTDB2 is compatible with the original purpose of collecting it."
+    },
+    {
+      "violation_id": "HYB-00056",
+      "rule_id": "R8",
+      "gdpr_article": "Art. 6(4)",
+      "severity": "medium",
+      "pii_field": "CUST-ADDRESS",
+      "pii_category": "contact_details",
+      "source": {
+        "program": "CUSTMAIN",
+        "copybook": "CUSTDEF",
+        "line": 9
+      },
+      "sink": {
+        "kind": "external_transfer",
+        "program": "CUSTDB2",
+        "line": 0
+      },
+      "flow_path": [
+        {
+          "program": "CUSTMAIN",
+          "line": 9,
+          "copybook": "CUSTDEF",
+          "copybook_path": "/home/ms_venkat/snap/snapd-desktop-integration/391/Documents/Github/COLLAB/COBCheck/testbeds/wild/pratikdastw_hlasm_cics_cobol_sample/CUSTDEF.CPY",
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CUSTDB2",
+          "line": 0,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "cross_program",
+      "boundary_crossings": [
+        "CUSTMAIN -> CUSTDB2"
+      ],
+      "programs_crossed": [
+        "CUSTMAIN",
+        "CUSTDB2"
+      ],
+      "boundaries": [],
+      "rationale": "CUST-ADDRESS is moved to the COMMAREA and passed to the CUSTDB2 program, which is likely to perform a different purpose with this data.",
+      "remediation": "Assess the purpose compatibility of the data transfer to CUSTDB2. Ensure that the processing of CUST-ADDRESS in CUSTDB2 is compatible with the original purpose of collecting it."
+    },
+    {
+      "violation_id": "HYB-00057",
+      "rule_id": "R8",
+      "gdpr_article": "Art. 6(4)",
+      "severity": "medium",
+      "pii_field": "CUST-BALANCE",
+      "pii_category": "financial",
+      "source": {
+        "program": "CUSTMAIN",
+        "copybook": "CUSTDEF",
+        "line": 10
+      },
+      "sink": {
+        "kind": "external_transfer",
+        "program": "CUSTDB2",
+        "line": 0
+      },
+      "flow_path": [
+        {
+          "program": "CUSTMAIN",
+          "line": 10,
+          "copybook": "CUSTDEF",
+          "copybook_path": "/home/ms_venkat/snap/snapd-desktop-integration/391/Documents/Github/COLLAB/COBCheck/testbeds/wild/pratikdastw_hlasm_cics_cobol_sample/CUSTDEF.CPY",
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CUSTDB2",
+          "line": 0,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "cross_program",
+      "boundary_crossings": [
+        "CUSTMAIN -> CUSTDB2"
+      ],
+      "programs_crossed": [
+        "CUSTMAIN",
+        "CUSTDB2"
+      ],
+      "boundaries": [],
+      "rationale": "CUST-BALANCE is moved to the COMMAREA and passed to the CUSTDB2 program, which is likely to perform a different purpose with this data.",
+      "remediation": "Assess the purpose compatibility of the data transfer to CUSTDB2. Ensure that the processing of CUST-BALANCE in CUSTDB2 is compatible with the original purpose of collecting it."
+    },
+    {
+      "violation_id": "HYB-00058",
+      "rule_id": "R9",
+      "gdpr_article": "Art. 5(1)(c)",
+      "severity": "medium",
+      "pii_field": "CUST-NAME",
+      "pii_category": "name",
+      "source": {
+        "program": "CUSTMAIN",
+        "copybook": "",
+        "line": 63
+      },
+      "sink": {
+        "kind": "call ... using",
+        "program": "CUSTHLPR",
+        "line": 0
+      },
+      "flow_path": [
+        {
+          "program": "CUSTMAIN",
+          "line": 63,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CUSTHLPR",
+          "line": 0,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "cross_program",
+      "boundary_crossings": [
+        "CUSTMAIN -> CUSTHLPR"
+      ],
+      "programs_crossed": [
+        "CUSTMAIN",
+        "CUSTHLPR"
+      ],
+      "boundaries": [],
+      "rationale": "The field CUST-NAME is passed to the HLASM routine CUSTHLPR via the CALL statement, but there is no evidence in the provided source that CUSTHLPR uses this field.",
+      "remediation": "Ensure that the HLASM routine CUSTHLPR uses the CUST-NAME field or remove it from the parameters passed to the routine to comply with the data minimisation principle."
+    },
+    {
+      "violation_id": "HYB-00059",
+      "rule_id": "R9",
+      "gdpr_article": "Art. 5(1)(c)",
+      "severity": "medium",
+      "pii_field": "CUST-ADDRESS",
+      "pii_category": "contact details",
+      "source": {
+        "program": "CUSTMAIN",
+        "copybook": "",
+        "line": 63
+      },
+      "sink": {
+        "kind": "call ... using",
+        "program": "CUSTHLPR",
+        "line": 0
+      },
+      "flow_path": [
+        {
+          "program": "CUSTMAIN",
+          "line": 63,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CUSTHLPR",
+          "line": 0,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "cross_program",
+      "boundary_crossings": [
+        "CUSTMAIN -> CUSTHLPR"
+      ],
+      "programs_crossed": [
+        "CUSTMAIN",
+        "CUSTHLPR"
+      ],
+      "boundaries": [],
+      "rationale": "The field CUST-ADDRESS is passed to the HLASM routine CUSTHLPR via the CALL statement, but there is no evidence in the provided source that CUSTHLPR uses this field.",
+      "remediation": "Ensure that the HLASM routine CUSTHLPR uses the CUST-ADDRESS field or remove it from the parameters passed to the routine to comply with the data minimisation principle."
+    }
+  ],
+  "arm": "hybrid",
+  "model": "Qwen/Qwen2.5-Coder-32B-Instruct-AWQ",
+  "provider": "local",
+  "settings": {
+    "temperature": 0.0,
+    "max_tokens": 6000,
+    "seed": 0
+  },
+  "backend": {
+    "provider": "local",
+    "model": "Qwen/Qwen2.5-Coder-32B-Instruct-AWQ",
+    "settings": {
+      "temperature": 0.0,
+      "max_tokens": 6000,
+      "seed": 0
+    },
+    "base_url": "http://127.0.0.1:8000/v1",
+    "server": {
+      "models": [
+        {
+          "id": "Qwen/Qwen2.5-Coder-32B-Instruct-AWQ",
+          "root": "Qwen/Qwen2.5-Coder-32B-Instruct-AWQ",
+          "max_model_len": 131072,
+          "owned_by": "vllm"
+        }
+      ],
+      "server_version": "0.35.0"
+    }
+  },
+  "prompt_version": "hybrid-v1",
+  "codebook_version": "codebook-v2",
+  "rules_evaluated": [
+    "R1",
+    "R1B",
+    "R2",
+    "R3",
+    "R4",
+    "R4B",
+    "R5",
+    "R6",
+    "R7",
+    "R8",
+    "R9"
+  ],
+  "programs_analysed": [
+    "CUSTDB2",
+    "CUSTMAIN"
+  ],
+  "skipped_programs": [],
+  "requests": {
+    "total": 22,
+    "sent": 22,
+    "cached": 0,
+    "failed": 0
+  },
+  "request_log": [
+    {
+      "program": "CUSTDB2",
+      "file": "testbeds/wild/pratikdastw_hlasm_cics_cobol_sample/CUSTDB2.CBL",
+      "rule": "R1",
+      "status": "sent",
+      "seconds": 34.6,
+      "answers": 6
+    },
+    {
+      "program": "CUSTDB2",
+      "file": "testbeds/wild/pratikdastw_hlasm_cics_cobol_sample/CUSTDB2.CBL",
+      "rule": "R1B",
+      "status": "sent",
+      "seconds": 32.5,
+      "answers": 6
+    },
+    {
+      "program": "CUSTDB2",
+      "file": "testbeds/wild/pratikdastw_hlasm_cics_cobol_sample/CUSTDB2.CBL",
+      "rule": "R2",
+      "status": "sent",
+      "seconds": 29.9,
+      "answers": 6
+    },
+    {
+      "program": "CUSTDB2",
+      "file": "testbeds/wild/pratikdastw_hlasm_cics_cobol_sample/CUSTDB2.CBL",
+      "rule": "R3",
+      "status": "sent",
+      "seconds": 35.6,
+      "answers": 6
+    },
+    {
+      "program": "CUSTDB2",
+      "file": "testbeds/wild/pratikdastw_hlasm_cics_cobol_sample/CUSTDB2.CBL",
+      "rule": "R4",
+      "status": "sent",
+      "seconds": 12.8,
+      "answers": 2
+    },
+    {
+      "program": "CUSTDB2",
+      "file": "testbeds/wild/pratikdastw_hlasm_cics_cobol_sample/CUSTDB2.CBL",
+      "rule": "R4B",
+      "status": "sent",
+      "seconds": 10.7,
+      "answers": 2
+    },
+    {
+      "program": "CUSTDB2",
+      "file": "testbeds/wild/pratikdastw_hlasm_cics_cobol_sample/CUSTDB2.CBL",
+      "rule": "R5",
+      "status": "sent",
+      "seconds": 2.2,
+      "answers": 0
+    },
+    {
+      "program": "CUSTDB2",
+      "file": "testbeds/wild/pratikdastw_hlasm_cics_cobol_sample/CUSTDB2.CBL",
+      "rule": "R6",
+      "status": "sent",
+      "seconds": 2.2,
+      "answers": 0
+    },
+    {
+      "program": "CUSTDB2",
+      "file": "testbeds/wild/pratikdastw_hlasm_cics_cobol_sample/CUSTDB2.CBL",
+      "rule": "R7",
+      "status": "sent",
+      "seconds": 8.9,
+      "answers": 2
+    },
+    {
+      "program": "CUSTDB2",
+      "file": "testbeds/wild/pratikdastw_hlasm_cics_cobol_sample/CUSTDB2.CBL",
+      "rule": "R8",
+      "status": "sent",
+      "seconds": 37.8,
+      "answers": 6
+    },
+    {
+      "program": "CUSTDB2",
+      "file": "testbeds/wild/pratikdastw_hlasm_cics_cobol_sample/CUSTDB2.CBL",
+      "rule": "R9",
+      "status": "sent",
+      "seconds": 11.0,
+      "answers": 2
+    },
+    {
+      "program": "CUSTMAIN",
+      "file": "testbeds/wild/pratikdastw_hlasm_cics_cobol_sample/CUSTMAIN.CBL",
+      "rule": "R1",
+      "status": "sent",
+      "seconds": 15.2,
+      "answers": 3
+    },
+    {
+      "program": "CUSTMAIN",
+      "file": "testbeds/wild/pratikdastw_hlasm_cics_cobol_sample/CUSTMAIN.CBL",
+      "rule": "R1B",
+      "status": "sent",
+      "seconds": 13.4,
+      "answers": 3
+    },
+    {
+      "program": "CUSTMAIN",
+      "file": "testbeds/wild/pratikdastw_hlasm_cics_cobol_sample/CUSTMAIN.CBL",
+      "rule": "R2",
+      "status": "sent",
+      "seconds": 18.6,
+      "answers": 4
+    },
+    {
+      "program": "CUSTMAIN",
+      "file": "testbeds/wild/pratikdastw_hlasm_cics_cobol_sample/CUSTMAIN.CBL",
+      "rule": "R3",
+      "status": "sent",
+      "seconds": 15.3,
+      "answers": 3
+    },
+    {
+      "program": "CUSTMAIN",
+      "file": "testbeds/wild/pratikdastw_hlasm_cics_cobol_sample/CUSTMAIN.CBL",
+      "rule": "R4",
+      "status": "sent",
+      "seconds": 19.0,
+      "answers": 4
+    },
+    {
+      "program": "CUSTMAIN",
+      "file": "testbeds/wild/pratikdastw_hlasm_cics_cobol_sample/CUSTMAIN.CBL",
+      "rule": "R4B",
+      "status": "sent",
+      "seconds": 18.3,
+      "answers": 4
+    },
+    {
+      "program": "CUSTMAIN",
+      "file": "testbeds/wild/pratikdastw_hlasm_cics_cobol_sample/CUSTMAIN.CBL",
+      "rule": "R5",
+      "status": "sent",
+      "seconds": 0.2,
+      "answers": 0
+    },
+    {
+      "program": "CUSTMAIN",
+      "file": "testbeds/wild/pratikdastw_hlasm_cics_cobol_sample/CUSTMAIN.CBL",
+      "rule": "R6",
+      "status": "sent",
+      "seconds": 0.2,
+      "answers": 0
+    },
+    {
+      "program": "CUSTMAIN",
+      "file": "testbeds/wild/pratikdastw_hlasm_cics_cobol_sample/CUSTMAIN.CBL",
+      "rule": "R7",
+      "status": "sent",
+      "seconds": 14.5,
+      "answers": 3
+    },
+    {
+      "program": "CUSTMAIN",
+      "file": "testbeds/wild/pratikdastw_hlasm_cics_cobol_sample/CUSTMAIN.CBL",
+      "rule": "R8",
+      "status": "sent",
+      "seconds": 14.7,
+      "answers": 3
+    },
+    {
+      "program": "CUSTMAIN",
+      "file": "testbeds/wild/pratikdastw_hlasm_cics_cobol_sample/CUSTMAIN.CBL",
+      "rule": "R9",
+      "status": "sent",
+      "seconds": 10.0,
+      "answers": 2
+    }
+  ],
+  "failed": [],
+  "complete": true,
+  "malformed_answers": 0,
+  "truncation_retry_max_tokens": 16000,
+  "truncated_answers": [],
+  "total_insufficient_evidence": 8,
+  "flow_facts": {
+    "file": "runs/wild/pratikdastw_hlasm_cics_cobol_sample/deterministic-flow-only.json",
+    "sha256": "201e9747eb79fd6c8ccb6dd84cf5fddd382be647f868f282200a6fb26f04a143",
+    "total_flows": 0,
+    "max_facts_per_program": 200,
+    "max_fact_chars": 30000,
+    "per_program": {
+      "CUSTDB2": {
+        "facts": 0,
+        "left_out": 0
+      },
+      "CUSTMAIN": {
+        "facts": 0,
+        "left_out": 0
+      }
+    }
+  },
+  "insufficient_evidence": [
+    {
+      "rule_id": "R4",
+      "gdpr_article": "Art. 5(1)(f)",
+      "pii_field": "CUST-ID",
+      "source_program": "CUSTMAIN",
+      "source_copybook": "CUSTDEF",
+      "source_line": 7,
+      "sink_program": "CUSTMAIN",
+      "sink_line": 0,
+      "sink_kind": "map",
+      "rationale": "The field CUST-ID is moved to OUT-CUSTOMER-ID in the map CUSTMAPO, but there is no indication of writing to persistent storage in the provided code.",
+      "sink_copybook": "CUSTDEF",
+      "sink_copybook_line": 28,
+      "sink_copybook_path": "/home/ms_venkat/snap/snapd-desktop-integration/391/Documents/Github/COLLAB/COBCheck/testbeds/wild/pratikdastw_hlasm_cics_cobol_sample/CUSTDEF.CPY"
+    },
+    {
+      "rule_id": "R4",
+      "gdpr_article": "Art. 5(1)(f)",
+      "pii_field": "CUST-NAME",
+      "source_program": "CUSTMAIN",
+      "source_copybook": "CUSTDEF",
+      "source_line": 8,
+      "sink_program": "CUSTMAIN",
+      "sink_line": 0,
+      "sink_kind": "map",
+      "rationale": "The field CUST-NAME is moved to OUT-CUSTOMER-NAME in the map CUSTMAPO, but there is no indication of writing to persistent storage in the provided code.",
+      "sink_copybook": "CUSTDEF",
+      "sink_copybook_line": 29,
+      "sink_copybook_path": "/home/ms_venkat/snap/snapd-desktop-integration/391/Documents/Github/COLLAB/COBCheck/testbeds/wild/pratikdastw_hlasm_cics_cobol_sample/CUSTDEF.CPY"
+    },
+    {
+      "rule_id": "R4",
+      "gdpr_article": "Art. 5(1)(f)",
+      "pii_field": "CUST-ADDRESS",
+      "source_program": "CUSTMAIN",
+      "source_copybook": "CUSTDEF",
+      "source_line": 9,
+      "sink_program": "CUSTMAIN",
+      "sink_line": 0,
+      "sink_kind": "map",
+      "rationale": "The field CUST-ADDRESS is moved to OUT-CUSTOMER-ADDRESS in the map CUSTMAPO, but there is no indication of writing to persistent storage in the provided code.",
+      "sink_copybook": "CUSTDEF",
+      "sink_copybook_line": 30,
+      "sink_copybook_path": "/home/ms_venkat/snap/snapd-desktop-integration/391/Documents/Github/COLLAB/COBCheck/testbeds/wild/pratikdastw_hlasm_cics_cobol_sample/CUSTDEF.CPY"
+    },
+    {
+      "rule_id": "R4",
+      "gdpr_article": "Art. 5(1)(f)",
+      "pii_field": "CUST-BALANCE",
+      "source_program": "CUSTMAIN",
+      "source_copybook": "CUSTDEF",
+      "source_line": 10,
+      "sink_program": "CUSTMAIN",
+      "sink_line": 0,
+      "sink_kind": "map",
+      "rationale": "The field CUST-BALANCE is moved to OUT-CUSTOMER-BALANCE in the map CUSTMAPO, but there is no indication of writing to persistent storage in the provided code.",
+      "sink_copybook": "CUSTDEF",
+      "sink_copybook_line": 31,
+      "sink_copybook_path": "/home/ms_venkat/snap/snapd-desktop-integration/391/Documents/Github/COLLAB/COBCheck/testbeds/wild/pratikdastw_hlasm_cics_cobol_sample/CUSTDEF.CPY"
+    },
+    {
+      "rule_id": "R4B",
+      "gdpr_article": "Art. 32",
+      "pii_field": "CUST-ID",
+      "source_program": "CUSTMAIN",
+      "source_copybook": "CUSTDEF",
+      "source_line": 7,
+      "sink_program": "CUSTMAIN",
+      "sink_line": 0,
+      "sink_kind": "map",
+      "rationale": "The field CUST-ID is moved to OUT-CUSTOMER-ID in the map CUSTMAPO, but there is no indication of writing to persistent storage without encryption.",
+      "sink_copybook": "CUSTDEF",
+      "sink_copybook_line": 28,
+      "sink_copybook_path": "/home/ms_venkat/snap/snapd-desktop-integration/391/Documents/Github/COLLAB/COBCheck/testbeds/wild/pratikdastw_hlasm_cics_cobol_sample/CUSTDEF.CPY"
+    },
+    {
+      "rule_id": "R4B",
+      "gdpr_article": "Art. 32",
+      "pii_field": "CUST-NAME",
+      "source_program": "CUSTMAIN",
+      "source_copybook": "CUSTDEF",
+      "source_line": 8,
+      "sink_program": "CUSTMAIN",
+      "sink_line": 0,
+      "sink_kind": "map",
+      "rationale": "The field CUST-NAME is moved to OUT-CUSTOMER-NAME in the map CUSTMAPO, but there is no indication of writing to persistent storage without encryption.",
+      "sink_copybook": "CUSTDEF",
+      "sink_copybook_line": 29,
+      "sink_copybook_path": "/home/ms_venkat/snap/snapd-desktop-integration/391/Documents/Github/COLLAB/COBCheck/testbeds/wild/pratikdastw_hlasm_cics_cobol_sample/CUSTDEF.CPY"
+    },
+    {
+      "rule_id": "R4B",
+      "gdpr_article": "Art. 32",
+      "pii_field": "CUST-ADDRESS",
+      "source_program": "CUSTMAIN",
+      "source_copybook": "CUSTDEF",
+      "source_line": 9,
+      "sink_program": "CUSTMAIN",
+      "sink_line": 0,
+      "sink_kind": "map",
+      "rationale": "The field CUST-ADDRESS is moved to OUT-CUSTOMER-ADDRESS in the map CUSTMAPO, but there is no indication of writing to persistent storage without encryption.",
+      "sink_copybook": "CUSTDEF",
+      "sink_copybook_line": 30,
+      "sink_copybook_path": "/home/ms_venkat/snap/snapd-desktop-integration/391/Documents/Github/COLLAB/COBCheck/testbeds/wild/pratikdastw_hlasm_cics_cobol_sample/CUSTDEF.CPY"
+    },
+    {
+      "rule_id": "R4B",
+      "gdpr_article": "Art. 32",
+      "pii_field": "CUST-BALANCE",
+      "source_program": "CUSTMAIN",
+      "source_copybook": "CUSTDEF",
+      "source_line": 10,
+      "sink_program": "CUSTMAIN",
+      "sink_line": 0,
+      "sink_kind": "map",
+      "rationale": "The field CUST-BALANCE is moved to OUT-CUSTOMER-BALANCE in the map CUSTMAPO, but there is no indication of writing to persistent storage without encryption.",
+      "sink_copybook": "CUSTDEF",
+      "sink_copybook_line": 31,
+      "sink_copybook_path": "/home/ms_venkat/snap/snapd-desktop-integration/391/Documents/Github/COLLAB/COBCheck/testbeds/wild/pratikdastw_hlasm_cics_cobol_sample/CUSTDEF.CPY"
+    }
+  ]
+}

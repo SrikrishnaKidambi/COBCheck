@@ -1,0 +1,4598 @@
+{
+  "cobcheck_version": "0.1.0",
+  "generated_at": "2026-12-26T01:29:51.023750+00:00",
+  "total_violations": 90,
+  "violations": [
+    {
+      "violation_id": "LLM-00001",
+      "rule_id": "R1",
+      "gdpr_article": "Art. 5(1)(f)",
+      "severity": "high",
+      "pii_field": "ws-uuid-text",
+      "pii_category": "customer/account/card/policy numbers",
+      "source": {
+        "program": "ASDF-APPEND-TO-LEDGER",
+        "copybook": "",
+        "line": 37
+      },
+      "sink": {
+        "kind": "display",
+        "program": "ASDF-APPEND-TO-LEDGER",
+        "line": 88
+      },
+      "flow_path": [
+        {
+          "program": "ASDF-APPEND-TO-LEDGER",
+          "line": 37,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "ASDF-APPEND-TO-LEDGER",
+          "line": 88,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "ASDF-APPEND-TO-LEDGER"
+      ],
+      "boundaries": [],
+      "rationale": "The UUID text, which can be considered a customer/account identifier, is accepted from an argument value and later displayed without any masking or transformation.",
+      "remediation": "Mask or hash the UUID text before displaying it. For example, use a function to hash ws-uuid-text before the DISPLAY statement."
+    },
+    {
+      "violation_id": "LLM-00002",
+      "rule_id": "R1B",
+      "gdpr_article": "Art. 32",
+      "severity": "high",
+      "pii_field": "ws-uuid-text",
+      "pii_category": "customer/account/card/policy numbers",
+      "source": {
+        "program": "ASDF-APPEND-TO-LEDGER",
+        "copybook": "",
+        "line": 37
+      },
+      "sink": {
+        "kind": "display",
+        "program": "ASDF-APPEND-TO-LEDGER",
+        "line": 88
+      },
+      "flow_path": [
+        {
+          "program": "ASDF-APPEND-TO-LEDGER",
+          "line": 37,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "ASDF-APPEND-TO-LEDGER",
+          "line": 88,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "ASDF-APPEND-TO-LEDGER"
+      ],
+      "boundaries": [],
+      "rationale": "The UUID text, which can be considered a customer/account identifier, is accepted from an argument value and later displayed without any masking or encryption.",
+      "remediation": "Apply a masking, encryption, hashing, or tokenizing operation to ws-uuid-text before it is displayed."
+    },
+    {
+      "violation_id": "LLM-00003",
+      "rule_id": "R2",
+      "gdpr_article": "Art. 6(1)",
+      "severity": "medium",
+      "pii_field": "ws-uuid-text",
+      "pii_category": "national identifiers",
+      "source": {
+        "program": "ASDF-APPEND-TO-LEDGER",
+        "copybook": "",
+        "line": 37
+      },
+      "sink": {
+        "kind": "file",
+        "program": "ASDF-APPEND-TO-LEDGER",
+        "line": 82
+      },
+      "flow_path": [
+        {
+          "program": "ASDF-APPEND-TO-LEDGER",
+          "line": 37,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "ASDF-APPEND-TO-LEDGER",
+          "line": 82,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "ASDF-APPEND-TO-LEDGER"
+      ],
+      "boundaries": [],
+      "rationale": "The ws-uuid-text field, which contains a UUID potentially acting as a national identifier, is written to a file without any prior consent/permission check.",
+      "remediation": "Add a consent/permission check before writing ws-uuid-text to the file."
+    },
+    {
+      "violation_id": "LLM-00004",
+      "rule_id": "R2",
+      "gdpr_article": "Art. 6(1)",
+      "severity": "medium",
+      "pii_field": "ws-uuid-text",
+      "pii_category": "national identifiers",
+      "source": {
+        "program": "ASDF-APPEND-TO-LEDGER",
+        "copybook": "",
+        "line": 52
+      },
+      "sink": {
+        "kind": "file",
+        "program": "ASDF-APPEND-TO-LEDGER",
+        "line": 82
+      },
+      "flow_path": [
+        {
+          "program": "ASDF-APPEND-TO-LEDGER",
+          "line": 52,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "ASDF-APPEND-TO-LEDGER",
+          "line": 82,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "ASDF-APPEND-TO-LEDGER"
+      ],
+      "boundaries": [],
+      "rationale": "The ws-uuid-text field, which contains a UUID potentially acting as a national identifier, is written to a file without any prior consent/permission check.",
+      "remediation": "Add a consent/permission check before writing ws-uuid-text to the file."
+    },
+    {
+      "violation_id": "LLM-00005",
+      "rule_id": "R2",
+      "gdpr_article": "Art. 6(1)",
+      "severity": "medium",
+      "pii_field": "ws-uuid-text",
+      "pii_category": "national identifiers",
+      "source": {
+        "program": "ASDF-APPEND-TO-LEDGER",
+        "copybook": "",
+        "line": 55
+      },
+      "sink": {
+        "kind": "file",
+        "program": "ASDF-APPEND-TO-LEDGER",
+        "line": 82
+      },
+      "flow_path": [
+        {
+          "program": "ASDF-APPEND-TO-LEDGER",
+          "line": 55,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "ASDF-APPEND-TO-LEDGER",
+          "line": 82,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "ASDF-APPEND-TO-LEDGER"
+      ],
+      "boundaries": [],
+      "rationale": "The ws-uuid-text field, which contains a UUID potentially acting as a national identifier, is written to a file without any prior consent/permission check.",
+      "remediation": "Add a consent/permission check before writing ws-uuid-text to the file."
+    },
+    {
+      "violation_id": "LLM-00006",
+      "rule_id": "R2",
+      "gdpr_article": "Art. 6(1)",
+      "severity": "medium",
+      "pii_field": "ws-uuid-text",
+      "pii_category": "national identifiers",
+      "source": {
+        "program": "ASDF-APPEND-TO-LEDGER",
+        "copybook": "",
+        "line": 37
+      },
+      "sink": {
+        "kind": "display",
+        "program": "ASDF-APPEND-TO-LEDGER",
+        "line": 88
+      },
+      "flow_path": [
+        {
+          "program": "ASDF-APPEND-TO-LEDGER",
+          "line": 37,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "ASDF-APPEND-TO-LEDGER",
+          "line": 88,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "ASDF-APPEND-TO-LEDGER"
+      ],
+      "boundaries": [],
+      "rationale": "The ws-uuid-text field, which contains a UUID potentially acting as a national identifier, is displayed without any prior consent/permission check.",
+      "remediation": "Add a consent/permission check before displaying ws-uuid-text."
+    },
+    {
+      "violation_id": "LLM-00007",
+      "rule_id": "R2",
+      "gdpr_article": "Art. 6(1)",
+      "severity": "medium",
+      "pii_field": "ws-uuid-text",
+      "pii_category": "national identifiers",
+      "source": {
+        "program": "ASDF-APPEND-TO-LEDGER",
+        "copybook": "",
+        "line": 52
+      },
+      "sink": {
+        "kind": "display",
+        "program": "ASDF-APPEND-TO-LEDGER",
+        "line": 88
+      },
+      "flow_path": [
+        {
+          "program": "ASDF-APPEND-TO-LEDGER",
+          "line": 52,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "ASDF-APPEND-TO-LEDGER",
+          "line": 88,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "ASDF-APPEND-TO-LEDGER"
+      ],
+      "boundaries": [],
+      "rationale": "The ws-uuid-text field, which contains a UUID potentially acting as a national identifier, is displayed without any prior consent/permission check.",
+      "remediation": "Add a consent/permission check before displaying ws-uuid-text."
+    },
+    {
+      "violation_id": "LLM-00008",
+      "rule_id": "R2",
+      "gdpr_article": "Art. 6(1)",
+      "severity": "medium",
+      "pii_field": "ws-uuid-text",
+      "pii_category": "national identifiers",
+      "source": {
+        "program": "ASDF-APPEND-TO-LEDGER",
+        "copybook": "",
+        "line": 55
+      },
+      "sink": {
+        "kind": "display",
+        "program": "ASDF-APPEND-TO-LEDGER",
+        "line": 88
+      },
+      "flow_path": [
+        {
+          "program": "ASDF-APPEND-TO-LEDGER",
+          "line": 55,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "ASDF-APPEND-TO-LEDGER",
+          "line": 88,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "ASDF-APPEND-TO-LEDGER"
+      ],
+      "boundaries": [],
+      "rationale": "The ws-uuid-text field, which contains a UUID potentially acting as a national identifier, is displayed without any prior consent/permission check.",
+      "remediation": "Add a consent/permission check before displaying ws-uuid-text."
+    },
+    {
+      "violation_id": "LLM-00009",
+      "rule_id": "R3",
+      "gdpr_article": "Art. 44",
+      "severity": "critical",
+      "pii_field": "ws-uuid-text",
+      "pii_category": "customer/account/card/policy numbers",
+      "source": {
+        "program": "ASDF-APPEND-TO-LEDGER",
+        "copybook": "",
+        "line": 37
+      },
+      "sink": {
+        "kind": "display",
+        "program": "ASDF-APPEND-TO-LEDGER",
+        "line": 88
+      },
+      "flow_path": [
+        {
+          "program": "ASDF-APPEND-TO-LEDGER",
+          "line": 37,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "ASDF-APPEND-TO-LEDGER",
+          "line": 88,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "ASDF-APPEND-TO-LEDGER"
+      ],
+      "boundaries": [],
+      "rationale": "The UUID text, which can be a personal identifier, is accepted from an argument value and later displayed without any indication of an internal or external transfer mechanism.",
+      "remediation": "Ensure that the display of personal data is compliant with GDPR requirements. If this data is being sent to an external system, implement an appropriate transfer mechanism as per Article 45-49."
+    },
+    {
+      "violation_id": "LLM-00010",
+      "rule_id": "R3",
+      "gdpr_article": "Art. 44",
+      "severity": "critical",
+      "pii_field": "ws-uuid-text",
+      "pii_category": "customer/account/card/policy numbers",
+      "source": {
+        "program": "ASDF-APPEND-TO-LEDGER",
+        "copybook": "",
+        "line": 37
+      },
+      "sink": {
+        "kind": "write",
+        "program": "ASDF-APPEND-TO-LEDGER",
+        "line": 83
+      },
+      "flow_path": [
+        {
+          "program": "ASDF-APPEND-TO-LEDGER",
+          "line": 37,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "ASDF-APPEND-TO-LEDGER",
+          "line": 83,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "ASDF-APPEND-TO-LEDGER"
+      ],
+      "boundaries": [],
+      "rationale": "The UUID text, which can be a personal identifier, is accepted from an argument value and written to a file without any indication of an internal or external transfer mechanism.",
+      "remediation": "Ensure that the writing of personal data to files is compliant with GDPR requirements. If this data is being sent to an external system, implement an appropriate transfer mechanism as per Article 45-49."
+    },
+    {
+      "violation_id": "LLM-00011",
+      "rule_id": "R4",
+      "gdpr_article": "Art. 5(1)(f)",
+      "severity": "high",
+      "pii_field": "ws-uuid-text",
+      "pii_category": "customer/account/card/policy numbers",
+      "source": {
+        "program": "ASDF-APPEND-TO-LEDGER",
+        "copybook": "",
+        "line": 37
+      },
+      "sink": {
+        "kind": "write",
+        "program": "ASDF-APPEND-TO-LEDGER",
+        "line": 82
+      },
+      "flow_path": [
+        {
+          "program": "ASDF-APPEND-TO-LEDGER",
+          "line": 37,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "ASDF-APPEND-TO-LEDGER",
+          "line": 82,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "ASDF-APPEND-TO-LEDGER"
+      ],
+      "boundaries": [],
+      "rationale": "The UUID text, which can be considered a customer/account/card/policy number, is accepted from the argument value and directly written to the ledger file without any encryption or masking.",
+      "remediation": "Apply encryption or hashing to ws-uuid-text before writing it to the ledger file."
+    },
+    {
+      "violation_id": "LLM-00012",
+      "rule_id": "R4",
+      "gdpr_article": "Art. 5(1)(f)",
+      "severity": "high",
+      "pii_field": "fs-debitor",
+      "pii_category": "customer/account/card/policy numbers",
+      "source": {
+        "program": "ASDF-APPEND-TO-LEDGER",
+        "copybook": "",
+        "line": 53
+      },
+      "sink": {
+        "kind": "write",
+        "program": "ASDF-APPEND-TO-LEDGER",
+        "line": 82
+      },
+      "flow_path": [
+        {
+          "program": "ASDF-APPEND-TO-LEDGER",
+          "line": 53,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "ASDF-APPEND-TO-LEDGER",
+          "line": 82,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "ASDF-APPEND-TO-LEDGER"
+      ],
+      "boundaries": [],
+      "rationale": "The debitor UUID, which can be considered a customer/account/card/policy number, is parsed from ws-uuid-text and directly written to the ledger file without any encryption or masking.",
+      "remediation": "Apply encryption or hashing to fs-debitor before writing it to the ledger file."
+    },
+    {
+      "violation_id": "LLM-00013",
+      "rule_id": "R4",
+      "gdpr_article": "Art. 5(1)(f)",
+      "severity": "high",
+      "pii_field": "fs-creditor",
+      "pii_category": "customer/account/card/policy numbers",
+      "source": {
+        "program": "ASDF-APPEND-TO-LEDGER",
+        "copybook": "",
+        "line": 56
+      },
+      "sink": {
+        "kind": "write",
+        "program": "ASDF-APPEND-TO-LEDGER",
+        "line": 82
+      },
+      "flow_path": [
+        {
+          "program": "ASDF-APPEND-TO-LEDGER",
+          "line": 56,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "ASDF-APPEND-TO-LEDGER",
+          "line": 82,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "ASDF-APPEND-TO-LEDGER"
+      ],
+      "boundaries": [],
+      "rationale": "The creditor UUID, which can be considered a customer/account/card/policy number, is parsed from ws-uuid-text and directly written to the ledger file without any encryption or masking.",
+      "remediation": "Apply encryption or hashing to fs-creditor before writing it to the ledger file."
+    },
+    {
+      "violation_id": "LLM-00014",
+      "rule_id": "R4B",
+      "gdpr_article": "Art. 32",
+      "severity": "high",
+      "pii_field": "ws-uuid-text",
+      "pii_category": "customer/account/card/policy numbers",
+      "source": {
+        "program": "ASDF-APPEND-TO-LEDGER",
+        "copybook": "",
+        "line": 37
+      },
+      "sink": {
+        "kind": "write",
+        "program": "ASDF-APPEND-TO-LEDGER",
+        "line": 82
+      },
+      "flow_path": [
+        {
+          "program": "ASDF-APPEND-TO-LEDGER",
+          "line": 37,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "ASDF-APPEND-TO-LEDGER",
+          "line": 82,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "ASDF-APPEND-TO-LEDGER"
+      ],
+      "boundaries": [],
+      "rationale": "The UUID text, which can be considered a customer/account identifier, is accepted from the argument value and directly written to the ledger file without any encryption or masking.",
+      "remediation": "Encrypt or hash the ws-uuid-text before writing it to the ledger file."
+    },
+    {
+      "violation_id": "LLM-00015",
+      "rule_id": "R4B",
+      "gdpr_article": "Art. 32",
+      "severity": "high",
+      "pii_field": "fs-debitor",
+      "pii_category": "customer/account/card/policy numbers",
+      "source": {
+        "program": "ASDF-APPEND-TO-LEDGER",
+        "copybook": "",
+        "line": 53
+      },
+      "sink": {
+        "kind": "write",
+        "program": "ASDF-APPEND-TO-LEDGER",
+        "line": 82
+      },
+      "flow_path": [
+        {
+          "program": "ASDF-APPEND-TO-LEDGER",
+          "line": 53,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "ASDF-APPEND-TO-LEDGER",
+          "line": 82,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "ASDF-APPEND-TO-LEDGER"
+      ],
+      "boundaries": [],
+      "rationale": "The debitor UUID, which can be considered a customer/account identifier, is parsed from the argument value and directly written to the ledger file without any encryption or masking.",
+      "remediation": "Encrypt or hash the fs-debitor before writing it to the ledger file."
+    },
+    {
+      "violation_id": "LLM-00016",
+      "rule_id": "R4B",
+      "gdpr_article": "Art. 32",
+      "severity": "high",
+      "pii_field": "fs-creditor",
+      "pii_category": "customer/account/card/policy numbers",
+      "source": {
+        "program": "ASDF-APPEND-TO-LEDGER",
+        "copybook": "",
+        "line": 56
+      },
+      "sink": {
+        "kind": "write",
+        "program": "ASDF-APPEND-TO-LEDGER",
+        "line": 82
+      },
+      "flow_path": [
+        {
+          "program": "ASDF-APPEND-TO-LEDGER",
+          "line": 56,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "ASDF-APPEND-TO-LEDGER",
+          "line": 82,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "ASDF-APPEND-TO-LEDGER"
+      ],
+      "boundaries": [],
+      "rationale": "The creditor UUID, which can be considered a customer/account identifier, is parsed from the argument value and directly written to the ledger file without any encryption or masking.",
+      "remediation": "Encrypt or hash the fs-creditor before writing it to the ledger file."
+    },
+    {
+      "violation_id": "LLM-00017",
+      "rule_id": "R7",
+      "gdpr_article": "Art. 5(1)(e)",
+      "severity": "medium",
+      "pii_field": "ws-uuid-text",
+      "pii_category": "customer/account/card/policy numbers",
+      "source": {
+        "program": "ASDF-APPEND-TO-LEDGER",
+        "copybook": "",
+        "line": 37
+      },
+      "sink": {
+        "kind": "write",
+        "program": "ASDF-APPEND-TO-LEDGER",
+        "line": 82
+      },
+      "flow_path": [
+        {
+          "program": "ASDF-APPEND-TO-LEDGER",
+          "line": 37,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "ASDF-APPEND-TO-LEDGER",
+          "line": 82,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "ASDF-APPEND-TO-LEDGER"
+      ],
+      "boundaries": [],
+      "rationale": "The UUID text, which can be a personal identifier, is accepted from the argument value and written to the ledger file without any indication of a retention or expiry period.",
+      "remediation": "Add a retention or expiry marker to the record before writing it to the ledger file. This could be a field indicating the date until which the record should be retained."
+    },
+    {
+      "violation_id": "LLM-00018",
+      "rule_id": "R7",
+      "gdpr_article": "Art. 5(1)(e)",
+      "severity": "medium",
+      "pii_field": "fs-debitor",
+      "pii_category": "customer/account/card/policy numbers",
+      "source": {
+        "program": "ASDF-APPEND-TO-LEDGER",
+        "copybook": "",
+        "line": 53
+      },
+      "sink": {
+        "kind": "write",
+        "program": "ASDF-APPEND-TO-LEDGER",
+        "line": 82
+      },
+      "flow_path": [
+        {
+          "program": "ASDF-APPEND-TO-LEDGER",
+          "line": 53,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "ASDF-APPEND-TO-LEDGER",
+          "line": 82,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "ASDF-APPEND-TO-LEDGER"
+      ],
+      "boundaries": [],
+      "rationale": "The debitor UUID, which can be a personal identifier, is parsed from the argument value and written to the ledger file without any indication of a retention or expiry period.",
+      "remediation": "Add a retention or expiry marker to the record before writing it to the ledger file. This could be a field indicating the date until which the record should be retained."
+    },
+    {
+      "violation_id": "LLM-00019",
+      "rule_id": "R7",
+      "gdpr_article": "Art. 5(1)(e)",
+      "severity": "medium",
+      "pii_field": "fs-creditor",
+      "pii_category": "customer/account/card/policy numbers",
+      "source": {
+        "program": "ASDF-APPEND-TO-LEDGER",
+        "copybook": "",
+        "line": 56
+      },
+      "sink": {
+        "kind": "write",
+        "program": "ASDF-APPEND-TO-LEDGER",
+        "line": 82
+      },
+      "flow_path": [
+        {
+          "program": "ASDF-APPEND-TO-LEDGER",
+          "line": 56,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "ASDF-APPEND-TO-LEDGER",
+          "line": 82,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "ASDF-APPEND-TO-LEDGER"
+      ],
+      "boundaries": [],
+      "rationale": "The creditor UUID, which can be a personal identifier, is parsed from the argument value and written to the ledger file without any indication of a retention or expiry period.",
+      "remediation": "Add a retention or expiry marker to the record before writing it to the ledger file. This could be a field indicating the date until which the record should be retained."
+    },
+    {
+      "violation_id": "LLM-00020",
+      "rule_id": "R8",
+      "gdpr_article": "Art. 6(4)",
+      "severity": "medium",
+      "pii_field": "ws-uuid-text",
+      "pii_category": "national identifiers",
+      "source": {
+        "program": "ASDF-APPEND-TO-LEDGER",
+        "copybook": "",
+        "line": 37
+      },
+      "sink": {
+        "kind": "external call",
+        "program": "ASDF-PARSE-UUID",
+        "line": 0
+      },
+      "flow_path": [
+        {
+          "program": "ASDF-APPEND-TO-LEDGER",
+          "line": 37,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "ASDF-PARSE-UUID",
+          "line": 0,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "cross_program",
+      "boundary_crossings": [
+        "ASDF-APPEND-TO-LEDGER -> ASDF-PARSE-UUID"
+      ],
+      "programs_crossed": [
+        "ASDF-APPEND-TO-LEDGER",
+        "ASDF-PARSE-UUID"
+      ],
+      "boundaries": [],
+      "rationale": "The UUID text, which can be considered a national identifier, is accepted from an argument value and passed to an external program 'asdf-parse-uuid'. The function of this sink is not clear from the provided code but involves parsing the UUID, which could indicate further processing for a different purpose.",
+      "remediation": "Assess the purpose of the 'asdf-parse-uuid' program to determine if it processes the UUID for a different purpose than record-keeping. If it does, ensure compliance with GDPR requirements."
+    },
+    {
+      "violation_id": "LLM-00021",
+      "rule_id": "R8",
+      "gdpr_article": "Art. 6(4)",
+      "severity": "medium",
+      "pii_field": "ws-uuid-text",
+      "pii_category": "national identifiers",
+      "source": {
+        "program": "ASDF-APPEND-TO-LEDGER",
+        "copybook": "",
+        "line": 52
+      },
+      "sink": {
+        "kind": "external call",
+        "program": "ASDF-PARSE-UUID",
+        "line": 0
+      },
+      "flow_path": [
+        {
+          "program": "ASDF-APPEND-TO-LEDGER",
+          "line": 52,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "ASDF-PARSE-UUID",
+          "line": 0,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "cross_program",
+      "boundary_crossings": [
+        "ASDF-APPEND-TO-LEDGER -> ASDF-PARSE-UUID"
+      ],
+      "programs_crossed": [
+        "ASDF-APPEND-TO-LEDGER",
+        "ASDF-PARSE-UUID"
+      ],
+      "boundaries": [],
+      "rationale": "The UUID text, which can be considered a national identifier, is accepted from an argument value and passed to an external program 'asdf-parse-uuid'. The function of this sink is not clear from the provided code but involves parsing the UUID, which could indicate further processing for a different purpose.",
+      "remediation": "Assess the purpose of the 'asdf-parse-uuid' program to determine if it processes the UUID for a different purpose than record-keeping. If it does, ensure compliance with GDPR requirements."
+    },
+    {
+      "violation_id": "LLM-00022",
+      "rule_id": "R8",
+      "gdpr_article": "Art. 6(4)",
+      "severity": "medium",
+      "pii_field": "ws-uuid-text",
+      "pii_category": "national identifiers",
+      "source": {
+        "program": "ASDF-APPEND-TO-LEDGER",
+        "copybook": "",
+        "line": 55
+      },
+      "sink": {
+        "kind": "external call",
+        "program": "ASDF-PARSE-UUID",
+        "line": 0
+      },
+      "flow_path": [
+        {
+          "program": "ASDF-APPEND-TO-LEDGER",
+          "line": 55,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "ASDF-PARSE-UUID",
+          "line": 0,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "cross_program",
+      "boundary_crossings": [
+        "ASDF-APPEND-TO-LEDGER -> ASDF-PARSE-UUID"
+      ],
+      "programs_crossed": [
+        "ASDF-APPEND-TO-LEDGER",
+        "ASDF-PARSE-UUID"
+      ],
+      "boundaries": [],
+      "rationale": "The UUID text, which can be considered a national identifier, is accepted from an argument value and passed to an external program 'asdf-parse-uuid'. The function of this sink is not clear from the provided code but involves parsing the UUID, which could indicate further processing for a different purpose.",
+      "remediation": "Assess the purpose of the 'asdf-parse-uuid' program to determine if it processes the UUID for a different purpose than record-keeping. If it does, ensure compliance with GDPR requirements."
+    },
+    {
+      "violation_id": "LLM-00023",
+      "rule_id": "R8",
+      "gdpr_article": "Art. 6(4)",
+      "severity": "medium",
+      "pii_field": "ws-uuid-text",
+      "pii_category": "national identifiers",
+      "source": {
+        "program": "ASDF-APPEND-TO-LEDGER",
+        "copybook": "",
+        "line": 88
+      },
+      "sink": {
+        "kind": "display",
+        "program": "ASDF-APPEND-TO-LEDGER",
+        "line": 0
+      },
+      "flow_path": [
+        {
+          "program": "ASDF-APPEND-TO-LEDGER",
+          "line": 88,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "ASDF-APPEND-TO-LEDGER",
+          "line": 0,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "ASDF-APPEND-TO-LEDGER"
+      ],
+      "boundaries": [],
+      "rationale": "The UUID text, which can be considered a national identifier, is displayed. This could be seen as an external transfer for a different purpose, such as logging or monitoring.",
+      "remediation": "Assess whether displaying the UUID text serves a purpose other than record-keeping. If it does, ensure compliance with GDPR requirements."
+    },
+    {
+      "violation_id": "LLM-00024",
+      "rule_id": "R9",
+      "gdpr_article": "Art. 5(1)(c)",
+      "severity": "medium",
+      "pii_field": "ws-uuid-text",
+      "pii_category": "national identifiers",
+      "source": {
+        "program": "ASDF-APPEND-TO-LEDGER",
+        "copybook": "",
+        "line": 37
+      },
+      "sink": {
+        "kind": "call",
+        "program": "ASDF-PARSE-UUID",
+        "line": 0
+      },
+      "flow_path": [
+        {
+          "program": "ASDF-APPEND-TO-LEDGER",
+          "line": 37,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "ASDF-PARSE-UUID",
+          "line": 0,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "cross_program",
+      "boundary_crossings": [
+        "ASDF-APPEND-TO-LEDGER -> ASDF-PARSE-UUID"
+      ],
+      "programs_crossed": [
+        "ASDF-APPEND-TO-LEDGER",
+        "ASDF-PARSE-UUID"
+      ],
+      "boundaries": [],
+      "rationale": "The field ws-uuid-text is passed to the callee program 'asdf-parse-uuid' but is not used in the provided source code of the callee.",
+      "remediation": "Ensure that the callee program 'asdf-parse-uuid' uses the ws-uuid-text field or remove it from the parameters if it is not needed."
+    },
+    {
+      "violation_id": "LLM-00025",
+      "rule_id": "R9",
+      "gdpr_article": "Art. 5(1)(c)",
+      "severity": "medium",
+      "pii_field": "ws-uuid-text",
+      "pii_category": "national identifiers",
+      "source": {
+        "program": "ASDF-APPEND-TO-LEDGER",
+        "copybook": "",
+        "line": 52
+      },
+      "sink": {
+        "kind": "call",
+        "program": "ASDF-PARSE-UUID",
+        "line": 0
+      },
+      "flow_path": [
+        {
+          "program": "ASDF-APPEND-TO-LEDGER",
+          "line": 52,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "ASDF-PARSE-UUID",
+          "line": 0,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "cross_program",
+      "boundary_crossings": [
+        "ASDF-APPEND-TO-LEDGER -> ASDF-PARSE-UUID"
+      ],
+      "programs_crossed": [
+        "ASDF-APPEND-TO-LEDGER",
+        "ASDF-PARSE-UUID"
+      ],
+      "boundaries": [],
+      "rationale": "The field ws-uuid-text is passed to the callee program 'asdf-parse-uuid' but is not used in the provided source code of the callee.",
+      "remediation": "Ensure that the callee program 'asdf-parse-uuid' uses the ws-uuid-text field or remove it from the parameters if it is not needed."
+    },
+    {
+      "violation_id": "LLM-00026",
+      "rule_id": "R9",
+      "gdpr_article": "Art. 5(1)(c)",
+      "severity": "medium",
+      "pii_field": "ws-uuid-text",
+      "pii_category": "national identifiers",
+      "source": {
+        "program": "ASDF-APPEND-TO-LEDGER",
+        "copybook": "",
+        "line": 55
+      },
+      "sink": {
+        "kind": "call",
+        "program": "ASDF-PARSE-UUID",
+        "line": 0
+      },
+      "flow_path": [
+        {
+          "program": "ASDF-APPEND-TO-LEDGER",
+          "line": 55,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "ASDF-PARSE-UUID",
+          "line": 0,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "cross_program",
+      "boundary_crossings": [
+        "ASDF-APPEND-TO-LEDGER -> ASDF-PARSE-UUID"
+      ],
+      "programs_crossed": [
+        "ASDF-APPEND-TO-LEDGER",
+        "ASDF-PARSE-UUID"
+      ],
+      "boundaries": [],
+      "rationale": "The field ws-uuid-text is passed to the callee program 'asdf-parse-uuid' but is not used in the provided source code of the callee.",
+      "remediation": "Ensure that the callee program 'asdf-parse-uuid' uses the ws-uuid-text field or remove it from the parameters if it is not needed."
+    },
+    {
+      "violation_id": "LLM-00027",
+      "rule_id": "R1",
+      "gdpr_article": "Art. 5(1)(f)",
+      "severity": "high",
+      "pii_field": "fs-name",
+      "pii_category": "contact details",
+      "source": {
+        "program": "ASDF-CREATE-GROUP",
+        "copybook": "",
+        "line": 29
+      },
+      "sink": {
+        "kind": "file write",
+        "program": "ASDF-CREATE-GROUP",
+        "line": 57
+      },
+      "flow_path": [
+        {
+          "program": "ASDF-CREATE-GROUP",
+          "line": 29,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "ASDF-CREATE-GROUP",
+          "line": 57,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "ASDF-CREATE-GROUP"
+      ],
+      "boundaries": [],
+      "rationale": "The field fs-name, which can contain personal data such as contact details, is written to the file fd-info without any masking, encryption, hashing, or tokenizing operation.",
+      "remediation": "Apply a masking, encryption, hashing, or tokenizing operation to fs-name before writing it to the file fd-info."
+    },
+    {
+      "violation_id": "LLM-00028",
+      "rule_id": "R1",
+      "gdpr_article": "Art. 5(1)(f)",
+      "severity": "high",
+      "pii_field": "ws-id-text",
+      "pii_category": "national identifiers",
+      "source": {
+        "program": "ASDF-CREATE-GROUP",
+        "copybook": "",
+        "line": 27
+      },
+      "sink": {
+        "kind": "display",
+        "program": "ASDF-CREATE-GROUP",
+        "line": 36
+      },
+      "flow_path": [
+        {
+          "program": "ASDF-CREATE-GROUP",
+          "line": 27,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "ASDF-CREATE-GROUP",
+          "line": 36,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "ASDF-CREATE-GROUP"
+      ],
+      "boundaries": [],
+      "rationale": "The field ws-id-text, which can contain a UUID potentially acting as a national identifier, is displayed without any masking, encryption, hashing, or tokenizing operation.",
+      "remediation": "Apply a masking, encryption, hashing, or tokenizing operation to ws-id-text before displaying it."
+    },
+    {
+      "violation_id": "LLM-00029",
+      "rule_id": "R1B",
+      "gdpr_article": "Art. 32",
+      "severity": "high",
+      "pii_field": "fs-name",
+      "pii_category": "contact details",
+      "source": {
+        "program": "ASDF-CREATE-GROUP",
+        "copybook": "",
+        "line": 29
+      },
+      "sink": {
+        "kind": "write to file",
+        "program": "ASDF-CREATE-GROUP",
+        "line": 57
+      },
+      "flow_path": [
+        {
+          "program": "ASDF-CREATE-GROUP",
+          "line": 29,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "ASDF-CREATE-GROUP",
+          "line": 57,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "ASDF-CREATE-GROUP"
+      ],
+      "boundaries": [],
+      "rationale": "The field fs-name, which can contain personal data such as contact details, is written to the file fd-info without any masking, encryption, hashing, or tokenizing operation.",
+      "remediation": "Apply a masking, encryption, hashing, or tokenizing operation to fs-name before writing it to the file fd-info."
+    },
+    {
+      "violation_id": "LLM-00030",
+      "rule_id": "R1B",
+      "gdpr_article": "Art. 32",
+      "severity": "high",
+      "pii_field": "ws-id-text",
+      "pii_category": "national identifiers",
+      "source": {
+        "program": "ASDF-CREATE-GROUP",
+        "copybook": "",
+        "line": 27
+      },
+      "sink": {
+        "kind": "display output",
+        "program": "ASDF-CREATE-GROUP",
+        "line": 36
+      },
+      "flow_path": [
+        {
+          "program": "ASDF-CREATE-GROUP",
+          "line": 27,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "ASDF-CREATE-GROUP",
+          "line": 36,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "ASDF-CREATE-GROUP"
+      ],
+      "boundaries": [],
+      "rationale": "The field ws-id-text, which can contain a national identifier formatted UUID, is displayed without any masking, encryption, hashing, or tokenizing operation.",
+      "remediation": "Apply a masking, encryption, hashing, or tokenizing operation to ws-id-text before displaying it."
+    },
+    {
+      "violation_id": "LLM-00031",
+      "rule_id": "R2",
+      "gdpr_article": "Art. 6(1)",
+      "severity": "medium",
+      "pii_field": "fs-name",
+      "pii_category": "contact details",
+      "source": {
+        "program": "ASDF-CREATE-GROUP",
+        "copybook": "",
+        "line": 29
+      },
+      "sink": {
+        "kind": "file",
+        "program": "ASDF-CREATE-GROUP",
+        "line": 57
+      },
+      "flow_path": [
+        {
+          "program": "ASDF-CREATE-GROUP",
+          "line": 29,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "ASDF-CREATE-GROUP",
+          "line": 57,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "ASDF-CREATE-GROUP"
+      ],
+      "boundaries": [],
+      "rationale": "The field fs-name, which could contain personal data such as contact details, is written to a file without any prior consent/permission check.",
+      "remediation": "Add a consent/permission check before writing fs-name to the file in para-write-info."
+    },
+    {
+      "violation_id": "LLM-00032",
+      "rule_id": "R2",
+      "gdpr_article": "Art. 6(1)",
+      "severity": "medium",
+      "pii_field": "ws-id-text",
+      "pii_category": "national identifiers",
+      "source": {
+        "program": "ASDF-CREATE-GROUP",
+        "copybook": "",
+        "line": 27
+      },
+      "sink": {
+        "kind": "display",
+        "program": "ASDF-CREATE-GROUP",
+        "line": 36
+      },
+      "flow_path": [
+        {
+          "program": "ASDF-CREATE-GROUP",
+          "line": 27,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "ASDF-CREATE-GROUP",
+          "line": 36,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "ASDF-CREATE-GROUP"
+      ],
+      "boundaries": [],
+      "rationale": "The field ws-id-text, which could be derived from a national identifier, is displayed without any prior consent/permission check.",
+      "remediation": "Add a consent/permission check before displaying ws-id-text in para-main."
+    },
+    {
+      "violation_id": "LLM-00033",
+      "rule_id": "R2",
+      "gdpr_article": "Art. 6(1)",
+      "severity": "medium",
+      "pii_field": "ws-id-text",
+      "pii_category": "national identifiers",
+      "source": {
+        "program": "ASDF-CREATE-GROUP",
+        "copybook": "",
+        "line": 27
+      },
+      "sink": {
+        "kind": "file",
+        "program": "ASDF-CREATE-GROUP",
+        "line": 57
+      },
+      "flow_path": [
+        {
+          "program": "ASDF-CREATE-GROUP",
+          "line": 27,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "ASDF-CREATE-GROUP",
+          "line": 57,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "ASDF-CREATE-GROUP"
+      ],
+      "boundaries": [],
+      "rationale": "The field ws-id-text, which could be derived from a national identifier, is written to a file without any prior consent/permission check.",
+      "remediation": "Add a consent/permission check before writing ws-id-text to the file in para-write-info."
+    },
+    {
+      "violation_id": "LLM-00034",
+      "rule_id": "R3",
+      "gdpr_article": "Art. 44",
+      "severity": "critical",
+      "pii_field": "fs-name",
+      "pii_category": "names",
+      "source": {
+        "program": "ASDF-CREATE-GROUP",
+        "copybook": "",
+        "line": 29
+      },
+      "sink": {
+        "kind": "file write",
+        "program": "ASDF-CREATE-GROUP",
+        "line": 57
+      },
+      "flow_path": [
+        {
+          "program": "ASDF-CREATE-GROUP",
+          "line": 29,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "ASDF-CREATE-GROUP",
+          "line": 57,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "ASDF-CREATE-GROUP"
+      ],
+      "boundaries": [],
+      "rationale": "The field fs-name, which can contain personal data such as names, is written to a file (fd-info) in the procedure para-write-info.",
+      "remediation": "Ensure that the file write operation is compliant with GDPR requirements, especially if the file is stored in a third country. Implement appropriate data protection measures and document the transfer mechanism."
+    },
+    {
+      "violation_id": "LLM-00035",
+      "rule_id": "R4",
+      "gdpr_article": "Art. 5(1)(f)",
+      "severity": "high",
+      "pii_field": "fs-name",
+      "pii_category": "contact details",
+      "source": {
+        "program": "ASDF-CREATE-GROUP",
+        "copybook": "",
+        "line": 29
+      },
+      "sink": {
+        "kind": "write",
+        "program": "ASDF-CREATE-GROUP",
+        "line": 57
+      },
+      "flow_path": [
+        {
+          "program": "ASDF-CREATE-GROUP",
+          "line": 29,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "ASDF-CREATE-GROUP",
+          "line": 57,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "ASDF-CREATE-GROUP"
+      ],
+      "boundaries": [],
+      "rationale": "The field fs-name, which can contain personal data such as contact details, is accepted from the argument-value and directly written to the file without any encryption, masking, hashing, or tokenizing operation.",
+      "remediation": "Apply an encryption, masking, hashing, or tokenizing operation to the fs-name field before writing it to the file."
+    },
+    {
+      "violation_id": "LLM-00036",
+      "rule_id": "R4B",
+      "gdpr_article": "Art. 32",
+      "severity": "high",
+      "pii_field": "fs-name",
+      "pii_category": "names",
+      "source": {
+        "program": "ASDF-CREATE-GROUP",
+        "copybook": "",
+        "line": 29
+      },
+      "sink": {
+        "kind": "write",
+        "program": "ASDF-CREATE-GROUP",
+        "line": 57
+      },
+      "flow_path": [
+        {
+          "program": "ASDF-CREATE-GROUP",
+          "line": 29,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "ASDF-CREATE-GROUP",
+          "line": 57,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "ASDF-CREATE-GROUP"
+      ],
+      "boundaries": [],
+      "rationale": "The field fs-name, which contains personal data (names), is accepted from the argument-value and directly written to the file without any encryption or masking.",
+      "remediation": "Apply encryption or masking to the fs-name field before writing it to the file."
+    },
+    {
+      "violation_id": "LLM-00037",
+      "rule_id": "R7",
+      "gdpr_article": "Art. 5(1)(e)",
+      "severity": "medium",
+      "pii_field": "fs-name",
+      "pii_category": "names",
+      "source": {
+        "program": "ASDF-CREATE-GROUP",
+        "copybook": "",
+        "line": 29
+      },
+      "sink": {
+        "kind": "write",
+        "program": "ASDF-CREATE-GROUP",
+        "line": 57
+      },
+      "flow_path": [
+        {
+          "program": "ASDF-CREATE-GROUP",
+          "line": 29,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "ASDF-CREATE-GROUP",
+          "line": 57,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "ASDF-CREATE-GROUP"
+      ],
+      "boundaries": [],
+      "rationale": "The field fs-name, which contains personal data (names), is written to the file fd-info without any indication of a retention period, expiry/purge date, or time-to-live.",
+      "remediation": "Add a retention or expiry marker to the record before writing it to the file. For example, include a field in the fs-info record to store the expiry date or retention period."
+    },
+    {
+      "violation_id": "LLM-00038",
+      "rule_id": "R8",
+      "gdpr_article": "Art. 6(4)",
+      "severity": "medium",
+      "pii_field": "fs-name",
+      "pii_category": "names",
+      "source": {
+        "program": "ASDF-CREATE-GROUP",
+        "copybook": "",
+        "line": 29
+      },
+      "sink": {
+        "kind": "external transfer",
+        "program": "ASDF-GENERATE-UUID",
+        "line": 0
+      },
+      "flow_path": [
+        {
+          "program": "ASDF-CREATE-GROUP",
+          "line": 29,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "ASDF-GENERATE-UUID",
+          "line": 0,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "cross_program",
+      "boundary_crossings": [
+        "ASDF-CREATE-GROUP -> ASDF-GENERATE-UUID"
+      ],
+      "programs_crossed": [
+        "ASDF-CREATE-GROUP",
+        "ASDF-GENERATE-UUID"
+      ],
+      "boundaries": [],
+      "rationale": "The field fs-name, which contains personal data (names), is passed to the external program 'asdf-generate-uuid' using the CALL statement. The purpose of this external program is not clear from the provided code, but it represents a cross-program boundary transfer.",
+      "remediation": "Assess the purpose of the 'asdf-generate-uuid' program to determine if it processes the data for a different purpose than ordinary record-keeping."
+    },
+    {
+      "violation_id": "LLM-00039",
+      "rule_id": "R8",
+      "gdpr_article": "Art. 6(4)",
+      "severity": "medium",
+      "pii_field": "fs-name",
+      "pii_category": "names",
+      "source": {
+        "program": "ASDF-CREATE-GROUP",
+        "copybook": "",
+        "line": 29
+      },
+      "sink": {
+        "kind": "external transfer",
+        "program": "ASDF-FORMAT-UUID",
+        "line": 0
+      },
+      "flow_path": [
+        {
+          "program": "ASDF-CREATE-GROUP",
+          "line": 29,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "ASDF-FORMAT-UUID",
+          "line": 0,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "cross_program",
+      "boundary_crossings": [
+        "ASDF-CREATE-GROUP -> ASDF-FORMAT-UUID"
+      ],
+      "programs_crossed": [
+        "ASDF-CREATE-GROUP",
+        "ASDF-FORMAT-UUID"
+      ],
+      "boundaries": [],
+      "rationale": "The field fs-name, which contains personal data (names), is passed to the external program 'asdf-format-uuid' using the CALL statement. The purpose of this external program is not clear from the provided code, but it represents a cross-program boundary transfer.",
+      "remediation": "Assess the purpose of the 'asdf-format-uuid' program to determine if it processes the data for a different purpose than ordinary record-keeping."
+    },
+    {
+      "violation_id": "LLM-00040",
+      "rule_id": "R8",
+      "gdpr_article": "Art. 6(4)",
+      "severity": "medium",
+      "pii_field": "fs-name",
+      "pii_category": "names",
+      "source": {
+        "program": "ASDF-CREATE-GROUP",
+        "copybook": "",
+        "line": 29
+      },
+      "sink": {
+        "kind": "database write",
+        "program": "ASDF-CREATE-GROUP",
+        "line": 57
+      },
+      "flow_path": [
+        {
+          "program": "ASDF-CREATE-GROUP",
+          "line": 29,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "ASDF-CREATE-GROUP",
+          "line": 57,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "ASDF-CREATE-GROUP"
+      ],
+      "boundaries": [],
+      "rationale": "The field fs-name, which contains personal data (names), is written to a file (fd-info) in the para-write-info paragraph. This represents a database write operation, which is a sink that looks materially different from ordinary record-keeping.",
+      "remediation": "Assess whether the file write operation is for a different purpose than ordinary record-keeping."
+    },
+    {
+      "violation_id": "LLM-00041",
+      "rule_id": "R9",
+      "gdpr_article": "Art. 5(1)(c)",
+      "severity": "medium",
+      "pii_field": "fs-name",
+      "pii_category": "contact details",
+      "source": {
+        "program": "ASDF-CREATE-GROUP",
+        "copybook": "",
+        "line": 29
+      },
+      "sink": {
+        "kind": "not used",
+        "program": "ASDF-CREATE-GROUP",
+        "line": 0
+      },
+      "flow_path": [
+        {
+          "program": "ASDF-CREATE-GROUP",
+          "line": 29,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "ASDF-CREATE-GROUP",
+          "line": 0,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "ASDF-CREATE-GROUP"
+      ],
+      "boundaries": [],
+      "rationale": "The field fs-name is accepted from ARGUMENT-VALUE but is not used in the para-create-dir or para-write-info procedures.",
+      "remediation": "Ensure that fs-name is used in the para-create-dir or para-write-info procedures, or remove it from the parameter list if it is not needed."
+    },
+    {
+      "violation_id": "LLM-00042",
+      "rule_id": "R1",
+      "gdpr_article": "Art. 5(1)(f)",
+      "severity": "high",
+      "pii_field": "ls-in",
+      "pii_category": "customer/account/card/policy numbers",
+      "source": {
+        "program": "ASDF-FORMAT-UUID",
+        "copybook": "",
+        "line": 24
+      },
+      "sink": {
+        "kind": "display",
+        "program": "ASDF-FORMAT-UUID",
+        "line": 61
+      },
+      "flow_path": [
+        {
+          "program": "ASDF-FORMAT-UUID",
+          "line": 24,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "ASDF-FORMAT-UUID",
+          "line": 61,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "ASDF-FORMAT-UUID"
+      ],
+      "boundaries": [],
+      "rationale": "The input field ls-in, which could contain personal data, is being transformed and moved to ls-out, which is then displayed character by character.",
+      "remediation": "Mask or encrypt the contents of ls-in before moving it to ls-out or apply a masking operation directly on ls-out before displaying it."
+    },
+    {
+      "violation_id": "LLM-00043",
+      "rule_id": "R1B",
+      "gdpr_article": "Art. 32",
+      "severity": "high",
+      "pii_field": "ls-in",
+      "pii_category": "other",
+      "source": {
+        "program": "ASDF-FORMAT-UUID",
+        "copybook": "",
+        "line": 24
+      },
+      "sink": {
+        "kind": "display",
+        "program": "ASDF-FORMAT-UUID",
+        "line": 61
+      },
+      "flow_path": [
+        {
+          "program": "ASDF-FORMAT-UUID",
+          "line": 24,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "ASDF-FORMAT-UUID",
+          "line": 61,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "ASDF-FORMAT-UUID"
+      ],
+      "boundaries": [],
+      "rationale": "The input field ls-in, which could contain personal data, is processed and eventually moved to ls-out without any masking, encryption, hashing, or tokenizing operation. The final value of ls-out is then displayed via the MOVE FUNCTION CHAR(ws-nibble + 1) TO ls-out(ws-j : 1) statement.",
+      "remediation": "Apply a masking, encryption, hashing, or tokenizing operation to the data in ls-in before it is moved to ls-out and displayed. Alternatively, overwrite the entire ls-out field with a constant value (e.g., MOVE ALL '*' TO ls-out) before the DISPLAY operation."
+    },
+    {
+      "violation_id": "LLM-00044",
+      "rule_id": "R2",
+      "gdpr_article": "Art. 6(1)",
+      "severity": "medium",
+      "pii_field": "ls-in",
+      "pii_category": "customer/account/card/policy numbers",
+      "source": {
+        "program": "ASDF-FORMAT-UUID",
+        "copybook": "",
+        "line": 24
+      },
+      "sink": {
+        "kind": "file",
+        "program": "ASDF-FORMAT-UUID",
+        "line": 61
+      },
+      "flow_path": [
+        {
+          "program": "ASDF-FORMAT-UUID",
+          "line": 24,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "ASDF-FORMAT-UUID",
+          "line": 61,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "ASDF-FORMAT-UUID"
+      ],
+      "boundaries": [],
+      "rationale": "The input field ls-in, which could contain personal data, is processed and moved to ls-out without any consent/permission check.",
+      "remediation": "Add an IF/EVALUATE statement before processing ls-in to check for a consent/permission indicator."
+    },
+    {
+      "violation_id": "LLM-00045",
+      "rule_id": "R3",
+      "gdpr_article": "Art. 44",
+      "severity": "critical",
+      "pii_field": "ls-in",
+      "pii_category": "customer/account/card/policy numbers",
+      "source": {
+        "program": "ASDF-FORMAT-UUID",
+        "copybook": "",
+        "line": 24
+      },
+      "sink": {
+        "kind": "call",
+        "program": "ASDF-FORMAT-UUID",
+        "line": 51
+      },
+      "flow_path": [
+        {
+          "program": "ASDF-FORMAT-UUID",
+          "line": 24,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "ASDF-FORMAT-UUID",
+          "line": 51,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "ASDF-FORMAT-UUID"
+      ],
+      "boundaries": [],
+      "rationale": "The input field ls-in, which could contain personal data, is processed and eventually moved to ls-out through the CALL statement in para-nibble-lo. Since the destination of the CALL is not specified in the code, it is considered an external sink.",
+      "remediation": "Identify the destination of the CALL statement and ensure that appropriate GDPR transfer mechanisms (Art. 45-49) are in place."
+    },
+    {
+      "violation_id": "LLM-00046",
+      "rule_id": "R8",
+      "gdpr_article": "Art. 6(4)",
+      "severity": "medium",
+      "pii_field": "ls-in",
+      "pii_category": "customer/account/card/policy numbers",
+      "source": {
+        "program": "ASDF-FORMAT-UUID",
+        "copybook": "",
+        "line": 24
+      },
+      "sink": {
+        "kind": "call 'cbl_and'",
+        "program": "ASDF-FORMAT-UUID",
+        "line": 0
+      },
+      "flow_path": [
+        {
+          "program": "ASDF-FORMAT-UUID",
+          "line": 24,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "ASDF-FORMAT-UUID",
+          "line": 0,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "ASDF-FORMAT-UUID"
+      ],
+      "boundaries": [],
+      "rationale": "The input field ls-in is used in the computation of ws-byte, which is then used in the CALL 'CBL_AND' statement. Although the purpose of the external call is not explicitly clear from the code, it represents a point where personal data could be processed for a different purpose.",
+      "remediation": "Assess the purpose of the external call 'CBL_AND' to determine if it processes personal data for a different purpose. If it does, ensure that the processing complies with GDPR requirements."
+    },
+    {
+      "violation_id": "LLM-00047",
+      "rule_id": "R2",
+      "gdpr_article": "Art. 6(1)",
+      "severity": "medium",
+      "pii_field": "ls-uuid",
+      "pii_category": "other",
+      "source": {
+        "program": "ASDF-GENERATE-UUID",
+        "copybook": "",
+        "line": 34
+      },
+      "sink": {
+        "kind": "call/link",
+        "program": "ASDF-GENERATE-UUID",
+        "line": 34
+      },
+      "flow_path": [
+        {
+          "program": "ASDF-GENERATE-UUID",
+          "line": 34,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "ASDF-GENERATE-UUID",
+          "line": 34,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "ASDF-GENERATE-UUID"
+      ],
+      "boundaries": [],
+      "rationale": "The program moves data from ws-uuid to ls-uuid without checking for a consent/permission indicator first.",
+      "remediation": "Add an IF/EVALUATE statement before line 34 to check for a consent/permission indicator."
+    },
+    {
+      "violation_id": "LLM-00048",
+      "rule_id": "R9",
+      "gdpr_article": "Art. 5(1)(c)",
+      "severity": "medium",
+      "pii_field": "ls-uuid",
+      "pii_category": "null",
+      "source": {
+        "program": "ASDF-GENERATE-UUID",
+        "copybook": "",
+        "line": 23
+      },
+      "sink": {
+        "kind": "move",
+        "program": "ASDF-GENERATE-UUID",
+        "line": 34
+      },
+      "flow_path": [
+        {
+          "program": "ASDF-GENERATE-UUID",
+          "line": 23,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "ASDF-GENERATE-UUID",
+          "line": 34,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "ASDF-GENERATE-UUID"
+      ],
+      "boundaries": [],
+      "rationale": "The field ls-uuid is passed from the caller to the callee via CALL ... USING, but it is not used in any way that would process personal data after being moved to ws-uuid. The only use of ls-uuid is in the MOVE statement, which does not constitute processing personal data.",
+      "remediation": "Ensure that the field ls-uuid is used in a way that processes personal data if it is intended to hold such data. If it is not meant to hold personal data, consider removing it from the CALL parameters."
+    },
+    {
+      "violation_id": "LLM-00049",
+      "rule_id": "R1",
+      "gdpr_article": "Art. 5(1)(f)",
+      "severity": "high",
+      "pii_field": "ws-debitor",
+      "pii_category": "customer/account/card/policy numbers",
+      "source": {
+        "program": "ASDF-LIST-LEDGER",
+        "copybook": "",
+        "line": 107
+      },
+      "sink": {
+        "kind": "display",
+        "program": "ASDF-LIST-LEDGER",
+        "line": 86
+      },
+      "flow_path": [
+        {
+          "program": "ASDF-LIST-LEDGER",
+          "line": 107,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "ASDF-LIST-LEDGER",
+          "line": 86,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "ASDF-LIST-LEDGER"
+      ],
+      "boundaries": [],
+      "rationale": "The ws-debitor field, which contains personal data, is moved from fs-debitor to ws-debitor and then displayed without any masking or transformation.",
+      "remediation": "Apply a masking, encryption, hashing, or tokenizing operation to ws-debitor before the DISPLAY statement."
+    },
+    {
+      "violation_id": "LLM-00050",
+      "rule_id": "R1",
+      "gdpr_article": "Art. 5(1)(f)",
+      "severity": "high",
+      "pii_field": "ws-creditor",
+      "pii_category": "customer/account/card/policy numbers",
+      "source": {
+        "program": "ASDF-LIST-LEDGER",
+        "copybook": "",
+        "line": 108
+      },
+      "sink": {
+        "kind": "display",
+        "program": "ASDF-LIST-LEDGER",
+        "line": 86
+      },
+      "flow_path": [
+        {
+          "program": "ASDF-LIST-LEDGER",
+          "line": 108,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "ASDF-LIST-LEDGER",
+          "line": 86,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "ASDF-LIST-LEDGER"
+      ],
+      "boundaries": [],
+      "rationale": "The ws-creditor field, which contains personal data, is moved from fs-creditor to ws-creditor and then displayed without any masking or transformation.",
+      "remediation": "Apply a masking, encryption, hashing, or tokenizing operation to ws-creditor before the DISPLAY statement."
+    },
+    {
+      "violation_id": "LLM-00051",
+      "rule_id": "R1B",
+      "gdpr_article": "Art. 32",
+      "severity": "high",
+      "pii_field": "ws-debitor",
+      "pii_category": "customer/account/card/policy numbers",
+      "source": {
+        "program": "ASDF-LIST-LEDGER",
+        "copybook": "",
+        "line": 107
+      },
+      "sink": {
+        "kind": "display",
+        "program": "ASDF-LIST-LEDGER",
+        "line": 86
+      },
+      "flow_path": [
+        {
+          "program": "ASDF-LIST-LEDGER",
+          "line": 107,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "ASDF-LIST-LEDGER",
+          "line": 86,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "ASDF-LIST-LEDGER"
+      ],
+      "boundaries": [],
+      "rationale": "The ws-debitor field, which contains personal data, is moved to ws-transaction and then displayed without any masking or encryption.",
+      "remediation": "Apply a masking, encryption, hashing or tokenising operation to ws-debitor before displaying it."
+    },
+    {
+      "violation_id": "LLM-00052",
+      "rule_id": "R1B",
+      "gdpr_article": "Art. 32",
+      "severity": "high",
+      "pii_field": "ws-creditor",
+      "pii_category": "customer/account/card/policy numbers",
+      "source": {
+        "program": "ASDF-LIST-LEDGER",
+        "copybook": "",
+        "line": 108
+      },
+      "sink": {
+        "kind": "display",
+        "program": "ASDF-LIST-LEDGER",
+        "line": 86
+      },
+      "flow_path": [
+        {
+          "program": "ASDF-LIST-LEDGER",
+          "line": 108,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "ASDF-LIST-LEDGER",
+          "line": 86,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "ASDF-LIST-LEDGER"
+      ],
+      "boundaries": [],
+      "rationale": "The ws-creditor field, which contains personal data, is moved to ws-transaction and then displayed without any masking or encryption.",
+      "remediation": "Apply a masking, encryption, hashing or tokenising operation to ws-creditor before displaying it."
+    },
+    {
+      "violation_id": "LLM-00053",
+      "rule_id": "R2",
+      "gdpr_article": "Art. 6(1)",
+      "severity": "medium",
+      "pii_field": "ws-id",
+      "pii_category": "customer/account/card/policy numbers",
+      "source": {
+        "program": "ASDF-LIST-LEDGER",
+        "copybook": "",
+        "line": 24
+      },
+      "sink": {
+        "kind": "display",
+        "program": "ASDF-LIST-LEDGER",
+        "line": 86
+      },
+      "flow_path": [
+        {
+          "program": "ASDF-LIST-LEDGER",
+          "line": 24,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "ASDF-LIST-LEDGER",
+          "line": 86,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "ASDF-LIST-LEDGER"
+      ],
+      "boundaries": [],
+      "rationale": "The field ws-id, which could contain a customer/account/card/policy number, is displayed without checking for a lawful basis indicator such as consent.",
+      "remediation": "Add an IF/EVALUATE statement before the DISPLAY instruction to check for a consent/permission/opt-in indicator."
+    },
+    {
+      "violation_id": "LLM-00054",
+      "rule_id": "R2",
+      "gdpr_article": "Art. 6(1)",
+      "severity": "medium",
+      "pii_field": "ws-debitor",
+      "pii_category": "customer/account/card/policy numbers",
+      "source": {
+        "program": "ASDF-LIST-LEDGER",
+        "copybook": "",
+        "line": 45
+      },
+      "sink": {
+        "kind": "display",
+        "program": "ASDF-LIST-LEDGER",
+        "line": 86
+      },
+      "flow_path": [
+        {
+          "program": "ASDF-LIST-LEDGER",
+          "line": 45,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "ASDF-LIST-LEDGER",
+          "line": 86,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "ASDF-LIST-LEDGER"
+      ],
+      "boundaries": [],
+      "rationale": "The field ws-debitor, which could contain a customer/account/card/policy number, is displayed without checking for a lawful basis indicator such as consent.",
+      "remediation": "Add an IF/EVALUATE statement before the DISPLAY instruction to check for a consent/permission/opt-in indicator."
+    },
+    {
+      "violation_id": "LLM-00055",
+      "rule_id": "R2",
+      "gdpr_article": "Art. 6(1)",
+      "severity": "medium",
+      "pii_field": "ws-creditor",
+      "pii_category": "customer/account/card/policy numbers",
+      "source": {
+        "program": "ASDF-LIST-LEDGER",
+        "copybook": "",
+        "line": 47
+      },
+      "sink": {
+        "kind": "display",
+        "program": "ASDF-LIST-LEDGER",
+        "line": 86
+      },
+      "flow_path": [
+        {
+          "program": "ASDF-LIST-LEDGER",
+          "line": 47,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "ASDF-LIST-LEDGER",
+          "line": 86,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "ASDF-LIST-LEDGER"
+      ],
+      "boundaries": [],
+      "rationale": "The field ws-creditor, which could contain a customer/account/card/policy number, is displayed without checking for a lawful basis indicator such as consent.",
+      "remediation": "Add an IF/EVALUATE statement before the DISPLAY instruction to check for a consent/permission/opt-in indicator."
+    },
+    {
+      "violation_id": "LLM-00056",
+      "rule_id": "R3",
+      "gdpr_article": "Art. 44",
+      "severity": "critical",
+      "pii_field": "ws-debitor",
+      "pii_category": "customer/account/card/policy numbers",
+      "source": {
+        "program": "ASDF-LIST-LEDGER",
+        "copybook": "",
+        "line": 107
+      },
+      "sink": {
+        "kind": "display",
+        "program": "ASDF-LIST-LEDGER",
+        "line": 86
+      },
+      "flow_path": [
+        {
+          "program": "ASDF-LIST-LEDGER",
+          "line": 107,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "ASDF-LIST-LEDGER",
+          "line": 86,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "ASDF-LIST-LEDGER"
+      ],
+      "boundaries": [],
+      "rationale": "The field ws-debitor, which likely contains personal data, is displayed to the console.",
+      "remediation": "Ensure that displaying personal data to the console complies with GDPR requirements. Consider masking or anonymizing the data before display."
+    },
+    {
+      "violation_id": "LLM-00057",
+      "rule_id": "R3",
+      "gdpr_article": "Art. 44",
+      "severity": "critical",
+      "pii_field": "ws-creditor",
+      "pii_category": "customer/account/card/policy numbers",
+      "source": {
+        "program": "ASDF-LIST-LEDGER",
+        "copybook": "",
+        "line": 108
+      },
+      "sink": {
+        "kind": "display",
+        "program": "ASDF-LIST-LEDGER",
+        "line": 86
+      },
+      "flow_path": [
+        {
+          "program": "ASDF-LIST-LEDGER",
+          "line": 108,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "ASDF-LIST-LEDGER",
+          "line": 86,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "ASDF-LIST-LEDGER"
+      ],
+      "boundaries": [],
+      "rationale": "The field ws-creditor, which likely contains personal data, is displayed to the console.",
+      "remediation": "Ensure that displaying personal data to the console complies with GDPR requirements. Consider masking or anonymizing the data before display."
+    },
+    {
+      "violation_id": "LLM-00058",
+      "rule_id": "R4",
+      "gdpr_article": "Art. 5(1)(f)",
+      "severity": "high",
+      "pii_field": "ws-debitor",
+      "pii_category": "customer/account/card/policy numbers",
+      "source": {
+        "program": "ASDF-LIST-LEDGER",
+        "copybook": "",
+        "line": 107
+      },
+      "sink": {
+        "kind": "display",
+        "program": "ASDF-LIST-LEDGER",
+        "line": 86
+      },
+      "flow_path": [
+        {
+          "program": "ASDF-LIST-LEDGER",
+          "line": 107,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "ASDF-LIST-LEDGER",
+          "line": 86,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "ASDF-LIST-LEDGER"
+      ],
+      "boundaries": [],
+      "rationale": "The field ws-debitor, which contains personal data, is moved from fs-debitor without any encryption or masking and then displayed.",
+      "remediation": "Apply encryption or masking to the ws-debitor field before displaying it."
+    },
+    {
+      "violation_id": "LLM-00059",
+      "rule_id": "R4",
+      "gdpr_article": "Art. 5(1)(f)",
+      "severity": "high",
+      "pii_field": "ws-creditor",
+      "pii_category": "customer/account/card/policy numbers",
+      "source": {
+        "program": "ASDF-LIST-LEDGER",
+        "copybook": "",
+        "line": 108
+      },
+      "sink": {
+        "kind": "display",
+        "program": "ASDF-LIST-LEDGER",
+        "line": 86
+      },
+      "flow_path": [
+        {
+          "program": "ASDF-LIST-LEDGER",
+          "line": 108,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "ASDF-LIST-LEDGER",
+          "line": 86,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "ASDF-LIST-LEDGER"
+      ],
+      "boundaries": [],
+      "rationale": "The field ws-creditor, which contains personal data, is moved from fs-creditor without any encryption or masking and then displayed.",
+      "remediation": "Apply encryption or masking to the ws-creditor field before displaying it."
+    },
+    {
+      "violation_id": "LLM-00060",
+      "rule_id": "R4B",
+      "gdpr_article": "Art. 32",
+      "severity": "high",
+      "pii_field": "ws-debitor",
+      "pii_category": "customer/account/card/policy numbers",
+      "source": {
+        "program": "ASDF-LIST-LEDGER",
+        "copybook": "",
+        "line": 107
+      },
+      "sink": {
+        "kind": "display",
+        "program": "ASDF-LIST-LEDGER",
+        "line": 86
+      },
+      "flow_path": [
+        {
+          "program": "ASDF-LIST-LEDGER",
+          "line": 107,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "ASDF-LIST-LEDGER",
+          "line": 86,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "ASDF-LIST-LEDGER"
+      ],
+      "boundaries": [],
+      "rationale": "The field ws-debitor, which contains personal data (customer/account/card/policy numbers), is directly displayed without any encryption or masking.",
+      "remediation": "Apply an encryption or masking operation to ws-debitor before displaying it."
+    },
+    {
+      "violation_id": "LLM-00061",
+      "rule_id": "R4B",
+      "gdpr_article": "Art. 32",
+      "severity": "high",
+      "pii_field": "ws-creditor",
+      "pii_category": "customer/account/card/policy numbers",
+      "source": {
+        "program": "ASDF-LIST-LEDGER",
+        "copybook": "",
+        "line": 108
+      },
+      "sink": {
+        "kind": "display",
+        "program": "ASDF-LIST-LEDGER",
+        "line": 86
+      },
+      "flow_path": [
+        {
+          "program": "ASDF-LIST-LEDGER",
+          "line": 108,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "ASDF-LIST-LEDGER",
+          "line": 86,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "ASDF-LIST-LEDGER"
+      ],
+      "boundaries": [],
+      "rationale": "The field ws-creditor, which contains personal data (customer/account/card/policy numbers), is directly displayed without any encryption or masking.",
+      "remediation": "Apply an encryption or masking operation to ws-creditor before displaying it."
+    },
+    {
+      "violation_id": "LLM-00062",
+      "rule_id": "R7",
+      "gdpr_article": "Art. 5(1)(e)",
+      "severity": "medium",
+      "pii_field": "ws-debitor",
+      "pii_category": "customer/account/card/policy numbers",
+      "source": {
+        "program": "ASDF-LIST-LEDGER",
+        "copybook": "",
+        "line": 107
+      },
+      "sink": {
+        "kind": "display",
+        "program": "ASDF-LIST-LEDGER",
+        "line": 86
+      },
+      "flow_path": [
+        {
+          "program": "ASDF-LIST-LEDGER",
+          "line": 107,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "ASDF-LIST-LEDGER",
+          "line": 86,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "ASDF-LIST-LEDGER"
+      ],
+      "boundaries": [],
+      "rationale": "The field ws-debitor, which contains personal data (customer/account/card/policy numbers), is displayed without any indication of a retention or expiry period.",
+      "remediation": "Add a retention or expiry marker to the record before displaying it, or ensure that the display operation includes information about the data's lifecycle."
+    },
+    {
+      "violation_id": "LLM-00063",
+      "rule_id": "R7",
+      "gdpr_article": "Art. 5(1)(e)",
+      "severity": "medium",
+      "pii_field": "ws-creditor",
+      "pii_category": "customer/account/card/policy numbers",
+      "source": {
+        "program": "ASDF-LIST-LEDGER",
+        "copybook": "",
+        "line": 108
+      },
+      "sink": {
+        "kind": "display",
+        "program": "ASDF-LIST-LEDGER",
+        "line": 86
+      },
+      "flow_path": [
+        {
+          "program": "ASDF-LIST-LEDGER",
+          "line": 108,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "ASDF-LIST-LEDGER",
+          "line": 86,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "ASDF-LIST-LEDGER"
+      ],
+      "boundaries": [],
+      "rationale": "The field ws-creditor, which contains personal data (customer/account/card/policy numbers), is displayed without any indication of a retention or expiry period.",
+      "remediation": "Add a retention or expiry marker to the record before displaying it, or ensure that the display operation includes information about the data's lifecycle."
+    },
+    {
+      "violation_id": "LLM-00064",
+      "rule_id": "R8",
+      "gdpr_article": "Art. 6(4)",
+      "severity": "medium",
+      "pii_field": "ws-id",
+      "pii_category": "customer/account/card/policy numbers",
+      "source": {
+        "program": "ASDF-LIST-LEDGER",
+        "copybook": "",
+        "line": 24
+      },
+      "sink": {
+        "kind": "external transfer",
+        "program": "ASDF-PARSE-UUID",
+        "line": 0
+      },
+      "flow_path": [
+        {
+          "program": "ASDF-LIST-LEDGER",
+          "line": 24,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "ASDF-PARSE-UUID",
+          "line": 0,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "cross_program",
+      "boundary_crossings": [
+        "ASDF-LIST-LEDGER -> ASDF-PARSE-UUID"
+      ],
+      "programs_crossed": [
+        "ASDF-LIST-LEDGER",
+        "ASDF-PARSE-UUID"
+      ],
+      "boundaries": [],
+      "rationale": "The ws-id field, which could be a customer/account/card/policy number, is passed to the asdf-parse-uuid program using the CALL statement. The purpose of this external transfer is unclear and requires further assessment.",
+      "remediation": "Assess the purpose of the asdf-parse-uuid program to determine if it processes the ws-id field for a different purpose than ordinary record-keeping."
+    },
+    {
+      "violation_id": "LLM-00065",
+      "rule_id": "R8",
+      "gdpr_article": "Art. 6(4)",
+      "severity": "medium",
+      "pii_field": "ws-debitor",
+      "pii_category": "customer/account/card/policy numbers",
+      "source": {
+        "program": "ASDF-LIST-LEDGER",
+        "copybook": "",
+        "line": 45
+      },
+      "sink": {
+        "kind": "external transfer",
+        "program": "ASDF-FORMAT-UUID",
+        "line": 0
+      },
+      "flow_path": [
+        {
+          "program": "ASDF-LIST-LEDGER",
+          "line": 45,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "ASDF-FORMAT-UUID",
+          "line": 0,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "cross_program",
+      "boundary_crossings": [
+        "ASDF-LIST-LEDGER -> ASDF-FORMAT-UUID"
+      ],
+      "programs_crossed": [
+        "ASDF-LIST-LEDGER",
+        "ASDF-FORMAT-UUID"
+      ],
+      "boundaries": [],
+      "rationale": "The ws-debitor field, which could be a customer/account/card/policy number, is passed to the asdf-format-uuid program using the CALL statement. The purpose of this external transfer is unclear and requires further assessment.",
+      "remediation": "Assess the purpose of the asdf-format-uuid program to determine if it processes the ws-debitor field for a different purpose than ordinary record-keeping."
+    },
+    {
+      "violation_id": "LLM-00066",
+      "rule_id": "R8",
+      "gdpr_article": "Art. 6(4)",
+      "severity": "medium",
+      "pii_field": "ws-creditor",
+      "pii_category": "customer/account/card/policy numbers",
+      "source": {
+        "program": "ASDF-LIST-LEDGER",
+        "copybook": "",
+        "line": 47
+      },
+      "sink": {
+        "kind": "external transfer",
+        "program": "ASDF-FORMAT-UUID",
+        "line": 0
+      },
+      "flow_path": [
+        {
+          "program": "ASDF-LIST-LEDGER",
+          "line": 47,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "ASDF-FORMAT-UUID",
+          "line": 0,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "cross_program",
+      "boundary_crossings": [
+        "ASDF-LIST-LEDGER -> ASDF-FORMAT-UUID"
+      ],
+      "programs_crossed": [
+        "ASDF-LIST-LEDGER",
+        "ASDF-FORMAT-UUID"
+      ],
+      "boundaries": [],
+      "rationale": "The ws-creditor field, which could be a customer/account/card/policy number, is passed to the asdf-format-uuid program using the CALL statement. The purpose of this external transfer is unclear and requires further assessment.",
+      "remediation": "Assess the purpose of the asdf-format-uuid program to determine if it processes the ws-creditor field for a different purpose than ordinary record-keeping."
+    },
+    {
+      "violation_id": "LLM-00067",
+      "rule_id": "R9",
+      "gdpr_article": "Art. 5(1)(c)",
+      "severity": "medium",
+      "pii_field": "ws-debitor",
+      "pii_category": "customer/account/card/policy numbers",
+      "source": {
+        "program": "ASDF-LIST-LEDGER",
+        "copybook": "",
+        "line": 107
+      },
+      "sink": {
+        "kind": "call",
+        "program": "ASDF-FORMAT-UUID",
+        "line": 0
+      },
+      "flow_path": [
+        {
+          "program": "ASDF-LIST-LEDGER",
+          "line": 107,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "ASDF-FORMAT-UUID",
+          "line": 0,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "cross_program",
+      "boundary_crossings": [
+        "ASDF-LIST-LEDGER -> ASDF-FORMAT-UUID"
+      ],
+      "programs_crossed": [
+        "ASDF-LIST-LEDGER",
+        "ASDF-FORMAT-UUID"
+      ],
+      "boundaries": [],
+      "rationale": "The field ws-debitor is passed to the callee program 'asdf-format-uuid' but is not used within the procedure body of 'asdf-format-uuid'.",
+      "remediation": "Ensure that the callee program 'asdf-format-uuid' uses the field ws-debitor or remove it from the CALL parameters if it is not needed."
+    },
+    {
+      "violation_id": "LLM-00068",
+      "rule_id": "R9",
+      "gdpr_article": "Art. 5(1)(c)",
+      "severity": "medium",
+      "pii_field": "ws-creditor",
+      "pii_category": "customer/account/card/policy numbers",
+      "source": {
+        "program": "ASDF-LIST-LEDGER",
+        "copybook": "",
+        "line": 108
+      },
+      "sink": {
+        "kind": "call",
+        "program": "ASDF-FORMAT-UUID",
+        "line": 0
+      },
+      "flow_path": [
+        {
+          "program": "ASDF-LIST-LEDGER",
+          "line": 108,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "ASDF-FORMAT-UUID",
+          "line": 0,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "cross_program",
+      "boundary_crossings": [
+        "ASDF-LIST-LEDGER -> ASDF-FORMAT-UUID"
+      ],
+      "programs_crossed": [
+        "ASDF-LIST-LEDGER",
+        "ASDF-FORMAT-UUID"
+      ],
+      "boundaries": [],
+      "rationale": "The field ws-creditor is passed to the callee program 'asdf-format-uuid' but is not used within the procedure body of 'asdf-format-uuid'.",
+      "remediation": "Ensure that the callee program 'asdf-format-uuid' uses the field ws-creditor or remove it from the CALL parameters if it is not needed."
+    },
+    {
+      "violation_id": "LLM-00069",
+      "rule_id": "R1",
+      "gdpr_article": "Art. 5(1)(f)",
+      "severity": "high",
+      "pii_field": "ws-email-address",
+      "pii_category": "contact details",
+      "source": {
+        "program": "ASDF-LOG-IN",
+        "copybook": "",
+        "line": 10
+      },
+      "sink": {
+        "kind": "display",
+        "program": "ASDF-LOG-IN",
+        "line": 17
+      },
+      "flow_path": [
+        {
+          "program": "ASDF-LOG-IN",
+          "line": 10,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "ASDF-LOG-IN",
+          "line": 17,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "ASDF-LOG-IN"
+      ],
+      "boundaries": [],
+      "rationale": "The email address, which is personal data, is directly displayed without any form of masking, encryption, hashing, or tokenisation.",
+      "remediation": "Apply a masking, encryption, hashing, or tokenisation operation to the email address before displaying it. Alternatively, overwrite the field with a constant value (e.g., MOVE ALL '*' TO ws-email-address) before the DISPLAY statement."
+    },
+    {
+      "violation_id": "LLM-00070",
+      "rule_id": "R1",
+      "gdpr_article": "Art. 5(1)(f)",
+      "severity": "high",
+      "pii_field": "ws-password",
+      "pii_category": "financial, employment or health data",
+      "source": {
+        "program": "ASDF-LOG-IN",
+        "copybook": "",
+        "line": 11
+      },
+      "sink": {
+        "kind": "display",
+        "program": "ASDF-LOG-IN",
+        "line": 17
+      },
+      "flow_path": [
+        {
+          "program": "ASDF-LOG-IN",
+          "line": 11,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "ASDF-LOG-IN",
+          "line": 17,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "ASDF-LOG-IN"
+      ],
+      "boundaries": [],
+      "rationale": "The password, which can be considered personal data, is directly displayed without any form of masking, encryption, hashing, or tokenisation.",
+      "remediation": "Apply a masking, encryption, hashing, or tokenisation operation to the password before displaying it. Alternatively, overwrite the field with a constant value (e.g., MOVE ALL '*' TO ws-password) before the DISPLAY statement."
+    },
+    {
+      "violation_id": "LLM-00071",
+      "rule_id": "R1B",
+      "gdpr_article": "Art. 32",
+      "severity": "high",
+      "pii_field": "ws-email-address",
+      "pii_category": "contact details",
+      "source": {
+        "program": "ASDF-LOG-IN",
+        "copybook": "",
+        "line": 10
+      },
+      "sink": {
+        "kind": "display",
+        "program": "ASDF-LOG-IN",
+        "line": 17
+      },
+      "flow_path": [
+        {
+          "program": "ASDF-LOG-IN",
+          "line": 10,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "ASDF-LOG-IN",
+          "line": 17,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "ASDF-LOG-IN"
+      ],
+      "boundaries": [],
+      "rationale": "The email address, which is personal data, is directly displayed without any form of masking, encryption, hashing, or tokenisation.",
+      "remediation": "Apply a masking, encryption, hashing, or tokenisation operation to the email address before displaying it. Alternatively, overwrite the field with a constant value (e.g., MOVE ALL '*' TO ws-email-address) before the DISPLAY statement."
+    },
+    {
+      "violation_id": "LLM-00072",
+      "rule_id": "R1B",
+      "gdpr_article": "Art. 32",
+      "severity": "high",
+      "pii_field": "ws-password",
+      "pii_category": "financial, employment or health data",
+      "source": {
+        "program": "ASDF-LOG-IN",
+        "copybook": "",
+        "line": 11
+      },
+      "sink": {
+        "kind": "display",
+        "program": "ASDF-LOG-IN",
+        "line": 17
+      },
+      "flow_path": [
+        {
+          "program": "ASDF-LOG-IN",
+          "line": 11,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "ASDF-LOG-IN",
+          "line": 17,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "ASDF-LOG-IN"
+      ],
+      "boundaries": [],
+      "rationale": "The password, which can be considered personal data, is directly displayed without any form of masking, encryption, hashing, or tokenisation.",
+      "remediation": "Apply a masking, encryption, hashing, or tokenisation operation to the password before displaying it. Alternatively, overwrite the field with a constant value (e.g., MOVE ALL '*' TO ws-password) before the DISPLAY statement."
+    },
+    {
+      "violation_id": "LLM-00073",
+      "rule_id": "R2",
+      "gdpr_article": "Art. 6(1)",
+      "severity": "medium",
+      "pii_field": "ws-email-address",
+      "pii_category": "contact details",
+      "source": {
+        "program": "ASDF-LOG-IN",
+        "copybook": "",
+        "line": 10
+      },
+      "sink": {
+        "kind": "display",
+        "program": "ASDF-LOG-IN",
+        "line": 17
+      },
+      "flow_path": [
+        {
+          "program": "ASDF-LOG-IN",
+          "line": 10,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "ASDF-LOG-IN",
+          "line": 17,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "ASDF-LOG-IN"
+      ],
+      "boundaries": [],
+      "rationale": "The email address is processed and displayed without checking a consent/permission indicator first.",
+      "remediation": "Add a consent/permission check before displaying the email address."
+    },
+    {
+      "violation_id": "LLM-00074",
+      "rule_id": "R2",
+      "gdpr_article": "Art. 6(1)",
+      "severity": "medium",
+      "pii_field": "ws-password",
+      "pii_category": "financial",
+      "source": {
+        "program": "ASDF-LOG-IN",
+        "copybook": "",
+        "line": 11
+      },
+      "sink": {
+        "kind": "display",
+        "program": "ASDF-LOG-IN",
+        "line": 17
+      },
+      "flow_path": [
+        {
+          "program": "ASDF-LOG-IN",
+          "line": 11,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "ASDF-LOG-IN",
+          "line": 17,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "ASDF-LOG-IN"
+      ],
+      "boundaries": [],
+      "rationale": "The password is processed and displayed without checking a consent/permission indicator first.",
+      "remediation": "Add a consent/permission check before displaying the password."
+    },
+    {
+      "violation_id": "LLM-00075",
+      "rule_id": "R3",
+      "gdpr_article": "Art. 44",
+      "severity": "critical",
+      "pii_field": "ws-email-address",
+      "pii_category": "contact details",
+      "source": {
+        "program": "ASDF-LOG-IN",
+        "copybook": "",
+        "line": 10
+      },
+      "sink": {
+        "kind": "display",
+        "program": "ASDF-LOG-IN",
+        "line": 17
+      },
+      "flow_path": [
+        {
+          "program": "ASDF-LOG-IN",
+          "line": 10,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "ASDF-LOG-IN",
+          "line": 17,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "ASDF-LOG-IN"
+      ],
+      "boundaries": [],
+      "rationale": "The email address, which is personal data, is displayed without any indication of being transferred to an external system.",
+      "remediation": "Ensure that any display of personal data includes proper mechanisms to prevent unauthorized access or transfer to external systems. If the display is intended for logging or debugging purposes, consider anonymizing the data or ensuring that the logs are stored securely."
+    },
+    {
+      "violation_id": "LLM-00076",
+      "rule_id": "R3",
+      "gdpr_article": "Art. 44",
+      "severity": "critical",
+      "pii_field": "ws-password",
+      "pii_category": "financial, employment or health data",
+      "source": {
+        "program": "ASDF-LOG-IN",
+        "copybook": "",
+        "line": 11
+      },
+      "sink": {
+        "kind": "display",
+        "program": "ASDF-LOG-IN",
+        "line": 17
+      },
+      "flow_path": [
+        {
+          "program": "ASDF-LOG-IN",
+          "line": 11,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "ASDF-LOG-IN",
+          "line": 17,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "ASDF-LOG-IN"
+      ],
+      "boundaries": [],
+      "rationale": "The password, which can be considered sensitive personal data, is displayed without any indication of being transferred to an external system.",
+      "remediation": "Ensure that passwords and other sensitive personal data are never displayed. Instead, use secure methods for logging and error handling that do not expose such data. Consider hashing passwords before storing or displaying them."
+    },
+    {
+      "violation_id": "LLM-00077",
+      "rule_id": "R8",
+      "gdpr_article": "Art. 6(4)",
+      "severity": "medium",
+      "pii_field": "ws-email-address",
+      "pii_category": "contact details",
+      "source": {
+        "program": "ASDF-LOG-IN",
+        "copybook": "",
+        "line": 10
+      },
+      "sink": {
+        "kind": "external transfer",
+        "program": "ASDF-LOG-IN",
+        "line": 0
+      },
+      "flow_path": [
+        {
+          "program": "ASDF-LOG-IN",
+          "line": 10,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "ASDF-LOG-IN",
+          "line": 0,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "ASDF-LOG-IN"
+      ],
+      "boundaries": [],
+      "rationale": "The email address is accepted as an argument-value and could be considered as originating from an external source. Although it does not explicitly cross a program boundary in the provided code, the obligation R8 focuses on the potential for further processing for a different purpose, which is indicated by the conditional logic that may lead to different outcomes.",
+      "remediation": "Ensure that the email address is handled in compliance with GDPR principles, especially if it is intended for purposes other than ordinary record-keeping. Conduct a purpose-compatibility assessment to determine if further processing is justified."
+    },
+    {
+      "violation_id": "LLM-00078",
+      "rule_id": "R8",
+      "gdpr_article": "Art. 6(4)",
+      "severity": "medium",
+      "pii_field": "ws-password",
+      "pii_category": "financial, employment or health data",
+      "source": {
+        "program": "ASDF-LOG-IN",
+        "copybook": "",
+        "line": 11
+      },
+      "sink": {
+        "kind": "external transfer",
+        "program": "ASDF-LOG-IN",
+        "line": 0
+      },
+      "flow_path": [
+        {
+          "program": "ASDF-LOG-IN",
+          "line": 11,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "ASDF-LOG-IN",
+          "line": 0,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "ASDF-LOG-IN"
+      ],
+      "boundaries": [],
+      "rationale": "The password is accepted as an argument-value and could be considered as originating from an external source. Although it does not explicitly cross a program boundary in the provided code, the obligation R8 focuses on the potential for further processing for a different purpose, which is indicated by the conditional logic that may lead to different outcomes.",
+      "remediation": "Ensure that the password is handled securely and in compliance with GDPR principles, especially if it is intended for purposes other than ordinary record-keeping. Conduct a purpose-compatibility assessment to determine if further processing is justified."
+    },
+    {
+      "violation_id": "LLM-00079",
+      "rule_id": "R1",
+      "gdpr_article": "Art. 5(1)(f)",
+      "severity": "high",
+      "pii_field": "ls-in",
+      "pii_category": "other",
+      "source": {
+        "program": "ASDF-PARSE-UUID",
+        "copybook": "",
+        "line": 30
+      },
+      "sink": {
+        "kind": "display",
+        "program": "ASDF-PARSE-UUID",
+        "line": 43
+      },
+      "flow_path": [
+        {
+          "program": "ASDF-PARSE-UUID",
+          "line": 30,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "ASDF-PARSE-UUID",
+          "line": 43,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "ASDF-PARSE-UUID"
+      ],
+      "boundaries": [],
+      "rationale": "The input field ls-in, which could contain personal data, is used to compute values that are eventually moved to ls-out and displayed via the MOVE FUNCTION CHAR(ws-byte + 1) TO ls-out(ws-i : 1) statement.",
+      "remediation": "Mask or encrypt the contents of ls-in before using it to compute values that will be displayed. Alternatively, ensure that ls-out does not contain any personal data before it is displayed."
+    },
+    {
+      "violation_id": "LLM-00080",
+      "rule_id": "R1B",
+      "gdpr_article": "Art. 32",
+      "severity": "high",
+      "pii_field": "ls-in",
+      "pii_category": "other",
+      "source": {
+        "program": "ASDF-PARSE-UUID",
+        "copybook": "",
+        "line": 30
+      },
+      "sink": {
+        "kind": "display",
+        "program": "ASDF-PARSE-UUID",
+        "line": 43
+      },
+      "flow_path": [
+        {
+          "program": "ASDF-PARSE-UUID",
+          "line": 30,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "ASDF-PARSE-UUID",
+          "line": 43,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "ASDF-PARSE-UUID"
+      ],
+      "boundaries": [],
+      "rationale": "The input field ls-in, which could contain personal data, is moved to ls-out without any masking, encryption, hashing, or tokenizing operation. The value of ls-out is then displayed via the MOVE FUNCTION CHAR(ws-byte + 1) TO ls-out(ws-i : 1) statement.",
+      "remediation": "Apply a masking, encryption, hashing, or tokenizing operation to the data in ls-in before it is moved to ls-out and displayed. Alternatively, overwrite the entire field with a constant (e.g., MOVE ALL '*' TO ls-out) before displaying."
+    },
+    {
+      "violation_id": "LLM-00081",
+      "rule_id": "R2",
+      "gdpr_article": "Art. 6(1)",
+      "severity": "medium",
+      "pii_field": "ls-in",
+      "pii_category": "other",
+      "source": {
+        "program": "ASDF-PARSE-UUID",
+        "copybook": "",
+        "line": 30
+      },
+      "sink": {
+        "kind": "file",
+        "program": "ASDF-PARSE-UUID",
+        "line": 43
+      },
+      "flow_path": [
+        {
+          "program": "ASDF-PARSE-UUID",
+          "line": 30,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "ASDF-PARSE-UUID",
+          "line": 43,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "ASDF-PARSE-UUID"
+      ],
+      "boundaries": [],
+      "rationale": "The input field 'ls-in' contains personal data (UUIDs can be considered as personal data in certain contexts), and it is processed into 'ls-out' without any consent/permission check.",
+      "remediation": "Add a consent/permission check before processing 'ls-in' into 'ls-out'."
+    },
+    {
+      "violation_id": "LLM-00082",
+      "rule_id": "R3",
+      "gdpr_article": "Art. 44",
+      "severity": "critical",
+      "pii_field": "ls-in",
+      "pii_category": "customer/account/card/policy numbers",
+      "source": {
+        "program": "ASDF-PARSE-UUID",
+        "copybook": "",
+        "line": 30
+      },
+      "sink": {
+        "kind": "external system",
+        "program": "ASDF-PARSE-UUID",
+        "line": 43
+      },
+      "flow_path": [
+        {
+          "program": "ASDF-PARSE-UUID",
+          "line": 30,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "ASDF-PARSE-UUID",
+          "line": 43,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "ASDF-PARSE-UUID"
+      ],
+      "boundaries": [],
+      "rationale": "The input field ls-in, which could contain personal data such as UUIDs that may relate to identified individuals, is moved to ls-out(ws-i : 1) in line 43. This suggests that the data is being prepared for output, potentially to an external system.",
+      "remediation": "Ensure that any transfer of data from ls-out to an external system complies with GDPR requirements, including implementing appropriate mechanisms as per Article 45-49 if the data is transferred to a third country."
+    },
+    {
+      "violation_id": "LLM-00083",
+      "rule_id": "R1",
+      "gdpr_article": "Art. 5(1)(f)",
+      "severity": "high",
+      "pii_field": "ws-uuid",
+      "pii_category": "other",
+      "source": {
+        "program": "ASDF-UNIT-TEST-UUID",
+        "copybook": "",
+        "line": 18
+      },
+      "sink": {
+        "kind": "display",
+        "program": "ASDF-UNIT-TEST-UUID",
+        "line": 22
+      },
+      "flow_path": [
+        {
+          "program": "ASDF-UNIT-TEST-UUID",
+          "line": 18,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "ASDF-UNIT-TEST-UUID",
+          "line": 22,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "ASDF-UNIT-TEST-UUID"
+      ],
+      "boundaries": [],
+      "rationale": "The UUID stored in ws-uuid is used in a DISPLAY statement without any masking, encryption, hashing, or tokenizing operation.",
+      "remediation": "Apply a masking, encryption, hashing, or tokenizing operation to ws-uuid before the DISPLAY statement, or overwrite the field with a constant (e.g., MOVE ALL '*')."
+    },
+    {
+      "violation_id": "LLM-00084",
+      "rule_id": "R1",
+      "gdpr_article": "Art. 5(1)(f)",
+      "severity": "high",
+      "pii_field": "ws-formatted",
+      "pii_category": "other",
+      "source": {
+        "program": "ASDF-UNIT-TEST-UUID",
+        "copybook": "",
+        "line": 19
+      },
+      "sink": {
+        "kind": "display",
+        "program": "ASDF-UNIT-TEST-UUID",
+        "line": 22
+      },
+      "flow_path": [
+        {
+          "program": "ASDF-UNIT-TEST-UUID",
+          "line": 19,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "ASDF-UNIT-TEST-UUID",
+          "line": 22,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "ASDF-UNIT-TEST-UUID"
+      ],
+      "boundaries": [],
+      "rationale": "The formatted UUID stored in ws-formatted is used in a DISPLAY statement without any masking, encryption, hashing, or tokenizing operation.",
+      "remediation": "Apply a masking, encryption, hashing, or tokenizing operation to ws-formatted before the DISPLAY statement, or overwrite the field with a constant (e.g., MOVE ALL '*')."
+    },
+    {
+      "violation_id": "LLM-00085",
+      "rule_id": "R2",
+      "gdpr_article": "Art. 6(1)",
+      "severity": "medium",
+      "pii_field": "ws-uuid",
+      "pii_category": "other",
+      "source": {
+        "program": "ASDF-UNIT-TEST-UUID",
+        "copybook": "",
+        "line": 18
+      },
+      "sink": {
+        "kind": "display",
+        "program": "ASDF-UNIT-TEST-UUID",
+        "line": 22
+      },
+      "flow_path": [
+        {
+          "program": "ASDF-UNIT-TEST-UUID",
+          "line": 18,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "ASDF-UNIT-TEST-UUID",
+          "line": 22,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "ASDF-UNIT-TEST-UUID"
+      ],
+      "boundaries": [],
+      "rationale": "The UUID, which could potentially be personal data if it includes identifiable information, is processed and displayed without any prior consent/permission check.",
+      "remediation": "Ensure that a consent/permission check is performed before processing and displaying the UUID."
+    },
+    {
+      "violation_id": "LLM-00086",
+      "rule_id": "R8",
+      "gdpr_article": "Art. 6(4)",
+      "severity": "medium",
+      "pii_field": "ws-uuid",
+      "pii_category": "other",
+      "source": {
+        "program": "ASDF-UNIT-TEST-UUID",
+        "copybook": "",
+        "line": 6
+      },
+      "sink": {
+        "kind": "external transfer",
+        "program": "ASDF-FORMAT-UUID",
+        "line": 0
+      },
+      "flow_path": [
+        {
+          "program": "ASDF-UNIT-TEST-UUID",
+          "line": 6,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "ASDF-FORMAT-UUID",
+          "line": 0,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "cross_program",
+      "boundary_crossings": [
+        "ASDF-UNIT-TEST-UUID -> ASDF-FORMAT-UUID"
+      ],
+      "programs_crossed": [
+        "ASDF-UNIT-TEST-UUID",
+        "ASDF-FORMAT-UUID"
+      ],
+      "boundaries": [],
+      "rationale": "The UUID generated in ws-uuid is passed to the external program 'asdf-format-uuid'. The purpose of this external program is not clear from the provided code, but it involves an external transfer of data.",
+      "remediation": "Assess the purpose of the 'asdf-format-uuid' program to determine if the UUID is being processed for a different purpose. If so, ensure compliance with GDPR requirements."
+    },
+    {
+      "violation_id": "LLM-00087",
+      "rule_id": "R8",
+      "gdpr_article": "Art. 6(4)",
+      "severity": "medium",
+      "pii_field": "ws-formatted",
+      "pii_category": "other",
+      "source": {
+        "program": "ASDF-UNIT-TEST-UUID",
+        "copybook": "",
+        "line": 8
+      },
+      "sink": {
+        "kind": "external transfer",
+        "program": "ASDF-PARSE-UUID",
+        "line": 0
+      },
+      "flow_path": [
+        {
+          "program": "ASDF-UNIT-TEST-UUID",
+          "line": 8,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "ASDF-PARSE-UUID",
+          "line": 0,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "cross_program",
+      "boundary_crossings": [
+        "ASDF-UNIT-TEST-UUID -> ASDF-PARSE-UUID"
+      ],
+      "programs_crossed": [
+        "ASDF-UNIT-TEST-UUID",
+        "ASDF-PARSE-UUID"
+      ],
+      "boundaries": [],
+      "rationale": "The formatted UUID in ws-formatted is passed to the external program 'asdf-parse-uuid'. The purpose of this external program is not clear from the provided code, but it involves an external transfer of data.",
+      "remediation": "Assess the purpose of the 'asdf-parse-uuid' program to determine if the formatted UUID is being processed for a different purpose. If so, ensure compliance with GDPR requirements."
+    },
+    {
+      "violation_id": "LLM-00088",
+      "rule_id": "R9",
+      "gdpr_article": "Art. 5(1)(c)",
+      "severity": "medium",
+      "pii_field": "ws-uuid",
+      "pii_category": "none",
+      "source": {
+        "program": "ASDF-UNIT-TEST-UUID",
+        "copybook": "",
+        "line": 18
+      },
+      "sink": {
+        "kind": "call",
+        "program": "ASDF-GENERATE-UUID",
+        "line": 0
+      },
+      "flow_path": [
+        {
+          "program": "ASDF-UNIT-TEST-UUID",
+          "line": 18,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "ASDF-GENERATE-UUID",
+          "line": 0,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "cross_program",
+      "boundary_crossings": [
+        "ASDF-UNIT-TEST-UUID -> ASDF-GENERATE-UUID"
+      ],
+      "programs_crossed": [
+        "ASDF-UNIT-TEST-UUID",
+        "ASDF-GENERATE-UUID"
+      ],
+      "boundaries": [],
+      "rationale": "The field 'ws-uuid' is passed to the callee program 'asdf-generate-uuid' but there is no evidence provided that the callee uses this field.",
+      "remediation": "Ensure that the callee program 'asdf-generate-uuid' uses the 'ws-uuid' field or remove it from the parameters if it is not needed."
+    },
+    {
+      "violation_id": "LLM-00089",
+      "rule_id": "R9",
+      "gdpr_article": "Art. 5(1)(c)",
+      "severity": "medium",
+      "pii_field": "ws-uuid",
+      "pii_category": "none",
+      "source": {
+        "program": "ASDF-UNIT-TEST-UUID",
+        "copybook": "",
+        "line": 19
+      },
+      "sink": {
+        "kind": "call",
+        "program": "ASDF-FORMAT-UUID",
+        "line": 0
+      },
+      "flow_path": [
+        {
+          "program": "ASDF-UNIT-TEST-UUID",
+          "line": 19,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "ASDF-FORMAT-UUID",
+          "line": 0,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "cross_program",
+      "boundary_crossings": [
+        "ASDF-UNIT-TEST-UUID -> ASDF-FORMAT-UUID"
+      ],
+      "programs_crossed": [
+        "ASDF-UNIT-TEST-UUID",
+        "ASDF-FORMAT-UUID"
+      ],
+      "boundaries": [],
+      "rationale": "The field 'ws-uuid' is passed to the callee program 'asdf-format-uuid' but there is no evidence provided that the callee uses this field.",
+      "remediation": "Ensure that the callee program 'asdf-format-uuid' uses the 'ws-uuid' field or remove it from the parameters if it is not needed."
+    },
+    {
+      "violation_id": "LLM-00090",
+      "rule_id": "R9",
+      "gdpr_article": "Art. 5(1)(c)",
+      "severity": "medium",
+      "pii_field": "ws-formatted",
+      "pii_category": "none",
+      "source": {
+        "program": "ASDF-UNIT-TEST-UUID",
+        "copybook": "",
+        "line": 20
+      },
+      "sink": {
+        "kind": "call",
+        "program": "ASDF-PARSE-UUID",
+        "line": 0
+      },
+      "flow_path": [
+        {
+          "program": "ASDF-UNIT-TEST-UUID",
+          "line": 20,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "ASDF-PARSE-UUID",
+          "line": 0,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "cross_program",
+      "boundary_crossings": [
+        "ASDF-UNIT-TEST-UUID -> ASDF-PARSE-UUID"
+      ],
+      "programs_crossed": [
+        "ASDF-UNIT-TEST-UUID",
+        "ASDF-PARSE-UUID"
+      ],
+      "boundaries": [],
+      "rationale": "The field 'ws-formatted' is passed to the callee program 'asdf-parse-uuid' but there is no evidence provided that the callee uses this field.",
+      "remediation": "Ensure that the callee program 'asdf-parse-uuid' uses the 'ws-formatted' field or remove it from the parameters if it is not needed."
+    }
+  ],
+  "arm": "llm-only",
+  "model": "Qwen/Qwen2.5-Coder-32B-Instruct-AWQ",
+  "provider": "local",
+  "settings": {
+    "temperature": 0.0,
+    "max_tokens": 6000,
+    "seed": 0
+  },
+  "backend": {
+    "provider": "local",
+    "model": "Qwen/Qwen2.5-Coder-32B-Instruct-AWQ",
+    "settings": {
+      "temperature": 0.0,
+      "max_tokens": 6000,
+      "seed": 0
+    },
+    "base_url": "http://127.0.0.1:8000/v1",
+    "server": {
+      "models": [
+        {
+          "id": "Qwen/Qwen2.5-Coder-32B-Instruct-AWQ",
+          "root": "Qwen/Qwen2.5-Coder-32B-Instruct-AWQ",
+          "max_model_len": 131072,
+          "owned_by": "vllm"
+        }
+      ],
+      "server_version": "0.35.0"
+    }
+  },
+  "prompt_version": "llm-only-v2",
+  "codebook_version": "codebook-v2",
+  "rules_evaluated": [
+    "R1",
+    "R1B",
+    "R2",
+    "R3",
+    "R4",
+    "R4B",
+    "R5",
+    "R6",
+    "R7",
+    "R8",
+    "R9"
+  ],
+  "programs_analysed": [
+    "ASDF-APPEND-TO-LEDGER",
+    "ASDF-CREATE-GROUP",
+    "ASDF-FORMAT-UUID",
+    "ASDF-GENERATE-UUID",
+    "ASDF-LIST-LEDGER",
+    "ASDF-LOG-IN",
+    "ASDF-PARSE-UUID",
+    "ASDF-UNIT-TEST-UUID"
+  ],
+  "skipped_programs": [],
+  "requests": {
+    "total": 88,
+    "sent": 88,
+    "cached": 0,
+    "failed": 0
+  },
+  "request_log": [
+    {
+      "program": "ASDF-APPEND-TO-LEDGER",
+      "file": "testbeds/wild/xcobol/rightfold_asdf/asdf-append-to-ledger.cob",
+      "rule": "R1",
+      "status": "sent",
+      "seconds": 6.5,
+      "answers": 1
+    },
+    {
+      "program": "ASDF-APPEND-TO-LEDGER",
+      "file": "testbeds/wild/xcobol/rightfold_asdf/asdf-append-to-ledger.cob",
+      "rule": "R1B",
+      "status": "sent",
+      "seconds": 6.3,
+      "answers": 1
+    },
+    {
+      "program": "ASDF-APPEND-TO-LEDGER",
+      "file": "testbeds/wild/xcobol/rightfold_asdf/asdf-append-to-ledger.cob",
+      "rule": "R2",
+      "status": "sent",
+      "seconds": 28.7,
+      "answers": 6
+    },
+    {
+      "program": "ASDF-APPEND-TO-LEDGER",
+      "file": "testbeds/wild/xcobol/rightfold_asdf/asdf-append-to-ledger.cob",
+      "rule": "R3",
+      "status": "sent",
+      "seconds": 12.2,
+      "answers": 2
+    },
+    {
+      "program": "ASDF-APPEND-TO-LEDGER",
+      "file": "testbeds/wild/xcobol/rightfold_asdf/asdf-append-to-ledger.cob",
+      "rule": "R4",
+      "status": "sent",
+      "seconds": 15.6,
+      "answers": 3
+    },
+    {
+      "program": "ASDF-APPEND-TO-LEDGER",
+      "file": "testbeds/wild/xcobol/rightfold_asdf/asdf-append-to-ledger.cob",
+      "rule": "R4B",
+      "status": "sent",
+      "seconds": 15.1,
+      "answers": 3
+    },
+    {
+      "program": "ASDF-APPEND-TO-LEDGER",
+      "file": "testbeds/wild/xcobol/rightfold_asdf/asdf-append-to-ledger.cob",
+      "rule": "R5",
+      "status": "sent",
+      "seconds": 1.9,
+      "answers": 0
+    },
+    {
+      "program": "ASDF-APPEND-TO-LEDGER",
+      "file": "testbeds/wild/xcobol/rightfold_asdf/asdf-append-to-ledger.cob",
+      "rule": "R6",
+      "status": "sent",
+      "seconds": 1.9,
+      "answers": 0
+    },
+    {
+      "program": "ASDF-APPEND-TO-LEDGER",
+      "file": "testbeds/wild/xcobol/rightfold_asdf/asdf-append-to-ledger.cob",
+      "rule": "R7",
+      "status": "sent",
+      "seconds": 15.1,
+      "answers": 3
+    },
+    {
+      "program": "ASDF-APPEND-TO-LEDGER",
+      "file": "testbeds/wild/xcobol/rightfold_asdf/asdf-append-to-ledger.cob",
+      "rule": "R8",
+      "status": "sent",
+      "seconds": 22.4,
+      "answers": 4
+    },
+    {
+      "program": "ASDF-APPEND-TO-LEDGER",
+      "file": "testbeds/wild/xcobol/rightfold_asdf/asdf-append-to-ledger.cob",
+      "rule": "R9",
+      "status": "sent",
+      "seconds": 14.1,
+      "answers": 3
+    },
+    {
+      "program": "ASDF-CREATE-GROUP",
+      "file": "testbeds/wild/xcobol/rightfold_asdf/asdf-create-group.cob",
+      "rule": "R1",
+      "status": "sent",
+      "seconds": 8.9,
+      "answers": 2
+    },
+    {
+      "program": "ASDF-CREATE-GROUP",
+      "file": "testbeds/wild/xcobol/rightfold_asdf/asdf-create-group.cob",
+      "rule": "R1B",
+      "status": "sent",
+      "seconds": 9.2,
+      "answers": 2
+    },
+    {
+      "program": "ASDF-CREATE-GROUP",
+      "file": "testbeds/wild/xcobol/rightfold_asdf/asdf-create-group.cob",
+      "rule": "R2",
+      "status": "sent",
+      "seconds": 14.3,
+      "answers": 3
+    },
+    {
+      "program": "ASDF-CREATE-GROUP",
+      "file": "testbeds/wild/xcobol/rightfold_asdf/asdf-create-group.cob",
+      "rule": "R3",
+      "status": "sent",
+      "seconds": 4.8,
+      "answers": 1
+    },
+    {
+      "program": "ASDF-CREATE-GROUP",
+      "file": "testbeds/wild/xcobol/rightfold_asdf/asdf-create-group.cob",
+      "rule": "R4",
+      "status": "sent",
+      "seconds": 4.8,
+      "answers": 1
+    },
+    {
+      "program": "ASDF-CREATE-GROUP",
+      "file": "testbeds/wild/xcobol/rightfold_asdf/asdf-create-group.cob",
+      "rule": "R4B",
+      "status": "sent",
+      "seconds": 4.5,
+      "answers": 1
+    },
+    {
+      "program": "ASDF-CREATE-GROUP",
+      "file": "testbeds/wild/xcobol/rightfold_asdf/asdf-create-group.cob",
+      "rule": "R5",
+      "status": "sent",
+      "seconds": 0.2,
+      "answers": 0
+    },
+    {
+      "program": "ASDF-CREATE-GROUP",
+      "file": "testbeds/wild/xcobol/rightfold_asdf/asdf-create-group.cob",
+      "rule": "R6",
+      "status": "sent",
+      "seconds": 0.3,
+      "answers": 0
+    },
+    {
+      "program": "ASDF-CREATE-GROUP",
+      "file": "testbeds/wild/xcobol/rightfold_asdf/asdf-create-group.cob",
+      "rule": "R7",
+      "status": "sent",
+      "seconds": 5.7,
+      "answers": 1
+    },
+    {
+      "program": "ASDF-CREATE-GROUP",
+      "file": "testbeds/wild/xcobol/rightfold_asdf/asdf-create-group.cob",
+      "rule": "R8",
+      "status": "sent",
+      "seconds": 18.8,
+      "answers": 3
+    },
+    {
+      "program": "ASDF-CREATE-GROUP",
+      "file": "testbeds/wild/xcobol/rightfold_asdf/asdf-create-group.cob",
+      "rule": "R9",
+      "status": "sent",
+      "seconds": 5.0,
+      "answers": 1
+    },
+    {
+      "program": "ASDF-FORMAT-UUID",
+      "file": "testbeds/wild/xcobol/rightfold_asdf/asdf-format-uuid.cbl",
+      "rule": "R1",
+      "status": "sent",
+      "seconds": 5.4,
+      "answers": 1
+    },
+    {
+      "program": "ASDF-FORMAT-UUID",
+      "file": "testbeds/wild/xcobol/rightfold_asdf/asdf-format-uuid.cbl",
+      "rule": "R1B",
+      "status": "sent",
+      "seconds": 8.3,
+      "answers": 1
+    },
+    {
+      "program": "ASDF-FORMAT-UUID",
+      "file": "testbeds/wild/xcobol/rightfold_asdf/asdf-format-uuid.cbl",
+      "rule": "R2",
+      "status": "sent",
+      "seconds": 7.2,
+      "answers": 1
+    },
+    {
+      "program": "ASDF-FORMAT-UUID",
+      "file": "testbeds/wild/xcobol/rightfold_asdf/asdf-format-uuid.cbl",
+      "rule": "R3",
+      "status": "sent",
+      "seconds": 8.2,
+      "answers": 1
+    },
+    {
+      "program": "ASDF-FORMAT-UUID",
+      "file": "testbeds/wild/xcobol/rightfold_asdf/asdf-format-uuid.cbl",
+      "rule": "R4",
+      "status": "sent",
+      "seconds": 0.2,
+      "answers": 0
+    },
+    {
+      "program": "ASDF-FORMAT-UUID",
+      "file": "testbeds/wild/xcobol/rightfold_asdf/asdf-format-uuid.cbl",
+      "rule": "R4B",
+      "status": "sent",
+      "seconds": 0.2,
+      "answers": 0
+    },
+    {
+      "program": "ASDF-FORMAT-UUID",
+      "file": "testbeds/wild/xcobol/rightfold_asdf/asdf-format-uuid.cbl",
+      "rule": "R5",
+      "status": "sent",
+      "seconds": 0.2,
+      "answers": 0
+    },
+    {
+      "program": "ASDF-FORMAT-UUID",
+      "file": "testbeds/wild/xcobol/rightfold_asdf/asdf-format-uuid.cbl",
+      "rule": "R6",
+      "status": "sent",
+      "seconds": 0.4,
+      "answers": 0
+    },
+    {
+      "program": "ASDF-FORMAT-UUID",
+      "file": "testbeds/wild/xcobol/rightfold_asdf/asdf-format-uuid.cbl",
+      "rule": "R7",
+      "status": "sent",
+      "seconds": 0.4,
+      "answers": 0
+    },
+    {
+      "program": "ASDF-FORMAT-UUID",
+      "file": "testbeds/wild/xcobol/rightfold_asdf/asdf-format-uuid.cbl",
+      "rule": "R8",
+      "status": "sent",
+      "seconds": 8.3,
+      "answers": 1
+    },
+    {
+      "program": "ASDF-FORMAT-UUID",
+      "file": "testbeds/wild/xcobol/rightfold_asdf/asdf-format-uuid.cbl",
+      "rule": "R9",
+      "status": "sent",
+      "seconds": 0.3,
+      "answers": 0
+    },
+    {
+      "program": "ASDF-GENERATE-UUID",
+      "file": "testbeds/wild/xcobol/rightfold_asdf/asdf-generate-uuid.cbl",
+      "rule": "R1",
+      "status": "sent",
+      "seconds": 0.5,
+      "answers": 0
+    },
+    {
+      "program": "ASDF-GENERATE-UUID",
+      "file": "testbeds/wild/xcobol/rightfold_asdf/asdf-generate-uuid.cbl",
+      "rule": "R1B",
+      "status": "sent",
+      "seconds": 0.2,
+      "answers": 0
+    },
+    {
+      "program": "ASDF-GENERATE-UUID",
+      "file": "testbeds/wild/xcobol/rightfold_asdf/asdf-generate-uuid.cbl",
+      "rule": "R2",
+      "status": "sent",
+      "seconds": 6.1,
+      "answers": 1
+    },
+    {
+      "program": "ASDF-GENERATE-UUID",
+      "file": "testbeds/wild/xcobol/rightfold_asdf/asdf-generate-uuid.cbl",
+      "rule": "R3",
+      "status": "sent",
+      "seconds": 0.2,
+      "answers": 0
+    },
+    {
+      "program": "ASDF-GENERATE-UUID",
+      "file": "testbeds/wild/xcobol/rightfold_asdf/asdf-generate-uuid.cbl",
+      "rule": "R4",
+      "status": "sent",
+      "seconds": 0.2,
+      "answers": 0
+    },
+    {
+      "program": "ASDF-GENERATE-UUID",
+      "file": "testbeds/wild/xcobol/rightfold_asdf/asdf-generate-uuid.cbl",
+      "rule": "R4B",
+      "status": "sent",
+      "seconds": 0.2,
+      "answers": 0
+    },
+    {
+      "program": "ASDF-GENERATE-UUID",
+      "file": "testbeds/wild/xcobol/rightfold_asdf/asdf-generate-uuid.cbl",
+      "rule": "R5",
+      "status": "sent",
+      "seconds": 0.3,
+      "answers": 0
+    },
+    {
+      "program": "ASDF-GENERATE-UUID",
+      "file": "testbeds/wild/xcobol/rightfold_asdf/asdf-generate-uuid.cbl",
+      "rule": "R6",
+      "status": "sent",
+      "seconds": 0.3,
+      "answers": 0
+    },
+    {
+      "program": "ASDF-GENERATE-UUID",
+      "file": "testbeds/wild/xcobol/rightfold_asdf/asdf-generate-uuid.cbl",
+      "rule": "R7",
+      "status": "sent",
+      "seconds": 0.4,
+      "answers": 0
+    },
+    {
+      "program": "ASDF-GENERATE-UUID",
+      "file": "testbeds/wild/xcobol/rightfold_asdf/asdf-generate-uuid.cbl",
+      "rule": "R8",
+      "status": "sent",
+      "seconds": 0.4,
+      "answers": 0
+    },
+    {
+      "program": "ASDF-GENERATE-UUID",
+      "file": "testbeds/wild/xcobol/rightfold_asdf/asdf-generate-uuid.cbl",
+      "rule": "R9",
+      "status": "sent",
+      "seconds": 7.4,
+      "answers": 1
+    },
+    {
+      "program": "ASDF-LIST-LEDGER",
+      "file": "testbeds/wild/xcobol/rightfold_asdf/asdf-list-ledger.cob",
+      "rule": "R1",
+      "status": "sent",
+      "seconds": 10.8,
+      "answers": 2
+    },
+    {
+      "program": "ASDF-LIST-LEDGER",
+      "file": "testbeds/wild/xcobol/rightfold_asdf/asdf-list-ledger.cob",
+      "rule": "R1B",
+      "status": "sent",
+      "seconds": 10.3,
+      "answers": 2
+    },
+    {
+      "program": "ASDF-LIST-LEDGER",
+      "file": "testbeds/wild/xcobol/rightfold_asdf/asdf-list-ledger.cob",
+      "rule": "R2",
+      "status": "sent",
+      "seconds": 14.2,
+      "answers": 3
+    },
+    {
+      "program": "ASDF-LIST-LEDGER",
+      "file": "testbeds/wild/xcobol/rightfold_asdf/asdf-list-ledger.cob",
+      "rule": "R3",
+      "status": "sent",
+      "seconds": 9.1,
+      "answers": 2
+    },
+    {
+      "program": "ASDF-LIST-LEDGER",
+      "file": "testbeds/wild/xcobol/rightfold_asdf/asdf-list-ledger.cob",
+      "rule": "R4",
+      "status": "sent",
+      "seconds": 9.2,
+      "answers": 2
+    },
+    {
+      "program": "ASDF-LIST-LEDGER",
+      "file": "testbeds/wild/xcobol/rightfold_asdf/asdf-list-ledger.cob",
+      "rule": "R4B",
+      "status": "sent",
+      "seconds": 9.1,
+      "answers": 2
+    },
+    {
+      "program": "ASDF-LIST-LEDGER",
+      "file": "testbeds/wild/xcobol/rightfold_asdf/asdf-list-ledger.cob",
+      "rule": "R5",
+      "status": "sent",
+      "seconds": 0.3,
+      "answers": 0
+    },
+    {
+      "program": "ASDF-LIST-LEDGER",
+      "file": "testbeds/wild/xcobol/rightfold_asdf/asdf-list-ledger.cob",
+      "rule": "R6",
+      "status": "sent",
+      "seconds": 0.2,
+      "answers": 0
+    },
+    {
+      "program": "ASDF-LIST-LEDGER",
+      "file": "testbeds/wild/xcobol/rightfold_asdf/asdf-list-ledger.cob",
+      "rule": "R7",
+      "status": "sent",
+      "seconds": 9.9,
+      "answers": 2
+    },
+    {
+      "program": "ASDF-LIST-LEDGER",
+      "file": "testbeds/wild/xcobol/rightfold_asdf/asdf-list-ledger.cob",
+      "rule": "R8",
+      "status": "sent",
+      "seconds": 16.9,
+      "answers": 3
+    },
+    {
+      "program": "ASDF-LIST-LEDGER",
+      "file": "testbeds/wild/xcobol/rightfold_asdf/asdf-list-ledger.cob",
+      "rule": "R9",
+      "status": "sent",
+      "seconds": 10.1,
+      "answers": 2
+    },
+    {
+      "program": "ASDF-LOG-IN",
+      "file": "testbeds/wild/xcobol/rightfold_asdf/asdf-log-in.cob",
+      "rule": "R1",
+      "status": "sent",
+      "seconds": 10.4,
+      "answers": 2
+    },
+    {
+      "program": "ASDF-LOG-IN",
+      "file": "testbeds/wild/xcobol/rightfold_asdf/asdf-log-in.cob",
+      "rule": "R1B",
+      "status": "sent",
+      "seconds": 10.8,
+      "answers": 2
+    },
+    {
+      "program": "ASDF-LOG-IN",
+      "file": "testbeds/wild/xcobol/rightfold_asdf/asdf-log-in.cob",
+      "rule": "R2",
+      "status": "sent",
+      "seconds": 7.2,
+      "answers": 2
+    },
+    {
+      "program": "ASDF-LOG-IN",
+      "file": "testbeds/wild/xcobol/rightfold_asdf/asdf-log-in.cob",
+      "rule": "R3",
+      "status": "sent",
+      "seconds": 10.4,
+      "answers": 2
+    },
+    {
+      "program": "ASDF-LOG-IN",
+      "file": "testbeds/wild/xcobol/rightfold_asdf/asdf-log-in.cob",
+      "rule": "R4",
+      "status": "sent",
+      "seconds": 8.9,
+      "answers": 2
+    },
+    {
+      "program": "ASDF-LOG-IN",
+      "file": "testbeds/wild/xcobol/rightfold_asdf/asdf-log-in.cob",
+      "rule": "R4B",
+      "status": "sent",
+      "seconds": 8.8,
+      "answers": 2
+    },
+    {
+      "program": "ASDF-LOG-IN",
+      "file": "testbeds/wild/xcobol/rightfold_asdf/asdf-log-in.cob",
+      "rule": "R5",
+      "status": "sent",
+      "seconds": 0.2,
+      "answers": 0
+    },
+    {
+      "program": "ASDF-LOG-IN",
+      "file": "testbeds/wild/xcobol/rightfold_asdf/asdf-log-in.cob",
+      "rule": "R6",
+      "status": "sent",
+      "seconds": 0.3,
+      "answers": 0
+    },
+    {
+      "program": "ASDF-LOG-IN",
+      "file": "testbeds/wild/xcobol/rightfold_asdf/asdf-log-in.cob",
+      "rule": "R7",
+      "status": "sent",
+      "seconds": 10.0,
+      "answers": 2
+    },
+    {
+      "program": "ASDF-LOG-IN",
+      "file": "testbeds/wild/xcobol/rightfold_asdf/asdf-log-in.cob",
+      "rule": "R8",
+      "status": "sent",
+      "seconds": 13.8,
+      "answers": 2
+    },
+    {
+      "program": "ASDF-LOG-IN",
+      "file": "testbeds/wild/xcobol/rightfold_asdf/asdf-log-in.cob",
+      "rule": "R9",
+      "status": "sent",
+      "seconds": 0.2,
+      "answers": 0
+    },
+    {
+      "program": "ASDF-PARSE-UUID",
+      "file": "testbeds/wild/xcobol/rightfold_asdf/asdf-parse-uuid.cbl",
+      "rule": "R1",
+      "status": "sent",
+      "seconds": 7.1,
+      "answers": 1
+    },
+    {
+      "program": "ASDF-PARSE-UUID",
+      "file": "testbeds/wild/xcobol/rightfold_asdf/asdf-parse-uuid.cbl",
+      "rule": "R1B",
+      "status": "sent",
+      "seconds": 8.0,
+      "answers": 1
+    },
+    {
+      "program": "ASDF-PARSE-UUID",
+      "file": "testbeds/wild/xcobol/rightfold_asdf/asdf-parse-uuid.cbl",
+      "rule": "R2",
+      "status": "sent",
+      "seconds": 6.4,
+      "answers": 1
+    },
+    {
+      "program": "ASDF-PARSE-UUID",
+      "file": "testbeds/wild/xcobol/rightfold_asdf/asdf-parse-uuid.cbl",
+      "rule": "R3",
+      "status": "sent",
+      "seconds": 7.7,
+      "answers": 1
+    },
+    {
+      "program": "ASDF-PARSE-UUID",
+      "file": "testbeds/wild/xcobol/rightfold_asdf/asdf-parse-uuid.cbl",
+      "rule": "R4",
+      "status": "sent",
+      "seconds": 0.2,
+      "answers": 0
+    },
+    {
+      "program": "ASDF-PARSE-UUID",
+      "file": "testbeds/wild/xcobol/rightfold_asdf/asdf-parse-uuid.cbl",
+      "rule": "R4B",
+      "status": "sent",
+      "seconds": 0.4,
+      "answers": 0
+    },
+    {
+      "program": "ASDF-PARSE-UUID",
+      "file": "testbeds/wild/xcobol/rightfold_asdf/asdf-parse-uuid.cbl",
+      "rule": "R5",
+      "status": "sent",
+      "seconds": 0.4,
+      "answers": 0
+    },
+    {
+      "program": "ASDF-PARSE-UUID",
+      "file": "testbeds/wild/xcobol/rightfold_asdf/asdf-parse-uuid.cbl",
+      "rule": "R6",
+      "status": "sent",
+      "seconds": 0.4,
+      "answers": 0
+    },
+    {
+      "program": "ASDF-PARSE-UUID",
+      "file": "testbeds/wild/xcobol/rightfold_asdf/asdf-parse-uuid.cbl",
+      "rule": "R7",
+      "status": "sent",
+      "seconds": 0.4,
+      "answers": 0
+    },
+    {
+      "program": "ASDF-PARSE-UUID",
+      "file": "testbeds/wild/xcobol/rightfold_asdf/asdf-parse-uuid.cbl",
+      "rule": "R8",
+      "status": "sent",
+      "seconds": 0.3,
+      "answers": 0
+    },
+    {
+      "program": "ASDF-PARSE-UUID",
+      "file": "testbeds/wild/xcobol/rightfold_asdf/asdf-parse-uuid.cbl",
+      "rule": "R9",
+      "status": "sent",
+      "seconds": 0.3,
+      "answers": 0
+    },
+    {
+      "program": "ASDF-UNIT-TEST-UUID",
+      "file": "testbeds/wild/xcobol/rightfold_asdf/asdf-unit-test-uuid.cob",
+      "rule": "R1",
+      "status": "sent",
+      "seconds": 10.3,
+      "answers": 2
+    },
+    {
+      "program": "ASDF-UNIT-TEST-UUID",
+      "file": "testbeds/wild/xcobol/rightfold_asdf/asdf-unit-test-uuid.cob",
+      "rule": "R1B",
+      "status": "sent",
+      "seconds": 0.6,
+      "answers": 0
+    },
+    {
+      "program": "ASDF-UNIT-TEST-UUID",
+      "file": "testbeds/wild/xcobol/rightfold_asdf/asdf-unit-test-uuid.cob",
+      "rule": "R2",
+      "status": "sent",
+      "seconds": 4.9,
+      "answers": 1
+    },
+    {
+      "program": "ASDF-UNIT-TEST-UUID",
+      "file": "testbeds/wild/xcobol/rightfold_asdf/asdf-unit-test-uuid.cob",
+      "rule": "R3",
+      "status": "sent",
+      "seconds": 0.2,
+      "answers": 0
+    },
+    {
+      "program": "ASDF-UNIT-TEST-UUID",
+      "file": "testbeds/wild/xcobol/rightfold_asdf/asdf-unit-test-uuid.cob",
+      "rule": "R4",
+      "status": "sent",
+      "seconds": 0.3,
+      "answers": 0
+    },
+    {
+      "program": "ASDF-UNIT-TEST-UUID",
+      "file": "testbeds/wild/xcobol/rightfold_asdf/asdf-unit-test-uuid.cob",
+      "rule": "R4B",
+      "status": "sent",
+      "seconds": 0.3,
+      "answers": 0
+    },
+    {
+      "program": "ASDF-UNIT-TEST-UUID",
+      "file": "testbeds/wild/xcobol/rightfold_asdf/asdf-unit-test-uuid.cob",
+      "rule": "R5",
+      "status": "sent",
+      "seconds": 0.2,
+      "answers": 0
+    },
+    {
+      "program": "ASDF-UNIT-TEST-UUID",
+      "file": "testbeds/wild/xcobol/rightfold_asdf/asdf-unit-test-uuid.cob",
+      "rule": "R6",
+      "status": "sent",
+      "seconds": 0.2,
+      "answers": 0
+    },
+    {
+      "program": "ASDF-UNIT-TEST-UUID",
+      "file": "testbeds/wild/xcobol/rightfold_asdf/asdf-unit-test-uuid.cob",
+      "rule": "R7",
+      "status": "sent",
+      "seconds": 0.2,
+      "answers": 0
+    },
+    {
+      "program": "ASDF-UNIT-TEST-UUID",
+      "file": "testbeds/wild/xcobol/rightfold_asdf/asdf-unit-test-uuid.cob",
+      "rule": "R8",
+      "status": "sent",
+      "seconds": 9.6,
+      "answers": 2
+    },
+    {
+      "program": "ASDF-UNIT-TEST-UUID",
+      "file": "testbeds/wild/xcobol/rightfold_asdf/asdf-unit-test-uuid.cob",
+      "rule": "R9",
+      "status": "sent",
+      "seconds": 12.7,
+      "answers": 3
+    }
+  ],
+  "failed": [],
+  "complete": true,
+  "malformed_answers": 0,
+  "truncation_retry_max_tokens": 16000,
+  "truncated_answers": [],
+  "total_insufficient_evidence": 6,
+  "insufficient_evidence": [
+    {
+      "rule_id": "R4",
+      "gdpr_article": "Art. 5(1)(f)",
+      "pii_field": "ws-email-address",
+      "source_program": "ASDF-LOG-IN",
+      "source_copybook": "",
+      "source_line": 10,
+      "sink_program": "ASDF-LOG-IN",
+      "sink_line": 0,
+      "sink_kind": "write",
+      "rationale": "The email address is accepted from an argument value but there is no indication that it is written to persistent storage in the provided code."
+    },
+    {
+      "rule_id": "R4",
+      "gdpr_article": "Art. 5(1)(f)",
+      "pii_field": "ws-password",
+      "source_program": "ASDF-LOG-IN",
+      "source_copybook": "",
+      "source_line": 11,
+      "sink_program": "ASDF-LOG-IN",
+      "sink_line": 0,
+      "sink_kind": "write",
+      "rationale": "The password is accepted from an argument value but there is no indication that it is written to persistent storage in the provided code."
+    },
+    {
+      "rule_id": "R4B",
+      "gdpr_article": "Art. 32",
+      "pii_field": "ws-email-address",
+      "source_program": "ASDF-LOG-IN",
+      "source_copybook": "",
+      "source_line": 10,
+      "sink_program": "ASDF-LOG-IN",
+      "sink_line": 17,
+      "sink_kind": "display",
+      "rationale": "The email address is displayed but there is no indication that it is written to persistent storage without encryption."
+    },
+    {
+      "rule_id": "R4B",
+      "gdpr_article": "Art. 32",
+      "pii_field": "ws-password",
+      "source_program": "ASDF-LOG-IN",
+      "source_copybook": "",
+      "source_line": 11,
+      "sink_program": "ASDF-LOG-IN",
+      "sink_line": 17,
+      "sink_kind": "display",
+      "rationale": "The password is displayed but there is no indication that it is written to persistent storage without encryption."
+    },
+    {
+      "rule_id": "R7",
+      "gdpr_article": "Art. 5(1)(e)",
+      "pii_field": "ws-email-address",
+      "source_program": "ASDF-LOG-IN",
+      "source_copybook": "",
+      "source_line": 10,
+      "sink_program": "ASDF-LOG-IN",
+      "sink_line": 0,
+      "sink_kind": "display",
+      "rationale": "The email address is displayed but not written to any persistent storage."
+    },
+    {
+      "rule_id": "R7",
+      "gdpr_article": "Art. 5(1)(e)",
+      "pii_field": "ws-password",
+      "source_program": "ASDF-LOG-IN",
+      "source_copybook": "",
+      "source_line": 11,
+      "sink_program": "ASDF-LOG-IN",
+      "sink_line": 0,
+      "sink_kind": "display",
+      "rationale": "The password is displayed but not written to any persistent storage."
+    }
+  ]
+}
