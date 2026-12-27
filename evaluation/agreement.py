@@ -56,6 +56,13 @@ def norm_label(raw: str) -> str | None:
 
 
 def read_labels(path: str | Path) -> dict[str, str | None]:
+    if str(path).lower().endswith(".xlsx"):
+        from openpyxl import load_workbook
+        ws = load_workbook(path, read_only=True).active
+        it = ws.iter_rows(values_only=True)
+        head = [str(h) for h in next(it)]
+        rows = [dict(zip(head, r)) for r in it if any(v is not None for v in r)]
+        return {str(r["item_id"]).strip(): norm_label(r.get("label") or "") for r in rows}
     with open(path, newline="", encoding="utf-8-sig") as fh:
         return {row["item_id"].strip(): norm_label(row.get("label", "")) for row in csv.DictReader(fh)}
 

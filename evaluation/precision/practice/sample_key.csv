@@ -1,0 +1,10 @@
+item_id,system,unit,arm,rule,gdpr_article,locality,weight,finding_id,sink_program,sink_line,pii_field
+P001,wild,debinix_pbs,llm-only,R1,Art. 5(1)(f),intra_program,2259.0,LLM-00336,PBS,438,wc-accept
+P002,wild,NSEvent_cobol-banking-system,full,R1,Art. 5(1)(f),intra_program,2070.0,V-0439,TEST-ACHRECV,528,WS-TEST-NAME
+P003,wild,ajaywal_Claims_Processing_Insurance_App_Cobol,llm-only,R2,Art. 6(1),intra_program,2323.0,LLM-07093,CLMACTV0,1014,ACT-ASSIGNED-USER
+P004,wild,NSEvent_cobol-banking-system,full,R9,Art. 5(1)(c),cross_program,2998.0,V-8344,FEECALC0,120,ACCT-MODIFIED-DATE
+P005,wild,NSEvent_cobol-banking-system,hybrid,R1,Art. 5(1)(f),intra_program,2555.0,HYB-01934,TEST-ACCTMGMT,520,CIF-NAME-FIRST
+P006,wild,NSEvent_cobol-banking-system,full,R2,Art. 6(1),intra_program,2767.0,V-3258,TEST-INTCALC,305,WS-TEST-NAME
+P007,wild,NSEvent_cobol-banking-system,llm-only,R1B,Art. 32,intra_program,1914.0,LLM-00936,FILEIO0,227,AF-ACCT-NUMBER
+P008,wild,debinix_pbs,hybrid,R2,Art. 6(1),intra_program,2535.0,HYB-00199,CUSTOMERMENU,323,ADDR-STREET
+P009,wild,NSEvent_cobol-banking-system,hybrid,R1B,Art. 32,intra_program,2151.0,HYB-06489,TEST-ODMGMT,533,WS-TEST-NAME

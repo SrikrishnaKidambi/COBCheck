@@ -214,6 +214,9 @@ def excerpt(src_root: str, program: str, line: int, radius: int = EXCERPT_RADIUS
     if path is None:
         return "", "(source not found on this machine)"
     lines = path.read_text(encoding="latin-1").splitlines()
+    if line > len(lines):
+        rel = path.relative_to(ROOT).as_posix() if path.is_relative_to(ROOT) else path.as_posix()
+        return rel, f"(the reported line {line} does not exist: the file has {len(lines)} lines)"
     a, z = max(1, line - radius), min(len(lines), line + radius)
     body = "\n".join(f"{'>' if i == line else ' '}{i:>5}| {lines[i - 1].rstrip()}" for i in range(a, z + 1))
     try:
@@ -228,6 +231,46 @@ RATER_COLUMNS = ["item_id", "system", "rule", "gdpr_article", "pii_field", "pii_
                  "label", "notes"]
 KEY_COLUMNS = ["item_id", "system", "unit", "arm", "rule", "gdpr_article", "locality",
                "weight", "finding_id", "sink_program", "sink_line", "pii_field"]
+
+
+def write_xlsx(path: Path, rows: list[dict]) -> None:
+    """Excel copy of a rater sheet: label is a dropdown, the excerpt is wrapped
+    in a monospaced font. Same columns and rows as the CSV."""
+    try:
+        from openpyxl import Workbook
+        from openpyxl.styles import Alignment, Font, PatternFill
+        from openpyxl.worksheet.datavalidation import DataValidation
+    except ImportError:
+        print("openpyxl not installed: Excel sheet skipped (CSV written)", file=sys.stderr)
+        return
+    wb = Workbook()
+    ws = wb.active
+    ws.title = "labels"
+    ws.append(RATER_COLUMNS)
+    for r in rows:
+        ws.append([r[c] for c in RATER_COLUMNS])
+    widths = {"item_id": 7, "system": 14, "rule": 6, "gdpr_article": 11, "pii_field": 20,
+              "pii_category": 14, "source": 24, "sink": 18, "sink_kind": 14, "path": 28,
+              "file": 30, "excerpt": 90, "label": 22, "notes": 40}
+    top = Alignment(vertical="top", wrap_text=True)
+    for i, col in enumerate(RATER_COLUMNS, 1):
+        letter = ws.cell(row=1, column=i).column_letter
+        ws.column_dimensions[letter].width = widths[col]
+        ws.cell(row=1, column=i).font = Font(bold=True)
+        for row in range(2, len(rows) + 2):
+            cell = ws.cell(row=row, column=i)
+            cell.alignment = top
+            if col == "excerpt":
+                cell.font = Font(name="Consolas", size=9)
+            if col in ("label", "notes"):
+                cell.fill = PatternFill("solid", fgColor="FFF2CC")
+    lab = RATER_COLUMNS.index("label") + 1
+    letter = ws.cell(row=1, column=lab).column_letter
+    dv = DataValidation(type="list", formula1='"' + ",".join(LABELS) + '"', allow_blank=True)
+    dv.add(f"{letter}2:{letter}{len(rows) + 1}")
+    ws.add_data_validation(dv)
+    ws.freeze_panes = "B2"
+    wb.save(path)
 
 
 def write_outputs(sample: list[dict], table: list[dict], counts: dict, inputs: list[dict],
@@ -262,6 +305,7 @@ def write_outputs(sample: list[dict], table: list[dict], counts: dict, inputs: l
             w = csv.DictWriter(fh, fieldnames=RATER_COLUMNS)
             w.writeheader()
             w.writerows(rows)
+        write_xlsx(out_dir / f"labels_{rater}.xlsx", rows)
     with open(out_dir / "sample_key.csv", "w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=KEY_COLUMNS)
         w.writeheader()
