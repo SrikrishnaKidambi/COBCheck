@@ -1,0 +1,9 @@
+items=100 labelled_by_both=100 unlabelled=0
+raw agreement=0.690  Cohen's kappa=0.238  Gwet's AC1=0.616
+  rater1: violation=12  not_a_violation=85  insufficient_evidence=3
+  rater2: violation=6  not_a_violation=68  insufficient_evidence=26
+  disagreements to adjudicate: 31
+precision after adjudication (strict / lenient; weighted in brackets):
+  full       n=34   strict=0.206 (0.079)  lenient=0.212 (0.079)
+  hybrid     n=33   strict=0.061 (0.021)  lenient=0.062 (0.024)
+  llm-only   n=33   strict=0.030 (0.010)  lenient=0.030 (0.010)
