@@ -1,0 +1,207 @@
+{
+  "rater1_file": "evaluation/precision/labels_srikrishna.xlsx",
+  "rater2_file": "evaluation/precision/labels_saikrishna.xlsx",
+  "agreement": {
+    "items": 100,
+    "labelled_by_both": 100,
+    "unlabelled": [],
+    "categories": [
+      "violation",
+      "not_a_violation",
+      "insufficient_evidence"
+    ],
+    "raw_agreement": 0.69,
+    "cohen_kappa": 0.23832923832923805,
+    "gwet_ac1": 0.6159444977854863,
+    "expected_agreement": {
+      "cohen": 0.5930000000000001,
+      "gwet": 0.192825
+    },
+    "marginals": {
+      "rater1": {
+        "violation": 12,
+        "not_a_violation": 85,
+        "insufficient_evidence": 3
+      },
+      "rater2": {
+        "violation": 6,
+        "not_a_violation": 68,
+        "insufficient_evidence": 26
+      }
+    },
+    "confusion_rater1_rows": {
+      "violation": {
+        "violation": 2,
+        "not_a_violation": 2,
+        "insufficient_evidence": 8
+      },
+      "not_a_violation": {
+        "violation": 4,
+        "not_a_violation": 65,
+        "insufficient_evidence": 16
+      },
+      "insufficient_evidence": {
+        "violation": 0,
+        "not_a_violation": 1,
+        "insufficient_evidence": 2
+      }
+    },
+    "disagreements": [
+      {
+        "item_id": "P005",
+        "rater1": "not_a_violation",
+        "rater2": "insufficient_evidence"
+      },
+      {
+        "item_id": "P007",
+        "rater1": "violation",
+        "rater2": "insufficient_evidence"
+      },
+      {
+        "item_id": "P010",
+        "rater1": "violation",
+        "rater2": "insufficient_evidence"
+      },
+      {
+        "item_id": "P013",
+        "rater1": "not_a_violation",
+        "rater2": "insufficient_evidence"
+      },
+      {
+        "item_id": "P016",
+        "rater1": "not_a_violation",
+        "rater2": "insufficient_evidence"
+      },
+      {
+        "item_id": "P019",
+        "rater1": "not_a_violation",
+        "rater2": "insufficient_evidence"
+      },
+      {
+        "item_id": "P022",
+        "rater1": "violation",
+        "rater2": "insufficient_evidence"
+      },
+      {
+        "item_id": "P032",
+        "rater1": "violation",
+        "rater2": "insufficient_evidence"
+      },
+      {
+        "item_id": "P035",
+        "rater1": "not_a_violation",
+        "rater2": "violation"
+      },
+      {
+        "item_id": "P037",
+        "rater1": "insufficient_evidence",
+        "rater2": "not_a_violation"
+      },
+      {
+        "item_id": "P041",
+        "rater1": "not_a_violation",
+        "rater2": "violation"
+      },
+      {
+        "item_id": "P042",
+        "rater1": "not_a_violation",
+        "rater2": "insufficient_evidence"
+      },
+      {
+        "item_id": "P043",
+        "rater1": "not_a_violation",
+        "rater2": "insufficient_evidence"
+      },
+      {
+        "item_id": "P047",
+        "rater1": "violation",
+        "rater2": "insufficient_evidence"
+      },
+      {
+        "item_id": "P048",
+        "rater1": "violation",
+        "rater2": "insufficient_evidence"
+      },
+      {
+        "item_id": "P049",
+        "rater1": "violation",
+        "rater2": "not_a_violation"
+      },
+      {
+        "item_id": "P050",
+        "rater1": "not_a_violation",
+        "rater2": "insufficient_evidence"
+      },
+      {
+        "item_id": "P055",
+        "rater1": "violation",
+        "rater2": "insufficient_evidence"
+      },
+      {
+        "item_id": "P061",
+        "rater1": "not_a_violation",
+        "rater2": "insufficient_evidence"
+      },
+      {
+        "item_id": "P065",
+        "rater1": "not_a_violation",
+        "rater2": "insufficient_evidence"
+      },
+      {
+        "item_id": "P071",
+        "rater1": "not_a_violation",
+        "rater2": "insufficient_evidence"
+      },
+      {
+        "item_id": "P074",
+        "rater1": "violation",
+        "rater2": "insufficient_evidence"
+      },
+      {
+        "item_id": "P077",
+        "rater1": "not_a_violation",
+        "rater2": "insufficient_evidence"
+      },
+      {
+        "item_id": "P079",
+        "rater1": "violation",
+        "rater2": "not_a_violation"
+      },
+      {
+        "item_id": "P083",
+        "rater1": "not_a_violation",
+        "rater2": "violation"
+      },
+      {
+        "item_id": "P088",
+        "rater1": "not_a_violation",
+        "rater2": "insufficient_evidence"
+      },
+      {
+        "item_id": "P089",
+        "rater1": "not_a_violation",
+        "rater2": "insufficient_evidence"
+      },
+      {
+        "item_id": "P090",
+        "rater1": "not_a_violation",
+        "rater2": "insufficient_evidence"
+      },
+      {
+        "item_id": "P092",
+        "rater1": "not_a_violation",
+        "rater2": "violation"
+      },
+      {
+        "item_id": "P095",
+        "rater1": "not_a_violation",
+        "rater2": "insufficient_evidence"
+      },
+      {
+        "item_id": "P097",
+        "rater1": "not_a_violation",
+        "rater2": "insufficient_evidence"
+      }
+    ]
+  }
+}

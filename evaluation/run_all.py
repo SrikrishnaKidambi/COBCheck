@@ -53,6 +53,10 @@ def _rel(p: Path) -> str:
 def _has_labels(p: Path) -> bool:
     if not p.exists():
         return False
+    if p.suffix.lower() == ".xlsx":
+        sys.path.insert(0, str(ROOT / "evaluation"))
+        from agreement import read_labels
+        return any(read_labels(p).values())
     with open(p, newline="", encoding="utf-8-sig") as fh:
         return any((row.get("label") or "").strip() for row in csv.DictReader(fh))
 
@@ -110,7 +114,11 @@ def main(argv=None) -> int:
 
     print("5. agreement / precision")
     prec = ROOT / "evaluation" / "precision"
-    sheets = sorted(prec.glob("labels_*.csv")) if prec.is_dir() else []
+    # the raters fill the .xlsx sheets; the .csv copies are the blank originals
+    sheets = sorted(prec.glob("labels_*.xlsx")) if prec.is_dir() else []
+    if len(sheets) != 2:
+        sheets = sorted(prec.glob("labels_*.csv")) if prec.is_dir() else []
+    sheets.sort(key=lambda p: (p.stem != "labels_srikrishna", p.stem))   # D4 order: rater 1 first
     if len(sheets) == 2 and all(_has_labels(p) for p in sheets):
         cmd = ["evaluation/agreement.py", "--rater1", _rel(sheets[0]), "--rater2", _rel(sheets[1]),
                "--out", _rel(prec / "agreement.json")]
