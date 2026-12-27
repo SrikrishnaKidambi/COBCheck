@@ -309,10 +309,21 @@ def call_llm_json(
             try:
                 return parse_json_array(reply)
             except ValueError as exc:
-                # Log the raw reply: a malformed body is otherwise
+                # Log the whole raw reply: a malformed body is otherwise
                 # indistinguishable from a genuine parse failure.
                 logger.error("%s: unparseable JSON (attempt %d/%d), raw: %r",
-                             tag, attempt, max_retries, reply[:500])
+                             tag, attempt, max_retries, reply)
+                # A finished reply that is an array with one broken item (a
+                # stray quote, a trailing comma): temperature 0 repeats it on
+                # every retry, so keep its complete items and mark the answer
+                # (reported with the truncated answers).
+                salvaged = salvage_json_objects(reply)
+                if salvaged:
+                    answers = Answers(salvaged)
+                    answers.truncated = True
+                    logger.warning("%s: invalid JSON in a finished reply; kept %d "
+                                   "complete answers", tag, len(answers))
+                    return answers
                 last_exc = exc
         except LlmArmCallError:
             raise

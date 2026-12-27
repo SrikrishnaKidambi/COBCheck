@@ -222,3 +222,21 @@ def test_cut_twice_keeps_complete_answers_and_is_reported(server):
     again = runner.run_llm_only_arm([SAMPLE], [SAMPLE], rules=["R1"], api_key=None, model=MODEL)
     assert len(server.posts) == n
     assert again["metadata"]["truncated_answers"] == md["truncated_answers"]
+
+
+BROKEN = ('[{"pii_field": "A", "sink_line": 1}, {"pii_field": "B", "sink_line": 2}, '
+          '{"pii_field": "C", "evidence": "DISPLAY "SSN" X"}]')
+
+
+def test_finished_reply_with_a_broken_item_keeps_complete_items(server):
+    server.replies = [(200, BROKEN)]
+    out = client.call_llm_json("s", "u", "", MODEL, tag="t")
+    assert [f["pii_field"] for f in out] == ["A", "B"] and out.truncated
+    assert len(server.posts) == 1
+
+
+def test_flow_only_broken_reply_is_kept_and_reported(server):
+    server.replies = [lambda body: (200, BROKEN)] * 4
+    rep = flow_runner.run_llm_flow_only_arm([SAMPLE], [SAMPLE])
+    assert rep["complete"] and rep["requests"]["failed"] == 0
+    assert len(rep["truncated_answers"]) == 2

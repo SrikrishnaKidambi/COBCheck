@@ -40,7 +40,7 @@ def test_attribution_counts_only_detected_injections():
     full = _row(data["rows"], "genapp", "full")
     assert full["own"]["tp"] == 86 and full["own"]["slots"] == 86             # 1.7: full TP 86
     assert full["arm2"]["injections"] <= full["own"]["injections"]
-    assert any(m.endswith("/hybrid") for m in data["missing"])
+    assert not any(m.endswith("/hybrid") for m in data["missing"])        # 3.2: hybrid run on all systems
 
 
 def test_tolerance_rescoring_reproduces_saved_scores_at_5():

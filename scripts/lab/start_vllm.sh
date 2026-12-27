@@ -22,4 +22,4 @@ exec "$VLLM" serve "$MODEL" \
   --kv-cache-dtype fp8 \
   --gpu-memory-utilization 0.95 \
   --max-num-seqs 8 \
-  --hf-overrides '{"rope_scaling":{"rope_type":"yarn","factor":4.0,"original_max_position_embeddings":32768}}'
+  --hf-overrides '{"rope_scaling":{"rope_type":"yarn","factor":4.0,"original_max_position_embeddings":32768,"rope_theta":1000000.0}}'
