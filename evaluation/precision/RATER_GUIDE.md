@@ -35,6 +35,8 @@ You are judging the finding only. You are not judging whether the whole system i
 2. Does that data actually reach the sink line (directly, or through MOVEs, CALLs or LINKs)? If not, the label is `not_a_violation`.
 3. Apply the rule's test below.
 
+**Do the steps in order and stop at the first one that fails.** For example, if the field is not personal data, the label is `not_a_violation`, even if you cannot see the rest of the code. Use `insufficient_evidence` only when step 1 passes and you still cannot decide.
+
 ## The rule tests
 | Rule | Article | Violation if... | Not a violation if... |
 |---|---|---|---|
