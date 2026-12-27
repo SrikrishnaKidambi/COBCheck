@@ -55,9 +55,9 @@
   "skipped_programs": [],
   "requests": {
     "total": 21,
-    "sent": 0,
+    "sent": 1,
     "cached": 20,
-    "failed": 1
+    "failed": 0
   },
   "request_log": [
     {
@@ -99,9 +99,9 @@
     {
       "program": "WBXFER",
       "file": "testbeds/wild/xcobol/bhbandam_AZ-Legacy-Engineering/wbxfer.cbl",
-      "status": "failed",
-      "error": "WBXFER: gave up after 8 attempts: no JSON array in reply",
-      "answers": 0
+      "status": "sent",
+      "seconds": 60.6,
+      "answers": 8
     },
     {
       "program": "WGRVADDA",
@@ -188,14 +188,12 @@
       "answers": 11
     }
   ],
-  "failed": [
-    "wbxfer.cbl"
-  ],
-  "complete": false,
+  "failed": [],
+  "complete": true,
   "malformed_answers": 0,
   "truncation_retry_max_tokens": 16000,
   "truncated_answers": [],
-  "total_flows": 174,
+  "total_flows": 182,
   "flows": [
     {
       "pii_field": "CID-USERID",
@@ -2189,6 +2187,259 @@
       ],
       "evidence": "The CUSTOMER-NAME field is moved to OA-NAME and sent via CICS SEND.",
       "analysed_program": "WBVALUSR",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "IA-SSN",
+      "pii_category": "identifier",
+      "source_program": "WBXFER",
+      "source_copybook": "",
+      "source_line": 117,
+      "sink_program": "WBXFER",
+      "sink_line": 191,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "WBXFER",
+          "line": 163,
+          "statement": "EXEC CICS RECEIVE INTO(INPUT-AREA)"
+        },
+        {
+          "program": "WBXFER",
+          "line": 186,
+          "statement": "MOVE SPACES TO LOG-MSG-BUFFER"
+        },
+        {
+          "program": "WBXFER",
+          "line": 187,
+          "statement": "STRING 'Input Area:' DELIMITED SIZE INPUT-AREA DELIMITED SIZE INTO LOG-MSG-BUFFER END-STRING"
+        },
+        {
+          "program": "WBXFER",
+          "line": 191,
+          "statement": "PERFORM WRITE-LOG-MSG THRU WRITE-LOG-MSG-EXIT"
+        }
+      ],
+      "evidence": "The SSN from the input area is moved to the log message buffer and then written to a log queue.",
+      "analysed_program": "WBXFER",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "IA-SSN",
+      "pii_category": "identifier",
+      "source_program": "WBXFER",
+      "source_copybook": "",
+      "source_line": 117,
+      "sink_program": "WBXFER",
+      "sink_line": 355,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "WBXFER",
+          "line": 163,
+          "statement": "EXEC CICS RECEIVE INTO(INPUT-AREA)"
+        },
+        {
+          "program": "WBXFER",
+          "line": 344,
+          "statement": "MOVE IA-SSN TO SSN OF XFER-ACCT-REC-KEY"
+        },
+        {
+          "program": "WBXFER",
+          "line": 355,
+          "statement": "EVALUATE RESP-CODE"
+        }
+      ],
+      "evidence": "The SSN from the input area is moved to the XFER-ACCT-REC-KEY and used in logging if an error occurs.",
+      "analysed_program": "WBXFER",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "IA-SSN",
+      "pii_category": "identifier",
+      "source_program": "WBXFER",
+      "source_copybook": "",
+      "source_line": 117,
+      "sink_program": "WBXFER",
+      "sink_line": 317,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "WBXFER",
+          "line": 163,
+          "statement": "EXEC CICS RECEIVE INTO(INPUT-AREA)"
+        },
+        {
+          "program": "WBXFER",
+          "line": 305,
+          "statement": "EXEC CICS REWRITE DATASET(WBACCTDB-DD) FROM(ACCOUNT-RECORD) LENGTH(LENGTH OF ACCOUNT-RECORD) RESP(RESP-CODE) END-EXEC"
+        },
+        {
+          "program": "WBXFER",
+          "line": 317,
+          "statement": "PERFORM WRITE-LOG-MSG THRU WRITE-LOG-MSG-EXIT"
+        }
+      ],
+      "evidence": "The SSN from the input area is used in logging if an error occurs during the rewrite operation.",
+      "analysed_program": "WBXFER",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "IA-SSN",
+      "pii_category": "identifier",
+      "source_program": "WBXFER",
+      "source_copybook": "",
+      "source_line": 117,
+      "sink_program": "WBXFER",
+      "sink_line": 365,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "WBXFER",
+          "line": 163,
+          "statement": "EXEC CICS RECEIVE INTO(INPUT-AREA)"
+        },
+        {
+          "program": "WBXFER",
+          "line": 344,
+          "statement": "MOVE IA-SSN TO SSN OF XFER-ACCT-REC-KEY"
+        },
+        {
+          "program": "WBXFER",
+          "line": 365,
+          "statement": "PERFORM WRITE-LOG-MSG THRU WRITE-LOG-MSG-EXIT"
+        }
+      ],
+      "evidence": "The SSN from the input area is moved to the XFER-ACCT-REC-KEY and used in logging if an error occurs during the read operation.",
+      "analysed_program": "WBXFER",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "IA-SSN",
+      "pii_category": "identifier",
+      "source_program": "WBXFER",
+      "source_copybook": "",
+      "source_line": 117,
+      "sink_program": "WBXFER",
+      "sink_line": 427,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "WBXFER",
+          "line": 163,
+          "statement": "EXEC CICS RECEIVE INTO(INPUT-AREA)"
+        },
+        {
+          "program": "WBXFER",
+          "line": 382,
+          "statement": "MOVE IA-SSN TO SSN OF XFER-ACCT-REC-KEY"
+        },
+        {
+          "program": "WBXFER",
+          "line": 427,
+          "statement": "PERFORM WRITE-LOG-MSG THRU WRITE-LOG-MSG-EXIT"
+        }
+      ],
+      "evidence": "The SSN from the input area is moved to the XFER-ACCT-REC-KEY and used in logging if an error occurs during the rewrite operation.",
+      "analysed_program": "WBXFER",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "IA-SSN",
+      "pii_category": "identifier",
+      "source_program": "WBXFER",
+      "source_copybook": "",
+      "source_line": 117,
+      "sink_program": "WBXFER",
+      "sink_line": 441,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "WBXFER",
+          "line": 163,
+          "statement": "EXEC CICS RECEIVE INTO(INPUT-AREA)"
+        },
+        {
+          "program": "WBXFER",
+          "line": 382,
+          "statement": "MOVE IA-SSN TO SSN OF XFER-ACCT-REC-KEY"
+        },
+        {
+          "program": "WBXFER",
+          "line": 441,
+          "statement": "PERFORM WRITE-LOG-MSG THRU WRITE-LOG-MSG-EXIT"
+        }
+      ],
+      "evidence": "The SSN from the input area is moved to the XFER-ACCT-REC-KEY and used in logging if an error occurs during the read operation.",
+      "analysed_program": "WBXFER",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "TXN-SSN",
+      "pii_category": "identifier",
+      "source_program": "WBXFER",
+      "source_copybook": "",
+      "source_line": 465,
+      "sink_program": "WBXFER",
+      "sink_line": 489,
+      "sink_kind": "network_transfer",
+      "sink_kind_raw": "network_transfer",
+      "flow_path": [
+        {
+          "program": "WBXFER",
+          "line": 459,
+          "statement": "EXEC CICS ASKTIME ABSTIME(UTIME) END-EXEC"
+        },
+        {
+          "program": "WBXFER",
+          "line": 465,
+          "statement": "MOVE ACCOUNT-SSN TO TXN-SSN"
+        },
+        {
+          "program": "WBXFER",
+          "line": 489,
+          "statement": "EXEC CICS WRITE DATASET(WBTXNDB-DD) FROM(TXN-DETAILS) LENGTH(LENGTH OF TXN-DETAILS) KEYLENGTH(LENGTH OF TXN-REC-KEY) RIDFLD(TXN-REC-KEY) RESP(RESP-CODE) END-EXEC"
+        }
+      ],
+      "evidence": "The SSN from the ACCOUNT-RECORD is moved to TXN-SSN and then written to a dataset, which can be considered a network transfer.",
+      "analysed_program": "WBXFER",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "TXN-SSN",
+      "pii_category": "identifier",
+      "source_program": "WBXFER",
+      "source_copybook": "",
+      "source_line": 465,
+      "sink_program": "WBXFER",
+      "sink_line": 525,
+      "sink_kind": "network_transfer",
+      "sink_kind_raw": "network_transfer",
+      "flow_path": [
+        {
+          "program": "WBXFER",
+          "line": 459,
+          "statement": "EXEC CICS ASKTIME ABSTIME(UTIME) END-EXEC"
+        },
+        {
+          "program": "WBXFER",
+          "line": 465,
+          "statement": "MOVE ACCOUNT-SSN TO TXN-SSN"
+        },
+        {
+          "program": "WBXFER",
+          "line": 525,
+          "statement": "EXEC CICS WRITE DATASET(WBTXNDB-DD) FROM(TXN-DETAILS) LENGTH(LENGTH OF TXN-DETAILS) KEYLENGTH(LENGTH OF TXN-REC-KEY) RIDFLD(TXN-REC-KEY) RESP(RESP-CODE) END-EXEC"
+        }
+      ],
+      "evidence": "The SSN from the ACCOUNT-RECORD is moved to TXN-SSN and then written to a dataset, which can be considered a network transfer.",
+      "analysed_program": "WBXFER",
       "locality": "intra_program"
     },
     {

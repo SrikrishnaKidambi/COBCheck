@@ -50,3 +50,4 @@ time	system	arm	exit	minutes	output
 2026-12-26T20:40:31+05:30	bmcsoftware_vscode-ispw	hybrid	0	9	runs/wild/bmcsoftware_vscode-ispw/hybrid.json
 2026-12-26T20:57:01+05:30	bhbandam_AZ-Legacy-Engineering	hybrid	0	16	runs/wild/bhbandam_AZ-Legacy-Engineering/hybrid.json
 2026-12-26T20:59:11+05:30	IBM_idz-utilities	hybrid	0	2	runs/wild/IBM_idz-utilities/hybrid.json
+2026-12-27T13:31:44+05:30	bhbandam_AZ-Legacy-Engineering	llm-flow-only	0	1	runs/wild/bhbandam_AZ-Legacy-Engineering/llm-flow-only.json
