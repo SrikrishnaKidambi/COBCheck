@@ -1,0 +1,3098 @@
+{
+  "cobcheck_version": "0.1.0",
+  "generated_at": "2026-12-26T08:26:34.786624+00:00",
+  "total_violations": 56,
+  "violations": [
+    {
+      "violation_id": "HYB-00001",
+      "rule_id": "R1",
+      "gdpr_article": "Art. 5(1)(f)",
+      "severity": "high",
+      "pii_field": "ACCNO",
+      "pii_category": "customer/account number",
+      "source": {
+        "program": "CICS.COB_ZBANK3_",
+        "copybook": "",
+        "line": 34
+      },
+      "sink": {
+        "kind": "cics read dataset",
+        "program": "CICS.COB_ZBANK3_",
+        "line": 40
+      },
+      "flow_path": [
+        {
+          "program": "CICS.COB_ZBANK3_",
+          "line": 34,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CICS.COB_ZBANK3_",
+          "line": 40,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CICS.COB_ZBANK3_"
+      ],
+      "boundaries": [],
+      "rationale": "ACCNO is used to read a dataset (account record) which contains personal data. The value of ACCNO is directly moved from LOGACCI without any sanitization or masking.",
+      "remediation": "Mask or encrypt the ACCNO field before using it in the CICS READ DATASET operation."
+    },
+    {
+      "violation_id": "HYB-00002",
+      "rule_id": "R1",
+      "gdpr_article": "Art. 5(1)(f)",
+      "severity": "high",
+      "pii_field": "PIN",
+      "pii_category": "financial data",
+      "source": {
+        "program": "CICS.COB_ZBANK3_",
+        "copybook": "",
+        "line": 35
+      },
+      "sink": {
+        "kind": "cics read dataset",
+        "program": "CICS.COB_ZBANK3_",
+        "line": 40
+      },
+      "flow_path": [
+        {
+          "program": "CICS.COB_ZBANK3_",
+          "line": 35,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CICS.COB_ZBANK3_",
+          "line": 40,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CICS.COB_ZBANK3_"
+      ],
+      "boundaries": [],
+      "rationale": "PIN is used to verify the account record which contains personal data. The value of PIN is directly moved from LOGPINI without any sanitization or masking.",
+      "remediation": "Mask or encrypt the PIN field before using it in the CICS READ DATASET operation."
+    },
+    {
+      "violation_id": "HYB-00003",
+      "rule_id": "R1",
+      "gdpr_article": "Art. 5(1)(f)",
+      "severity": "high",
+      "pii_field": "BALANCE",
+      "pii_category": "financial data",
+      "source": {
+        "program": "CICS.COB_ZBANK3_",
+        "copybook": "",
+        "line": 53
+      },
+      "sink": {
+        "kind": "cics send map",
+        "program": "CICS.COB_ZBANK3_",
+        "line": 75
+      },
+      "flow_path": [
+        {
+          "program": "CICS.COB_ZBANK3_",
+          "line": 53,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CICS.COB_ZBANK3_",
+          "line": 75,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CICS.COB_ZBANK3_"
+      ],
+      "boundaries": [],
+      "rationale": "BALANCE is moved to HOMINFOO and sent via a CICS map, which could be displayed to the user or logged. The value of BALANCE is directly moved from WS-BALANCE without any sanitization or masking.",
+      "remediation": "Mask or encrypt the BALANCE field before sending it via the CICS map."
+    },
+    {
+      "violation_id": "HYB-00004",
+      "rule_id": "R1",
+      "gdpr_article": "Art. 5(1)(f)",
+      "severity": "high",
+      "pii_field": "BALANCE",
+      "pii_category": "financial data",
+      "source": {
+        "program": "CICS.COB_ZBANK3_",
+        "copybook": "",
+        "line": 98
+      },
+      "sink": {
+        "kind": "cics send map",
+        "program": "CICS.COB_ZBANK3_",
+        "line": 75
+      },
+      "flow_path": [
+        {
+          "program": "CICS.COB_ZBANK3_",
+          "line": 98,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CICS.COB_ZBANK3_",
+          "line": 75,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CICS.COB_ZBANK3_"
+      ],
+      "boundaries": [],
+      "rationale": "BALANCE is updated after a deposit operation and then moved to HOMINFOO and sent via a CICS map, which could be displayed to the user or logged. The value of BALANCE is directly moved from WS-BALANCE without any sanitization or masking.",
+      "remediation": "Mask or encrypt the BALANCE field before sending it via the CICS map."
+    },
+    {
+      "violation_id": "HYB-00005",
+      "rule_id": "R1",
+      "gdpr_article": "Art. 5(1)(f)",
+      "severity": "high",
+      "pii_field": "BALANCE",
+      "pii_category": "financial data",
+      "source": {
+        "program": "CICS.COB_ZBANK3_",
+        "copybook": "",
+        "line": 110
+      },
+      "sink": {
+        "kind": "cics send map",
+        "program": "CICS.COB_ZBANK3_",
+        "line": 75
+      },
+      "flow_path": [
+        {
+          "program": "CICS.COB_ZBANK3_",
+          "line": 110,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CICS.COB_ZBANK3_",
+          "line": 75,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CICS.COB_ZBANK3_"
+      ],
+      "boundaries": [],
+      "rationale": "BALANCE is updated after a withdrawal operation and then moved to HOMINFOO and sent via a CICS map, which could be displayed to the user or logged. The value of BALANCE is directly moved from WS-BALANCE without any sanitization or masking.",
+      "remediation": "Mask or encrypt the BALANCE field before sending it via the CICS map."
+    },
+    {
+      "violation_id": "HYB-00006",
+      "rule_id": "R1B",
+      "gdpr_article": "Art. 32",
+      "severity": "high",
+      "pii_field": "ACCNO",
+      "pii_category": "customer/account number",
+      "source": {
+        "program": "CICS.COB_ZBANK3_",
+        "copybook": "",
+        "line": 15
+      },
+      "sink": {
+        "kind": "cics send map",
+        "program": "CICS.COB_ZBANK3_",
+        "line": 68
+      },
+      "flow_path": [
+        {
+          "program": "CICS.COB_ZBANK3_",
+          "line": 15,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CICS.COB_ZBANK3_",
+          "line": 68,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CICS.COB_ZBANK3_"
+      ],
+      "boundaries": [],
+      "rationale": "ACCNO is moved to ZLOGINO and sent via CICS SEND MAP without any masking or encryption.",
+      "remediation": "Mask or encrypt ACCNO before sending it via CICS SEND MAP."
+    },
+    {
+      "violation_id": "HYB-00007",
+      "rule_id": "R1B",
+      "gdpr_article": "Art. 32",
+      "severity": "high",
+      "pii_field": "PIN",
+      "pii_category": "financial data",
+      "source": {
+        "program": "CICS.COB_ZBANK3_",
+        "copybook": "",
+        "line": 16
+      },
+      "sink": {
+        "kind": "cics send map",
+        "program": "CICS.COB_ZBANK3_",
+        "line": 68
+      },
+      "flow_path": [
+        {
+          "program": "CICS.COB_ZBANK3_",
+          "line": 16,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CICS.COB_ZBANK3_",
+          "line": 68,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CICS.COB_ZBANK3_"
+      ],
+      "boundaries": [],
+      "rationale": "PIN is moved to ZLOGINO and sent via CICS SEND MAP without any masking or encryption.",
+      "remediation": "Mask or encrypt PIN before sending it via CICS SEND MAP."
+    },
+    {
+      "violation_id": "HYB-00008",
+      "rule_id": "R1B",
+      "gdpr_article": "Art. 32",
+      "severity": "high",
+      "pii_field": "BALANCE",
+      "pii_category": "financial data",
+      "source": {
+        "program": "CICS.COB_ZBANK3_",
+        "copybook": "",
+        "line": 21
+      },
+      "sink": {
+        "kind": "cics send map",
+        "program": "CICS.COB_ZBANK3_",
+        "line": 75
+      },
+      "flow_path": [
+        {
+          "program": "CICS.COB_ZBANK3_",
+          "line": 21,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CICS.COB_ZBANK3_",
+          "line": 75,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CICS.COB_ZBANK3_"
+      ],
+      "boundaries": [],
+      "rationale": "BALANCE is moved to BALANCEO and sent via CICS SEND MAP without any masking or encryption.",
+      "remediation": "Mask or encrypt BALANCE before sending it via CICS SEND MAP."
+    },
+    {
+      "violation_id": "HYB-00009",
+      "rule_id": "R2",
+      "gdpr_article": "Art. 6(1)",
+      "severity": "medium",
+      "pii_field": "WS-ACCNO",
+      "pii_category": "customer/account number",
+      "source": {
+        "program": "CICS.COB_ZBANK3_",
+        "copybook": "",
+        "line": 37
+      },
+      "sink": {
+        "kind": "database",
+        "program": "CICS.COB_ZBANK3_",
+        "line": 40
+      },
+      "flow_path": [
+        {
+          "program": "CICS.COB_ZBANK3_",
+          "line": 37,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CICS.COB_ZBANK3_",
+          "line": 40,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CICS.COB_ZBANK3_"
+      ],
+      "boundaries": [],
+      "rationale": "WS-ACCNO is used to read from a dataset without any consent check.",
+      "remediation": "Ensure a consent check is performed before reading from the dataset using WS-ACCNO."
+    },
+    {
+      "violation_id": "HYB-00010",
+      "rule_id": "R2",
+      "gdpr_article": "Art. 6(1)",
+      "severity": "medium",
+      "pii_field": "WS-PIN",
+      "pii_category": "financial data",
+      "source": {
+        "program": "CICS.COB_ZBANK3_",
+        "copybook": "",
+        "line": 41
+      },
+      "sink": {
+        "kind": "memory",
+        "program": "CICS.COB_ZBANK3_",
+        "line": 50
+      },
+      "flow_path": [
+        {
+          "program": "CICS.COB_ZBANK3_",
+          "line": 41,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CICS.COB_ZBANK3_",
+          "line": 50,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CICS.COB_ZBANK3_"
+      ],
+      "boundaries": [],
+      "rationale": "WS-PIN is compared with PIN without any consent check.",
+      "remediation": "Ensure a consent check is performed before comparing WS-PIN with PIN."
+    },
+    {
+      "violation_id": "HYB-00011",
+      "rule_id": "R2",
+      "gdpr_article": "Art. 6(1)",
+      "severity": "medium",
+      "pii_field": "WS-BALANCE",
+      "pii_category": "financial data",
+      "source": {
+        "program": "CICS.COB_ZBANK3_",
+        "copybook": "",
+        "line": 41
+      },
+      "sink": {
+        "kind": "memory",
+        "program": "CICS.COB_ZBANK3_",
+        "line": 53
+      },
+      "flow_path": [
+        {
+          "program": "CICS.COB_ZBANK3_",
+          "line": 41,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CICS.COB_ZBANK3_",
+          "line": 53,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CICS.COB_ZBANK3_"
+      ],
+      "boundaries": [],
+      "rationale": "WS-BALANCE is moved to BALANCE without any consent check.",
+      "remediation": "Ensure a consent check is performed before moving WS-BALANCE to BALANCE."
+    },
+    {
+      "violation_id": "HYB-00012",
+      "rule_id": "R2",
+      "gdpr_article": "Art. 6(1)",
+      "severity": "medium",
+      "pii_field": "WS-BALANCE",
+      "pii_category": "financial data",
+      "source": {
+        "program": "CICS.COB_ZBANK3_",
+        "copybook": "",
+        "line": 41
+      },
+      "sink": {
+        "kind": "database",
+        "program": "CICS.COB_ZBANK3_",
+        "line": 90
+      },
+      "flow_path": [
+        {
+          "program": "CICS.COB_ZBANK3_",
+          "line": 41,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CICS.COB_ZBANK3_",
+          "line": 90,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CICS.COB_ZBANK3_"
+      ],
+      "boundaries": [],
+      "rationale": "WS-BALANCE is rewritten to a dataset without any consent check.",
+      "remediation": "Ensure a consent check is performed before rewriting WS-BALANCE to the dataset."
+    },
+    {
+      "violation_id": "HYB-00013",
+      "rule_id": "R2",
+      "gdpr_article": "Art. 6(1)",
+      "severity": "medium",
+      "pii_field": "WS-BALANCE",
+      "pii_category": "financial data",
+      "source": {
+        "program": "CICS.COB_ZBANK3_",
+        "copybook": "",
+        "line": 41
+      },
+      "sink": {
+        "kind": "database",
+        "program": "CICS.COB_ZBANK3_",
+        "line": 102
+      },
+      "flow_path": [
+        {
+          "program": "CICS.COB_ZBANK3_",
+          "line": 41,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CICS.COB_ZBANK3_",
+          "line": 102,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CICS.COB_ZBANK3_"
+      ],
+      "boundaries": [],
+      "rationale": "WS-BALANCE is rewritten to a dataset without any consent check.",
+      "remediation": "Ensure a consent check is performed before rewriting WS-BALANCE to the dataset."
+    },
+    {
+      "violation_id": "HYB-00014",
+      "rule_id": "R3",
+      "gdpr_article": "Art. 44",
+      "severity": "critical",
+      "pii_field": "WS-ACCNO",
+      "pii_category": "customer/account number",
+      "source": {
+        "program": "CICS.COB_ZBANK3_",
+        "copybook": "",
+        "line": 12
+      },
+      "sink": {
+        "kind": "map send",
+        "program": "CICS.COB_ZBANK3_",
+        "line": 28
+      },
+      "flow_path": [
+        {
+          "program": "CICS.COB_ZBANK3_",
+          "line": 12,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CICS.COB_ZBANK3_",
+          "line": 28,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CICS.COB_ZBANK3_"
+      ],
+      "boundaries": [],
+      "rationale": "The account number (WS-ACCNO) is moved to ZLOGINO and sent via a CICS map (ZLOGIN) to an external system.",
+      "remediation": "Ensure that the transfer of WS-ACCNO to the external system complies with Article 45-49 of the GDPR, including any necessary mechanisms for transfers to third countries."
+    },
+    {
+      "violation_id": "HYB-00015",
+      "rule_id": "R3",
+      "gdpr_article": "Art. 44",
+      "severity": "critical",
+      "pii_field": "WS-PIN",
+      "pii_category": "financial data",
+      "source": {
+        "program": "CICS.COB_ZBANK3_",
+        "copybook": "",
+        "line": 13
+      },
+      "sink": {
+        "kind": "map send",
+        "program": "CICS.COB_ZBANK3_",
+        "line": 28
+      },
+      "flow_path": [
+        {
+          "program": "CICS.COB_ZBANK3_",
+          "line": 13,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CICS.COB_ZBANK3_",
+          "line": 28,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CICS.COB_ZBANK3_"
+      ],
+      "boundaries": [],
+      "rationale": "The PIN (WS-PIN) is moved to ZLOGINO and sent via a CICS map (ZLOGIN) to an external system.",
+      "remediation": "Ensure that the transfer of WS-PIN to the external system complies with Article 45-49 of the GDPR, including any necessary mechanisms for transfers to third countries."
+    },
+    {
+      "violation_id": "HYB-00016",
+      "rule_id": "R3",
+      "gdpr_article": "Art. 44",
+      "severity": "critical",
+      "pii_field": "WS-BALANCE",
+      "pii_category": "financial data",
+      "source": {
+        "program": "CICS.COB_ZBANK3_",
+        "copybook": "",
+        "line": 14
+      },
+      "sink": {
+        "kind": "map send",
+        "program": "CICS.COB_ZBANK3_",
+        "line": 76
+      },
+      "flow_path": [
+        {
+          "program": "CICS.COB_ZBANK3_",
+          "line": 14,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CICS.COB_ZBANK3_",
+          "line": 76,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CICS.COB_ZBANK3_"
+      ],
+      "boundaries": [],
+      "rationale": "The balance (WS-BALANCE) is moved to BALANCEO and sent via a CICS map (ZHOME) to an external system.",
+      "remediation": "Ensure that the transfer of WS-BALANCE to the external system complies with Article 45-49 of the GDPR, including any necessary mechanisms for transfers to third countries."
+    },
+    {
+      "violation_id": "HYB-00017",
+      "rule_id": "R3",
+      "gdpr_article": "Art. 44",
+      "severity": "critical",
+      "pii_field": "ACCNO",
+      "pii_category": "customer/account number",
+      "source": {
+        "program": "CICS.COB_ZBANK3_",
+        "copybook": "",
+        "line": 15
+      },
+      "sink": {
+        "kind": "map send",
+        "program": "CICS.COB_ZBANK3_",
+        "line": 28
+      },
+      "flow_path": [
+        {
+          "program": "CICS.COB_ZBANK3_",
+          "line": 15,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CICS.COB_ZBANK3_",
+          "line": 28,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CICS.COB_ZBANK3_"
+      ],
+      "boundaries": [],
+      "rationale": "The account number (ACCNO) is moved to ZLOGINO and sent via a CICS map (ZLOGIN) to an external system.",
+      "remediation": "Ensure that the transfer of ACCNO to the external system complies with Article 45-49 of the GDPR, including any necessary mechanisms for transfers to third countries."
+    },
+    {
+      "violation_id": "HYB-00018",
+      "rule_id": "R3",
+      "gdpr_article": "Art. 44",
+      "severity": "critical",
+      "pii_field": "PIN",
+      "pii_category": "financial data",
+      "source": {
+        "program": "CICS.COB_ZBANK3_",
+        "copybook": "",
+        "line": 16
+      },
+      "sink": {
+        "kind": "map send",
+        "program": "CICS.COB_ZBANK3_",
+        "line": 28
+      },
+      "flow_path": [
+        {
+          "program": "CICS.COB_ZBANK3_",
+          "line": 16,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CICS.COB_ZBANK3_",
+          "line": 28,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CICS.COB_ZBANK3_"
+      ],
+      "boundaries": [],
+      "rationale": "The PIN is moved to ZLOGINO and sent via a CICS map (ZLOGIN) to an external system.",
+      "remediation": "Ensure that the transfer of PIN to the external system complies with Article 45-49 of the GDPR, including any necessary mechanisms for transfers to third countries."
+    },
+    {
+      "violation_id": "HYB-00019",
+      "rule_id": "R3",
+      "gdpr_article": "Art. 44",
+      "severity": "critical",
+      "pii_field": "BALANCE",
+      "pii_category": "financial data",
+      "source": {
+        "program": "CICS.COB_ZBANK3_",
+        "copybook": "",
+        "line": 21
+      },
+      "sink": {
+        "kind": "map send",
+        "program": "CICS.COB_ZBANK3_",
+        "line": 76
+      },
+      "flow_path": [
+        {
+          "program": "CICS.COB_ZBANK3_",
+          "line": 21,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CICS.COB_ZBANK3_",
+          "line": 76,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CICS.COB_ZBANK3_"
+      ],
+      "boundaries": [],
+      "rationale": "The balance is moved to BALANCEO and sent via a CICS map (ZHOME) to an external system.",
+      "remediation": "Ensure that the transfer of BALANCE to the external system complies with Article 45-49 of the GDPR, including any necessary mechanisms for transfers to third countries."
+    },
+    {
+      "violation_id": "HYB-00020",
+      "rule_id": "R4",
+      "gdpr_article": "Art. 5(1)(f)",
+      "severity": "high",
+      "pii_field": "WS-ACCNO",
+      "pii_category": "customer/account number",
+      "source": {
+        "program": "CICS.COB_ZBANK3_",
+        "copybook": "",
+        "line": 37
+      },
+      "sink": {
+        "kind": "cics read dataset",
+        "program": "CICS.COB_ZBANK3_",
+        "line": 40
+      },
+      "flow_path": [
+        {
+          "program": "CICS.COB_ZBANK3_",
+          "line": 37,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CICS.COB_ZBANK3_",
+          "line": 40,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CICS.COB_ZBANK3_"
+      ],
+      "boundaries": [],
+      "rationale": "The account number (WS-ACCNO) is used in a CICS READ DATASET operation without any sanitisation, encryption, hashing or tokenisation.",
+      "remediation": "Ensure that the account number (WS-ACCNO) is encrypted or masked before being used in the CICS READ DATASET operation."
+    },
+    {
+      "violation_id": "HYB-00021",
+      "rule_id": "R4",
+      "gdpr_article": "Art. 5(1)(f)",
+      "severity": "high",
+      "pii_field": "WS-PIN",
+      "pii_category": "financial data",
+      "source": {
+        "program": "CICS.COB_ZBANK3_",
+        "copybook": "",
+        "line": 35
+      },
+      "sink": {
+        "kind": "cics read dataset",
+        "program": "CICS.COB_ZBANK3_",
+        "line": 40
+      },
+      "flow_path": [
+        {
+          "program": "CICS.COB_ZBANK3_",
+          "line": 35,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CICS.COB_ZBANK3_",
+          "line": 40,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CICS.COB_ZBANK3_"
+      ],
+      "boundaries": [],
+      "rationale": "The PIN (WS-PIN) is used in a CICS READ DATASET operation without any sanitisation, encryption, hashing or tokenisation.",
+      "remediation": "Ensure that the PIN (WS-PIN) is encrypted or masked before being used in the CICS READ DATASET operation."
+    },
+    {
+      "violation_id": "HYB-00022",
+      "rule_id": "R4",
+      "gdpr_article": "Art. 5(1)(f)",
+      "severity": "high",
+      "pii_field": "WS-BALANCE",
+      "pii_category": "financial data",
+      "source": {
+        "program": "CICS.COB_ZBANK3_",
+        "copybook": "",
+        "line": 53
+      },
+      "sink": {
+        "kind": "cics rewrite dataset",
+        "program": "CICS.COB_ZBANK3_",
+        "line": 90
+      },
+      "flow_path": [
+        {
+          "program": "CICS.COB_ZBANK3_",
+          "line": 53,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CICS.COB_ZBANK3_",
+          "line": 90,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CICS.COB_ZBANK3_"
+      ],
+      "boundaries": [],
+      "rationale": "The balance (WS-BALANCE) is used in a CICS REWRITE DATASET operation without any sanitisation, encryption, hashing or tokenisation.",
+      "remediation": "Ensure that the balance (WS-BALANCE) is encrypted or masked before being used in the CICS REWRITE DATASET operation."
+    },
+    {
+      "violation_id": "HYB-00023",
+      "rule_id": "R4",
+      "gdpr_article": "Art. 5(1)(f)",
+      "severity": "high",
+      "pii_field": "WS-BALANCE",
+      "pii_category": "financial data",
+      "source": {
+        "program": "CICS.COB_ZBANK3_",
+        "copybook": "",
+        "line": 102
+      },
+      "sink": {
+        "kind": "cics rewrite dataset",
+        "program": "CICS.COB_ZBANK3_",
+        "line": 103
+      },
+      "flow_path": [
+        {
+          "program": "CICS.COB_ZBANK3_",
+          "line": 102,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CICS.COB_ZBANK3_",
+          "line": 103,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CICS.COB_ZBANK3_"
+      ],
+      "boundaries": [],
+      "rationale": "The balance (WS-BALANCE) is used in a CICS REWRITE DATASET operation without any sanitisation, encryption, hashing or tokenisation.",
+      "remediation": "Ensure that the balance (WS-BALANCE) is encrypted or masked before being used in the CICS REWRITE DATASET operation."
+    },
+    {
+      "violation_id": "HYB-00024",
+      "rule_id": "R4",
+      "gdpr_article": "Art. 5(1)(f)",
+      "severity": "high",
+      "pii_field": "WS-BALANCE",
+      "pii_category": "financial data",
+      "source": {
+        "program": "CICS.COB_ZBANK3_",
+        "copybook": "",
+        "line": 102
+      },
+      "sink": {
+        "kind": "cics rewrite dataset",
+        "program": "CICS.COB_ZBANK3_",
+        "line": 103
+      },
+      "flow_path": [
+        {
+          "program": "CICS.COB_ZBANK3_",
+          "line": 102,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CICS.COB_ZBANK3_",
+          "line": 103,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CICS.COB_ZBANK3_"
+      ],
+      "boundaries": [],
+      "rationale": "The balance (WS-BALANCE) is used in a CICS REWRITE DATASET operation without any sanitisation, encryption, hashing or tokenisation.",
+      "remediation": "Ensure that the balance (WS-BALANCE) is encrypted or masked before being used in the CICS REWRITE DATASET operation."
+    },
+    {
+      "violation_id": "HYB-00025",
+      "rule_id": "R4B",
+      "gdpr_article": "Art. 32",
+      "severity": "high",
+      "pii_field": "WS-ACCNO",
+      "pii_category": "customer/account number",
+      "source": {
+        "program": "CICS.COB_ZBANK3_",
+        "copybook": "",
+        "line": 37
+      },
+      "sink": {
+        "kind": "cics read dataset",
+        "program": "CICS.COB_ZBANK3_",
+        "line": 40
+      },
+      "flow_path": [
+        {
+          "program": "CICS.COB_ZBANK3_",
+          "line": 37,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CICS.COB_ZBANK3_",
+          "line": 40,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CICS.COB_ZBANK3_"
+      ],
+      "boundaries": [],
+      "rationale": "The account number (WS-ACCNO) is used in a CICS READ DATASET operation without any encryption or masking.",
+      "remediation": "Encrypt or mask the account number (WS-ACCNO) before using it in the CICS READ DATASET operation."
+    },
+    {
+      "violation_id": "HYB-00026",
+      "rule_id": "R4B",
+      "gdpr_article": "Art. 32",
+      "severity": "high",
+      "pii_field": "WS-PIN",
+      "pii_category": "financial data",
+      "source": {
+        "program": "CICS.COB_ZBANK3_",
+        "copybook": "",
+        "line": 35
+      },
+      "sink": {
+        "kind": "cics read dataset",
+        "program": "CICS.COB_ZBANK3_",
+        "line": 40
+      },
+      "flow_path": [
+        {
+          "program": "CICS.COB_ZBANK3_",
+          "line": 35,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CICS.COB_ZBANK3_",
+          "line": 40,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CICS.COB_ZBANK3_"
+      ],
+      "boundaries": [],
+      "rationale": "The PIN (WS-PIN) is used in a CICS READ DATASET operation without any encryption or masking.",
+      "remediation": "Encrypt or mask the PIN (WS-PIN) before using it in the CICS READ DATASET operation."
+    },
+    {
+      "violation_id": "HYB-00027",
+      "rule_id": "R4B",
+      "gdpr_article": "Art. 32",
+      "severity": "high",
+      "pii_field": "WS-BALANCE",
+      "pii_category": "financial data",
+      "source": {
+        "program": "CICS.COB_ZBANK3_",
+        "copybook": "",
+        "line": 53
+      },
+      "sink": {
+        "kind": "cics rewrite dataset",
+        "program": "CICS.COB_ZBANK3_",
+        "line": 90
+      },
+      "flow_path": [
+        {
+          "program": "CICS.COB_ZBANK3_",
+          "line": 53,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CICS.COB_ZBANK3_",
+          "line": 90,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CICS.COB_ZBANK3_"
+      ],
+      "boundaries": [],
+      "rationale": "The balance (WS-BALANCE) is rewritten to a dataset in the clear without any encryption or masking.",
+      "remediation": "Encrypt or mask the balance (WS-BALANCE) before rewriting it to the dataset."
+    },
+    {
+      "violation_id": "HYB-00028",
+      "rule_id": "R4B",
+      "gdpr_article": "Art. 32",
+      "severity": "high",
+      "pii_field": "WS-BALANCE",
+      "pii_category": "financial data",
+      "source": {
+        "program": "CICS.COB_ZBANK3_",
+        "copybook": "",
+        "line": 102
+      },
+      "sink": {
+        "kind": "cics rewrite dataset",
+        "program": "CICS.COB_ZBANK3_",
+        "line": 103
+      },
+      "flow_path": [
+        {
+          "program": "CICS.COB_ZBANK3_",
+          "line": 102,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CICS.COB_ZBANK3_",
+          "line": 103,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CICS.COB_ZBANK3_"
+      ],
+      "boundaries": [],
+      "rationale": "The balance (WS-BALANCE) is rewritten to a dataset in the clear without any encryption or masking.",
+      "remediation": "Encrypt or mask the balance (WS-BALANCE) before rewriting it to the dataset."
+    },
+    {
+      "violation_id": "HYB-00029",
+      "rule_id": "R7",
+      "gdpr_article": "Art. 5(1)(e)",
+      "severity": "medium",
+      "pii_field": "WS-ACCNO",
+      "pii_category": "customer/account number",
+      "source": {
+        "program": "CICS.COB_ZBANK3_",
+        "copybook": "",
+        "line": 37
+      },
+      "sink": {
+        "kind": "cics read dataset",
+        "program": "CICS.COB_ZBANK3_",
+        "line": 40
+      },
+      "flow_path": [
+        {
+          "program": "CICS.COB_ZBANK3_",
+          "line": 37,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CICS.COB_ZBANK3_",
+          "line": 40,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CICS.COB_ZBANK3_"
+      ],
+      "boundaries": [],
+      "rationale": "The account number (WS-ACCNO) is used to read a dataset (VSAMZBNK) but there is no indication of a retention or expiry period for the data in the dataset.",
+      "remediation": "Ensure that the dataset VSAMZBNK has a retention or expiry policy defined, or add a retention period to the record before writing it to the dataset."
+    },
+    {
+      "violation_id": "HYB-00030",
+      "rule_id": "R7",
+      "gdpr_article": "Art. 5(1)(e)",
+      "severity": "medium",
+      "pii_field": "WS-PIN",
+      "pii_category": "financial data",
+      "source": {
+        "program": "CICS.COB_ZBANK3_",
+        "copybook": "",
+        "line": 35
+      },
+      "sink": {
+        "kind": "cics read dataset",
+        "program": "CICS.COB_ZBANK3_",
+        "line": 40
+      },
+      "flow_path": [
+        {
+          "program": "CICS.COB_ZBANK3_",
+          "line": 35,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CICS.COB_ZBANK3_",
+          "line": 40,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CICS.COB_ZBANK3_"
+      ],
+      "boundaries": [],
+      "rationale": "The PIN is used to read a dataset (VSAMZBNK) but there is no indication of a retention or expiry period for the data in the dataset.",
+      "remediation": "Ensure that the dataset VSAMZBNK has a retention or expiry policy defined, or add a retention period to the record before writing it to the dataset."
+    },
+    {
+      "violation_id": "HYB-00031",
+      "rule_id": "R7",
+      "gdpr_article": "Art. 5(1)(e)",
+      "severity": "medium",
+      "pii_field": "WS-BALANCE",
+      "pii_category": "financial data",
+      "source": {
+        "program": "CICS.COB_ZBANK3_",
+        "copybook": "",
+        "line": 53
+      },
+      "sink": {
+        "kind": "cics rewrite dataset",
+        "program": "CICS.COB_ZBANK3_",
+        "line": 90
+      },
+      "flow_path": [
+        {
+          "program": "CICS.COB_ZBANK3_",
+          "line": 53,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CICS.COB_ZBANK3_",
+          "line": 90,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CICS.COB_ZBANK3_"
+      ],
+      "boundaries": [],
+      "rationale": "The balance is rewritten to a dataset (VSAMZBNK) but there is no indication of a retention or expiry period for the data in the dataset.",
+      "remediation": "Ensure that the dataset VSAMZBNK has a retention or expiry policy defined, or add a retention period to the record before rewriting it to the dataset."
+    },
+    {
+      "violation_id": "HYB-00032",
+      "rule_id": "R7",
+      "gdpr_article": "Art. 5(1)(e)",
+      "severity": "medium",
+      "pii_field": "WS-BALANCE",
+      "pii_category": "financial data",
+      "source": {
+        "program": "CICS.COB_ZBANK3_",
+        "copybook": "",
+        "line": 102
+      },
+      "sink": {
+        "kind": "cics rewrite dataset",
+        "program": "CICS.COB_ZBANK3_",
+        "line": 103
+      },
+      "flow_path": [
+        {
+          "program": "CICS.COB_ZBANK3_",
+          "line": 102,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CICS.COB_ZBANK3_",
+          "line": 103,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CICS.COB_ZBANK3_"
+      ],
+      "boundaries": [],
+      "rationale": "The balance is rewritten to a dataset (VSAMZBNK) but there is no indication of a retention or expiry period for the data in the dataset.",
+      "remediation": "Ensure that the dataset VSAMZBNK has a retention or expiry policy defined, or add a retention period to the record before rewriting it to the dataset."
+    },
+    {
+      "violation_id": "HYB-00033",
+      "rule_id": "R8",
+      "gdpr_article": "Art. 6(4)",
+      "severity": "medium",
+      "pii_field": "WS-ACCNO",
+      "pii_category": "customer/account number",
+      "source": {
+        "program": "CICS.COB_ZBANK3_",
+        "copybook": "",
+        "line": 12
+      },
+      "sink": {
+        "kind": "database write",
+        "program": "CICS.COB_ZBANK3_",
+        "line": 41
+      },
+      "flow_path": [
+        {
+          "program": "CICS.COB_ZBANK3_",
+          "line": 12,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CICS.COB_ZBANK3_",
+          "line": 41,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CICS.COB_ZBANK3_"
+      ],
+      "boundaries": [],
+      "rationale": "The account number (WS-ACCNO) is used to read a dataset (VSAMZBNK) and then rewritten back to the same dataset, which could be considered further processing for a different purpose.",
+      "remediation": "Assess the purpose compatibility of the database write operation to ensure it complies with Art. 6(4) of GDPR."
+    },
+    {
+      "violation_id": "HYB-00034",
+      "rule_id": "R8",
+      "gdpr_article": "Art. 6(4)",
+      "severity": "medium",
+      "pii_field": "WS-PIN",
+      "pii_category": "financial data",
+      "source": {
+        "program": "CICS.COB_ZBANK3_",
+        "copybook": "",
+        "line": 13
+      },
+      "sink": {
+        "kind": "database write",
+        "program": "CICS.COB_ZBANK3_",
+        "line": 41
+      },
+      "flow_path": [
+        {
+          "program": "CICS.COB_ZBANK3_",
+          "line": 13,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CICS.COB_ZBANK3_",
+          "line": 41,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CICS.COB_ZBANK3_"
+      ],
+      "boundaries": [],
+      "rationale": "The PIN is used to authenticate the user and then rewritten back to the same dataset, which could be considered further processing for a different purpose.",
+      "remediation": "Assess the purpose compatibility of the database write operation to ensure it complies with Art. 6(4) of GDPR."
+    },
+    {
+      "violation_id": "HYB-00035",
+      "rule_id": "R8",
+      "gdpr_article": "Art. 6(4)",
+      "severity": "medium",
+      "pii_field": "WS-BALANCE",
+      "pii_category": "financial data",
+      "source": {
+        "program": "CICS.COB_ZBANK3_",
+        "copybook": "",
+        "line": 14
+      },
+      "sink": {
+        "kind": "database write",
+        "program": "CICS.COB_ZBANK3_",
+        "line": 41
+      },
+      "flow_path": [
+        {
+          "program": "CICS.COB_ZBANK3_",
+          "line": 14,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CICS.COB_ZBANK3_",
+          "line": 41,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CICS.COB_ZBANK3_"
+      ],
+      "boundaries": [],
+      "rationale": "The balance is read from the dataset and then rewritten back to the same dataset after deposit or withdrawal operations, which could be considered further processing for a different purpose.",
+      "remediation": "Assess the purpose compatibility of the database write operation to ensure it complies with Art. 6(4) of GDPR."
+    },
+    {
+      "violation_id": "HYB-00036",
+      "rule_id": "R1",
+      "gdpr_article": "Art. 5(1)(f)",
+      "severity": "high",
+      "pii_field": "ACCOUNT",
+      "pii_category": "customer/account number",
+      "source": {
+        "program": "CICS.JCL_ZMAPSET_",
+        "copybook": "",
+        "line": 27
+      },
+      "sink": {
+        "kind": "display",
+        "program": "CICS.JCL_ZMAPSET_",
+        "line": 27
+      },
+      "flow_path": [
+        {
+          "program": "CICS.JCL_ZMAPSET_",
+          "line": 27,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CICS.JCL_ZMAPSET_",
+          "line": 27,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CICS.JCL_ZMAPSET_"
+      ],
+      "boundaries": [],
+      "rationale": "The ACCOUNT field is displayed on the screen without any masking or encryption.",
+      "remediation": "Mask or encrypt the ACCOUNT field before displaying it."
+    },
+    {
+      "violation_id": "HYB-00037",
+      "rule_id": "R1",
+      "gdpr_article": "Art. 5(1)(f)",
+      "severity": "high",
+      "pii_field": "PIN",
+      "pii_category": "financial data",
+      "source": {
+        "program": "CICS.JCL_ZMAPSET_",
+        "copybook": "",
+        "line": 30
+      },
+      "sink": {
+        "kind": "display",
+        "program": "CICS.JCL_ZMAPSET_",
+        "line": 30
+      },
+      "flow_path": [
+        {
+          "program": "CICS.JCL_ZMAPSET_",
+          "line": 30,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CICS.JCL_ZMAPSET_",
+          "line": 30,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CICS.JCL_ZMAPSET_"
+      ],
+      "boundaries": [],
+      "rationale": "The PIN field is displayed on the screen without any masking or encryption.",
+      "remediation": "Mask or encrypt the PIN field before displaying it."
+    },
+    {
+      "violation_id": "HYB-00038",
+      "rule_id": "R1",
+      "gdpr_article": "Art. 5(1)(f)",
+      "severity": "high",
+      "pii_field": "ACCOUNT",
+      "pii_category": "customer/account number",
+      "source": {
+        "program": "CICS.JCL_ZMAPSET_",
+        "copybook": "",
+        "line": 83
+      },
+      "sink": {
+        "kind": "display",
+        "program": "CICS.JCL_ZMAPSET_",
+        "line": 83
+      },
+      "flow_path": [
+        {
+          "program": "CICS.JCL_ZMAPSET_",
+          "line": 83,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CICS.JCL_ZMAPSET_",
+          "line": 83,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CICS.JCL_ZMAPSET_"
+      ],
+      "boundaries": [],
+      "rationale": "The ACCOUNT field is displayed on the screen without any masking or encryption.",
+      "remediation": "Mask or encrypt the ACCOUNT field before displaying it."
+    },
+    {
+      "violation_id": "HYB-00039",
+      "rule_id": "R1",
+      "gdpr_article": "Art. 5(1)(f)",
+      "severity": "high",
+      "pii_field": "PIN",
+      "pii_category": "financial data",
+      "source": {
+        "program": "CICS.JCL_ZMAPSET_",
+        "copybook": "",
+        "line": 86
+      },
+      "sink": {
+        "kind": "display",
+        "program": "CICS.JCL_ZMAPSET_",
+        "line": 86
+      },
+      "flow_path": [
+        {
+          "program": "CICS.JCL_ZMAPSET_",
+          "line": 86,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CICS.JCL_ZMAPSET_",
+          "line": 86,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CICS.JCL_ZMAPSET_"
+      ],
+      "boundaries": [],
+      "rationale": "The PIN field is displayed on the screen without any masking or encryption.",
+      "remediation": "Mask or encrypt the PIN field before displaying it."
+    },
+    {
+      "violation_id": "HYB-00040",
+      "rule_id": "R1B",
+      "gdpr_article": "Art. 32",
+      "severity": "high",
+      "pii_field": "ACCOUNT",
+      "pii_category": "customer/account number",
+      "source": {
+        "program": "CICS.JCL_ZMAPSET_",
+        "copybook": "",
+        "line": 27
+      },
+      "sink": {
+        "kind": "display",
+        "program": "CICS.JCL_ZMAPSET_",
+        "line": 27
+      },
+      "flow_path": [
+        {
+          "program": "CICS.JCL_ZMAPSET_",
+          "line": 27,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CICS.JCL_ZMAPSET_",
+          "line": 27,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CICS.JCL_ZMAPSET_"
+      ],
+      "boundaries": [],
+      "rationale": "The ACCOUNT field is displayed on the screen without any masking or encryption.",
+      "remediation": "Mask or encrypt the ACCOUNT field before displaying it."
+    },
+    {
+      "violation_id": "HYB-00041",
+      "rule_id": "R1B",
+      "gdpr_article": "Art. 32",
+      "severity": "high",
+      "pii_field": "PIN",
+      "pii_category": "financial data",
+      "source": {
+        "program": "CICS.JCL_ZMAPSET_",
+        "copybook": "",
+        "line": 30
+      },
+      "sink": {
+        "kind": "display",
+        "program": "CICS.JCL_ZMAPSET_",
+        "line": 30
+      },
+      "flow_path": [
+        {
+          "program": "CICS.JCL_ZMAPSET_",
+          "line": 30,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CICS.JCL_ZMAPSET_",
+          "line": 30,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CICS.JCL_ZMAPSET_"
+      ],
+      "boundaries": [],
+      "rationale": "The PIN field is displayed on the screen without any masking or encryption.",
+      "remediation": "Mask or encrypt the PIN field before displaying it."
+    },
+    {
+      "violation_id": "HYB-00042",
+      "rule_id": "R1B",
+      "gdpr_article": "Art. 32",
+      "severity": "high",
+      "pii_field": "ACCOUNT",
+      "pii_category": "customer/account number",
+      "source": {
+        "program": "CICS.JCL_ZMAPSET_",
+        "copybook": "",
+        "line": 83
+      },
+      "sink": {
+        "kind": "display",
+        "program": "CICS.JCL_ZMAPSET_",
+        "line": 83
+      },
+      "flow_path": [
+        {
+          "program": "CICS.JCL_ZMAPSET_",
+          "line": 83,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CICS.JCL_ZMAPSET_",
+          "line": 83,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CICS.JCL_ZMAPSET_"
+      ],
+      "boundaries": [],
+      "rationale": "The ACCOUNT field is displayed on the screen without any masking or encryption.",
+      "remediation": "Mask or encrypt the ACCOUNT field before displaying it."
+    },
+    {
+      "violation_id": "HYB-00043",
+      "rule_id": "R1B",
+      "gdpr_article": "Art. 32",
+      "severity": "high",
+      "pii_field": "PIN",
+      "pii_category": "financial data",
+      "source": {
+        "program": "CICS.JCL_ZMAPSET_",
+        "copybook": "",
+        "line": 86
+      },
+      "sink": {
+        "kind": "display",
+        "program": "CICS.JCL_ZMAPSET_",
+        "line": 86
+      },
+      "flow_path": [
+        {
+          "program": "CICS.JCL_ZMAPSET_",
+          "line": 86,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CICS.JCL_ZMAPSET_",
+          "line": 86,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CICS.JCL_ZMAPSET_"
+      ],
+      "boundaries": [],
+      "rationale": "The PIN field is displayed on the screen without any masking or encryption.",
+      "remediation": "Mask or encrypt the PIN field before displaying it."
+    },
+    {
+      "violation_id": "HYB-00044",
+      "rule_id": "R2",
+      "gdpr_article": "Art. 6(1)",
+      "severity": "medium",
+      "pii_field": "ACCOUNT",
+      "pii_category": "customer/account number",
+      "source": {
+        "program": "CICS.JCL_ZMAPSET_",
+        "copybook": "",
+        "line": 27
+      },
+      "sink": {
+        "kind": "display",
+        "program": "CICS.JCL_ZMAPSET_",
+        "line": 27
+      },
+      "flow_path": [
+        {
+          "program": "CICS.JCL_ZMAPSET_",
+          "line": 27,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CICS.JCL_ZMAPSET_",
+          "line": 27,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CICS.JCL_ZMAPSET_"
+      ],
+      "boundaries": [],
+      "rationale": "The ACCOUNT field is displayed on the screen without any consent check.",
+      "remediation": "Add a consent check before displaying the ACCOUNT field."
+    },
+    {
+      "violation_id": "HYB-00045",
+      "rule_id": "R2",
+      "gdpr_article": "Art. 6(1)",
+      "severity": "medium",
+      "pii_field": "PIN",
+      "pii_category": "financial data",
+      "source": {
+        "program": "CICS.JCL_ZMAPSET_",
+        "copybook": "",
+        "line": 30
+      },
+      "sink": {
+        "kind": "display",
+        "program": "CICS.JCL_ZMAPSET_",
+        "line": 30
+      },
+      "flow_path": [
+        {
+          "program": "CICS.JCL_ZMAPSET_",
+          "line": 30,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CICS.JCL_ZMAPSET_",
+          "line": 30,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CICS.JCL_ZMAPSET_"
+      ],
+      "boundaries": [],
+      "rationale": "The PIN field is displayed on the screen without any consent check.",
+      "remediation": "Add a consent check before displaying the PIN field."
+    },
+    {
+      "violation_id": "HYB-00046",
+      "rule_id": "R2",
+      "gdpr_article": "Art. 6(1)",
+      "severity": "medium",
+      "pii_field": "ACCOUNT",
+      "pii_category": "customer/account number",
+      "source": {
+        "program": "CICS.JCL_ZMAPSET_",
+        "copybook": "",
+        "line": 83
+      },
+      "sink": {
+        "kind": "display",
+        "program": "CICS.JCL_ZMAPSET_",
+        "line": 83
+      },
+      "flow_path": [
+        {
+          "program": "CICS.JCL_ZMAPSET_",
+          "line": 83,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CICS.JCL_ZMAPSET_",
+          "line": 83,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CICS.JCL_ZMAPSET_"
+      ],
+      "boundaries": [],
+      "rationale": "The ACCOUNT field is displayed on the screen without any consent check.",
+      "remediation": "Add a consent check before displaying the ACCOUNT field."
+    },
+    {
+      "violation_id": "HYB-00047",
+      "rule_id": "R2",
+      "gdpr_article": "Art. 6(1)",
+      "severity": "medium",
+      "pii_field": "PIN",
+      "pii_category": "financial data",
+      "source": {
+        "program": "CICS.JCL_ZMAPSET_",
+        "copybook": "",
+        "line": 86
+      },
+      "sink": {
+        "kind": "display",
+        "program": "CICS.JCL_ZMAPSET_",
+        "line": 86
+      },
+      "flow_path": [
+        {
+          "program": "CICS.JCL_ZMAPSET_",
+          "line": 86,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CICS.JCL_ZMAPSET_",
+          "line": 86,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CICS.JCL_ZMAPSET_"
+      ],
+      "boundaries": [],
+      "rationale": "The PIN field is displayed on the screen without any consent check.",
+      "remediation": "Add a consent check before displaying the PIN field."
+    },
+    {
+      "violation_id": "HYB-00048",
+      "rule_id": "R2",
+      "gdpr_article": "Art. 6(1)",
+      "severity": "medium",
+      "pii_field": "VSAMZBNK",
+      "pii_category": "financial",
+      "source": {
+        "program": "CICS_INSTALL",
+        "copybook": "",
+        "line": 16
+      },
+      "sink": {
+        "kind": "file",
+        "program": "CICS_INSTALL",
+        "line": 16
+      },
+      "flow_path": [
+        {
+          "program": "CICS_INSTALL",
+          "line": 16,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CICS_INSTALL",
+          "line": 16,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CICS_INSTALL"
+      ],
+      "boundaries": [],
+      "rationale": "The program writes to the VSAMZBNK file without checking for a consent/permission indicator.",
+      "remediation": "Add a consent/permission check before writing to the VSAMZBNK file."
+    },
+    {
+      "violation_id": "HYB-00049",
+      "rule_id": "R2",
+      "gdpr_article": "Art. 6(1)",
+      "severity": "medium",
+      "pii_field": "34500000011110000000100",
+      "pii_category": "customer/account number",
+      "source": {
+        "program": "SEQDAT.ZBANK",
+        "copybook": "",
+        "line": 1
+      },
+      "sink": {
+        "kind": "file",
+        "program": "SEQDAT.ZBANK",
+        "line": 1
+      },
+      "flow_path": [
+        {
+          "program": "SEQDAT.ZBANK",
+          "line": 1,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "SEQDAT.ZBANK",
+          "line": 1,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "SEQDAT.ZBANK"
+      ],
+      "boundaries": [],
+      "rationale": "The program writes personal data (customer/account number) to a file without checking for a consent/permission indicator.",
+      "remediation": "Add a consent/permission check before writing the personal data to the file."
+    },
+    {
+      "violation_id": "HYB-00050",
+      "rule_id": "R2",
+      "gdpr_article": "Art. 6(1)",
+      "severity": "medium",
+      "pii_field": "89000000012340000000200",
+      "pii_category": "customer/account number",
+      "source": {
+        "program": "SEQDAT.ZBANK",
+        "copybook": "",
+        "line": 2
+      },
+      "sink": {
+        "kind": "file",
+        "program": "SEQDAT.ZBANK",
+        "line": 2
+      },
+      "flow_path": [
+        {
+          "program": "SEQDAT.ZBANK",
+          "line": 2,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "SEQDAT.ZBANK",
+          "line": 2,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "SEQDAT.ZBANK"
+      ],
+      "boundaries": [],
+      "rationale": "The program writes personal data (customer/account number) to a file without checking for a consent/permission indicator.",
+      "remediation": "Add a consent/permission check before writing the personal data to the file."
+    },
+    {
+      "violation_id": "HYB-00051",
+      "rule_id": "R4",
+      "gdpr_article": "Art. 5(1)(f)",
+      "severity": "high",
+      "pii_field": "34500000011110000000100",
+      "pii_category": "account number",
+      "source": {
+        "program": "SEQDAT.ZBANK",
+        "copybook": "",
+        "line": 1
+      },
+      "sink": {
+        "kind": "write to file",
+        "program": "SEQDAT.ZBANK",
+        "line": 1
+      },
+      "flow_path": [
+        {
+          "program": "SEQDAT.ZBANK",
+          "line": 1,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "SEQDAT.ZBANK",
+          "line": 1,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "SEQDAT.ZBANK"
+      ],
+      "boundaries": [],
+      "rationale": "The account number is written to the file without any encryption or masking operation.",
+      "remediation": "Apply an encryption or masking operation to the account number before writing it to the file."
+    },
+    {
+      "violation_id": "HYB-00052",
+      "rule_id": "R4",
+      "gdpr_article": "Art. 5(1)(f)",
+      "severity": "high",
+      "pii_field": "89000000012340000000200",
+      "pii_category": "account number",
+      "source": {
+        "program": "SEQDAT.ZBANK",
+        "copybook": "",
+        "line": 2
+      },
+      "sink": {
+        "kind": "write to file",
+        "program": "SEQDAT.ZBANK",
+        "line": 2
+      },
+      "flow_path": [
+        {
+          "program": "SEQDAT.ZBANK",
+          "line": 2,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "SEQDAT.ZBANK",
+          "line": 2,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "SEQDAT.ZBANK"
+      ],
+      "boundaries": [],
+      "rationale": "The account number is written to the file without any encryption or masking operation.",
+      "remediation": "Apply an encryption or masking operation to the account number before writing it to the file."
+    },
+    {
+      "violation_id": "HYB-00053",
+      "rule_id": "R4B",
+      "gdpr_article": "Art. 32",
+      "severity": "high",
+      "pii_field": "34500000011110000000100",
+      "pii_category": "account number",
+      "source": {
+        "program": "SEQDAT.ZBANK",
+        "copybook": "",
+        "line": 1
+      },
+      "sink": {
+        "kind": "write to file",
+        "program": "SEQDAT.ZBANK",
+        "line": 1
+      },
+      "flow_path": [
+        {
+          "program": "SEQDAT.ZBANK",
+          "line": 1,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "SEQDAT.ZBANK",
+          "line": 1,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "SEQDAT.ZBANK"
+      ],
+      "boundaries": [],
+      "rationale": "The account number is written to a file in the clear without any encryption or masking operation.",
+      "remediation": "Apply encryption or masking to the account number before writing it to the file."
+    },
+    {
+      "violation_id": "HYB-00054",
+      "rule_id": "R4B",
+      "gdpr_article": "Art. 32",
+      "severity": "high",
+      "pii_field": "89000000012340000000200",
+      "pii_category": "account number",
+      "source": {
+        "program": "SEQDAT.ZBANK",
+        "copybook": "",
+        "line": 2
+      },
+      "sink": {
+        "kind": "write to file",
+        "program": "SEQDAT.ZBANK",
+        "line": 2
+      },
+      "flow_path": [
+        {
+          "program": "SEQDAT.ZBANK",
+          "line": 2,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "SEQDAT.ZBANK",
+          "line": 2,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "SEQDAT.ZBANK"
+      ],
+      "boundaries": [],
+      "rationale": "The account number is written to a file in the clear without any encryption or masking operation.",
+      "remediation": "Apply encryption or masking to the account number before writing it to the file."
+    },
+    {
+      "violation_id": "HYB-00055",
+      "rule_id": "R7",
+      "gdpr_article": "Art. 5(1)(e)",
+      "severity": "medium",
+      "pii_field": "34500000011110000000100",
+      "pii_category": "customer/account number",
+      "source": {
+        "program": "SEQDAT.ZBANK",
+        "copybook": "",
+        "line": 1
+      },
+      "sink": {
+        "kind": "write/rewrite to a file",
+        "program": "SEQDAT.ZBANK",
+        "line": 1
+      },
+      "flow_path": [
+        {
+          "program": "SEQDAT.ZBANK",
+          "line": 1,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "SEQDAT.ZBANK",
+          "line": 1,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "SEQDAT.ZBANK"
+      ],
+      "boundaries": [],
+      "rationale": "The program writes a record containing what appears to be a customer/account number to a file, but there is no indication of a retention or expiry period.",
+      "remediation": "Add a retention or expiry marker to the record before writing it to the file."
+    },
+    {
+      "violation_id": "HYB-00056",
+      "rule_id": "R7",
+      "gdpr_article": "Art. 5(1)(e)",
+      "severity": "medium",
+      "pii_field": "89000000012340000000200",
+      "pii_category": "customer/account number",
+      "source": {
+        "program": "SEQDAT.ZBANK",
+        "copybook": "",
+        "line": 2
+      },
+      "sink": {
+        "kind": "write/rewrite to a file",
+        "program": "SEQDAT.ZBANK",
+        "line": 2
+      },
+      "flow_path": [
+        {
+          "program": "SEQDAT.ZBANK",
+          "line": 2,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "SEQDAT.ZBANK",
+          "line": 2,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "SEQDAT.ZBANK"
+      ],
+      "boundaries": [],
+      "rationale": "The program writes a record containing what appears to be a customer/account number to a file, but there is no indication of a retention or expiry period.",
+      "remediation": "Add a retention or expiry marker to the record before writing it to the file."
+    }
+  ],
+  "arm": "hybrid",
+  "model": "Qwen/Qwen2.5-Coder-32B-Instruct-AWQ",
+  "provider": "local",
+  "settings": {
+    "temperature": 0.0,
+    "max_tokens": 6000,
+    "seed": 0
+  },
+  "backend": {
+    "provider": "local",
+    "model": "Qwen/Qwen2.5-Coder-32B-Instruct-AWQ",
+    "settings": {
+      "temperature": 0.0,
+      "max_tokens": 6000,
+      "seed": 0
+    },
+    "base_url": "http://127.0.0.1:8000/v1",
+    "server": {
+      "models": [
+        {
+          "id": "Qwen/Qwen2.5-Coder-32B-Instruct-AWQ",
+          "root": "Qwen/Qwen2.5-Coder-32B-Instruct-AWQ",
+          "max_model_len": 131072,
+          "owned_by": "vllm"
+        }
+      ],
+      "server_version": "0.35.0"
+    }
+  },
+  "prompt_version": "hybrid-v1",
+  "codebook_version": "codebook-v2",
+  "rules_evaluated": [
+    "R1",
+    "R1B",
+    "R2",
+    "R3",
+    "R4",
+    "R4B",
+    "R5",
+    "R6",
+    "R7",
+    "R8",
+    "R9"
+  ],
+  "programs_analysed": [
+    "CICS.COB_ZBANK3_",
+    "CICS.JCL_COPY2VSM_",
+    "CICS.JCL_PPCOMLNK_",
+    "CICS.JCL_VSAMSET_",
+    "CICS.JCL_ZMAPSET_",
+    "CICS_INSTALL",
+    "SEQDAT.ZBANK"
+  ],
+  "skipped_programs": [],
+  "requests": {
+    "total": 77,
+    "sent": 77,
+    "cached": 0,
+    "failed": 0
+  },
+  "request_log": [
+    {
+      "program": "CICS.COB_ZBANK3_",
+      "file": "testbeds/wild/Nantero1_zBANK/CICS.COB_ZBANK3_.cbl",
+      "rule": "R1",
+      "status": "sent",
+      "seconds": 34.5,
+      "answers": 5
+    },
+    {
+      "program": "CICS.COB_ZBANK3_",
+      "file": "testbeds/wild/Nantero1_zBANK/CICS.COB_ZBANK3_.cbl",
+      "rule": "R1B",
+      "status": "sent",
+      "seconds": 14.8,
+      "answers": 3
+    },
+    {
+      "program": "CICS.COB_ZBANK3_",
+      "file": "testbeds/wild/Nantero1_zBANK/CICS.COB_ZBANK3_.cbl",
+      "rule": "R2",
+      "status": "sent",
+      "seconds": 27.9,
+      "answers": 5
+    },
+    {
+      "program": "CICS.COB_ZBANK3_",
+      "file": "testbeds/wild/Nantero1_zBANK/CICS.COB_ZBANK3_.cbl",
+      "rule": "R3",
+      "status": "sent",
+      "seconds": 39.8,
+      "answers": 6
+    },
+    {
+      "program": "CICS.COB_ZBANK3_",
+      "file": "testbeds/wild/Nantero1_zBANK/CICS.COB_ZBANK3_.cbl",
+      "rule": "R4",
+      "status": "sent",
+      "seconds": 34.4,
+      "answers": 5
+    },
+    {
+      "program": "CICS.COB_ZBANK3_",
+      "file": "testbeds/wild/Nantero1_zBANK/CICS.COB_ZBANK3_.cbl",
+      "rule": "R4B",
+      "status": "sent",
+      "seconds": 25.9,
+      "answers": 4
+    },
+    {
+      "program": "CICS.COB_ZBANK3_",
+      "file": "testbeds/wild/Nantero1_zBANK/CICS.COB_ZBANK3_.cbl",
+      "rule": "R5",
+      "status": "sent",
+      "seconds": 2.4,
+      "answers": 0
+    },
+    {
+      "program": "CICS.COB_ZBANK3_",
+      "file": "testbeds/wild/Nantero1_zBANK/CICS.COB_ZBANK3_.cbl",
+      "rule": "R6",
+      "status": "sent",
+      "seconds": 2.4,
+      "answers": 0
+    },
+    {
+      "program": "CICS.COB_ZBANK3_",
+      "file": "testbeds/wild/Nantero1_zBANK/CICS.COB_ZBANK3_.cbl",
+      "rule": "R7",
+      "status": "sent",
+      "seconds": 26.9,
+      "answers": 4
+    },
+    {
+      "program": "CICS.COB_ZBANK3_",
+      "file": "testbeds/wild/Nantero1_zBANK/CICS.COB_ZBANK3_.cbl",
+      "rule": "R8",
+      "status": "sent",
+      "seconds": 16.5,
+      "answers": 3
+    },
+    {
+      "program": "CICS.COB_ZBANK3_",
+      "file": "testbeds/wild/Nantero1_zBANK/CICS.COB_ZBANK3_.cbl",
+      "rule": "R9",
+      "status": "sent",
+      "seconds": 0.2,
+      "answers": 0
+    },
+    {
+      "program": "CICS.JCL_COPY2VSM_",
+      "file": "testbeds/wild/Nantero1_zBANK/CICS.JCL_COPY2VSM_.cbl",
+      "rule": "R1",
+      "status": "sent",
+      "seconds": 0.4,
+      "answers": 0
+    },
+    {
+      "program": "CICS.JCL_COPY2VSM_",
+      "file": "testbeds/wild/Nantero1_zBANK/CICS.JCL_COPY2VSM_.cbl",
+      "rule": "R1B",
+      "status": "sent",
+      "seconds": 0.3,
+      "answers": 0
+    },
+    {
+      "program": "CICS.JCL_COPY2VSM_",
+      "file": "testbeds/wild/Nantero1_zBANK/CICS.JCL_COPY2VSM_.cbl",
+      "rule": "R2",
+      "status": "sent",
+      "seconds": 0.2,
+      "answers": 0
+    },
+    {
+      "program": "CICS.JCL_COPY2VSM_",
+      "file": "testbeds/wild/Nantero1_zBANK/CICS.JCL_COPY2VSM_.cbl",
+      "rule": "R3",
+      "status": "sent",
+      "seconds": 0.2,
+      "answers": 0
+    },
+    {
+      "program": "CICS.JCL_COPY2VSM_",
+      "file": "testbeds/wild/Nantero1_zBANK/CICS.JCL_COPY2VSM_.cbl",
+      "rule": "R4",
+      "status": "sent",
+      "seconds": 0.2,
+      "answers": 0
+    },
+    {
+      "program": "CICS.JCL_COPY2VSM_",
+      "file": "testbeds/wild/Nantero1_zBANK/CICS.JCL_COPY2VSM_.cbl",
+      "rule": "R4B",
+      "status": "sent",
+      "seconds": 0.3,
+      "answers": 0
+    },
+    {
+      "program": "CICS.JCL_COPY2VSM_",
+      "file": "testbeds/wild/Nantero1_zBANK/CICS.JCL_COPY2VSM_.cbl",
+      "rule": "R5",
+      "status": "sent",
+      "seconds": 0.2,
+      "answers": 0
+    },
+    {
+      "program": "CICS.JCL_COPY2VSM_",
+      "file": "testbeds/wild/Nantero1_zBANK/CICS.JCL_COPY2VSM_.cbl",
+      "rule": "R6",
+      "status": "sent",
+      "seconds": 0.2,
+      "answers": 0
+    },
+    {
+      "program": "CICS.JCL_COPY2VSM_",
+      "file": "testbeds/wild/Nantero1_zBANK/CICS.JCL_COPY2VSM_.cbl",
+      "rule": "R7",
+      "status": "sent",
+      "seconds": 0.2,
+      "answers": 0
+    },
+    {
+      "program": "CICS.JCL_COPY2VSM_",
+      "file": "testbeds/wild/Nantero1_zBANK/CICS.JCL_COPY2VSM_.cbl",
+      "rule": "R8",
+      "status": "sent",
+      "seconds": 0.2,
+      "answers": 0
+    },
+    {
+      "program": "CICS.JCL_COPY2VSM_",
+      "file": "testbeds/wild/Nantero1_zBANK/CICS.JCL_COPY2VSM_.cbl",
+      "rule": "R9",
+      "status": "sent",
+      "seconds": 0.2,
+      "answers": 0
+    },
+    {
+      "program": "CICS.JCL_PPCOMLNK_",
+      "file": "testbeds/wild/Nantero1_zBANK/CICS.JCL_PPCOMLNK_.cbl",
+      "rule": "R1",
+      "status": "sent",
+      "seconds": 0.4,
+      "answers": 0
+    },
+    {
+      "program": "CICS.JCL_PPCOMLNK_",
+      "file": "testbeds/wild/Nantero1_zBANK/CICS.JCL_PPCOMLNK_.cbl",
+      "rule": "R1B",
+      "status": "sent",
+      "seconds": 0.3,
+      "answers": 0
+    },
+    {
+      "program": "CICS.JCL_PPCOMLNK_",
+      "file": "testbeds/wild/Nantero1_zBANK/CICS.JCL_PPCOMLNK_.cbl",
+      "rule": "R2",
+      "status": "sent",
+      "seconds": 0.2,
+      "answers": 0
+    },
+    {
+      "program": "CICS.JCL_PPCOMLNK_",
+      "file": "testbeds/wild/Nantero1_zBANK/CICS.JCL_PPCOMLNK_.cbl",
+      "rule": "R3",
+      "status": "sent",
+      "seconds": 0.2,
+      "answers": 0
+    },
+    {
+      "program": "CICS.JCL_PPCOMLNK_",
+      "file": "testbeds/wild/Nantero1_zBANK/CICS.JCL_PPCOMLNK_.cbl",
+      "rule": "R4",
+      "status": "sent",
+      "seconds": 0.4,
+      "answers": 0
+    },
+    {
+      "program": "CICS.JCL_PPCOMLNK_",
+      "file": "testbeds/wild/Nantero1_zBANK/CICS.JCL_PPCOMLNK_.cbl",
+      "rule": "R4B",
+      "status": "sent",
+      "seconds": 0.4,
+      "answers": 0
+    },
+    {
+      "program": "CICS.JCL_PPCOMLNK_",
+      "file": "testbeds/wild/Nantero1_zBANK/CICS.JCL_PPCOMLNK_.cbl",
+      "rule": "R5",
+      "status": "sent",
+      "seconds": 0.3,
+      "answers": 0
+    },
+    {
+      "program": "CICS.JCL_PPCOMLNK_",
+      "file": "testbeds/wild/Nantero1_zBANK/CICS.JCL_PPCOMLNK_.cbl",
+      "rule": "R6",
+      "status": "sent",
+      "seconds": 0.3,
+      "answers": 0
+    },
+    {
+      "program": "CICS.JCL_PPCOMLNK_",
+      "file": "testbeds/wild/Nantero1_zBANK/CICS.JCL_PPCOMLNK_.cbl",
+      "rule": "R7",
+      "status": "sent",
+      "seconds": 0.4,
+      "answers": 0
+    },
+    {
+      "program": "CICS.JCL_PPCOMLNK_",
+      "file": "testbeds/wild/Nantero1_zBANK/CICS.JCL_PPCOMLNK_.cbl",
+      "rule": "R8",
+      "status": "sent",
+      "seconds": 0.4,
+      "answers": 0
+    },
+    {
+      "program": "CICS.JCL_PPCOMLNK_",
+      "file": "testbeds/wild/Nantero1_zBANK/CICS.JCL_PPCOMLNK_.cbl",
+      "rule": "R9",
+      "status": "sent",
+      "seconds": 0.5,
+      "answers": 0
+    },
+    {
+      "program": "CICS.JCL_VSAMSET_",
+      "file": "testbeds/wild/Nantero1_zBANK/CICS.JCL_VSAMSET_.cbl",
+      "rule": "R1",
+      "status": "sent",
+      "seconds": 0.5,
+      "answers": 0
+    },
+    {
+      "program": "CICS.JCL_VSAMSET_",
+      "file": "testbeds/wild/Nantero1_zBANK/CICS.JCL_VSAMSET_.cbl",
+      "rule": "R1B",
+      "status": "sent",
+      "seconds": 0.4,
+      "answers": 0
+    },
+    {
+      "program": "CICS.JCL_VSAMSET_",
+      "file": "testbeds/wild/Nantero1_zBANK/CICS.JCL_VSAMSET_.cbl",
+      "rule": "R2",
+      "status": "sent",
+      "seconds": 0.4,
+      "answers": 0
+    },
+    {
+      "program": "CICS.JCL_VSAMSET_",
+      "file": "testbeds/wild/Nantero1_zBANK/CICS.JCL_VSAMSET_.cbl",
+      "rule": "R3",
+      "status": "sent",
+      "seconds": 0.4,
+      "answers": 0
+    },
+    {
+      "program": "CICS.JCL_VSAMSET_",
+      "file": "testbeds/wild/Nantero1_zBANK/CICS.JCL_VSAMSET_.cbl",
+      "rule": "R4",
+      "status": "sent",
+      "seconds": 0.4,
+      "answers": 0
+    },
+    {
+      "program": "CICS.JCL_VSAMSET_",
+      "file": "testbeds/wild/Nantero1_zBANK/CICS.JCL_VSAMSET_.cbl",
+      "rule": "R4B",
+      "status": "sent",
+      "seconds": 0.4,
+      "answers": 0
+    },
+    {
+      "program": "CICS.JCL_VSAMSET_",
+      "file": "testbeds/wild/Nantero1_zBANK/CICS.JCL_VSAMSET_.cbl",
+      "rule": "R5",
+      "status": "sent",
+      "seconds": 0.4,
+      "answers": 0
+    },
+    {
+      "program": "CICS.JCL_VSAMSET_",
+      "file": "testbeds/wild/Nantero1_zBANK/CICS.JCL_VSAMSET_.cbl",
+      "rule": "R6",
+      "status": "sent",
+      "seconds": 0.4,
+      "answers": 0
+    },
+    {
+      "program": "CICS.JCL_VSAMSET_",
+      "file": "testbeds/wild/Nantero1_zBANK/CICS.JCL_VSAMSET_.cbl",
+      "rule": "R7",
+      "status": "sent",
+      "seconds": 0.4,
+      "answers": 0
+    },
+    {
+      "program": "CICS.JCL_VSAMSET_",
+      "file": "testbeds/wild/Nantero1_zBANK/CICS.JCL_VSAMSET_.cbl",
+      "rule": "R8",
+      "status": "sent",
+      "seconds": 0.4,
+      "answers": 0
+    },
+    {
+      "program": "CICS.JCL_VSAMSET_",
+      "file": "testbeds/wild/Nantero1_zBANK/CICS.JCL_VSAMSET_.cbl",
+      "rule": "R9",
+      "status": "sent",
+      "seconds": 0.4,
+      "answers": 0
+    },
+    {
+      "program": "CICS.JCL_ZMAPSET_",
+      "file": "testbeds/wild/Nantero1_zBANK/CICS.JCL_ZMAPSET_.cbl",
+      "rule": "R1",
+      "status": "sent",
+      "seconds": 19.0,
+      "answers": 4
+    },
+    {
+      "program": "CICS.JCL_ZMAPSET_",
+      "file": "testbeds/wild/Nantero1_zBANK/CICS.JCL_ZMAPSET_.cbl",
+      "rule": "R1B",
+      "status": "sent",
+      "seconds": 19.0,
+      "answers": 4
+    },
+    {
+      "program": "CICS.JCL_ZMAPSET_",
+      "file": "testbeds/wild/Nantero1_zBANK/CICS.JCL_ZMAPSET_.cbl",
+      "rule": "R2",
+      "status": "sent",
+      "seconds": 17.5,
+      "answers": 4
+    },
+    {
+      "program": "CICS.JCL_ZMAPSET_",
+      "file": "testbeds/wild/Nantero1_zBANK/CICS.JCL_ZMAPSET_.cbl",
+      "rule": "R3",
+      "status": "sent",
+      "seconds": 0.2,
+      "answers": 0
+    },
+    {
+      "program": "CICS.JCL_ZMAPSET_",
+      "file": "testbeds/wild/Nantero1_zBANK/CICS.JCL_ZMAPSET_.cbl",
+      "rule": "R4",
+      "status": "sent",
+      "seconds": 0.3,
+      "answers": 0
+    },
+    {
+      "program": "CICS.JCL_ZMAPSET_",
+      "file": "testbeds/wild/Nantero1_zBANK/CICS.JCL_ZMAPSET_.cbl",
+      "rule": "R4B",
+      "status": "sent",
+      "seconds": 0.3,
+      "answers": 0
+    },
+    {
+      "program": "CICS.JCL_ZMAPSET_",
+      "file": "testbeds/wild/Nantero1_zBANK/CICS.JCL_ZMAPSET_.cbl",
+      "rule": "R5",
+      "status": "sent",
+      "seconds": 0.2,
+      "answers": 0
+    },
+    {
+      "program": "CICS.JCL_ZMAPSET_",
+      "file": "testbeds/wild/Nantero1_zBANK/CICS.JCL_ZMAPSET_.cbl",
+      "rule": "R6",
+      "status": "sent",
+      "seconds": 0.2,
+      "answers": 0
+    },
+    {
+      "program": "CICS.JCL_ZMAPSET_",
+      "file": "testbeds/wild/Nantero1_zBANK/CICS.JCL_ZMAPSET_.cbl",
+      "rule": "R7",
+      "status": "sent",
+      "seconds": 0.2,
+      "answers": 0
+    },
+    {
+      "program": "CICS.JCL_ZMAPSET_",
+      "file": "testbeds/wild/Nantero1_zBANK/CICS.JCL_ZMAPSET_.cbl",
+      "rule": "R8",
+      "status": "sent",
+      "seconds": 0.3,
+      "answers": 0
+    },
+    {
+      "program": "CICS.JCL_ZMAPSET_",
+      "file": "testbeds/wild/Nantero1_zBANK/CICS.JCL_ZMAPSET_.cbl",
+      "rule": "R9",
+      "status": "sent",
+      "seconds": 0.3,
+      "answers": 0
+    },
+    {
+      "program": "CICS_INSTALL",
+      "file": "testbeds/wild/Nantero1_zBANK/CICS_install.cbl",
+      "rule": "R1",
+      "status": "sent",
+      "seconds": 0.5,
+      "answers": 0
+    },
+    {
+      "program": "CICS_INSTALL",
+      "file": "testbeds/wild/Nantero1_zBANK/CICS_install.cbl",
+      "rule": "R1B",
+      "status": "sent",
+      "seconds": 0.5,
+      "answers": 0
+    },
+    {
+      "program": "CICS_INSTALL",
+      "file": "testbeds/wild/Nantero1_zBANK/CICS_install.cbl",
+      "rule": "R2",
+      "status": "sent",
+      "seconds": 5.0,
+      "answers": 1
+    },
+    {
+      "program": "CICS_INSTALL",
+      "file": "testbeds/wild/Nantero1_zBANK/CICS_install.cbl",
+      "rule": "R3",
+      "status": "sent",
+      "seconds": 0.3,
+      "answers": 0
+    },
+    {
+      "program": "CICS_INSTALL",
+      "file": "testbeds/wild/Nantero1_zBANK/CICS_install.cbl",
+      "rule": "R4",
+      "status": "sent",
+      "seconds": 0.2,
+      "answers": 0
+    },
+    {
+      "program": "CICS_INSTALL",
+      "file": "testbeds/wild/Nantero1_zBANK/CICS_install.cbl",
+      "rule": "R4B",
+      "status": "sent",
+      "seconds": 0.3,
+      "answers": 0
+    },
+    {
+      "program": "CICS_INSTALL",
+      "file": "testbeds/wild/Nantero1_zBANK/CICS_install.cbl",
+      "rule": "R5",
+      "status": "sent",
+      "seconds": 0.2,
+      "answers": 0
+    },
+    {
+      "program": "CICS_INSTALL",
+      "file": "testbeds/wild/Nantero1_zBANK/CICS_install.cbl",
+      "rule": "R6",
+      "status": "sent",
+      "seconds": 0.2,
+      "answers": 0
+    },
+    {
+      "program": "CICS_INSTALL",
+      "file": "testbeds/wild/Nantero1_zBANK/CICS_install.cbl",
+      "rule": "R7",
+      "status": "sent",
+      "seconds": 0.2,
+      "answers": 0
+    },
+    {
+      "program": "CICS_INSTALL",
+      "file": "testbeds/wild/Nantero1_zBANK/CICS_install.cbl",
+      "rule": "R8",
+      "status": "sent",
+      "seconds": 0.2,
+      "answers": 0
+    },
+    {
+      "program": "CICS_INSTALL",
+      "file": "testbeds/wild/Nantero1_zBANK/CICS_install.cbl",
+      "rule": "R9",
+      "status": "sent",
+      "seconds": 0.2,
+      "answers": 0
+    },
+    {
+      "program": "SEQDAT.ZBANK",
+      "file": "testbeds/wild/Nantero1_zBANK/SEQDAT.ZBANK.cbl",
+      "rule": "R1",
+      "status": "sent",
+      "seconds": 11.8,
+      "answers": 2
+    },
+    {
+      "program": "SEQDAT.ZBANK",
+      "file": "testbeds/wild/Nantero1_zBANK/SEQDAT.ZBANK.cbl",
+      "rule": "R1B",
+      "status": "sent",
+      "seconds": 13.1,
+      "answers": 2
+    },
+    {
+      "program": "SEQDAT.ZBANK",
+      "file": "testbeds/wild/Nantero1_zBANK/SEQDAT.ZBANK.cbl",
+      "rule": "R2",
+      "status": "sent",
+      "seconds": 9.8,
+      "answers": 2
+    },
+    {
+      "program": "SEQDAT.ZBANK",
+      "file": "testbeds/wild/Nantero1_zBANK/SEQDAT.ZBANK.cbl",
+      "rule": "R3",
+      "status": "sent",
+      "seconds": 0.2,
+      "answers": 0
+    },
+    {
+      "program": "SEQDAT.ZBANK",
+      "file": "testbeds/wild/Nantero1_zBANK/SEQDAT.ZBANK.cbl",
+      "rule": "R4",
+      "status": "sent",
+      "seconds": 9.3,
+      "answers": 2
+    },
+    {
+      "program": "SEQDAT.ZBANK",
+      "file": "testbeds/wild/Nantero1_zBANK/SEQDAT.ZBANK.cbl",
+      "rule": "R4B",
+      "status": "sent",
+      "seconds": 9.0,
+      "answers": 2
+    },
+    {
+      "program": "SEQDAT.ZBANK",
+      "file": "testbeds/wild/Nantero1_zBANK/SEQDAT.ZBANK.cbl",
+      "rule": "R5",
+      "status": "sent",
+      "seconds": 0.3,
+      "answers": 0
+    },
+    {
+      "program": "SEQDAT.ZBANK",
+      "file": "testbeds/wild/Nantero1_zBANK/SEQDAT.ZBANK.cbl",
+      "rule": "R6",
+      "status": "sent",
+      "seconds": 0.3,
+      "answers": 0
+    },
+    {
+      "program": "SEQDAT.ZBANK",
+      "file": "testbeds/wild/Nantero1_zBANK/SEQDAT.ZBANK.cbl",
+      "rule": "R7",
+      "status": "sent",
+      "seconds": 9.7,
+      "answers": 2
+    },
+    {
+      "program": "SEQDAT.ZBANK",
+      "file": "testbeds/wild/Nantero1_zBANK/SEQDAT.ZBANK.cbl",
+      "rule": "R8",
+      "status": "sent",
+      "seconds": 9.6,
+      "answers": 2
+    },
+    {
+      "program": "SEQDAT.ZBANK",
+      "file": "testbeds/wild/Nantero1_zBANK/SEQDAT.ZBANK.cbl",
+      "rule": "R9",
+      "status": "sent",
+      "seconds": 0.2,
+      "answers": 0
+    }
+  ],
+  "failed": [],
+  "complete": true,
+  "malformed_answers": 0,
+  "truncation_retry_max_tokens": 16000,
+  "truncated_answers": [],
+  "total_insufficient_evidence": 6,
+  "flow_facts": {
+    "file": "runs/wild/Nantero1_zBANK/deterministic-flow-only.json",
+    "sha256": "9d63261fa80b6ff9bd3c857bf6e0d4845433f05849c1f9e82975b81a3df11bcd",
+    "total_flows": 0,
+    "max_facts_per_program": 200,
+    "max_fact_chars": 30000,
+    "per_program": {
+      "CICS.COB_ZBANK3_": {
+        "facts": 0,
+        "left_out": 0
+      },
+      "CICS.JCL_COPY2VSM_": {
+        "facts": 0,
+        "left_out": 0
+      },
+      "CICS.JCL_PPCOMLNK_": {
+        "facts": 0,
+        "left_out": 0
+      },
+      "CICS.JCL_VSAMSET_": {
+        "facts": 0,
+        "left_out": 0
+      },
+      "CICS.JCL_ZMAPSET_": {
+        "facts": 0,
+        "left_out": 0
+      },
+      "CICS_INSTALL": {
+        "facts": 0,
+        "left_out": 0
+      },
+      "SEQDAT.ZBANK": {
+        "facts": 0,
+        "left_out": 0
+      }
+    }
+  },
+  "insufficient_evidence": [
+    {
+      "rule_id": "R1",
+      "gdpr_article": "Art. 5(1)(f)",
+      "pii_field": "34500000011110000000100",
+      "source_program": "SEQDAT.ZBANK",
+      "source_copybook": "",
+      "source_line": 1,
+      "sink_program": "SEQDAT.ZBANK",
+      "sink_line": 0,
+      "sink_kind": "unknown",
+      "rationale": "The provided source does not contain any explicit output statements such as DISPLAY or write operations to log, audit, or report files. Without additional context or flow facts, it is not possible to determine if this field is being output."
+    },
+    {
+      "rule_id": "R1",
+      "gdpr_article": "Art. 5(1)(f)",
+      "pii_field": "89000000012340000000200",
+      "source_program": "SEQDAT.ZBANK",
+      "source_copybook": "",
+      "source_line": 2,
+      "sink_program": "SEQDAT.ZBANK",
+      "sink_line": 0,
+      "sink_kind": "unknown",
+      "rationale": "The provided source does not contain any explicit output statements such as DISPLAY or write operations to log, audit, or report files. Without additional context or flow facts, it is not possible to determine if this field is being output."
+    },
+    {
+      "rule_id": "R1B",
+      "gdpr_article": "Art. 32",
+      "pii_field": "34500000011110000000100",
+      "source_program": "SEQDAT.ZBANK",
+      "source_copybook": "",
+      "source_line": 1,
+      "sink_program": "SEQDAT.ZBANK",
+      "sink_line": 0,
+      "sink_kind": "unknown",
+      "rationale": "The provided source does not contain any DISPLAY statements, writes to log, audit or report files, or LINK/CALL statements that would indicate the data is being sent to a logging/reporting program. Without additional context, it is unclear if this data is being output in any insecure manner."
+    },
+    {
+      "rule_id": "R1B",
+      "gdpr_article": "Art. 32",
+      "pii_field": "89000000012340000000200",
+      "source_program": "SEQDAT.ZBANK",
+      "source_copybook": "",
+      "source_line": 2,
+      "sink_program": "SEQDAT.ZBANK",
+      "sink_line": 0,
+      "sink_kind": "unknown",
+      "rationale": "The provided source does not contain any DISPLAY statements, writes to log, audit or report files, or LINK/CALL statements that would indicate the data is being sent to a logging/reporting program. Without additional context, it is unclear if this data is being output in any insecure manner."
+    },
+    {
+      "rule_id": "R8",
+      "gdpr_article": "Art. 6(4)",
+      "pii_field": "34500000011110000000100",
+      "source_program": "SEQDAT.ZBANK",
+      "source_copybook": "",
+      "source_line": 1,
+      "sink_program": "SEQDAT.ZBANK",
+      "sink_line": 0,
+      "sink_kind": "none",
+      "rationale": "The static analysis did not find any personal-data flow originating from this program crossing a PROGRAM boundary to a different program with a sink that looks materially different from ordinary record-keeping."
+    },
+    {
+      "rule_id": "R8",
+      "gdpr_article": "Art. 6(4)",
+      "pii_field": "89000000012340000000200",
+      "source_program": "SEQDAT.ZBANK",
+      "source_copybook": "",
+      "source_line": 2,
+      "sink_program": "SEQDAT.ZBANK",
+      "sink_line": 0,
+      "sink_kind": "none",
+      "rationale": "The static analysis did not find any personal-data flow originating from this program crossing a PROGRAM boundary to a different program with a sink that looks materially different from ordinary record-keeping."
+    }
+  ]
+}

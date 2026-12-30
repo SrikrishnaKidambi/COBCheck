@@ -1,0 +1,103 @@
+item_id,system,rule,gdpr_article,pii_field,pii_category,source,sink,sink_kind,path,file,excerpt,label,notes
+P001,debinix_pbs,R1,Art. 5(1)(f),wc-accept,customer/account/card/policy numbers,PBS line 438,PBS line 438,display,,testbeds/wild/xcobol/debinix_pbs/pbs.cbl,"   432| 
+   433|            DISPLAY HEADLINE
+   434|            DISPLAY '*** Avslutar Programmet ***'
+   435|            DISPLAY SPACE
+   436|            DISPLAY 'Tryck <Enter> för att avsluta...'
+   437|                WITH NO ADVANCING
+>  438|            ACCEPT wc-accept
+   439|            .
+   440| 
+   441|       **********************************************************",,
+P002,NSEvent_cobol-banking-system,R1,Art. 5(1)(f),WS-TEST-NAME,identifier,TEST-ACHRECV line 14,TEST-ACHRECV line 528,logging,,testbeds/wild/NSEvent_cobol-banking-system/tests/TEST-ACHRECV.cob,"   522|             DISPLAY ""  FAIL: "" WS-TEST-NAME
+   523|                 "" return-flag="" WS-ACH-RETURN-FLAG
+   524|                 "" expected=N""
+   525|         END-IF
+   526|     ELSE
+   527|         ADD 1 TO WS-FAIL-COUNT
+>  528|         DISPLAY ""  FAIL: "" WS-TEST-NAME
+   529|             "" result="" WS-ACH-RESULT-CODE
+   530|     END-IF.
+   531| 
+   532| *> ---------------------------------------------------------------
+   533| *> AR-009: Batch control total validation - totals match -> E0000
+   534| *> ---------------------------------------------------------------",,
+P003,ajaywal_Claims_Processing_Insurance_App_Cobol,R2,Art. 6(1),ACT-ASSIGNED-USER,contact details,CLMACTV0 (CLMDACT) line 15,CLMACTV0 line 1014,database,,testbeds/wild/ajaywal_Claims_Processing_Insurance_App_Cobol/claims/src/online/CLMACTV0.cbl,(the reported line 1014 does not exist: the file has 1008 lines),,
+P004,NSEvent_cobol-banking-system,R9,Art. 5(1)(c),ACCT-MODIFIED-DATE,account,TEST-OVERFLOW line 353,FEECALC0 line 120,call_boundary_unused,TEST-OVERFLOW -> FEECALC0 (CALL USING),testbeds/wild/NSEvent_cobol-banking-system/src/FEECALC0.cob,"   114|     *> Use MTD low-balance watermark (lowest balance any day this
+   115|     *> month) rather than the snapshot ledger balance at EOM, which
+   116|     *> would allow last-day deposits to bypass the requirement.
+   117|     IF ACCT-FEE-WAIVER-CODE = ""MB""
+   118|         AND ACCT-MTD-LOW-BAL >= FEE-MIN-BAL-THRESHOLD
+   119|         MOVE ""Y"" TO WS-FEE-WAIVED
+>  120|         MOVE ""Y"" TO LS-FEE-WAIVED-FLAG
+   121|         MOVE ""MB"" TO LS-FEE-WAIVER-REASON
+   122|         MOVE 0 TO LS-FEE-ASSESSED
+   123|         ADD FEE-AMOUNT TO ACCT-YTD-FEES-WAIVED
+   124|             ON SIZE ERROR
+   125|                 MOVE ""E0040"" TO LS-FEE-RESULT-CODE
+   126|                 MOVE ""YTD fee accumulator overflow""",,
+P005,NSEvent_cobol-banking-system,R1,Art. 5(1)(f),CIF-NAME-FIRST,names,TEST-ACCTMGMT (CPYCIF) line 10,TEST-ACCTMGMT line 520,logging sink,,testbeds/wild/NSEvent_cobol-banking-system/tests/TEST-ACCTMGMT.cob,"   514|     IF WS-ACCT-RESULT-CODE = ""E0000""
+   515|         IF ACCT-TYPE = ""D"" AND ACCT-SUB-TYPE = ""CD""
+   516|             ADD 1 TO WS-PASS-COUNT
+   517|             DISPLAY ""  PASS: "" WS-TEST-NAME
+   518|         ELSE
+   519|             ADD 1 TO WS-FAIL-COUNT
+>  520|             DISPLAY ""  FAIL: "" WS-TEST-NAME
+   521|                 "" type="" ACCT-TYPE
+   522|                 "" sub="" ACCT-SUB-TYPE
+   523|         END-IF
+   524|     ELSE
+   525|         ADD 1 TO WS-FAIL-COUNT
+   526|         DISPLAY ""  FAIL: "" WS-TEST-NAME",,
+P006,NSEvent_cobol-banking-system,R2,Art. 6(1),WS-TEST-NAME,identifier,TEST-INTCALC line 15,TEST-INTCALC line 305,logging,,testbeds/wild/NSEvent_cobol-banking-system/tests/TEST-INTCALC.cob,"   299|     MOVE 20260215 TO WS-CALC-DATE
+   300|     MOVE 4.931506 TO WS-EXPECTED-INT
+   301|     CALL ""INTCALC0"" USING ACCT-RECORD WS-CALC-DATE WS-INT-RESULT
+   302|     IF WS-INT-RESULT-CODE = ""E0000""
+   303|         IF WS-DAILY-INT-AMT = WS-EXPECTED-INT
+   304|             ADD 1 TO WS-PASS-COUNT
+>  305|             DISPLAY ""  PASS: "" WS-TEST-NAME
+   306|         ELSE
+   307|             ADD 1 TO WS-FAIL-COUNT
+   308|             DISPLAY ""  FAIL: "" WS-TEST-NAME
+   309|                 "" expected="" WS-EXPECTED-INT
+   310|                 "" actual="" WS-DAILY-INT-AMT
+   311|         END-IF",,
+P007,NSEvent_cobol-banking-system,R1B,Art. 32,AF-ACCT-NUMBER,customer/account/card/policy numbers,FILEIO0 line 226,FILEIO0 line 227,write to file,,testbeds/wild/NSEvent_cobol-banking-system/src/FILEIO0.cob,"   221| *> READ - Read record by key
+   222| *> ---------------------------------------------------------------
+   223| DO-READ.
+   224|     EVALUATE LS-FIO-FILE-ID
+   225|         WHEN ""ACCT""
+   226|             MOVE LS-FIO-KEY(1:12) TO AF-ACCT-NUMBER
+>  227|             READ ACCT-FILE INTO LS-RECORD-AREA
+   228|                 KEY IS AF-ACCT-NUMBER
+   229|             END-READ
+   230|             MOVE WS-ACCT-STATUS TO WS-FILE-OP-STATUS
+   231|         WHEN ""CIF ""
+   232|             MOVE LS-FIO-KEY(1:10) TO CF-CUST-ID
+   233|             READ CIF-FILE INTO LS-RECORD-AREA",,
+P008,debinix_pbs,R2,Art. 6(1),ADDR-STREET,contact,CUSTOMERMENU line 310,CUSTOMERMENU line 323,logging,,testbeds/wild/xcobol/debinix_pbs/customermenu.cbl,"   317|            PERFORM UNTIL SQLCODE NOT = ZERO
+   318| 
+   319|                DISPLAY HEADLINE
+   320| 
+   321|                DISPLAY 'Företag:         ' CUSTOMER-NAME
+   322|                DISPLAY 'Kontakt:         ' CUSTOMER-OURCONTACT
+>  323|                DISPLAY 'Gatuadress:      ' ADDR-STREET
+   324|                DISPLAY 'Postadress:      ' ADDR-POSTNO ' ' ADDR-PLACE
+   325|                DISPLAY 'Styrelsens säte: ' CUSTOMER-BOARDPLACE
+   326|                DISPLAY 'Telefon:         ' CUSTOMER-TEL
+   327|                DISPLAY 'E-mail:          ' CUSTOMER-EMAIL
+   328| 
+   329|       *        dont display if NULL in table",,
+P009,NSEvent_cobol-banking-system,R1B,Art. 32,WS-TEST-NAME,identifier,TEST-ODMGMT line 474,TEST-ODMGMT line 533,logging sink,,testbeds/wild/NSEvent_cobol-banking-system/tests/TEST-ODMGMT.cob,"   527|     MOVE 50.00 TO ACCT-AVAIL-BAL
+   528|     MOVE ""Y"" TO ACCT-OD-OPTED-IN
+   529|     MOVE 500.00 TO ACCT-OD-LIMIT
+   530|     MOVE ""T"" TO ACCT-OD-PROTECTION
+   531|     MOVE 200000000001 TO ACCT-OD-LINKED-ACCT
+   532|     MOVE 0 TO ACCT-NSF-COUNT-MTD
+>  533|     MOVE 0 TO ACCT-NSF-COUNT-TODAY
+   534|     MOVE 100.00 TO WS-OD-TXN-AMOUNT
+   535|     MOVE ""AT"" TO WS-OD-TXN-CHANNEL
+   536|     MOVE ""WDL"" TO WS-OD-TXN-TYPE
+   537|     MOVE 20260215 TO WS-OD-CURRENT-DATE
+   538|     CALL ""ODMGMT0"" USING ACCT-RECORD WS-OD-REQUEST WS-OD-RESULT
+   539|     IF WS-OD-RESULT-CODE = ""E0000""",,

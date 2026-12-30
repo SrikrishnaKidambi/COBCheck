@@ -1,0 +1,354 @@
+{
+  "arm": "llm-flow-only",
+  "model": "Qwen/Qwen2.5-Coder-32B-Instruct-AWQ",
+  "provider": "local",
+  "settings": {
+    "temperature": 0.0,
+    "max_tokens": 6000,
+    "seed": 0
+  },
+  "backend": {
+    "provider": "local",
+    "model": "Qwen/Qwen2.5-Coder-32B-Instruct-AWQ",
+    "settings": {
+      "temperature": 0.0,
+      "max_tokens": 6000,
+      "seed": 0
+    },
+    "base_url": "http://127.0.0.1:8000/v1",
+    "server": {
+      "models": [
+        {
+          "id": "Qwen/Qwen2.5-Coder-32B-Instruct-AWQ",
+          "root": "Qwen/Qwen2.5-Coder-32B-Instruct-AWQ",
+          "max_model_len": 131072,
+          "owned_by": "vllm"
+        }
+      ],
+      "server_version": "0.35.0"
+    }
+  },
+  "prompt_version": "flow-v2",
+  "programs_analysed": [
+    "ASDF-APPEND-TO-LEDGER",
+    "ASDF-CREATE-GROUP",
+    "ASDF-FORMAT-UUID",
+    "ASDF-GENERATE-UUID",
+    "ASDF-LIST-LEDGER",
+    "ASDF-LOG-IN",
+    "ASDF-PARSE-UUID",
+    "ASDF-UNIT-TEST-UUID"
+  ],
+  "skipped_programs": [],
+  "requests": {
+    "total": 8,
+    "sent": 8,
+    "cached": 0,
+    "failed": 0
+  },
+  "request_log": [
+    {
+      "program": "ASDF-APPEND-TO-LEDGER",
+      "file": "testbeds/wild/xcobol/rightfold_asdf/asdf-append-to-ledger.cob",
+      "status": "sent",
+      "seconds": 21.2,
+      "answers": 4
+    },
+    {
+      "program": "ASDF-CREATE-GROUP",
+      "file": "testbeds/wild/xcobol/rightfold_asdf/asdf-create-group.cob",
+      "status": "sent",
+      "seconds": 11.9,
+      "answers": 2
+    },
+    {
+      "program": "ASDF-FORMAT-UUID",
+      "file": "testbeds/wild/xcobol/rightfold_asdf/asdf-format-uuid.cbl",
+      "status": "sent",
+      "seconds": 3.6,
+      "answers": 0
+    },
+    {
+      "program": "ASDF-GENERATE-UUID",
+      "file": "testbeds/wild/xcobol/rightfold_asdf/asdf-generate-uuid.cbl",
+      "status": "sent",
+      "seconds": 3.6,
+      "answers": 0
+    },
+    {
+      "program": "ASDF-LIST-LEDGER",
+      "file": "testbeds/wild/xcobol/rightfold_asdf/asdf-list-ledger.cob",
+      "status": "sent",
+      "seconds": 19.3,
+      "answers": 3
+    },
+    {
+      "program": "ASDF-LOG-IN",
+      "file": "testbeds/wild/xcobol/rightfold_asdf/asdf-log-in.cob",
+      "status": "sent",
+      "seconds": 3.1,
+      "answers": 0
+    },
+    {
+      "program": "ASDF-PARSE-UUID",
+      "file": "testbeds/wild/xcobol/rightfold_asdf/asdf-parse-uuid.cbl",
+      "status": "sent",
+      "seconds": 3.1,
+      "answers": 0
+    },
+    {
+      "program": "ASDF-UNIT-TEST-UUID",
+      "file": "testbeds/wild/xcobol/rightfold_asdf/asdf-unit-test-uuid.cob",
+      "status": "sent",
+      "seconds": 3.6,
+      "answers": 0
+    }
+  ],
+  "failed": [],
+  "complete": true,
+  "malformed_answers": 0,
+  "truncation_retry_max_tokens": 16000,
+  "truncated_answers": [],
+  "total_flows": 9,
+  "flows": [
+    {
+      "pii_field": "ws-uuid-text",
+      "pii_category": "identifiers",
+      "source_program": "ASDF-APPEND-TO-LEDGER",
+      "source_copybook": "",
+      "source_line": 37,
+      "sink_program": "ASDF-APPEND-TO-LEDGER",
+      "sink_line": 88,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "asdf-append-to-ledger",
+          "line": 37,
+          "statement": "ACCEPT ws-uuid-text FROM ARGUMENT-VALUE"
+        },
+        {
+          "program": "asdf-append-to-ledger",
+          "line": 88,
+          "statement": "DISPLAY ws-uuid-text WITH NO ADVANCING"
+        }
+      ],
+      "evidence": "The UUID text is accepted from an argument value and later displayed, which is a form of logging.",
+      "analysed_program": "ASDF-APPEND-TO-LEDGER",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "ws-uuid-text",
+      "pii_category": "identifiers",
+      "source_program": "ASDF-APPEND-TO-LEDGER",
+      "source_copybook": "",
+      "source_line": 52,
+      "sink_program": "ASDF-APPEND-TO-LEDGER",
+      "sink_line": 88,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "asdf-append-to-ledger",
+          "line": 52,
+          "statement": "ACCEPT ws-uuid-text FROM ARGUMENT-VALUE"
+        },
+        {
+          "program": "asdf-append-to-ledger",
+          "line": 88,
+          "statement": "DISPLAY ws-uuid-text WITH NO ADVANCING"
+        }
+      ],
+      "evidence": "The UUID text is accepted from an argument value and later displayed, which is a form of logging.",
+      "analysed_program": "ASDF-APPEND-TO-LEDGER",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "ws-uuid-text",
+      "pii_category": "identifiers",
+      "source_program": "ASDF-APPEND-TO-LEDGER",
+      "source_copybook": "",
+      "source_line": 55,
+      "sink_program": "ASDF-APPEND-TO-LEDGER",
+      "sink_line": 88,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "asdf-append-to-ledger",
+          "line": 55,
+          "statement": "ACCEPT ws-uuid-text FROM ARGUMENT-VALUE"
+        },
+        {
+          "program": "asdf-append-to-ledger",
+          "line": 88,
+          "statement": "DISPLAY ws-uuid-text WITH NO ADVANCING"
+        }
+      ],
+      "evidence": "The UUID text is accepted from an argument value and later displayed, which is a form of logging.",
+      "analysed_program": "ASDF-APPEND-TO-LEDGER",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "fs-transaction",
+      "pii_category": "identifiers",
+      "source_program": "ASDF-APPEND-TO-LEDGER",
+      "source_copybook": "",
+      "source_line": 82,
+      "sink_program": "ASDF-APPEND-TO-LEDGER",
+      "sink_line": 82,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "asdf-append-to-ledger",
+          "line": 82,
+          "statement": "WRITE fs-transaction"
+        }
+      ],
+      "evidence": "The transaction record, which includes personal data, is written to a file.",
+      "analysed_program": "ASDF-APPEND-TO-LEDGER",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "fs-name",
+      "pii_category": "names",
+      "source_program": "ASDF-CREATE-GROUP",
+      "source_copybook": "",
+      "source_line": 29,
+      "sink_program": "ASDF-CREATE-GROUP",
+      "sink_line": 36,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "asdf-create-group",
+          "line": 29,
+          "statement": "ACCEPT fs-name FROM ARGUMENT-VALUE"
+        },
+        {
+          "program": "asdf-create-group",
+          "line": 36,
+          "statement": "DISPLAY ws-id-text WITH NO ADVANCING"
+        }
+      ],
+      "evidence": "The name provided in fs-name is indirectly logged through the display of ws-id-text.",
+      "analysed_program": "ASDF-CREATE-GROUP",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "fs-name",
+      "pii_category": "names",
+      "source_program": "ASDF-CREATE-GROUP",
+      "source_copybook": "",
+      "source_line": 29,
+      "sink_program": "ASDF-CREATE-GROUP",
+      "sink_line": 57,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "asdf-create-group",
+          "line": 29,
+          "statement": "ACCEPT fs-name FROM ARGUMENT-VALUE"
+        },
+        {
+          "program": "asdf-create-group",
+          "line": 57,
+          "statement": "WRITE fs-info"
+        }
+      ],
+      "evidence": "The name in fs-name is written to a file in para-write-info.",
+      "analysed_program": "ASDF-CREATE-GROUP",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "ws-id",
+      "pii_category": "identifiers",
+      "source_program": "ASDF-LIST-LEDGER",
+      "source_copybook": "",
+      "source_line": 64,
+      "sink_program": "ASDF-LIST-LEDGER",
+      "sink_line": 86,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "asdf-list-ledger",
+          "line": "64",
+          "statement": "ACCEPT ws-uuid-text FROM ARGUMENT-VALUE"
+        },
+        {
+          "program": "asdf-list-ledger",
+          "line": "65",
+          "statement": "CALL 'asdf-parse-uuid' USING ws-uuid-text ws-group"
+        },
+        {
+          "program": "asdf-list-ledger",
+          "line": "91",
+          "statement": "CALL 'asdf-format-uuid' USING fs-id ws-id"
+        },
+        {
+          "program": "asdf-list-ledger",
+          "line": "86",
+          "statement": "DISPLAY ws-transaction"
+        }
+      ],
+      "evidence": "The ws-id field, which likely contains an identifier, is accepted from an argument value, parsed, formatted, and then displayed.",
+      "analysed_program": "ASDF-LIST-LEDGER",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "ws-debitor",
+      "pii_category": "identifiers",
+      "source_program": "ASDF-LIST-LEDGER",
+      "source_copybook": "",
+      "source_line": 107,
+      "sink_program": "ASDF-LIST-LEDGER",
+      "sink_line": 86,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "asdf-list-ledger",
+          "line": "107",
+          "statement": "CALL 'asdf-format-uuid' USING fs-debitor ws-debitor"
+        },
+        {
+          "program": "asdf-list-ledger",
+          "line": "86",
+          "statement": "DISPLAY ws-transaction"
+        }
+      ],
+      "evidence": "The ws-debitor field, which likely contains an identifier, is formatted and then displayed.",
+      "analysed_program": "ASDF-LIST-LEDGER",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "ws-creditor",
+      "pii_category": "identifiers",
+      "source_program": "ASDF-LIST-LEDGER",
+      "source_copybook": "",
+      "source_line": 108,
+      "sink_program": "ASDF-LIST-LEDGER",
+      "sink_line": 86,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "asdf-list-ledger",
+          "line": "108",
+          "statement": "CALL 'asdf-format-uuid' USING fs-creditor ws-creditor"
+        },
+        {
+          "program": "asdf-list-ledger",
+          "line": "86",
+          "statement": "DISPLAY ws-transaction"
+        }
+      ],
+      "evidence": "The ws-creditor field, which likely contains an identifier, is formatted and then displayed.",
+      "analysed_program": "ASDF-LIST-LEDGER",
+      "locality": "intra_program"
+    }
+  ]
+}

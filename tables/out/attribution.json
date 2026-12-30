@@ -1,0 +1,319 @@
+{
+  "rows": [
+    {
+      "system": "genapp",
+      "arm": "llm-only",
+      "own": {
+        "injections": 38,
+        "slots": 75,
+        "tp": 51,
+        "named": 123,
+        "named_expected": 51,
+        "article_recall": 0.68,
+        "article_precision": 0.4146341463414634,
+        "exact": 3,
+        "exact_rate": 0.07894736842105263
+      },
+      "arm2": {
+        "injections": 37,
+        "slots": 83,
+        "tp": 45,
+        "named": 99,
+        "named_expected": 45,
+        "article_recall": 0.5421686746987951,
+        "article_precision": 0.45454545454545453,
+        "exact": 3,
+        "exact_rate": 0.08108108108108109
+      }
+    },
+    {
+      "system": "genapp",
+      "arm": "full",
+      "own": {
+        "injections": 40,
+        "slots": 86,
+        "tp": 86,
+        "named": 132,
+        "named_expected": 86,
+        "article_recall": 1.0,
+        "article_precision": 0.6515151515151515,
+        "exact": 10,
+        "exact_rate": 0.25
+      },
+      "arm2": {
+        "injections": 37,
+        "slots": 83,
+        "tp": 83,
+        "named": 129,
+        "named_expected": 83,
+        "article_recall": 1.0,
+        "article_precision": 0.6434108527131783,
+        "exact": 7,
+        "exact_rate": 0.1891891891891892
+      }
+    },
+    {
+      "system": "genapp",
+      "arm": "hybrid",
+      "own": {
+        "injections": 38,
+        "slots": 80,
+        "tp": 67,
+        "named": 167,
+        "named_expected": 67,
+        "article_recall": 0.8375,
+        "article_precision": 0.40119760479041916,
+        "exact": 2,
+        "exact_rate": 0.05263157894736842
+      },
+      "arm2": {
+        "injections": 37,
+        "slots": 83,
+        "tp": 65,
+        "named": 155,
+        "named_expected": 65,
+        "article_recall": 0.7831325301204819,
+        "article_precision": 0.41935483870967744,
+        "exact": 2,
+        "exact_rate": 0.05405405405405406
+      }
+    },
+    {
+      "system": "carddemo",
+      "arm": "llm-only",
+      "own": {
+        "injections": 39,
+        "slots": 77,
+        "tp": 50,
+        "named": 133,
+        "named_expected": 50,
+        "article_recall": 0.6493506493506493,
+        "article_precision": 0.37593984962406013,
+        "exact": 3,
+        "exact_rate": 0.07692307692307693
+      },
+      "arm2": {
+        "injections": 41,
+        "slots": 89,
+        "tp": 47,
+        "named": 108,
+        "named_expected": 47,
+        "article_recall": 0.5280898876404494,
+        "article_precision": 0.4351851851851852,
+        "exact": 3,
+        "exact_rate": 0.07317073170731707
+      }
+    },
+    {
+      "system": "carddemo",
+      "arm": "full",
+      "own": {
+        "injections": 45,
+        "slots": 93,
+        "tp": 93,
+        "named": 135,
+        "named_expected": 93,
+        "article_recall": 1.0,
+        "article_precision": 0.6888888888888889,
+        "exact": 11,
+        "exact_rate": 0.24444444444444444
+      },
+      "arm2": {
+        "injections": 41,
+        "slots": 89,
+        "tp": 89,
+        "named": 131,
+        "named_expected": 89,
+        "article_recall": 1.0,
+        "article_precision": 0.6793893129770993,
+        "exact": 7,
+        "exact_rate": 0.17073170731707318
+      }
+    },
+    {
+      "system": "carddemo",
+      "arm": "hybrid",
+      "own": {
+        "injections": 45,
+        "slots": 93,
+        "tp": 84,
+        "named": 220,
+        "named_expected": 84,
+        "article_recall": 0.9032258064516129,
+        "article_precision": 0.38181818181818183,
+        "exact": 3,
+        "exact_rate": 0.06666666666666667
+      },
+      "arm2": {
+        "injections": 41,
+        "slots": 89,
+        "tp": 82,
+        "named": 207,
+        "named_expected": 82,
+        "article_recall": 0.9213483146067416,
+        "article_precision": 0.3961352657004831,
+        "exact": 3,
+        "exact_rate": 0.07317073170731707
+      }
+    },
+    {
+      "system": "cbsa",
+      "arm": "llm-only",
+      "own": {
+        "injections": 37,
+        "slots": 71,
+        "tp": 40,
+        "named": 93,
+        "named_expected": 40,
+        "article_recall": 0.5633802816901409,
+        "article_precision": 0.43010752688172044,
+        "exact": 7,
+        "exact_rate": 0.1891891891891892
+      },
+      "arm2": {
+        "injections": 42,
+        "slots": 91,
+        "tp": 34,
+        "named": 74,
+        "named_expected": 34,
+        "article_recall": 0.37362637362637363,
+        "article_precision": 0.4594594594594595,
+        "exact": 4,
+        "exact_rate": 0.09523809523809523
+      }
+    },
+    {
+      "system": "cbsa",
+      "arm": "full",
+      "own": {
+        "injections": 45,
+        "slots": 94,
+        "tp": 94,
+        "named": 132,
+        "named_expected": 94,
+        "article_recall": 1.0,
+        "article_precision": 0.7121212121212122,
+        "exact": 11,
+        "exact_rate": 0.24444444444444444
+      },
+      "arm2": {
+        "injections": 42,
+        "slots": 91,
+        "tp": 91,
+        "named": 129,
+        "named_expected": 91,
+        "article_recall": 1.0,
+        "article_precision": 0.7054263565891473,
+        "exact": 8,
+        "exact_rate": 0.19047619047619047
+      }
+    },
+    {
+      "system": "cbsa",
+      "arm": "hybrid",
+      "own": {
+        "injections": 43,
+        "slots": 90,
+        "tp": 74,
+        "named": 183,
+        "named_expected": 74,
+        "article_recall": 0.8222222222222222,
+        "article_precision": 0.40437158469945356,
+        "exact": 1,
+        "exact_rate": 0.023255813953488372
+      },
+      "arm2": {
+        "injections": 42,
+        "slots": 91,
+        "tp": 71,
+        "named": 176,
+        "named_expected": 71,
+        "article_recall": 0.7802197802197802,
+        "article_precision": 0.4034090909090909,
+        "exact": 1,
+        "exact_rate": 0.023809523809523808
+      }
+    },
+    {
+      "system": "all",
+      "arm": "llm-only",
+      "own": {
+        "injections": 114,
+        "slots": 223,
+        "tp": 141,
+        "named": 349,
+        "named_expected": 141,
+        "article_recall": 0.6322869955156951,
+        "article_precision": 0.4040114613180516,
+        "exact": 13,
+        "exact_rate": 0.11403508771929824
+      },
+      "arm2": {
+        "injections": 120,
+        "slots": 263,
+        "tp": 126,
+        "named": 281,
+        "named_expected": 126,
+        "article_recall": 0.4790874524714829,
+        "article_precision": 0.4483985765124555,
+        "exact": 10,
+        "exact_rate": 0.08333333333333333
+      }
+    },
+    {
+      "system": "all",
+      "arm": "full",
+      "own": {
+        "injections": 130,
+        "slots": 273,
+        "tp": 273,
+        "named": 399,
+        "named_expected": 273,
+        "article_recall": 1.0,
+        "article_precision": 0.6842105263157895,
+        "exact": 32,
+        "exact_rate": 0.24615384615384617
+      },
+      "arm2": {
+        "injections": 120,
+        "slots": 263,
+        "tp": 263,
+        "named": 389,
+        "named_expected": 263,
+        "article_recall": 1.0,
+        "article_precision": 0.6760925449871465,
+        "exact": 22,
+        "exact_rate": 0.18333333333333332
+      }
+    },
+    {
+      "system": "all",
+      "arm": "hybrid",
+      "own": {
+        "injections": 126,
+        "slots": 263,
+        "tp": 225,
+        "named": 570,
+        "named_expected": 225,
+        "article_recall": 0.8555133079847909,
+        "article_precision": 0.39473684210526316,
+        "exact": 6,
+        "exact_rate": 0.047619047619047616
+      },
+      "arm2": {
+        "injections": 120,
+        "slots": 263,
+        "tp": 218,
+        "named": 538,
+        "named_expected": 218,
+        "article_recall": 0.8288973384030418,
+        "article_precision": 0.4052044609665427,
+        "exact": 6,
+        "exact_rate": 0.05
+      }
+    }
+  ],
+  "tolerance": 5,
+  "missing": [],
+  "note": "D1: R1/R1B and R4/R4B are separate detections; R1 and R4 are scored against Art. 5(1)(f), R1B and R4B against Art. 32."
+}

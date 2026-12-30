@@ -1,0 +1,5 @@
+PASS  a_parsed[full]                       40/40 injected programs parsed; syntax errors: 0 in injected programs, 0 in all 40 files; 0 files failed
+PASS  a_parsed[deterministic-flow-only]    40/40 injected programs parsed; syntax errors: 0 in injected programs, 0 in all 40 files; 0 files failed
+PASS  b_ranges                             40 files, 439 injected lines recomputed from control/ vs injected/
+PASS  c_full_subset_flow                   682/682 full-arm findings (excl. R9) have a flow-only flow
+PASS  d_articles                           685 findings checked against RULE_TO_ARTICLE

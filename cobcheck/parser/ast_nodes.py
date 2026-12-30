@@ -65,6 +65,9 @@ class DataItem:
     redefines: Optional[str] = None
     section: DataSection = DataSection.UNKNOWN
     copybook: Optional[str] = None
+    # Single literal from a VALUE clause (quotes removed), else None. Used to
+    # resolve constant CICS targets such as  77 PGM PIC X(8) VALUE 'LGACVS01'.
+    value: Optional[str] = None
     children: list["DataItem"] = field(default_factory=list)
     loc: Optional[SourceLocation] = None
 

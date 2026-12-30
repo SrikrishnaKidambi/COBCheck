@@ -1,0 +1,60 @@
+arm=llm-only  tol=5  findings=2952  on injections=452  unattributed=1449  line0=1051  duplicates=129  off-label=258
+D1: R1/R4 -> Art. 5(1)(f), R1B/R4B -> Art. 32, each a separate detection.
+
+All expected articles
+article           n   TP   FN  traps   FP  recall   prec    F1
+Art. 10           8    5    3      0    0    0.62   1.00  0.77
+Art. 32          32   18   14     10    6    0.56   0.75  0.64
+Art. 44           3    1    2      0    0    0.33   1.00  0.50
+Art. 5(1)(c)      3    3    0      3    0    1.00   1.00  1.00
+Art. 5(1)(e)      3    3    0      0    0    1.00   1.00  1.00
+Art. 5(1)(f)     32   17   15     10    5    0.53   0.77  0.63
+Art. 6(1)         3    2    1      3    1    0.67   0.67  0.67
+Art. 6(4)         3    0    3      0    0    0.00    n/a   n/a
+Art. 9            4    2    2      4    2    0.50   0.50  0.50
+
+Primary article only
+article           n   TP   FN  traps   FP  recall   prec    F1
+Art. 10           8    5    3      0    0    0.62   1.00  0.77
+Art. 32           4    4    0     10    6    1.00   0.40  0.57
+Art. 44           3    1    2      0    0    0.33   1.00  0.50
+Art. 5(1)(c)      3    3    0      3    0    1.00   1.00  1.00
+Art. 5(1)(e)      3    3    0      0    0    1.00   1.00  1.00
+Art. 5(1)(f)      9    7    2     10    5    0.78   0.58  0.67
+Art. 6(1)         3    2    1      3    1    0.67   0.67  0.67
+Art. 6(4)         3    0    3      0    0    0.00    n/a   n/a
+Art. 9            4    2    2      4    2    0.50   0.50  0.50
+
+overall: TP=51 FN=40 FP=14 recall=0.56 precision=0.78 F1=0.65
+
+Recall by locality
+  Art. 10       intra_program: 5/8 (0.62)
+  Art. 32       intra_program: 18/32 (0.56)
+  Art. 44       intra_program: 1/3 (0.33)
+  Art. 5(1)(c)  cross_program: 3/3 (1.00)
+  Art. 5(1)(e)  intra_program: 3/3 (1.00)
+  Art. 5(1)(f)  intra_program: 17/32 (0.53)
+  Art. 6(1)     intra_program: 2/3 (0.67)
+  Art. 6(4)     cross_program: 0/3 (0.00)
+  Art. 9        intra_program: 2/4 (0.50)
+
+Per scenario (expected slots filled, traps hit)
+  ART10_DISPLAY             4/12   traps 0/0
+  ART10_DISPLAY_CONSENT     4/12   traps 0/0
+  ART9_DISPLAY              2/12   traps 0/0
+  ART9_DISPLAY_GUARDED      3/8   traps 2/4
+  ATREST_TS                 8/8   traps 0/0
+  ATREST_TS_BENIGN          0/0   traps 3/8
+  BASIS_MARKETING           2/3   traps 0/0
+  BASIS_MARKETING_GUARDED   0/0   traps 1/3
+  LOG_CICS_LINK             3/6   traps 0/0
+  LOG_CICS_TD               6/6   traps 0/0
+  LOG_CICS_TD_BENIGN        0/0   traps 5/6
+  LOG_DISPLAY               6/6   traps 0/0
+  LOG_DISPLAY_BENIGN        0/0   traps 1/4
+  LOG_DISPLAY_MASKED        0/0   traps 2/2
+  MIN_CALL                  3/3   traps 0/0
+  MIN_CALL_NARROWED         0/0   traps 0/3
+  PURPOSE_CALL              0/3   traps 0/0
+  RETENTION_TS              9/9   traps 0/0
+  TRANSFER_EXT_CALL         1/3   traps 0/0

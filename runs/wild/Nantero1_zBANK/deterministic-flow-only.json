@@ -1,0 +1,80 @@
+{
+  "arm": "deterministic-flow-only",
+  "programs_analysed": [
+    "ZBANK",
+    "CICS.JCL_COPY2VSM_",
+    "CICS.JCL_PPCOMLNK_",
+    "CICS.JCL_VSAMSET_",
+    "CICS.JCL_ZMAPSET_",
+    "CICS_INSTALL",
+    "SEQDAT.ZBANK"
+  ],
+  "pii_fields_found": 5,
+  "parse": [
+    {
+      "file": "testbeds/wild/Nantero1_zBANK/CICS.COB_ZBANK3_.cbl",
+      "program_id": "ZBANK",
+      "data_items": 15,
+      "statements": 61,
+      "syntax_errors": 0,
+      "empty": false,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/Nantero1_zBANK/CICS.JCL_COPY2VSM_.cbl",
+      "program_id": "CICS.JCL_COPY2VSM_",
+      "data_items": 0,
+      "statements": 0,
+      "syntax_errors": 1,
+      "empty": true,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/Nantero1_zBANK/CICS.JCL_PPCOMLNK_.cbl",
+      "program_id": "CICS.JCL_PPCOMLNK_",
+      "data_items": 0,
+      "statements": 0,
+      "syntax_errors": 1,
+      "empty": true,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/Nantero1_zBANK/CICS.JCL_VSAMSET_.cbl",
+      "program_id": "CICS.JCL_VSAMSET_",
+      "data_items": 0,
+      "statements": 0,
+      "syntax_errors": 1,
+      "empty": true,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/Nantero1_zBANK/CICS.JCL_ZMAPSET_.cbl",
+      "program_id": "CICS.JCL_ZMAPSET_",
+      "data_items": 0,
+      "statements": 0,
+      "syntax_errors": 1,
+      "empty": true,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/Nantero1_zBANK/CICS_install.cbl",
+      "program_id": "CICS_INSTALL",
+      "data_items": 0,
+      "statements": 0,
+      "syntax_errors": 1,
+      "empty": true,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/Nantero1_zBANK/SEQDAT.ZBANK.cbl",
+      "program_id": "SEQDAT.ZBANK",
+      "data_items": 0,
+      "statements": 0,
+      "syntax_errors": 1,
+      "empty": true,
+      "failed": false
+    }
+  ],
+  "total_flows": 0,
+  "flows": []
+}

@@ -1,0 +1,1260 @@
+{
+  "arm": "llm-flow-only",
+  "model": "Qwen/Qwen2.5-Coder-32B-Instruct-AWQ",
+  "provider": "local",
+  "settings": {
+    "temperature": 0.0,
+    "max_tokens": 6000,
+    "seed": 0
+  },
+  "backend": {
+    "provider": "local",
+    "model": "Qwen/Qwen2.5-Coder-32B-Instruct-AWQ",
+    "settings": {
+      "temperature": 0.0,
+      "max_tokens": 6000,
+      "seed": 0
+    },
+    "base_url": "http://127.0.0.1:8000/v1",
+    "server": {
+      "models": [
+        {
+          "id": "Qwen/Qwen2.5-Coder-32B-Instruct-AWQ",
+          "root": "Qwen/Qwen2.5-Coder-32B-Instruct-AWQ",
+          "max_model_len": 131072,
+          "owned_by": "vllm"
+        }
+      ],
+      "server_version": "0.35.0"
+    }
+  },
+  "prompt_version": "flow-v2",
+  "programs_analysed": [
+    "BARNCAMPREPORT",
+    "DD-SCREENHEADER",
+    "EXPORTATTENDEES",
+    "IMPORTATTENDEES",
+    "BAMS",
+    "CREATEAUTHCODE",
+    "CREATEAUTHCODETEST"
+  ],
+  "skipped_programs": [],
+  "requests": {
+    "total": 7,
+    "sent": 7,
+    "cached": 0,
+    "failed": 0
+  },
+  "request_log": [
+    {
+      "program": "BARNCAMPREPORT",
+      "file": "testbeds/wild/xcobol/mikebharris_BAMS/BarnCampReport.cbl",
+      "status": "sent",
+      "seconds": 18.8,
+      "answers": 2
+    },
+    {
+      "program": "DD-SCREENHEADER",
+      "file": "testbeds/wild/xcobol/mikebharris_BAMS/DD-ScreenHeader.cbl",
+      "status": "sent",
+      "seconds": 2.7,
+      "answers": 0
+    },
+    {
+      "program": "EXPORTATTENDEES",
+      "file": "testbeds/wild/xcobol/mikebharris_BAMS/ExportAttendees.cbl",
+      "status": "sent",
+      "seconds": 26.3,
+      "answers": 3
+    },
+    {
+      "program": "IMPORTATTENDEES",
+      "file": "testbeds/wild/xcobol/mikebharris_BAMS/ImportAttendees.cbl",
+      "status": "sent",
+      "seconds": 43.7,
+      "answers": 7
+    },
+    {
+      "program": "BAMS",
+      "file": "testbeds/wild/xcobol/mikebharris_BAMS/bams.cbl",
+      "status": "sent",
+      "seconds": 149.2,
+      "answers": 31
+    },
+    {
+      "program": "CREATEAUTHCODE",
+      "file": "testbeds/wild/xcobol/mikebharris_BAMS/createAuthCode.cbl",
+      "status": "sent",
+      "seconds": 3.8,
+      "answers": 0
+    },
+    {
+      "program": "CREATEAUTHCODETEST",
+      "file": "testbeds/wild/xcobol/mikebharris_BAMS/createAuthCodeTest.cbl",
+      "status": "sent",
+      "seconds": 1.6,
+      "answers": 0
+    }
+  ],
+  "failed": [],
+  "complete": true,
+  "malformed_answers": 0,
+  "truncation_retry_max_tokens": 16000,
+  "truncated_answers": [],
+  "total_flows": 43,
+  "flows": [
+    {
+      "pii_field": "Name",
+      "pii_category": "names",
+      "source_program": "BARNCAMPREPORT",
+      "source_copybook": "DD-ATTENDEE",
+      "source_line": 5,
+      "sink_program": "BARNCAMPREPORT",
+      "sink_line": 76,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "BarnCampReport",
+          "line": "DD-ATTENDEE:05",
+          "statement": "read AttendeesFile next record"
+        },
+        {
+          "program": "BarnCampReport",
+          "line": 76,
+          "statement": "display function trim(Name) \" says '\" function trim (Diet) \"'\""
+        }
+      ],
+      "evidence": "The program reads the Name field from the AttendeesFile and displays it in the logging output.",
+      "analysed_program": "BARNCAMPREPORT",
+      "source_copybook_path": "",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "Diet",
+      "pii_category": "health data",
+      "source_program": "BARNCAMPREPORT",
+      "source_copybook": "DD-ATTENDEE",
+      "source_line": 6,
+      "sink_program": "BARNCAMPREPORT",
+      "sink_line": 76,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "BarnCampReport",
+          "line": "DD-ATTENDEE:06",
+          "statement": "read AttendeesFile next record"
+        },
+        {
+          "program": "BarnCampReport",
+          "line": 76,
+          "statement": "display function trim(Name) \" says '\" function trim (Diet) \"'\""
+        }
+      ],
+      "evidence": "The program reads the Diet field from the AttendeesFile and displays it in the logging output.",
+      "analysed_program": "BARNCAMPREPORT",
+      "source_copybook_path": "",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "Name",
+      "pii_category": "names",
+      "source_program": "EXPORTATTENDEES",
+      "source_copybook": "DD-ATTENDEE",
+      "source_line": 0,
+      "sink_program": "EXPORTATTENDEES",
+      "sink_line": 68,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "ExportAttendees",
+          "line": "DD-ATTENDEE:0",
+          "statement": "Name"
+        },
+        {
+          "program": "ExportAttendees",
+          "line": "56",
+          "statement": "trim(Name)"
+        },
+        {
+          "program": "ExportAttendees",
+          "line": "77",
+          "statement": "into CSVFileOutputLine"
+        },
+        {
+          "program": "ExportAttendees",
+          "line": "79",
+          "statement": "write CSVFileOutputLine"
+        }
+      ],
+      "evidence": "The Name field is read from the AttendeesFile and written to the CSVFile.",
+      "analysed_program": "EXPORTATTENDEES",
+      "source_copybook_path": "",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "Email",
+      "pii_category": "contact_details",
+      "source_program": "EXPORTATTENDEES",
+      "source_copybook": "DD-ATTENDEE",
+      "source_line": 0,
+      "sink_program": "EXPORTATTENDEES",
+      "sink_line": 70,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "ExportAttendees",
+          "line": "DD-ATTENDEE:0",
+          "statement": "Email"
+        },
+        {
+          "program": "ExportAttendees",
+          "line": "60",
+          "statement": "trim(Email)"
+        },
+        {
+          "program": "ExportAttendees",
+          "line": "77",
+          "statement": "into CSVFileOutputLine"
+        },
+        {
+          "program": "ExportAttendees",
+          "line": "79",
+          "statement": "write CSVFileOutputLine"
+        }
+      ],
+      "evidence": "The Email field is read from the AttendeesFile and written to the CSVFile.",
+      "analysed_program": "EXPORTATTENDEES",
+      "source_copybook_path": "",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "Telephone",
+      "pii_category": "contact_details",
+      "source_program": "EXPORTATTENDEES",
+      "source_copybook": "DD-ATTENDEE",
+      "source_line": 0,
+      "sink_program": "EXPORTATTENDEES",
+      "sink_line": 72,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "ExportAttendees",
+          "line": "DD-ATTENDEE:0",
+          "statement": "Telephone"
+        },
+        {
+          "program": "ExportAttendees",
+          "line": "68",
+          "statement": "trim(Telephone)"
+        },
+        {
+          "program": "ExportAttendees",
+          "line": "77",
+          "statement": "into CSVFileOutputLine"
+        },
+        {
+          "program": "ExportAttendees",
+          "line": "79",
+          "statement": "write CSVFileOutputLine"
+        }
+      ],
+      "evidence": "The Telephone field is read from the AttendeesFile and written to the CSVFile.",
+      "analysed_program": "EXPORTATTENDEES",
+      "source_copybook_path": "",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "Name of Attendee",
+      "pii_category": "names",
+      "source_program": "IMPORTATTENDEES",
+      "source_copybook": "",
+      "source_line": 70,
+      "sink_program": "IMPORTATTENDEES",
+      "sink_line": 104,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "ImportAttendees",
+          "line": 70,
+          "statement": "unstring CSVFileInputLine delimited by \",\" into Name of Attendee,"
+        },
+        {
+          "program": "ImportAttendees",
+          "line": 104,
+          "statement": "write AttendeeRecord from Attendee"
+        }
+      ],
+      "evidence": "The name of the attendee is read from the CSV file and written to the AttendeesFile database.",
+      "analysed_program": "IMPORTATTENDEES",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "Email of Attendee",
+      "pii_category": "contact details",
+      "source_program": "IMPORTATTENDEES",
+      "source_copybook": "",
+      "source_line": 71,
+      "sink_program": "IMPORTATTENDEES",
+      "sink_line": 104,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "ImportAttendees",
+          "line": 71,
+          "statement": "unstring CSVFileInputLine delimited by \",\" into Email of Attendee,"
+        },
+        {
+          "program": "ImportAttendees",
+          "line": 104,
+          "statement": "write AttendeeRecord from Attendee"
+        }
+      ],
+      "evidence": "The email of the attendee is read from the CSV file and written to the AttendeesFile database.",
+      "analysed_program": "IMPORTATTENDEES",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "Telephone of Attendee",
+      "pii_category": "contact details",
+      "source_program": "IMPORTATTENDEES",
+      "source_copybook": "",
+      "source_line": 76,
+      "sink_program": "IMPORTATTENDEES",
+      "sink_line": 104,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "ImportAttendees",
+          "line": 76,
+          "statement": "unstring CSVFileInputLine delimited by \",\" into Telephone of Attendee,"
+        },
+        {
+          "program": "ImportAttendees",
+          "line": 104,
+          "statement": "write AttendeeRecord from Attendee"
+        }
+      ],
+      "evidence": "The telephone number of the attendee is read from the CSV file and written to the AttendeesFile database.",
+      "analysed_program": "IMPORTATTENDEES",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "AuthCode of Attendee",
+      "pii_category": "identifiers",
+      "source_program": "IMPORTATTENDEES",
+      "source_copybook": "",
+      "source_line": 72,
+      "sink_program": "IMPORTATTENDEES",
+      "sink_line": 104,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "ImportAttendees",
+          "line": 72,
+          "statement": "unstring CSVFileInputLine delimited by \",\" into AuthCode of Attendee,"
+        },
+        {
+          "program": "ImportAttendees",
+          "line": 104,
+          "statement": "write AttendeeRecord from Attendee"
+        }
+      ],
+      "evidence": "The authorization code of the attendee is read from the CSV file and written to the AttendeesFile database.",
+      "analysed_program": "IMPORTATTENDEES",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "AuthCode of Attendee",
+      "pii_category": "identifiers",
+      "source_program": "IMPORTATTENDEES",
+      "source_copybook": "",
+      "source_line": 72,
+      "sink_program": "IMPORTATTENDEES",
+      "sink_line": 107,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "ImportAttendees",
+          "line": 72,
+          "statement": "unstring CSVFileInputLine delimited by \",\" into AuthCode of Attendee,"
+        },
+        {
+          "program": "ImportAttendees",
+          "line": 107,
+          "statement": "display \"Record for \" AuthCode of Attendee \"  already exists\""
+        }
+      ],
+      "evidence": "The authorization code of the attendee is read from the CSV file and logged when a record already exists.",
+      "analysed_program": "IMPORTATTENDEES",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "AuthCode of Attendee",
+      "pii_category": "identifiers",
+      "source_program": "IMPORTATTENDEES",
+      "source_copybook": "",
+      "source_line": 72,
+      "sink_program": "IMPORTATTENDEES",
+      "sink_line": 109,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "ImportAttendees",
+          "line": 72,
+          "statement": "unstring CSVFileInputLine delimited by \",\" into AuthCode of Attendee,"
+        },
+        {
+          "program": "ImportAttendees",
+          "line": 109,
+          "statement": "display \"Error - status is \" RecordWriteStatus"
+        }
+      ],
+      "evidence": "The authorization code of the attendee is read from the CSV file and logged when an error occurs during record writing.",
+      "analysed_program": "IMPORTATTENDEES",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "AuthCode of Attendee",
+      "pii_category": "identifiers",
+      "source_program": "IMPORTATTENDEES",
+      "source_copybook": "",
+      "source_line": 72,
+      "sink_program": "IMPORTATTENDEES",
+      "sink_line": 112,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "ImportAttendees",
+          "line": 72,
+          "statement": "unstring CSVFileInputLine delimited by \",\" into AuthCode of Attendee,"
+        },
+        {
+          "program": "ImportAttendees",
+          "line": 112,
+          "statement": "display \"Imported record with authcode of \" AuthCode of Attendee"
+        }
+      ],
+      "evidence": "The authorization code of the attendee is read from the CSV file and logged when a record is successfully imported.",
+      "analysed_program": "IMPORTATTENDEES",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "Name of CurrentAttendee",
+      "pii_category": "names",
+      "source_program": "BAMS",
+      "source_copybook": "",
+      "source_line": 159,
+      "sink_program": "BAMS",
+      "sink_line": 354,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "BAMS",
+          "line": 159,
+          "statement": "using Name of CurrentAttendee"
+        },
+        {
+          "program": "BAMS",
+          "line": 354,
+          "statement": "display Name of Attendee(CurrentAttendeeNumber)"
+        }
+      ],
+      "evidence": "The name of the current attendee is displayed on the ListScreen.",
+      "analysed_program": "BAMS",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "Email of CurrentAttendee",
+      "pii_category": "contact_details",
+      "source_program": "BAMS",
+      "source_copybook": "",
+      "source_line": 161,
+      "sink_program": "BAMS",
+      "sink_line": 359,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "BAMS",
+          "line": 161,
+          "statement": "using Email of CurrentAttendee"
+        },
+        {
+          "program": "BAMS",
+          "line": 359,
+          "statement": "display Email of Attendee(CurrentAttendeeNumber)"
+        }
+      ],
+      "evidence": "The email of the current attendee is displayed on the ListScreen.",
+      "analysed_program": "BAMS",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "AuthCode of CurrentAttendee",
+      "pii_category": "identifiers",
+      "source_program": "BAMS",
+      "source_copybook": "",
+      "source_line": 155,
+      "sink_program": "BAMS",
+      "sink_line": 365,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "BAMS",
+          "line": 155,
+          "statement": "from AuthCode of CurrentAttendee"
+        },
+        {
+          "program": "BAMS",
+          "line": 365,
+          "statement": "display AuthCode of Attendee(CurrentAttendeeNumber)"
+        }
+      ],
+      "evidence": "The auth code of the current attendee is displayed on the ListScreen.",
+      "analysed_program": "BAMS",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "Name of CurrentAttendee",
+      "pii_category": "names",
+      "source_program": "BAMS",
+      "source_copybook": "",
+      "source_line": 159,
+      "sink_program": "BAMS",
+      "sink_line": 209,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "BAMS",
+          "line": 159,
+          "statement": "using Name of CurrentAttendee"
+        },
+        {
+          "program": "BAMS",
+          "line": 209,
+          "statement": "from Name of CurrentAttendee"
+        }
+      ],
+      "evidence": "The name of the current attendee is displayed on the ViewScreen.",
+      "analysed_program": "BAMS",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "Email of CurrentAttendee",
+      "pii_category": "contact_details",
+      "source_program": "BAMS",
+      "source_copybook": "",
+      "source_line": 161,
+      "sink_program": "BAMS",
+      "sink_line": 211,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "BAMS",
+          "line": 161,
+          "statement": "using Email of CurrentAttendee"
+        },
+        {
+          "program": "BAMS",
+          "line": 211,
+          "statement": "from Email of CurrentAttendee"
+        }
+      ],
+      "evidence": "The email of the current attendee is displayed on the ViewScreen.",
+      "analysed_program": "BAMS",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "Telephone of CurrentAttendee",
+      "pii_category": "contact_details",
+      "source_program": "BAMS",
+      "source_copybook": "",
+      "source_line": 163,
+      "sink_program": "BAMS",
+      "sink_line": 213,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "BAMS",
+          "line": 163,
+          "statement": "using Telephone of CurrentAttendee"
+        },
+        {
+          "program": "BAMS",
+          "line": 213,
+          "statement": "from Telephone of CurrentAttendee"
+        }
+      ],
+      "evidence": "The telephone of the current attendee is displayed on the ViewScreen.",
+      "analysed_program": "BAMS",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "AuthCode of CurrentAttendee",
+      "pii_category": "identifiers",
+      "source_program": "BAMS",
+      "source_copybook": "",
+      "source_line": 155,
+      "sink_program": "BAMS",
+      "sink_line": 207,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "BAMS",
+          "line": 155,
+          "statement": "from AuthCode of CurrentAttendee"
+        },
+        {
+          "program": "BAMS",
+          "line": 207,
+          "statement": "from AuthCode of CurrentAttendee"
+        }
+      ],
+      "evidence": "The auth code of the current attendee is displayed on the ViewScreen.",
+      "analysed_program": "BAMS",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "Name of CurrentAttendee",
+      "pii_category": "names",
+      "source_program": "BAMS",
+      "source_copybook": "",
+      "source_line": 159,
+      "sink_program": "BAMS",
+      "sink_line": 209,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "BAMS",
+          "line": 159,
+          "statement": "using Name of CurrentAttendee"
+        },
+        {
+          "program": "BAMS",
+          "line": 209,
+          "statement": "from Name of CurrentAttendee"
+        }
+      ],
+      "evidence": "The name of the current attendee is displayed on the ViewScreen.",
+      "analysed_program": "BAMS",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "Email of CurrentAttendee",
+      "pii_category": "contact_details",
+      "source_program": "BAMS",
+      "source_copybook": "",
+      "source_line": 161,
+      "sink_program": "BAMS",
+      "sink_line": 211,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "BAMS",
+          "line": 161,
+          "statement": "using Email of CurrentAttendee"
+        },
+        {
+          "program": "BAMS",
+          "line": 211,
+          "statement": "from Email of CurrentAttendee"
+        }
+      ],
+      "evidence": "The email of the current attendee is displayed on the ViewScreen.",
+      "analysed_program": "BAMS",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "Telephone of CurrentAttendee",
+      "pii_category": "contact_details",
+      "source_program": "BAMS",
+      "source_copybook": "",
+      "source_line": 163,
+      "sink_program": "BAMS",
+      "sink_line": 213,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "BAMS",
+          "line": 163,
+          "statement": "using Telephone of CurrentAttendee"
+        },
+        {
+          "program": "BAMS",
+          "line": 213,
+          "statement": "from Telephone of CurrentAttendee"
+        }
+      ],
+      "evidence": "The telephone of the current attendee is displayed on the ViewScreen.",
+      "analysed_program": "BAMS",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "AuthCode of CurrentAttendee",
+      "pii_category": "identifiers",
+      "source_program": "BAMS",
+      "source_copybook": "",
+      "source_line": 155,
+      "sink_program": "BAMS",
+      "sink_line": 207,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "BAMS",
+          "line": 155,
+          "statement": "from AuthCode of CurrentAttendee"
+        },
+        {
+          "program": "BAMS",
+          "line": 207,
+          "statement": "from AuthCode of CurrentAttendee"
+        }
+      ],
+      "evidence": "The auth code of the current attendee is displayed on the ViewScreen.",
+      "analysed_program": "BAMS",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "Name of CurrentAttendee",
+      "pii_category": "names",
+      "source_program": "BAMS",
+      "source_copybook": "",
+      "source_line": 159,
+      "sink_program": "BAMS",
+      "sink_line": 209,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "BAMS",
+          "line": 159,
+          "statement": "using Name of CurrentAttendee"
+        },
+        {
+          "program": "BAMS",
+          "line": 209,
+          "statement": "from Name of CurrentAttendee"
+        }
+      ],
+      "evidence": "The name of the current attendee is displayed on the ViewScreen.",
+      "analysed_program": "BAMS",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "Email of CurrentAttendee",
+      "pii_category": "contact_details",
+      "source_program": "BAMS",
+      "source_copybook": "",
+      "source_line": 161,
+      "sink_program": "BAMS",
+      "sink_line": 211,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "BAMS",
+          "line": 161,
+          "statement": "using Email of CurrentAttendee"
+        },
+        {
+          "program": "BAMS",
+          "line": 211,
+          "statement": "from Email of CurrentAttendee"
+        }
+      ],
+      "evidence": "The email of the current attendee is displayed on the ViewScreen.",
+      "analysed_program": "BAMS",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "Telephone of CurrentAttendee",
+      "pii_category": "contact_details",
+      "source_program": "BAMS",
+      "source_copybook": "",
+      "source_line": 163,
+      "sink_program": "BAMS",
+      "sink_line": 213,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "BAMS",
+          "line": 163,
+          "statement": "using Telephone of CurrentAttendee"
+        },
+        {
+          "program": "BAMS",
+          "line": 213,
+          "statement": "from Telephone of CurrentAttendee"
+        }
+      ],
+      "evidence": "The telephone of the current attendee is displayed on the ViewScreen.",
+      "analysed_program": "BAMS",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "AuthCode of CurrentAttendee",
+      "pii_category": "identifiers",
+      "source_program": "BAMS",
+      "source_copybook": "",
+      "source_line": 155,
+      "sink_program": "BAMS",
+      "sink_line": 207,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "BAMS",
+          "line": 155,
+          "statement": "from AuthCode of CurrentAttendee"
+        },
+        {
+          "program": "BAMS",
+          "line": 207,
+          "statement": "from AuthCode of CurrentAttendee"
+        }
+      ],
+      "evidence": "The auth code of the current attendee is displayed on the ViewScreen.",
+      "analysed_program": "BAMS",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "Name of CurrentAttendee",
+      "pii_category": "names",
+      "source_program": "BAMS",
+      "source_copybook": "",
+      "source_line": 159,
+      "sink_program": "BAMS",
+      "sink_line": 159,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "BAMS",
+          "line": 159,
+          "statement": "using Name of CurrentAttendee"
+        },
+        {
+          "program": "BAMS",
+          "line": 159,
+          "statement": "using Name of CurrentAttendee"
+        }
+      ],
+      "evidence": "The name of the current attendee is used on the EditScreen.",
+      "analysed_program": "BAMS",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "Email of CurrentAttendee",
+      "pii_category": "contact_details",
+      "source_program": "BAMS",
+      "source_copybook": "",
+      "source_line": 161,
+      "sink_program": "BAMS",
+      "sink_line": 161,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "BAMS",
+          "line": 161,
+          "statement": "using Email of CurrentAttendee"
+        },
+        {
+          "program": "BAMS",
+          "line": 161,
+          "statement": "using Email of CurrentAttendee"
+        }
+      ],
+      "evidence": "The email of the current attendee is used on the EditScreen.",
+      "analysed_program": "BAMS",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "Telephone of CurrentAttendee",
+      "pii_category": "contact_details",
+      "source_program": "BAMS",
+      "source_copybook": "",
+      "source_line": 163,
+      "sink_program": "BAMS",
+      "sink_line": 163,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "BAMS",
+          "line": 163,
+          "statement": "using Telephone of CurrentAttendee"
+        },
+        {
+          "program": "BAMS",
+          "line": 163,
+          "statement": "using Telephone of CurrentAttendee"
+        }
+      ],
+      "evidence": "The telephone of the current attendee is used on the EditScreen.",
+      "analysed_program": "BAMS",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "AuthCode of CurrentAttendee",
+      "pii_category": "identifiers",
+      "source_program": "BAMS",
+      "source_copybook": "",
+      "source_line": 155,
+      "sink_program": "BAMS",
+      "sink_line": 155,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "BAMS",
+          "line": 155,
+          "statement": "from AuthCode of CurrentAttendee"
+        },
+        {
+          "program": "BAMS",
+          "line": 155,
+          "statement": "from AuthCode of CurrentAttendee"
+        }
+      ],
+      "evidence": "The auth code of the current attendee is used on the EditScreen.",
+      "analysed_program": "BAMS",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "Name of CurrentAttendee",
+      "pii_category": "names",
+      "source_program": "BAMS",
+      "source_copybook": "",
+      "source_line": 159,
+      "sink_program": "BAMS",
+      "sink_line": 454,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "BAMS",
+          "line": 159,
+          "statement": "using Name of CurrentAttendee"
+        },
+        {
+          "program": "BAMS",
+          "line": 454,
+          "statement": "move Attendee(CurrentRow) to BackupRecord"
+        }
+      ],
+      "evidence": "The name of the current attendee is written to the backup file during the creation of a timestamped backup.",
+      "analysed_program": "BAMS",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "Email of CurrentAttendee",
+      "pii_category": "contact_details",
+      "source_program": "BAMS",
+      "source_copybook": "",
+      "source_line": 161,
+      "sink_program": "BAMS",
+      "sink_line": 454,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "BAMS",
+          "line": 161,
+          "statement": "using Email of CurrentAttendee"
+        },
+        {
+          "program": "BAMS",
+          "line": 454,
+          "statement": "move Attendee(CurrentRow) to BackupRecord"
+        }
+      ],
+      "evidence": "The email of the current attendee is written to the backup file during the creation of a timestamped backup.",
+      "analysed_program": "BAMS",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "Telephone of CurrentAttendee",
+      "pii_category": "contact_details",
+      "source_program": "BAMS",
+      "source_copybook": "",
+      "source_line": 163,
+      "sink_program": "BAMS",
+      "sink_line": 454,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "BAMS",
+          "line": 163,
+          "statement": "using Telephone of CurrentAttendee"
+        },
+        {
+          "program": "BAMS",
+          "line": 454,
+          "statement": "move Attendee(CurrentRow) to BackupRecord"
+        }
+      ],
+      "evidence": "The telephone of the current attendee is written to the backup file during the creation of a timestamped backup.",
+      "analysed_program": "BAMS",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "AuthCode of CurrentAttendee",
+      "pii_category": "identifiers",
+      "source_program": "BAMS",
+      "source_copybook": "",
+      "source_line": 155,
+      "sink_program": "BAMS",
+      "sink_line": 454,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "BAMS",
+          "line": 155,
+          "statement": "from AuthCode of CurrentAttendee"
+        },
+        {
+          "program": "BAMS",
+          "line": 454,
+          "statement": "move Attendee(CurrentRow) to BackupRecord"
+        }
+      ],
+      "evidence": "The auth code of the current attendee is written to the backup file during the creation of a timestamped backup.",
+      "analysed_program": "BAMS",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "Name of CurrentAttendee",
+      "pii_category": "names",
+      "source_program": "BAMS",
+      "source_copybook": "",
+      "source_line": 159,
+      "sink_program": "BAMS",
+      "sink_line": 444,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "BAMS",
+          "line": 159,
+          "statement": "using Name of CurrentAttendee"
+        },
+        {
+          "program": "BAMS",
+          "line": 444,
+          "statement": "rewrite AttendeeRecord from Attendee(CurrentAttendeeNumber)"
+        }
+      ],
+      "evidence": "The name of the current attendee is rewritten to the AttendeesFile during the save operation.",
+      "analysed_program": "BAMS",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "Email of CurrentAttendee",
+      "pii_category": "contact_details",
+      "source_program": "BAMS",
+      "source_copybook": "",
+      "source_line": 161,
+      "sink_program": "BAMS",
+      "sink_line": 444,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "BAMS",
+          "line": 161,
+          "statement": "using Email of CurrentAttendee"
+        },
+        {
+          "program": "BAMS",
+          "line": 444,
+          "statement": "rewrite AttendeeRecord from Attendee(CurrentAttendeeNumber)"
+        }
+      ],
+      "evidence": "The email of the current attendee is rewritten to the AttendeesFile during the save operation.",
+      "analysed_program": "BAMS",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "Telephone of CurrentAttendee",
+      "pii_category": "contact_details",
+      "source_program": "BAMS",
+      "source_copybook": "",
+      "source_line": 163,
+      "sink_program": "BAMS",
+      "sink_line": 444,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "BAMS",
+          "line": 163,
+          "statement": "using Telephone of CurrentAttendee"
+        },
+        {
+          "program": "BAMS",
+          "line": 444,
+          "statement": "rewrite AttendeeRecord from Attendee(CurrentAttendeeNumber)"
+        }
+      ],
+      "evidence": "The telephone of the current attendee is rewritten to the AttendeesFile during the save operation.",
+      "analysed_program": "BAMS",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "AuthCode of CurrentAttendee",
+      "pii_category": "identifiers",
+      "source_program": "BAMS",
+      "source_copybook": "",
+      "source_line": 155,
+      "sink_program": "BAMS",
+      "sink_line": 444,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "BAMS",
+          "line": 155,
+          "statement": "from AuthCode of CurrentAttendee"
+        },
+        {
+          "program": "BAMS",
+          "line": 444,
+          "statement": "rewrite AttendeeRecord from Attendee(CurrentAttendeeNumber)"
+        }
+      ],
+      "evidence": "The auth code of the current attendee is rewritten to the AttendeesFile during the save operation.",
+      "analysed_program": "BAMS",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "Name of CurrentAttendee",
+      "pii_category": "names",
+      "source_program": "BAMS",
+      "source_copybook": "",
+      "source_line": 159,
+      "sink_program": "BAMS",
+      "sink_line": 441,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "BAMS",
+          "line": 159,
+          "statement": "using Name of CurrentAttendee"
+        },
+        {
+          "program": "BAMS",
+          "line": 441,
+          "statement": "write AttendeeRecord from Attendee(CurrentAttendeeNumber)"
+        }
+      ],
+      "evidence": "The name of the current attendee is written to the AttendeesFile during the addition of a new attendee.",
+      "analysed_program": "BAMS",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "Email of CurrentAttendee",
+      "pii_category": "contact_details",
+      "source_program": "BAMS",
+      "source_copybook": "",
+      "source_line": 161,
+      "sink_program": "BAMS",
+      "sink_line": 441,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "BAMS",
+          "line": 161,
+          "statement": "using Email of CurrentAttendee"
+        },
+        {
+          "program": "BAMS",
+          "line": 441,
+          "statement": "write AttendeeRecord from Attendee(CurrentAttendeeNumber)"
+        }
+      ],
+      "evidence": "The email of the current attendee is written to the AttendeesFile during the addition of a new attendee.",
+      "analysed_program": "BAMS",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "Telephone of CurrentAttendee",
+      "pii_category": "contact_details",
+      "source_program": "BAMS",
+      "source_copybook": "",
+      "source_line": 163,
+      "sink_program": "BAMS",
+      "sink_line": 441,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "BAMS",
+          "line": 163,
+          "statement": "using Telephone of CurrentAttendee"
+        },
+        {
+          "program": "BAMS",
+          "line": 441,
+          "statement": "write AttendeeRecord from Attendee(CurrentAttendeeNumber)"
+        }
+      ],
+      "evidence": "The telephone of the current attendee is written to the AttendeesFile during the addition of a new attendee.",
+      "analysed_program": "BAMS",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "AuthCode of CurrentAttendee",
+      "pii_category": "identifiers",
+      "source_program": "BAMS",
+      "source_copybook": "",
+      "source_line": 155,
+      "sink_program": "BAMS",
+      "sink_line": 441,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "BAMS",
+          "line": 155,
+          "statement": "from AuthCode of CurrentAttendee"
+        },
+        {
+          "program": "BAMS",
+          "line": 441,
+          "statement": "write AttendeeRecord from Attendee(CurrentAttendeeNumber)"
+        }
+      ],
+      "evidence": "The auth code of the current attendee is written to the AttendeesFile during the addition of a new attendee.",
+      "analysed_program": "BAMS",
+      "locality": "intra_program"
+    }
+  ]
+}

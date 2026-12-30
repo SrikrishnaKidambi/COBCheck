@@ -1,0 +1,2174 @@
+{
+  "cobcheck_version": "0.1.0",
+  "generated_at": "2026-12-24T05:01:59.611906+00:00",
+  "total_violations": 35,
+  "violations": [
+    {
+      "violation_id": "V-0001",
+      "rule_id": "R2",
+      "gdpr_article": "Art. 6(1)",
+      "severity": "medium",
+      "pii_field": "ACCOUNT-SAV-BAL",
+      "pii_category": "account",
+      "source": {
+        "program": "WBGCASH",
+        "copybook": "",
+        "line": 59
+      },
+      "sink": {
+        "kind": "network_transfer",
+        "program": "WBGCASH",
+        "line": 186
+      },
+      "flow_path": [
+        {
+          "program": "WBGCASH",
+          "line": 59,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBGCASH",
+          "line": 97,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBGCASH",
+          "line": 96,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBGCASH",
+          "line": 92,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBGCASH",
+          "line": 186,
+          "stmt": "ExecCicsStmt"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "WBGCASH"
+      ],
+      "boundaries": [],
+      "rationale": "ACCOUNT-SAV-BAL is processed on a path reaching WBGCASH (line 186) with no recognised lawful-basis indicator (is_guard — e.g. a consent-flag check) on any node between source and sink. Consent is one of six Art. 6(1) bases, so this is an absence-of-evidence finding, not a positive finding of unlawfulness.",
+      "remediation": "No lawful-basis indicator found on the path to ACCOUNT-SAV-BAL's sink in WBGCASH. Confirm which Art. 6(1) basis applies (consent, contract, legal obligation, vital interests, public task, or legitimate interests) and, if consent, that a check such as IF CONSENT-FLAG = 'Y' actually gates this path."
+    },
+    {
+      "violation_id": "V-0002",
+      "rule_id": "R3",
+      "gdpr_article": "Art. 44",
+      "severity": "critical",
+      "pii_field": "ACCOUNT-SAV-BAL",
+      "pii_category": "account",
+      "source": {
+        "program": "WBGCASH",
+        "copybook": "",
+        "line": 59
+      },
+      "sink": {
+        "kind": "network_transfer",
+        "program": "WBGCASH",
+        "line": 186
+      },
+      "flow_path": [
+        {
+          "program": "WBGCASH",
+          "line": 59,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBGCASH",
+          "line": 97,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBGCASH",
+          "line": 96,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBGCASH",
+          "line": 92,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBGCASH",
+          "line": 186,
+          "stmt": "ExecCicsStmt"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "WBGCASH"
+      ],
+      "boundaries": [],
+      "rationale": "ACCOUNT-SAV-BAL flows to a sink in WBGCASH (line 186) classified network_transfer — the destination's name/target matched an external-transfer keyword (e.g. EXPORT/TRANSFER), so the data appears to leave the processing system. Art. 44 requires an Art. 45-49 mechanism for any such transfer; static analysis cannot confirm which, if any, applies.",
+      "remediation": "ACCOUNT-SAV-BAL appears to be transferred outside the processing system from WBGCASH. Confirm an Art. 45 adequacy decision, Art. 46 appropriate safeguards (e.g. SCCs), Art. 47 BCRs, or an Art. 49 derogation applies to this transfer."
+    },
+    {
+      "violation_id": "V-0003",
+      "rule_id": "R2",
+      "gdpr_article": "Art. 6(1)",
+      "severity": "medium",
+      "pii_field": "EC-INVALID-ACCT",
+      "pii_category": "account",
+      "source": {
+        "program": "WBGCASH",
+        "copybook": "",
+        "line": 101
+      },
+      "sink": {
+        "kind": "network_transfer",
+        "program": "WBGCASH",
+        "line": 186
+      },
+      "flow_path": [
+        {
+          "program": "WBGCASH",
+          "line": 101,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBGCASH",
+          "line": 95,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBGCASH",
+          "line": 93,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBGCASH",
+          "line": 92,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBGCASH",
+          "line": 186,
+          "stmt": "ExecCicsStmt"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "WBGCASH"
+      ],
+      "boundaries": [],
+      "rationale": "EC-INVALID-ACCT is processed on a path reaching WBGCASH (line 186) with no recognised lawful-basis indicator (is_guard — e.g. a consent-flag check) on any node between source and sink. Consent is one of six Art. 6(1) bases, so this is an absence-of-evidence finding, not a positive finding of unlawfulness.",
+      "remediation": "No lawful-basis indicator found on the path to EC-INVALID-ACCT's sink in WBGCASH. Confirm which Art. 6(1) basis applies (consent, contract, legal obligation, vital interests, public task, or legitimate interests) and, if consent, that a check such as IF CONSENT-FLAG = 'Y' actually gates this path."
+    },
+    {
+      "violation_id": "V-0004",
+      "rule_id": "R3",
+      "gdpr_article": "Art. 44",
+      "severity": "critical",
+      "pii_field": "EC-INVALID-ACCT",
+      "pii_category": "account",
+      "source": {
+        "program": "WBGCASH",
+        "copybook": "",
+        "line": 101
+      },
+      "sink": {
+        "kind": "network_transfer",
+        "program": "WBGCASH",
+        "line": 186
+      },
+      "flow_path": [
+        {
+          "program": "WBGCASH",
+          "line": 101,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBGCASH",
+          "line": 95,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBGCASH",
+          "line": 93,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBGCASH",
+          "line": 92,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBGCASH",
+          "line": 186,
+          "stmt": "ExecCicsStmt"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "WBGCASH"
+      ],
+      "boundaries": [],
+      "rationale": "EC-INVALID-ACCT flows to a sink in WBGCASH (line 186) classified network_transfer — the destination's name/target matched an external-transfer keyword (e.g. EXPORT/TRANSFER), so the data appears to leave the processing system. Art. 44 requires an Art. 45-49 mechanism for any such transfer; static analysis cannot confirm which, if any, applies.",
+      "remediation": "EC-INVALID-ACCT appears to be transferred outside the processing system from WBGCASH. Confirm an Art. 45 adequacy decision, Art. 46 appropriate safeguards (e.g. SCCs), Art. 47 BCRs, or an Art. 49 derogation applies to this transfer."
+    },
+    {
+      "violation_id": "V-0005",
+      "rule_id": "R2",
+      "gdpr_article": "Art. 6(1)",
+      "severity": "medium",
+      "pii_field": "IA-AMOUNT",
+      "pii_category": "account",
+      "source": {
+        "program": "WBGCASH",
+        "copybook": "",
+        "line": 90
+      },
+      "sink": {
+        "kind": "network_transfer",
+        "program": "WBGCASH",
+        "line": 186
+      },
+      "flow_path": [
+        {
+          "program": "WBGCASH",
+          "line": 90,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBGCASH",
+          "line": 53,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBGCASH",
+          "line": 97,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBGCASH",
+          "line": 96,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBGCASH",
+          "line": 92,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBGCASH",
+          "line": 186,
+          "stmt": "ExecCicsStmt"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "WBGCASH"
+      ],
+      "boundaries": [],
+      "rationale": "IA-AMOUNT is processed on a path reaching WBGCASH (line 186) with no recognised lawful-basis indicator (is_guard — e.g. a consent-flag check) on any node between source and sink. Consent is one of six Art. 6(1) bases, so this is an absence-of-evidence finding, not a positive finding of unlawfulness.",
+      "remediation": "No lawful-basis indicator found on the path to IA-AMOUNT's sink in WBGCASH. Confirm which Art. 6(1) basis applies (consent, contract, legal obligation, vital interests, public task, or legitimate interests) and, if consent, that a check such as IF CONSENT-FLAG = 'Y' actually gates this path."
+    },
+    {
+      "violation_id": "V-0006",
+      "rule_id": "R3",
+      "gdpr_article": "Art. 44",
+      "severity": "critical",
+      "pii_field": "IA-AMOUNT",
+      "pii_category": "account",
+      "source": {
+        "program": "WBGCASH",
+        "copybook": "",
+        "line": 90
+      },
+      "sink": {
+        "kind": "network_transfer",
+        "program": "WBGCASH",
+        "line": 186
+      },
+      "flow_path": [
+        {
+          "program": "WBGCASH",
+          "line": 90,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBGCASH",
+          "line": 53,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBGCASH",
+          "line": 97,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBGCASH",
+          "line": 96,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBGCASH",
+          "line": 92,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBGCASH",
+          "line": 186,
+          "stmt": "ExecCicsStmt"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "WBGCASH"
+      ],
+      "boundaries": [],
+      "rationale": "IA-AMOUNT flows to a sink in WBGCASH (line 186) classified network_transfer — the destination's name/target matched an external-transfer keyword (e.g. EXPORT/TRANSFER), so the data appears to leave the processing system. Art. 44 requires an Art. 45-49 mechanism for any such transfer; static analysis cannot confirm which, if any, applies.",
+      "remediation": "IA-AMOUNT appears to be transferred outside the processing system from WBGCASH. Confirm an Art. 45 adequacy decision, Art. 46 appropriate safeguards (e.g. SCCs), Art. 47 BCRs, or an Art. 49 derogation applies to this transfer."
+    },
+    {
+      "violation_id": "V-0007",
+      "rule_id": "R2",
+      "gdpr_article": "Art. 6(1)",
+      "severity": "medium",
+      "pii_field": "EC-INVALID-ACCT",
+      "pii_category": "account",
+      "source": {
+        "program": "WBGETACC",
+        "copybook": "",
+        "line": 96
+      },
+      "sink": {
+        "kind": "network_transfer",
+        "program": "WBGETACC",
+        "line": 172
+      },
+      "flow_path": [
+        {
+          "program": "WBGETACC",
+          "line": 96,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBGETACC",
+          "line": 87,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBGETACC",
+          "line": 85,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBGETACC",
+          "line": 84,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBGETACC",
+          "line": 172,
+          "stmt": "ExecCicsStmt"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "WBGETACC"
+      ],
+      "boundaries": [],
+      "rationale": "EC-INVALID-ACCT is processed on a path reaching WBGETACC (line 172) with no recognised lawful-basis indicator (is_guard — e.g. a consent-flag check) on any node between source and sink. Consent is one of six Art. 6(1) bases, so this is an absence-of-evidence finding, not a positive finding of unlawfulness.",
+      "remediation": "No lawful-basis indicator found on the path to EC-INVALID-ACCT's sink in WBGETACC. Confirm which Art. 6(1) basis applies (consent, contract, legal obligation, vital interests, public task, or legitimate interests) and, if consent, that a check such as IF CONSENT-FLAG = 'Y' actually gates this path."
+    },
+    {
+      "violation_id": "V-0008",
+      "rule_id": "R3",
+      "gdpr_article": "Art. 44",
+      "severity": "critical",
+      "pii_field": "EC-INVALID-ACCT",
+      "pii_category": "account",
+      "source": {
+        "program": "WBGETACC",
+        "copybook": "",
+        "line": 96
+      },
+      "sink": {
+        "kind": "network_transfer",
+        "program": "WBGETACC",
+        "line": 172
+      },
+      "flow_path": [
+        {
+          "program": "WBGETACC",
+          "line": 96,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBGETACC",
+          "line": 87,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBGETACC",
+          "line": 85,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBGETACC",
+          "line": 84,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBGETACC",
+          "line": 172,
+          "stmt": "ExecCicsStmt"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "WBGETACC"
+      ],
+      "boundaries": [],
+      "rationale": "EC-INVALID-ACCT flows to a sink in WBGETACC (line 172) classified network_transfer — the destination's name/target matched an external-transfer keyword (e.g. EXPORT/TRANSFER), so the data appears to leave the processing system. Art. 44 requires an Art. 45-49 mechanism for any such transfer; static analysis cannot confirm which, if any, applies.",
+      "remediation": "EC-INVALID-ACCT appears to be transferred outside the processing system from WBGETACC. Confirm an Art. 45 adequacy decision, Art. 46 appropriate safeguards (e.g. SCCs), Art. 47 BCRs, or an Art. 49 derogation applies to this transfer."
+    },
+    {
+      "violation_id": "V-0009",
+      "rule_id": "R2",
+      "gdpr_article": "Art. 6(1)",
+      "severity": "medium",
+      "pii_field": "ACCOUNT-CHK-BAL",
+      "pii_category": "account",
+      "source": {
+        "program": "WBGETBAL",
+        "copybook": "",
+        "line": 53
+      },
+      "sink": {
+        "kind": "network_transfer",
+        "program": "WBGETBAL",
+        "line": 165
+      },
+      "flow_path": [
+        {
+          "program": "WBGETBAL",
+          "line": 53,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBGETBAL",
+          "line": 90,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBGETBAL",
+          "line": 89,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBGETBAL",
+          "line": 85,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBGETBAL",
+          "line": 165,
+          "stmt": "ExecCicsStmt"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "WBGETBAL"
+      ],
+      "boundaries": [],
+      "rationale": "ACCOUNT-CHK-BAL is processed on a path reaching WBGETBAL (line 165) with no recognised lawful-basis indicator (is_guard — e.g. a consent-flag check) on any node between source and sink. Consent is one of six Art. 6(1) bases, so this is an absence-of-evidence finding, not a positive finding of unlawfulness.",
+      "remediation": "No lawful-basis indicator found on the path to ACCOUNT-CHK-BAL's sink in WBGETBAL. Confirm which Art. 6(1) basis applies (consent, contract, legal obligation, vital interests, public task, or legitimate interests) and, if consent, that a check such as IF CONSENT-FLAG = 'Y' actually gates this path."
+    },
+    {
+      "violation_id": "V-0010",
+      "rule_id": "R3",
+      "gdpr_article": "Art. 44",
+      "severity": "critical",
+      "pii_field": "ACCOUNT-CHK-BAL",
+      "pii_category": "account",
+      "source": {
+        "program": "WBGETBAL",
+        "copybook": "",
+        "line": 53
+      },
+      "sink": {
+        "kind": "network_transfer",
+        "program": "WBGETBAL",
+        "line": 165
+      },
+      "flow_path": [
+        {
+          "program": "WBGETBAL",
+          "line": 53,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBGETBAL",
+          "line": 90,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBGETBAL",
+          "line": 89,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBGETBAL",
+          "line": 85,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBGETBAL",
+          "line": 165,
+          "stmt": "ExecCicsStmt"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "WBGETBAL"
+      ],
+      "boundaries": [],
+      "rationale": "ACCOUNT-CHK-BAL flows to a sink in WBGETBAL (line 165) classified network_transfer — the destination's name/target matched an external-transfer keyword (e.g. EXPORT/TRANSFER), so the data appears to leave the processing system. Art. 44 requires an Art. 45-49 mechanism for any such transfer; static analysis cannot confirm which, if any, applies.",
+      "remediation": "ACCOUNT-CHK-BAL appears to be transferred outside the processing system from WBGETBAL. Confirm an Art. 45 adequacy decision, Art. 46 appropriate safeguards (e.g. SCCs), Art. 47 BCRs, or an Art. 49 derogation applies to this transfer."
+    },
+    {
+      "violation_id": "V-0011",
+      "rule_id": "R2",
+      "gdpr_article": "Art. 6(1)",
+      "severity": "medium",
+      "pii_field": "ACCOUNT-SAV-BAL",
+      "pii_category": "account",
+      "source": {
+        "program": "WBGETBAL",
+        "copybook": "",
+        "line": 59
+      },
+      "sink": {
+        "kind": "network_transfer",
+        "program": "WBGETBAL",
+        "line": 165
+      },
+      "flow_path": [
+        {
+          "program": "WBGETBAL",
+          "line": 59,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBGETBAL",
+          "line": 90,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBGETBAL",
+          "line": 89,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBGETBAL",
+          "line": 85,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBGETBAL",
+          "line": 165,
+          "stmt": "ExecCicsStmt"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "WBGETBAL"
+      ],
+      "boundaries": [],
+      "rationale": "ACCOUNT-SAV-BAL is processed on a path reaching WBGETBAL (line 165) with no recognised lawful-basis indicator (is_guard — e.g. a consent-flag check) on any node between source and sink. Consent is one of six Art. 6(1) bases, so this is an absence-of-evidence finding, not a positive finding of unlawfulness.",
+      "remediation": "No lawful-basis indicator found on the path to ACCOUNT-SAV-BAL's sink in WBGETBAL. Confirm which Art. 6(1) basis applies (consent, contract, legal obligation, vital interests, public task, or legitimate interests) and, if consent, that a check such as IF CONSENT-FLAG = 'Y' actually gates this path."
+    },
+    {
+      "violation_id": "V-0012",
+      "rule_id": "R3",
+      "gdpr_article": "Art. 44",
+      "severity": "critical",
+      "pii_field": "ACCOUNT-SAV-BAL",
+      "pii_category": "account",
+      "source": {
+        "program": "WBGETBAL",
+        "copybook": "",
+        "line": 59
+      },
+      "sink": {
+        "kind": "network_transfer",
+        "program": "WBGETBAL",
+        "line": 165
+      },
+      "flow_path": [
+        {
+          "program": "WBGETBAL",
+          "line": 59,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBGETBAL",
+          "line": 90,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBGETBAL",
+          "line": 89,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBGETBAL",
+          "line": 85,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBGETBAL",
+          "line": 165,
+          "stmt": "ExecCicsStmt"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "WBGETBAL"
+      ],
+      "boundaries": [],
+      "rationale": "ACCOUNT-SAV-BAL flows to a sink in WBGETBAL (line 165) classified network_transfer — the destination's name/target matched an external-transfer keyword (e.g. EXPORT/TRANSFER), so the data appears to leave the processing system. Art. 44 requires an Art. 45-49 mechanism for any such transfer; static analysis cannot confirm which, if any, applies.",
+      "remediation": "ACCOUNT-SAV-BAL appears to be transferred outside the processing system from WBGETBAL. Confirm an Art. 45 adequacy decision, Art. 46 appropriate safeguards (e.g. SCCs), Art. 47 BCRs, or an Art. 49 derogation applies to this transfer."
+    },
+    {
+      "violation_id": "V-0013",
+      "rule_id": "R2",
+      "gdpr_article": "Art. 6(1)",
+      "severity": "medium",
+      "pii_field": "EC-INVALID-ACCT",
+      "pii_category": "account",
+      "source": {
+        "program": "WBGETBAL",
+        "copybook": "",
+        "line": 94
+      },
+      "sink": {
+        "kind": "network_transfer",
+        "program": "WBGETBAL",
+        "line": 165
+      },
+      "flow_path": [
+        {
+          "program": "WBGETBAL",
+          "line": 94,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBGETBAL",
+          "line": 88,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBGETBAL",
+          "line": 86,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBGETBAL",
+          "line": 85,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBGETBAL",
+          "line": 165,
+          "stmt": "ExecCicsStmt"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "WBGETBAL"
+      ],
+      "boundaries": [],
+      "rationale": "EC-INVALID-ACCT is processed on a path reaching WBGETBAL (line 165) with no recognised lawful-basis indicator (is_guard — e.g. a consent-flag check) on any node between source and sink. Consent is one of six Art. 6(1) bases, so this is an absence-of-evidence finding, not a positive finding of unlawfulness.",
+      "remediation": "No lawful-basis indicator found on the path to EC-INVALID-ACCT's sink in WBGETBAL. Confirm which Art. 6(1) basis applies (consent, contract, legal obligation, vital interests, public task, or legitimate interests) and, if consent, that a check such as IF CONSENT-FLAG = 'Y' actually gates this path."
+    },
+    {
+      "violation_id": "V-0014",
+      "rule_id": "R3",
+      "gdpr_article": "Art. 44",
+      "severity": "critical",
+      "pii_field": "EC-INVALID-ACCT",
+      "pii_category": "account",
+      "source": {
+        "program": "WBGETBAL",
+        "copybook": "",
+        "line": 94
+      },
+      "sink": {
+        "kind": "network_transfer",
+        "program": "WBGETBAL",
+        "line": 165
+      },
+      "flow_path": [
+        {
+          "program": "WBGETBAL",
+          "line": 94,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBGETBAL",
+          "line": 88,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBGETBAL",
+          "line": 86,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBGETBAL",
+          "line": 85,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBGETBAL",
+          "line": 165,
+          "stmt": "ExecCicsStmt"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "WBGETBAL"
+      ],
+      "boundaries": [],
+      "rationale": "EC-INVALID-ACCT flows to a sink in WBGETBAL (line 165) classified network_transfer — the destination's name/target matched an external-transfer keyword (e.g. EXPORT/TRANSFER), so the data appears to leave the processing system. Art. 44 requires an Art. 45-49 mechanism for any such transfer; static analysis cannot confirm which, if any, applies.",
+      "remediation": "EC-INVALID-ACCT appears to be transferred outside the processing system from WBGETBAL. Confirm an Art. 45 adequacy decision, Art. 46 appropriate safeguards (e.g. SCCs), Art. 47 BCRs, or an Art. 49 derogation applies to this transfer."
+    },
+    {
+      "violation_id": "V-0015",
+      "rule_id": "R2",
+      "gdpr_article": "Art. 6(1)",
+      "severity": "medium",
+      "pii_field": "EC-INVALID-ACCT",
+      "pii_category": "account",
+      "source": {
+        "program": "WBGSTMT",
+        "copybook": "",
+        "line": 105
+      },
+      "sink": {
+        "kind": "network_transfer",
+        "program": "WBGSTMT",
+        "line": 180
+      },
+      "flow_path": [
+        {
+          "program": "WBGSTMT",
+          "line": 105,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBGSTMT",
+          "line": 91,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBGSTMT",
+          "line": 89,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBGSTMT",
+          "line": 88,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBGSTMT",
+          "line": 180,
+          "stmt": "ExecCicsStmt"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "WBGSTMT"
+      ],
+      "boundaries": [],
+      "rationale": "EC-INVALID-ACCT is processed on a path reaching WBGSTMT (line 180) with no recognised lawful-basis indicator (is_guard — e.g. a consent-flag check) on any node between source and sink. Consent is one of six Art. 6(1) bases, so this is an absence-of-evidence finding, not a positive finding of unlawfulness.",
+      "remediation": "No lawful-basis indicator found on the path to EC-INVALID-ACCT's sink in WBGSTMT. Confirm which Art. 6(1) basis applies (consent, contract, legal obligation, vital interests, public task, or legitimate interests) and, if consent, that a check such as IF CONSENT-FLAG = 'Y' actually gates this path."
+    },
+    {
+      "violation_id": "V-0016",
+      "rule_id": "R3",
+      "gdpr_article": "Art. 44",
+      "severity": "critical",
+      "pii_field": "EC-INVALID-ACCT",
+      "pii_category": "account",
+      "source": {
+        "program": "WBGSTMT",
+        "copybook": "",
+        "line": 105
+      },
+      "sink": {
+        "kind": "network_transfer",
+        "program": "WBGSTMT",
+        "line": 180
+      },
+      "flow_path": [
+        {
+          "program": "WBGSTMT",
+          "line": 105,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBGSTMT",
+          "line": 91,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBGSTMT",
+          "line": 89,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBGSTMT",
+          "line": 88,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBGSTMT",
+          "line": 180,
+          "stmt": "ExecCicsStmt"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "WBGSTMT"
+      ],
+      "boundaries": [],
+      "rationale": "EC-INVALID-ACCT flows to a sink in WBGSTMT (line 180) classified network_transfer — the destination's name/target matched an external-transfer keyword (e.g. EXPORT/TRANSFER), so the data appears to leave the processing system. Art. 44 requires an Art. 45-49 mechanism for any such transfer; static analysis cannot confirm which, if any, applies.",
+      "remediation": "EC-INVALID-ACCT appears to be transferred outside the processing system from WBGSTMT. Confirm an Art. 45 adequacy decision, Art. 46 appropriate safeguards (e.g. SCCs), Art. 47 BCRs, or an Art. 49 derogation applies to this transfer."
+    },
+    {
+      "violation_id": "V-0017",
+      "rule_id": "R2",
+      "gdpr_article": "Art. 6(1)",
+      "severity": "medium",
+      "pii_field": "TXN-ACCT-NUM",
+      "pii_category": "account",
+      "source": {
+        "program": "WBGSTMT",
+        "copybook": "",
+        "line": 69
+      },
+      "sink": {
+        "kind": "network_transfer",
+        "program": "WBGSTMT",
+        "line": 180
+      },
+      "flow_path": [
+        {
+          "program": "WBGSTMT",
+          "line": 69,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBGSTMT",
+          "line": 94,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBGSTMT",
+          "line": 93,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBGSTMT",
+          "line": 118,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBGSTMT",
+          "line": 180,
+          "stmt": "ExecCicsStmt"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "WBGSTMT"
+      ],
+      "boundaries": [],
+      "rationale": "TXN-ACCT-NUM is processed on a path reaching WBGSTMT (line 180) with no recognised lawful-basis indicator (is_guard — e.g. a consent-flag check) on any node between source and sink. Consent is one of six Art. 6(1) bases, so this is an absence-of-evidence finding, not a positive finding of unlawfulness.",
+      "remediation": "No lawful-basis indicator found on the path to TXN-ACCT-NUM's sink in WBGSTMT. Confirm which Art. 6(1) basis applies (consent, contract, legal obligation, vital interests, public task, or legitimate interests) and, if consent, that a check such as IF CONSENT-FLAG = 'Y' actually gates this path."
+    },
+    {
+      "violation_id": "V-0018",
+      "rule_id": "R3",
+      "gdpr_article": "Art. 44",
+      "severity": "critical",
+      "pii_field": "TXN-ACCT-NUM",
+      "pii_category": "account",
+      "source": {
+        "program": "WBGSTMT",
+        "copybook": "",
+        "line": 69
+      },
+      "sink": {
+        "kind": "network_transfer",
+        "program": "WBGSTMT",
+        "line": 180
+      },
+      "flow_path": [
+        {
+          "program": "WBGSTMT",
+          "line": 69,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBGSTMT",
+          "line": 94,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBGSTMT",
+          "line": 93,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBGSTMT",
+          "line": 118,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBGSTMT",
+          "line": 180,
+          "stmt": "ExecCicsStmt"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "WBGSTMT"
+      ],
+      "boundaries": [],
+      "rationale": "TXN-ACCT-NUM flows to a sink in WBGSTMT (line 180) classified network_transfer — the destination's name/target matched an external-transfer keyword (e.g. EXPORT/TRANSFER), so the data appears to leave the processing system. Art. 44 requires an Art. 45-49 mechanism for any such transfer; static analysis cannot confirm which, if any, applies.",
+      "remediation": "TXN-ACCT-NUM appears to be transferred outside the processing system from WBGSTMT. Confirm an Art. 45 adequacy decision, Art. 46 appropriate safeguards (e.g. SCCs), Art. 47 BCRs, or an Art. 49 derogation applies to this transfer."
+    },
+    {
+      "violation_id": "V-0019",
+      "rule_id": "R2",
+      "gdpr_article": "Art. 6(1)",
+      "severity": "medium",
+      "pii_field": "ACCOUNT-SSN",
+      "pii_category": "account",
+      "source": {
+        "program": "WBVALUSR",
+        "copybook": "",
+        "line": 39
+      },
+      "sink": {
+        "kind": "network_transfer",
+        "program": "WBVALUSR",
+        "line": 169
+      },
+      "flow_path": [
+        {
+          "program": "WBVALUSR",
+          "line": 39,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBVALUSR",
+          "line": 90,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBVALUSR",
+          "line": 89,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBVALUSR",
+          "line": 85,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBVALUSR",
+          "line": 169,
+          "stmt": "ExecCicsStmt"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "WBVALUSR"
+      ],
+      "boundaries": [],
+      "rationale": "ACCOUNT-SSN is processed on a path reaching WBVALUSR (line 169) with no recognised lawful-basis indicator (is_guard — e.g. a consent-flag check) on any node between source and sink. Consent is one of six Art. 6(1) bases, so this is an absence-of-evidence finding, not a positive finding of unlawfulness.",
+      "remediation": "No lawful-basis indicator found on the path to ACCOUNT-SSN's sink in WBVALUSR. Confirm which Art. 6(1) basis applies (consent, contract, legal obligation, vital interests, public task, or legitimate interests) and, if consent, that a check such as IF CONSENT-FLAG = 'Y' actually gates this path."
+    },
+    {
+      "violation_id": "V-0020",
+      "rule_id": "R3",
+      "gdpr_article": "Art. 44",
+      "severity": "critical",
+      "pii_field": "ACCOUNT-SSN",
+      "pii_category": "account",
+      "source": {
+        "program": "WBVALUSR",
+        "copybook": "",
+        "line": 39
+      },
+      "sink": {
+        "kind": "network_transfer",
+        "program": "WBVALUSR",
+        "line": 169
+      },
+      "flow_path": [
+        {
+          "program": "WBVALUSR",
+          "line": 39,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBVALUSR",
+          "line": 90,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBVALUSR",
+          "line": 89,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBVALUSR",
+          "line": 85,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBVALUSR",
+          "line": 169,
+          "stmt": "ExecCicsStmt"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "WBVALUSR"
+      ],
+      "boundaries": [],
+      "rationale": "ACCOUNT-SSN flows to a sink in WBVALUSR (line 169) classified network_transfer — the destination's name/target matched an external-transfer keyword (e.g. EXPORT/TRANSFER), so the data appears to leave the processing system. Art. 44 requires an Art. 45-49 mechanism for any such transfer; static analysis cannot confirm which, if any, applies.",
+      "remediation": "ACCOUNT-SSN appears to be transferred outside the processing system from WBVALUSR. Confirm an Art. 45 adequacy decision, Art. 46 appropriate safeguards (e.g. SCCs), Art. 47 BCRs, or an Art. 49 derogation applies to this transfer."
+    },
+    {
+      "violation_id": "V-0021",
+      "rule_id": "R2",
+      "gdpr_article": "Art. 6(1)",
+      "severity": "medium",
+      "pii_field": "CUSTOMER-NAME",
+      "pii_category": "identifier",
+      "source": {
+        "program": "WBVALUSR",
+        "copybook": "",
+        "line": 24
+      },
+      "sink": {
+        "kind": "network_transfer",
+        "program": "WBVALUSR",
+        "line": 169
+      },
+      "flow_path": [
+        {
+          "program": "WBVALUSR",
+          "line": 24,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBVALUSR",
+          "line": 91,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBVALUSR",
+          "line": 89,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBVALUSR",
+          "line": 85,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBVALUSR",
+          "line": 169,
+          "stmt": "ExecCicsStmt"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "WBVALUSR"
+      ],
+      "boundaries": [],
+      "rationale": "CUSTOMER-NAME is processed on a path reaching WBVALUSR (line 169) with no recognised lawful-basis indicator (is_guard — e.g. a consent-flag check) on any node between source and sink. Consent is one of six Art. 6(1) bases, so this is an absence-of-evidence finding, not a positive finding of unlawfulness.",
+      "remediation": "No lawful-basis indicator found on the path to CUSTOMER-NAME's sink in WBVALUSR. Confirm which Art. 6(1) basis applies (consent, contract, legal obligation, vital interests, public task, or legitimate interests) and, if consent, that a check such as IF CONSENT-FLAG = 'Y' actually gates this path."
+    },
+    {
+      "violation_id": "V-0022",
+      "rule_id": "R3",
+      "gdpr_article": "Art. 44",
+      "severity": "critical",
+      "pii_field": "CUSTOMER-NAME",
+      "pii_category": "identifier",
+      "source": {
+        "program": "WBVALUSR",
+        "copybook": "",
+        "line": 24
+      },
+      "sink": {
+        "kind": "network_transfer",
+        "program": "WBVALUSR",
+        "line": 169
+      },
+      "flow_path": [
+        {
+          "program": "WBVALUSR",
+          "line": 24,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBVALUSR",
+          "line": 91,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBVALUSR",
+          "line": 89,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBVALUSR",
+          "line": 85,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBVALUSR",
+          "line": 169,
+          "stmt": "ExecCicsStmt"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "WBVALUSR"
+      ],
+      "boundaries": [],
+      "rationale": "CUSTOMER-NAME flows to a sink in WBVALUSR (line 169) classified network_transfer — the destination's name/target matched an external-transfer keyword (e.g. EXPORT/TRANSFER), so the data appears to leave the processing system. Art. 44 requires an Art. 45-49 mechanism for any such transfer; static analysis cannot confirm which, if any, applies.",
+      "remediation": "CUSTOMER-NAME appears to be transferred outside the processing system from WBVALUSR. Confirm an Art. 45 adequacy decision, Art. 46 appropriate safeguards (e.g. SCCs), Art. 47 BCRs, or an Art. 49 derogation applies to this transfer."
+    },
+    {
+      "violation_id": "V-0023",
+      "rule_id": "R2",
+      "gdpr_article": "Art. 6(1)",
+      "severity": "medium",
+      "pii_field": "EC-INVALID-ACCT",
+      "pii_category": "account",
+      "source": {
+        "program": "WBVALUSR",
+        "copybook": "",
+        "line": 95
+      },
+      "sink": {
+        "kind": "network_transfer",
+        "program": "WBVALUSR",
+        "line": 169
+      },
+      "flow_path": [
+        {
+          "program": "WBVALUSR",
+          "line": 95,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBVALUSR",
+          "line": 88,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBVALUSR",
+          "line": 86,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBVALUSR",
+          "line": 85,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBVALUSR",
+          "line": 169,
+          "stmt": "ExecCicsStmt"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "WBVALUSR"
+      ],
+      "boundaries": [],
+      "rationale": "EC-INVALID-ACCT is processed on a path reaching WBVALUSR (line 169) with no recognised lawful-basis indicator (is_guard — e.g. a consent-flag check) on any node between source and sink. Consent is one of six Art. 6(1) bases, so this is an absence-of-evidence finding, not a positive finding of unlawfulness.",
+      "remediation": "No lawful-basis indicator found on the path to EC-INVALID-ACCT's sink in WBVALUSR. Confirm which Art. 6(1) basis applies (consent, contract, legal obligation, vital interests, public task, or legitimate interests) and, if consent, that a check such as IF CONSENT-FLAG = 'Y' actually gates this path."
+    },
+    {
+      "violation_id": "V-0024",
+      "rule_id": "R3",
+      "gdpr_article": "Art. 44",
+      "severity": "critical",
+      "pii_field": "EC-INVALID-ACCT",
+      "pii_category": "account",
+      "source": {
+        "program": "WBVALUSR",
+        "copybook": "",
+        "line": 95
+      },
+      "sink": {
+        "kind": "network_transfer",
+        "program": "WBVALUSR",
+        "line": 169
+      },
+      "flow_path": [
+        {
+          "program": "WBVALUSR",
+          "line": 95,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBVALUSR",
+          "line": 88,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBVALUSR",
+          "line": 86,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBVALUSR",
+          "line": 85,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBVALUSR",
+          "line": 169,
+          "stmt": "ExecCicsStmt"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "WBVALUSR"
+      ],
+      "boundaries": [],
+      "rationale": "EC-INVALID-ACCT flows to a sink in WBVALUSR (line 169) classified network_transfer — the destination's name/target matched an external-transfer keyword (e.g. EXPORT/TRANSFER), so the data appears to leave the processing system. Art. 44 requires an Art. 45-49 mechanism for any such transfer; static analysis cannot confirm which, if any, applies.",
+      "remediation": "EC-INVALID-ACCT appears to be transferred outside the processing system from WBVALUSR. Confirm an Art. 45 adequacy decision, Art. 46 appropriate safeguards (e.g. SCCs), Art. 47 BCRs, or an Art. 49 derogation applies to this transfer."
+    },
+    {
+      "violation_id": "V-0025",
+      "rule_id": "R2",
+      "gdpr_article": "Art. 6(1)",
+      "severity": "medium",
+      "pii_field": "ACCOUNT-SAV-BAL",
+      "pii_category": "account",
+      "source": {
+        "program": "WBXFER",
+        "copybook": "",
+        "line": 59
+      },
+      "sink": {
+        "kind": "network_transfer",
+        "program": "WBXFER",
+        "line": 218
+      },
+      "flow_path": [
+        {
+          "program": "WBXFER",
+          "line": 59,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBXFER",
+          "line": 126,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBXFER",
+          "line": 125,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBXFER",
+          "line": 121,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBXFER",
+          "line": 218,
+          "stmt": "ExecCicsStmt"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "WBXFER"
+      ],
+      "boundaries": [],
+      "rationale": "ACCOUNT-SAV-BAL is processed on a path reaching WBXFER (line 218) with no recognised lawful-basis indicator (is_guard — e.g. a consent-flag check) on any node between source and sink. Consent is one of six Art. 6(1) bases, so this is an absence-of-evidence finding, not a positive finding of unlawfulness.",
+      "remediation": "No lawful-basis indicator found on the path to ACCOUNT-SAV-BAL's sink in WBXFER. Confirm which Art. 6(1) basis applies (consent, contract, legal obligation, vital interests, public task, or legitimate interests) and, if consent, that a check such as IF CONSENT-FLAG = 'Y' actually gates this path."
+    },
+    {
+      "violation_id": "V-0026",
+      "rule_id": "R3",
+      "gdpr_article": "Art. 44",
+      "severity": "critical",
+      "pii_field": "ACCOUNT-SAV-BAL",
+      "pii_category": "account",
+      "source": {
+        "program": "WBXFER",
+        "copybook": "",
+        "line": 59
+      },
+      "sink": {
+        "kind": "network_transfer",
+        "program": "WBXFER",
+        "line": 218
+      },
+      "flow_path": [
+        {
+          "program": "WBXFER",
+          "line": 59,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBXFER",
+          "line": 126,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBXFER",
+          "line": 125,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBXFER",
+          "line": 121,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBXFER",
+          "line": 218,
+          "stmt": "ExecCicsStmt"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "WBXFER"
+      ],
+      "boundaries": [],
+      "rationale": "ACCOUNT-SAV-BAL flows to a sink in WBXFER (line 218) classified network_transfer — the destination's name/target matched an external-transfer keyword (e.g. EXPORT/TRANSFER), so the data appears to leave the processing system. Art. 44 requires an Art. 45-49 mechanism for any such transfer; static analysis cannot confirm which, if any, applies.",
+      "remediation": "ACCOUNT-SAV-BAL appears to be transferred outside the processing system from WBXFER. Confirm an Art. 45 adequacy decision, Art. 46 appropriate safeguards (e.g. SCCs), Art. 47 BCRs, or an Art. 49 derogation applies to this transfer."
+    },
+    {
+      "violation_id": "V-0027",
+      "rule_id": "R2",
+      "gdpr_article": "Art. 6(1)",
+      "severity": "medium",
+      "pii_field": "EC-INVALID-ACCT",
+      "pii_category": "account",
+      "source": {
+        "program": "WBXFER",
+        "copybook": "",
+        "line": 130
+      },
+      "sink": {
+        "kind": "network_transfer",
+        "program": "WBXFER",
+        "line": 218
+      },
+      "flow_path": [
+        {
+          "program": "WBXFER",
+          "line": 130,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBXFER",
+          "line": 124,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBXFER",
+          "line": 122,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBXFER",
+          "line": 121,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBXFER",
+          "line": 218,
+          "stmt": "ExecCicsStmt"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "WBXFER"
+      ],
+      "boundaries": [],
+      "rationale": "EC-INVALID-ACCT is processed on a path reaching WBXFER (line 218) with no recognised lawful-basis indicator (is_guard — e.g. a consent-flag check) on any node between source and sink. Consent is one of six Art. 6(1) bases, so this is an absence-of-evidence finding, not a positive finding of unlawfulness.",
+      "remediation": "No lawful-basis indicator found on the path to EC-INVALID-ACCT's sink in WBXFER. Confirm which Art. 6(1) basis applies (consent, contract, legal obligation, vital interests, public task, or legitimate interests) and, if consent, that a check such as IF CONSENT-FLAG = 'Y' actually gates this path."
+    },
+    {
+      "violation_id": "V-0028",
+      "rule_id": "R3",
+      "gdpr_article": "Art. 44",
+      "severity": "critical",
+      "pii_field": "EC-INVALID-ACCT",
+      "pii_category": "account",
+      "source": {
+        "program": "WBXFER",
+        "copybook": "",
+        "line": 130
+      },
+      "sink": {
+        "kind": "network_transfer",
+        "program": "WBXFER",
+        "line": 218
+      },
+      "flow_path": [
+        {
+          "program": "WBXFER",
+          "line": 130,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBXFER",
+          "line": 124,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBXFER",
+          "line": 122,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBXFER",
+          "line": 121,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBXFER",
+          "line": 218,
+          "stmt": "ExecCicsStmt"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "WBXFER"
+      ],
+      "boundaries": [],
+      "rationale": "EC-INVALID-ACCT flows to a sink in WBXFER (line 218) classified network_transfer — the destination's name/target matched an external-transfer keyword (e.g. EXPORT/TRANSFER), so the data appears to leave the processing system. Art. 44 requires an Art. 45-49 mechanism for any such transfer; static analysis cannot confirm which, if any, applies.",
+      "remediation": "EC-INVALID-ACCT appears to be transferred outside the processing system from WBXFER. Confirm an Art. 45 adequacy decision, Art. 46 appropriate safeguards (e.g. SCCs), Art. 47 BCRs, or an Art. 49 derogation applies to this transfer."
+    },
+    {
+      "violation_id": "V-0029",
+      "rule_id": "R2",
+      "gdpr_article": "Art. 6(1)",
+      "severity": "medium",
+      "pii_field": "EC-INVALID-XFER-ACCT",
+      "pii_category": "account",
+      "source": {
+        "program": "WBXFER",
+        "copybook": "",
+        "line": 134
+      },
+      "sink": {
+        "kind": "network_transfer",
+        "program": "WBXFER",
+        "line": 218
+      },
+      "flow_path": [
+        {
+          "program": "WBXFER",
+          "line": 134,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBXFER",
+          "line": 124,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBXFER",
+          "line": 122,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBXFER",
+          "line": 121,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBXFER",
+          "line": 218,
+          "stmt": "ExecCicsStmt"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "WBXFER"
+      ],
+      "boundaries": [],
+      "rationale": "EC-INVALID-XFER-ACCT is processed on a path reaching WBXFER (line 218) with no recognised lawful-basis indicator (is_guard — e.g. a consent-flag check) on any node between source and sink. Consent is one of six Art. 6(1) bases, so this is an absence-of-evidence finding, not a positive finding of unlawfulness.",
+      "remediation": "No lawful-basis indicator found on the path to EC-INVALID-XFER-ACCT's sink in WBXFER. Confirm which Art. 6(1) basis applies (consent, contract, legal obligation, vital interests, public task, or legitimate interests) and, if consent, that a check such as IF CONSENT-FLAG = 'Y' actually gates this path."
+    },
+    {
+      "violation_id": "V-0030",
+      "rule_id": "R3",
+      "gdpr_article": "Art. 44",
+      "severity": "critical",
+      "pii_field": "EC-INVALID-XFER-ACCT",
+      "pii_category": "account",
+      "source": {
+        "program": "WBXFER",
+        "copybook": "",
+        "line": 134
+      },
+      "sink": {
+        "kind": "network_transfer",
+        "program": "WBXFER",
+        "line": 218
+      },
+      "flow_path": [
+        {
+          "program": "WBXFER",
+          "line": 134,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBXFER",
+          "line": 124,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBXFER",
+          "line": 122,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBXFER",
+          "line": 121,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBXFER",
+          "line": 218,
+          "stmt": "ExecCicsStmt"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "WBXFER"
+      ],
+      "boundaries": [],
+      "rationale": "EC-INVALID-XFER-ACCT flows to a sink in WBXFER (line 218) classified network_transfer — the destination's name/target matched an external-transfer keyword (e.g. EXPORT/TRANSFER), so the data appears to leave the processing system. Art. 44 requires an Art. 45-49 mechanism for any such transfer; static analysis cannot confirm which, if any, applies.",
+      "remediation": "EC-INVALID-XFER-ACCT appears to be transferred outside the processing system from WBXFER. Confirm an Art. 45 adequacy decision, Art. 46 appropriate safeguards (e.g. SCCs), Art. 47 BCRs, or an Art. 49 derogation applies to this transfer."
+    },
+    {
+      "violation_id": "V-0031",
+      "rule_id": "R2",
+      "gdpr_article": "Art. 6(1)",
+      "severity": "medium",
+      "pii_field": "IA-AMOUNT",
+      "pii_category": "account",
+      "source": {
+        "program": "WBXFER",
+        "copybook": "",
+        "line": 118
+      },
+      "sink": {
+        "kind": "network_transfer",
+        "program": "WBXFER",
+        "line": 218
+      },
+      "flow_path": [
+        {
+          "program": "WBXFER",
+          "line": 118,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBXFER",
+          "line": 53,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBXFER",
+          "line": 126,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBXFER",
+          "line": 125,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBXFER",
+          "line": 121,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBXFER",
+          "line": 218,
+          "stmt": "ExecCicsStmt"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "WBXFER"
+      ],
+      "boundaries": [],
+      "rationale": "IA-AMOUNT is processed on a path reaching WBXFER (line 218) with no recognised lawful-basis indicator (is_guard — e.g. a consent-flag check) on any node between source and sink. Consent is one of six Art. 6(1) bases, so this is an absence-of-evidence finding, not a positive finding of unlawfulness.",
+      "remediation": "No lawful-basis indicator found on the path to IA-AMOUNT's sink in WBXFER. Confirm which Art. 6(1) basis applies (consent, contract, legal obligation, vital interests, public task, or legitimate interests) and, if consent, that a check such as IF CONSENT-FLAG = 'Y' actually gates this path."
+    },
+    {
+      "violation_id": "V-0032",
+      "rule_id": "R3",
+      "gdpr_article": "Art. 44",
+      "severity": "critical",
+      "pii_field": "IA-AMOUNT",
+      "pii_category": "account",
+      "source": {
+        "program": "WBXFER",
+        "copybook": "",
+        "line": 118
+      },
+      "sink": {
+        "kind": "network_transfer",
+        "program": "WBXFER",
+        "line": 218
+      },
+      "flow_path": [
+        {
+          "program": "WBXFER",
+          "line": 118,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBXFER",
+          "line": 53,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBXFER",
+          "line": 126,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBXFER",
+          "line": 125,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBXFER",
+          "line": 121,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WBXFER",
+          "line": 218,
+          "stmt": "ExecCicsStmt"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "WBXFER"
+      ],
+      "boundaries": [],
+      "rationale": "IA-AMOUNT flows to a sink in WBXFER (line 218) classified network_transfer — the destination's name/target matched an external-transfer keyword (e.g. EXPORT/TRANSFER), so the data appears to leave the processing system. Art. 44 requires an Art. 45-49 mechanism for any such transfer; static analysis cannot confirm which, if any, applies.",
+      "remediation": "IA-AMOUNT appears to be transferred outside the processing system from WBXFER. Confirm an Art. 45 adequacy decision, Art. 46 appropriate safeguards (e.g. SCCs), Art. 47 BCRs, or an Art. 49 derogation applies to this transfer."
+    },
+    {
+      "violation_id": "V-0033",
+      "rule_id": "R1",
+      "gdpr_article": "Art. 5(1)(f)",
+      "severity": "high",
+      "pii_field": "FILLER",
+      "pii_category": "account",
+      "source": {
+        "program": "WTIGACC",
+        "copybook": "",
+        "line": 143
+      },
+      "sink": {
+        "kind": "logging",
+        "program": "WTIGACC",
+        "line": 369
+      },
+      "flow_path": [
+        {
+          "program": "WTIGACC",
+          "line": 143,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WTIGACC",
+          "line": 86,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WTIGACC",
+          "line": 369,
+          "stmt": "ExecCicsStmt"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "WTIGACC"
+      ],
+      "boundaries": [],
+      "rationale": "FILLER (category: account) is personal data under Art. 4(1). The taint path from its source declaration reaches a logging sink in WTIGACC (line 369) with no recognised masking/encryption operation (is_sanitiser) on any node between source and sink — so the disclosure is in the clear, engaging the integrity/confidentiality principle.",
+      "remediation": "Mask or encrypt FILLER before writing to the logging sink in WTIGACC."
+    },
+    {
+      "violation_id": "V-0034",
+      "rule_id": "R1B",
+      "gdpr_article": "Art. 32",
+      "severity": "high",
+      "pii_field": "FILLER",
+      "pii_category": "account",
+      "source": {
+        "program": "WTIGACC",
+        "copybook": "",
+        "line": 143
+      },
+      "sink": {
+        "kind": "logging",
+        "program": "WTIGACC",
+        "line": 369
+      },
+      "flow_path": [
+        {
+          "program": "WTIGACC",
+          "line": 143,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WTIGACC",
+          "line": 86,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WTIGACC",
+          "line": 369,
+          "stmt": "ExecCicsStmt"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "WTIGACC"
+      ],
+      "boundaries": [],
+      "rationale": "FILLER reaches a logging sink in WTIGACC (line 369) with no masking/encryption on the path — no technical measure appropriate to the risk (Art. 32(1)) was found protecting this disclosure.",
+      "remediation": "Apply an Art. 32(1)(a) measure (pseudonymisation or encryption) to FILLER before it reaches this sink."
+    },
+    {
+      "violation_id": "V-0035",
+      "rule_id": "R2",
+      "gdpr_article": "Art. 6(1)",
+      "severity": "medium",
+      "pii_field": "FILLER",
+      "pii_category": "account",
+      "source": {
+        "program": "WTIGACC",
+        "copybook": "",
+        "line": 143
+      },
+      "sink": {
+        "kind": "logging",
+        "program": "WTIGACC",
+        "line": 369
+      },
+      "flow_path": [
+        {
+          "program": "WTIGACC",
+          "line": 143,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WTIGACC",
+          "line": 86,
+          "stmt": "DataItem"
+        },
+        {
+          "program": "WTIGACC",
+          "line": 369,
+          "stmt": "ExecCicsStmt"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "WTIGACC"
+      ],
+      "boundaries": [],
+      "rationale": "FILLER is processed on a path reaching WTIGACC (line 369) with no recognised lawful-basis indicator (is_guard — e.g. a consent-flag check) on any node between source and sink. Consent is one of six Art. 6(1) bases, so this is an absence-of-evidence finding, not a positive finding of unlawfulness.",
+      "remediation": "No lawful-basis indicator found on the path to FILLER's sink in WTIGACC. Confirm which Art. 6(1) basis applies (consent, contract, legal obligation, vital interests, public task, or legitimate interests) and, if consent, that a check such as IF CONSENT-FLAG = 'Y' actually gates this path."
+    }
+  ],
+  "arm": "full",
+  "programs_analysed": [
+    "MSCMTICS",
+    "WBGCASH",
+    "WBGETACC",
+    "WBGETBAL",
+    "WBGSTMT",
+    "WBVALUSR",
+    "WBXFER",
+    "WGRVADDA",
+    "WGRVADDC",
+    "WGRVCUSL",
+    "WGRVGACC",
+    "WGRVGBAL",
+    "WGRVGCUS",
+    "WGRVGDET",
+    "WTIADDA",
+    "WTIADDC",
+    "WTIGACC",
+    "WTIGBAL",
+    "WTIGCUSI",
+    "WTIGSTMT",
+    "WTISCUSI"
+  ],
+  "parse": [
+    {
+      "file": "testbeds/wild/xcobol/bhbandam_AZ-Legacy-Engineering/mscmtics.cbl",
+      "program_id": "MSCMTICS",
+      "data_items": 233,
+      "statements": 589,
+      "syntax_errors": 0,
+      "empty": false,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/bhbandam_AZ-Legacy-Engineering/wbgcash.cbl",
+      "program_id": "WBGCASH",
+      "data_items": 90,
+      "statements": 140,
+      "syntax_errors": 0,
+      "empty": false,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/bhbandam_AZ-Legacy-Engineering/wbgetacc.cbl",
+      "program_id": "WBGETACC",
+      "data_items": 84,
+      "statements": 115,
+      "syntax_errors": 0,
+      "empty": false,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/bhbandam_AZ-Legacy-Engineering/wbgetbal.cbl",
+      "program_id": "WBGETBAL",
+      "data_items": 81,
+      "statements": 99,
+      "syntax_errors": 0,
+      "empty": false,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/bhbandam_AZ-Legacy-Engineering/wbgstmt.cbl",
+      "program_id": "WBGSTMT",
+      "data_items": 92,
+      "statements": 141,
+      "syntax_errors": 0,
+      "empty": false,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/bhbandam_AZ-Legacy-Engineering/wbvalusr.cbl",
+      "program_id": "WBVALUSR",
+      "data_items": 82,
+      "statements": 157,
+      "syntax_errors": 0,
+      "empty": false,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/bhbandam_AZ-Legacy-Engineering/wbxfer.cbl",
+      "program_id": "WBXFER",
+      "data_items": 115,
+      "statements": 225,
+      "syntax_errors": 0,
+      "empty": false,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/bhbandam_AZ-Legacy-Engineering/wgrvadda.cbl",
+      "program_id": "WGRVADDA",
+      "data_items": 100,
+      "statements": 369,
+      "syntax_errors": 0,
+      "empty": false,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/bhbandam_AZ-Legacy-Engineering/wgrvaddc.cbl",
+      "program_id": "WGRVADDC",
+      "data_items": 67,
+      "statements": 172,
+      "syntax_errors": 0,
+      "empty": false,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/bhbandam_AZ-Legacy-Engineering/wgrvcusl.cbl",
+      "program_id": "WGRVCUSL",
+      "data_items": 80,
+      "statements": 224,
+      "syntax_errors": 0,
+      "empty": false,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/bhbandam_AZ-Legacy-Engineering/wgrvgacc.cbl",
+      "program_id": "WGRVGACC",
+      "data_items": 58,
+      "statements": 124,
+      "syntax_errors": 0,
+      "empty": false,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/bhbandam_AZ-Legacy-Engineering/wgrvgbal.cbl",
+      "program_id": "WGRVGBAL",
+      "data_items": 61,
+      "statements": 108,
+      "syntax_errors": 0,
+      "empty": false,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/bhbandam_AZ-Legacy-Engineering/wgrvgcus.cbl",
+      "program_id": "WGRVGCUS",
+      "data_items": 58,
+      "statements": 76,
+      "syntax_errors": 0,
+      "empty": false,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/bhbandam_AZ-Legacy-Engineering/wgrvgdet.cbl",
+      "program_id": "WGRVGDET",
+      "data_items": 58,
+      "statements": 134,
+      "syntax_errors": 0,
+      "empty": false,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/bhbandam_AZ-Legacy-Engineering/wtiadda.cbl",
+      "program_id": "WTIADDA",
+      "data_items": 94,
+      "statements": 126,
+      "syntax_errors": 0,
+      "empty": false,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/bhbandam_AZ-Legacy-Engineering/wtiaddc.cbl",
+      "program_id": "WTIADDC",
+      "data_items": 86,
+      "statements": 97,
+      "syntax_errors": 0,
+      "empty": false,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/bhbandam_AZ-Legacy-Engineering/wtigacc.cbl",
+      "program_id": "WTIGACC",
+      "data_items": 104,
+      "statements": 99,
+      "syntax_errors": 0,
+      "empty": false,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/bhbandam_AZ-Legacy-Engineering/wtigbal.cbl",
+      "program_id": "WTIGBAL",
+      "data_items": 73,
+      "statements": 60,
+      "syntax_errors": 0,
+      "empty": false,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/bhbandam_AZ-Legacy-Engineering/wtigcusi.cbl",
+      "program_id": "WTIGCUSI",
+      "data_items": 79,
+      "statements": 31,
+      "syntax_errors": 0,
+      "empty": false,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/bhbandam_AZ-Legacy-Engineering/wtigstmt.cbl",
+      "program_id": "WTIGSTMT",
+      "data_items": 91,
+      "statements": 86,
+      "syntax_errors": 0,
+      "empty": false,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/bhbandam_AZ-Legacy-Engineering/wtiscusi.cbl",
+      "program_id": "WTISCUSI",
+      "data_items": 86,
+      "statements": 46,
+      "syntax_errors": 0,
+      "empty": false,
+      "failed": false
+    }
+  ],
+  "pii_fields_found": 646,
+  "taint_flows": 17
+}

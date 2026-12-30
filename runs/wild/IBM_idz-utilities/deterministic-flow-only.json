@@ -1,0 +1,237 @@
+{
+  "arm": "deterministic-flow-only",
+  "programs_analysed": [
+    "GAM0VDB",
+    "GAM0VII",
+    "GAM0VMI",
+    "GAM0VMM",
+    "GAM0VSI"
+  ],
+  "pii_fields_found": 19,
+  "parse": [
+    {
+      "file": "testbeds/wild/xcobol/IBM_idz-utilities/GAM0VDB.cbl",
+      "program_id": "GAM0VDB",
+      "data_items": 12103,
+      "statements": 228,
+      "syntax_errors": 0,
+      "empty": false,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/IBM_idz-utilities/GAM0VII.cbl",
+      "program_id": "GAM0VII",
+      "data_items": 136,
+      "statements": 93,
+      "syntax_errors": 0,
+      "empty": false,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/IBM_idz-utilities/GAM0VMI.cbl",
+      "program_id": "GAM0VMI",
+      "data_items": 138,
+      "statements": 179,
+      "syntax_errors": 0,
+      "empty": false,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/IBM_idz-utilities/GAM0VMM.cbl",
+      "program_id": "GAM0VMM",
+      "data_items": 99,
+      "statements": 30,
+      "syntax_errors": 0,
+      "empty": false,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/IBM_idz-utilities/GAM0VSI.cbl",
+      "program_id": "GAM0VSI",
+      "data_items": 129,
+      "statements": 89,
+      "syntax_errors": 0,
+      "empty": false,
+      "failed": false
+    }
+  ],
+  "total_flows": 4,
+  "flows": [
+    {
+      "pii_field": "TEMPDEALERADDRESS",
+      "pii_category": "CONTACT",
+      "source_program": "GAM0VDB",
+      "source_line": 1403,
+      "sink_program": "GAM0VDB",
+      "sink_line": 214,
+      "sink_kind": "logging",
+      "flow_path": [
+        {
+          "program": "GAM0VDB",
+          "line": 1403,
+          "stmt": "<DataItem 02 TEMPDEALERADDRESS PIC X(45)>"
+        },
+        {
+          "program": "GAM0VDB",
+          "line": 1399,
+          "stmt": "<DataItem 01 DEALERSHIPPREPARE>"
+        },
+        {
+          "program": "GAM0VDB",
+          "line": 1397,
+          "stmt": "<DataItem 49 DEALERSTRING PIC X(218)>"
+        },
+        {
+          "program": "GAM0VDB",
+          "line": 1395,
+          "stmt": "<DataItem 01 DTABLEPREPARE>"
+        },
+        {
+          "program": "GAM0VDB",
+          "line": 214,
+          "stmt": "DisplayStmt(operands=['DTABLEPREPARE'], upon=None, loc=SourceLocation(program='GAM0VDB', file='testbeds\\\\wild\\\\xcobol\\\\IBM_idz-utilities\\\\GAM0VDB.cbl', line=214, column=13))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "GAM0VDB"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "TEMPNAME",
+      "pii_category": "CONTACT",
+      "source_program": "GAM0VDB",
+      "source_line": 1417,
+      "sink_program": "GAM0VDB",
+      "sink_line": 214,
+      "sink_kind": "logging",
+      "flow_path": [
+        {
+          "program": "GAM0VDB",
+          "line": 1417,
+          "stmt": "<DataItem 02 TEMPNAME PIC X(35)>"
+        },
+        {
+          "program": "GAM0VDB",
+          "line": 1399,
+          "stmt": "<DataItem 01 DEALERSHIPPREPARE>"
+        },
+        {
+          "program": "GAM0VDB",
+          "line": 1397,
+          "stmt": "<DataItem 49 DEALERSTRING PIC X(218)>"
+        },
+        {
+          "program": "GAM0VDB",
+          "line": 1395,
+          "stmt": "<DataItem 01 DTABLEPREPARE>"
+        },
+        {
+          "program": "GAM0VDB",
+          "line": 214,
+          "stmt": "DisplayStmt(operands=['DTABLEPREPARE'], upon=None, loc=SourceLocation(program='GAM0VDB', file='testbeds\\\\wild\\\\xcobol\\\\IBM_idz-utilities\\\\GAM0VDB.cbl', line=214, column=13))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "GAM0VDB"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "TEMPPHONE",
+      "pii_category": "CONTACT",
+      "source_program": "GAM0VDB",
+      "source_line": 1415,
+      "sink_program": "GAM0VDB",
+      "sink_line": 214,
+      "sink_kind": "logging",
+      "flow_path": [
+        {
+          "program": "GAM0VDB",
+          "line": 1415,
+          "stmt": "<DataItem 02 TEMPPHONE PIC X(12)>"
+        },
+        {
+          "program": "GAM0VDB",
+          "line": 1399,
+          "stmt": "<DataItem 01 DEALERSHIPPREPARE>"
+        },
+        {
+          "program": "GAM0VDB",
+          "line": 1397,
+          "stmt": "<DataItem 49 DEALERSTRING PIC X(218)>"
+        },
+        {
+          "program": "GAM0VDB",
+          "line": 1395,
+          "stmt": "<DataItem 01 DTABLEPREPARE>"
+        },
+        {
+          "program": "GAM0VDB",
+          "line": 214,
+          "stmt": "DisplayStmt(operands=['DTABLEPREPARE'], upon=None, loc=SourceLocation(program='GAM0VDB', file='testbeds\\\\wild\\\\xcobol\\\\IBM_idz-utilities\\\\GAM0VDB.cbl', line=214, column=13))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "GAM0VDB"
+      ],
+      "boundaries": []
+    },
+    {
+      "pii_field": "TEMPZIP",
+      "pii_category": "CONTACT",
+      "source_program": "GAM0VDB",
+      "source_line": 1413,
+      "sink_program": "GAM0VDB",
+      "sink_line": 214,
+      "sink_kind": "logging",
+      "flow_path": [
+        {
+          "program": "GAM0VDB",
+          "line": 1413,
+          "stmt": "<DataItem 02 TEMPZIP PIC 9(5)>"
+        },
+        {
+          "program": "GAM0VDB",
+          "line": 1399,
+          "stmt": "<DataItem 01 DEALERSHIPPREPARE>"
+        },
+        {
+          "program": "GAM0VDB",
+          "line": 1397,
+          "stmt": "<DataItem 49 DEALERSTRING PIC X(218)>"
+        },
+        {
+          "program": "GAM0VDB",
+          "line": 1395,
+          "stmt": "<DataItem 01 DTABLEPREPARE>"
+        },
+        {
+          "program": "GAM0VDB",
+          "line": 214,
+          "stmt": "DisplayStmt(operands=['DTABLEPREPARE'], upon=None, loc=SourceLocation(program='GAM0VDB', file='testbeds\\\\wild\\\\xcobol\\\\IBM_idz-utilities\\\\GAM0VDB.cbl', line=214, column=13))"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "programs_crossed": [
+        "GAM0VDB"
+      ],
+      "boundaries": []
+    }
+  ]
+}

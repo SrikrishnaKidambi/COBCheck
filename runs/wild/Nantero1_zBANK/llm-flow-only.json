@@ -1,0 +1,211 @@
+{
+  "arm": "llm-flow-only",
+  "model": "Qwen/Qwen2.5-Coder-32B-Instruct-AWQ",
+  "provider": "local",
+  "settings": {
+    "temperature": 0.0,
+    "max_tokens": 6000,
+    "seed": 0
+  },
+  "backend": {
+    "provider": "local",
+    "model": "Qwen/Qwen2.5-Coder-32B-Instruct-AWQ",
+    "settings": {
+      "temperature": 0.0,
+      "max_tokens": 6000,
+      "seed": 0
+    },
+    "base_url": "http://127.0.0.1:8000/v1",
+    "server": {
+      "models": [
+        {
+          "id": "Qwen/Qwen2.5-Coder-32B-Instruct-AWQ",
+          "root": "Qwen/Qwen2.5-Coder-32B-Instruct-AWQ",
+          "max_model_len": 131072,
+          "owned_by": "vllm"
+        }
+      ],
+      "server_version": "0.35.0"
+    }
+  },
+  "prompt_version": "flow-v2",
+  "programs_analysed": [
+    "CICS.COB_ZBANK3_",
+    "CICS.JCL_COPY2VSM_",
+    "CICS.JCL_PPCOMLNK_",
+    "CICS.JCL_VSAMSET_",
+    "CICS.JCL_ZMAPSET_",
+    "CICS_INSTALL",
+    "SEQDAT.ZBANK"
+  ],
+  "skipped_programs": [],
+  "requests": {
+    "total": 7,
+    "sent": 7,
+    "cached": 0,
+    "failed": 0
+  },
+  "request_log": [
+    {
+      "program": "CICS.COB_ZBANK3_",
+      "file": "testbeds/wild/Nantero1_zBANK/CICS.COB_ZBANK3_.cbl",
+      "status": "sent",
+      "seconds": 23.3,
+      "answers": 4
+    },
+    {
+      "program": "CICS.JCL_COPY2VSM_",
+      "file": "testbeds/wild/Nantero1_zBANK/CICS.JCL_COPY2VSM_.cbl",
+      "status": "sent",
+      "seconds": 3.4,
+      "answers": 0
+    },
+    {
+      "program": "CICS.JCL_PPCOMLNK_",
+      "file": "testbeds/wild/Nantero1_zBANK/CICS.JCL_PPCOMLNK_.cbl",
+      "status": "sent",
+      "seconds": 3.4,
+      "answers": 0
+    },
+    {
+      "program": "CICS.JCL_VSAMSET_",
+      "file": "testbeds/wild/Nantero1_zBANK/CICS.JCL_VSAMSET_.cbl",
+      "status": "sent",
+      "seconds": 3.4,
+      "answers": 0
+    },
+    {
+      "program": "CICS.JCL_ZMAPSET_",
+      "file": "testbeds/wild/Nantero1_zBANK/CICS.JCL_ZMAPSET_.cbl",
+      "status": "sent",
+      "seconds": 3.4,
+      "answers": 0
+    },
+    {
+      "program": "CICS_INSTALL",
+      "file": "testbeds/wild/Nantero1_zBANK/CICS_install.cbl",
+      "status": "sent",
+      "seconds": 3.4,
+      "answers": 0
+    },
+    {
+      "program": "SEQDAT.ZBANK",
+      "file": "testbeds/wild/Nantero1_zBANK/SEQDAT.ZBANK.cbl",
+      "status": "sent",
+      "seconds": 3.4,
+      "answers": 0
+    }
+  ],
+  "failed": [],
+  "complete": true,
+  "malformed_answers": 0,
+  "truncation_retry_max_tokens": 16000,
+  "truncated_answers": [],
+  "total_flows": 4,
+  "flows": [
+    {
+      "pii_field": "ACCNO",
+      "pii_category": "account_or_card_numbers",
+      "source_program": "CICS.COB_ZBANK3_",
+      "source_copybook": "",
+      "source_line": 34,
+      "sink_program": "CICS.COB_ZBANK3_",
+      "sink_line": 40,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "CICS.COB_ZBANK3_",
+          "line": 34,
+          "statement": "MOVE LOGACCI TO ACCNO"
+        },
+        {
+          "program": "CICS.COB_ZBANK3_",
+          "line": 37,
+          "statement": "MOVE LOGACCI TO WS-ACCNO"
+        },
+        {
+          "program": "CICS.COB_ZBANK3_",
+          "line": 40,
+          "statement": "EXEC CICS READ DATASET(WS-FILE-NAME)"
+        }
+      ],
+      "evidence": "ACCNO is moved from LOGACCI and used in a CICS READ operation to access a dataset.",
+      "analysed_program": "CICS.COB_ZBANK3_",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "PIN",
+      "pii_category": "account_or_card_numbers",
+      "source_program": "CICS.COB_ZBANK3_",
+      "source_copybook": "",
+      "source_line": 35,
+      "sink_program": "CICS.COB_ZBANK3_",
+      "sink_line": 50,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "CICS.COB_ZBANK3_",
+          "line": 35,
+          "statement": "MOVE LOGPINI TO PIN"
+        },
+        {
+          "program": "CICS.COB_ZBANK3_",
+          "line": 50,
+          "statement": "IF PIN = WS-PIN"
+        }
+      ],
+      "evidence": "PIN is moved from LOGPINI and compared with WS-PIN to determine if the login is successful.",
+      "analysed_program": "CICS.COB_ZBANK3_",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "BALANCE",
+      "pii_category": "financial_data",
+      "source_program": "CICS.COB_ZBANK3_",
+      "source_copybook": "",
+      "source_line": 53,
+      "sink_program": "CICS.COB_ZBANK3_",
+      "sink_line": 91,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "CICS.COB_ZBANK3_",
+          "line": 53,
+          "statement": "MOVE WS-BALANCE TO BALANCE"
+        },
+        {
+          "program": "CICS.COB_ZBANK3_",
+          "line": 91,
+          "statement": "EXEC CICS REWRITE DATASET(WS-FILE-NAME)"
+        }
+      ],
+      "evidence": "BALANCE is moved from WS-BALANCE and rewritten to a dataset during a deposit action.",
+      "analysed_program": "CICS.COB_ZBANK3_",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "BALANCE",
+      "pii_category": "financial_data",
+      "source_program": "CICS.COB_ZBANK3_",
+      "source_copybook": "",
+      "source_line": 104,
+      "sink_program": "CICS.COB_ZBANK3_",
+      "sink_line": 104,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "CICS.COB_ZBANK3_",
+          "line": 104,
+          "statement": "EXEC CICS REWRITE DATASET(WS-FILE-NAME)"
+        }
+      ],
+      "evidence": "BALANCE is rewritten to a dataset during a withdrawal action.",
+      "analysed_program": "CICS.COB_ZBANK3_",
+      "locality": "intra_program"
+    }
+  ]
+}

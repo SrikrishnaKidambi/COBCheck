@@ -1,0 +1,7 @@
+torch==2.14.0
+torch_c_dlpack_ext==0.1.5
+torchaudio==2.11.1
+torchcodec==1.0.0
+torchvision==0.29.2
+transformers==5.25.1
+vllm==0.35.0

@@ -1,0 +1,6396 @@
+{
+  "cobcheck_version": "0.1.0",
+  "generated_at": "2026-12-26T01:31:33.865062+00:00",
+  "total_violations": 138,
+  "violations": [
+    {
+      "violation_id": "LLM-00001",
+      "rule_id": "R1",
+      "gdpr_article": "Art. 5(1)(f)",
+      "severity": "high",
+      "pii_field": "Name",
+      "pii_category": "names",
+      "source": {
+        "program": "BARNCAMPREPORT",
+        "copybook": "",
+        "line": 76
+      },
+      "sink": {
+        "kind": "display",
+        "program": "BARNCAMPREPORT",
+        "line": 76
+      },
+      "flow_path": [
+        {
+          "program": "BARNCAMPREPORT",
+          "line": 76,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "BARNCAMPREPORT",
+          "line": 76,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "BARNCAMPREPORT"
+      ],
+      "boundaries": [],
+      "rationale": "The 'Name' field, which is personal data, is directly displayed in the program.",
+      "remediation": "Mask or encrypt the 'Name' field before displaying it."
+    },
+    {
+      "violation_id": "LLM-00002",
+      "rule_id": "R1",
+      "gdpr_article": "Art. 5(1)(f)",
+      "severity": "high",
+      "pii_field": "Diet",
+      "pii_category": "health data",
+      "source": {
+        "program": "BARNCAMPREPORT",
+        "copybook": "",
+        "line": 76
+      },
+      "sink": {
+        "kind": "display",
+        "program": "BARNCAMPREPORT",
+        "line": 76
+      },
+      "flow_path": [
+        {
+          "program": "BARNCAMPREPORT",
+          "line": 76,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "BARNCAMPREPORT",
+          "line": 76,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "BARNCAMPREPORT"
+      ],
+      "boundaries": [],
+      "rationale": "The 'Diet' field, which can be considered health data, is directly displayed in the program.",
+      "remediation": "Mask or encrypt the 'Diet' field before displaying it."
+    },
+    {
+      "violation_id": "LLM-00003",
+      "rule_id": "R1B",
+      "gdpr_article": "Art. 32",
+      "severity": "high",
+      "pii_field": "Name",
+      "pii_category": "names",
+      "source": {
+        "program": "BARNCAMPREPORT",
+        "copybook": "",
+        "line": 76
+      },
+      "sink": {
+        "kind": "display",
+        "program": "BARNCAMPREPORT",
+        "line": 76
+      },
+      "flow_path": [
+        {
+          "program": "BARNCAMPREPORT",
+          "line": 76,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "BARNCAMPREPORT",
+          "line": 76,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "BARNCAMPREPORT"
+      ],
+      "boundaries": [],
+      "rationale": "The 'Name' field, which is personal data, is directly displayed in the program.",
+      "remediation": "Mask or encrypt the 'Name' field before displaying it."
+    },
+    {
+      "violation_id": "LLM-00004",
+      "rule_id": "R1B",
+      "gdpr_article": "Art. 32",
+      "severity": "high",
+      "pii_field": "Diet",
+      "pii_category": "health data",
+      "source": {
+        "program": "BARNCAMPREPORT",
+        "copybook": "",
+        "line": 76
+      },
+      "sink": {
+        "kind": "display",
+        "program": "BARNCAMPREPORT",
+        "line": 76
+      },
+      "flow_path": [
+        {
+          "program": "BARNCAMPREPORT",
+          "line": 76,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "BARNCAMPREPORT",
+          "line": 76,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "BARNCAMPREPORT"
+      ],
+      "boundaries": [],
+      "rationale": "The 'Diet' field, which can be considered health data, is directly displayed in the program.",
+      "remediation": "Mask or encrypt the 'Diet' field before displaying it."
+    },
+    {
+      "violation_id": "LLM-00005",
+      "rule_id": "R2",
+      "gdpr_article": "Art. 6(1)",
+      "severity": "medium",
+      "pii_field": "Name",
+      "pii_category": "names",
+      "source": {
+        "program": "BARNCAMPREPORT",
+        "copybook": "",
+        "line": 76
+      },
+      "sink": {
+        "kind": "display",
+        "program": "BARNCAMPREPORT",
+        "line": 76
+      },
+      "flow_path": [
+        {
+          "program": "BARNCAMPREPORT",
+          "line": 76,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "BARNCAMPREPORT",
+          "line": 76,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "BARNCAMPREPORT"
+      ],
+      "boundaries": [],
+      "rationale": "The Name field is displayed without checking a consent/permission indicator first.",
+      "remediation": "Add a condition to check for consent/permission before displaying the Name field."
+    },
+    {
+      "violation_id": "LLM-00006",
+      "rule_id": "R2",
+      "gdpr_article": "Art. 6(1)",
+      "severity": "medium",
+      "pii_field": "Diet",
+      "pii_category": "health data",
+      "source": {
+        "program": "BARNCAMPREPORT",
+        "copybook": "",
+        "line": 76
+      },
+      "sink": {
+        "kind": "display",
+        "program": "BARNCAMPREPORT",
+        "line": 76
+      },
+      "flow_path": [
+        {
+          "program": "BARNCAMPREPORT",
+          "line": 76,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "BARNCAMPREPORT",
+          "line": 76,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "BARNCAMPREPORT"
+      ],
+      "boundaries": [],
+      "rationale": "The Diet field is displayed without checking a consent/permission indicator first.",
+      "remediation": "Add a condition to check for consent/permission before displaying the Diet field."
+    },
+    {
+      "violation_id": "LLM-00007",
+      "rule_id": "R3",
+      "gdpr_article": "Art. 44",
+      "severity": "critical",
+      "pii_field": "Name",
+      "pii_category": "names",
+      "source": {
+        "program": "BARNCAMPREPORT",
+        "copybook": "",
+        "line": 76
+      },
+      "sink": {
+        "kind": "display",
+        "program": "BARNCAMPREPORT",
+        "line": 76
+      },
+      "flow_path": [
+        {
+          "program": "BARNCAMPREPORT",
+          "line": 76,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "BARNCAMPREPORT",
+          "line": 76,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "BARNCAMPREPORT"
+      ],
+      "boundaries": [],
+      "rationale": "The 'Name' field, which is personal data, is displayed directly to the console.",
+      "remediation": "Ensure that the display of personal data complies with GDPR requirements, possibly by anonymizing the data before display or obtaining explicit consent from the individuals."
+    },
+    {
+      "violation_id": "LLM-00008",
+      "rule_id": "R3",
+      "gdpr_article": "Art. 44",
+      "severity": "critical",
+      "pii_field": "Diet",
+      "pii_category": "health data",
+      "source": {
+        "program": "BARNCAMPREPORT",
+        "copybook": "",
+        "line": 76
+      },
+      "sink": {
+        "kind": "display",
+        "program": "BARNCAMPREPORT",
+        "line": 76
+      },
+      "flow_path": [
+        {
+          "program": "BARNCAMPREPORT",
+          "line": 76,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "BARNCAMPREPORT",
+          "line": 76,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "BARNCAMPREPORT"
+      ],
+      "boundaries": [],
+      "rationale": "The 'Diet' field, which can be considered health data, is displayed directly to the console.",
+      "remediation": "Ensure that the display of personal data complies with GDPR requirements, possibly by anonymizing the data before display or obtaining explicit consent from the individuals."
+    },
+    {
+      "violation_id": "LLM-00009",
+      "rule_id": "R4",
+      "gdpr_article": "Art. 5(1)(f)",
+      "severity": "high",
+      "pii_field": "Name",
+      "pii_category": "names",
+      "source": {
+        "program": "BARNCAMPREPORT",
+        "copybook": "",
+        "line": 76
+      },
+      "sink": {
+        "kind": "display",
+        "program": "BARNCAMPREPORT",
+        "line": 76
+      },
+      "flow_path": [
+        {
+          "program": "BARNCAMPREPORT",
+          "line": 76,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "BARNCAMPREPORT",
+          "line": 76,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "BARNCAMPREPORT"
+      ],
+      "boundaries": [],
+      "rationale": "The 'Name' field, which is personal data, is directly displayed without any form of masking, encryption, hashing, or tokenization.",
+      "remediation": "Apply a masking, encryption, hashing, or tokenization operation to the 'Name' field before displaying it."
+    },
+    {
+      "violation_id": "LLM-00010",
+      "rule_id": "R4",
+      "gdpr_article": "Art. 5(1)(f)",
+      "severity": "high",
+      "pii_field": "Diet",
+      "pii_category": "health data",
+      "source": {
+        "program": "BARNCAMPREPORT",
+        "copybook": "",
+        "line": 76
+      },
+      "sink": {
+        "kind": "display",
+        "program": "BARNCAMPREPORT",
+        "line": 76
+      },
+      "flow_path": [
+        {
+          "program": "BARNCAMPREPORT",
+          "line": 76,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "BARNCAMPREPORT",
+          "line": 76,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "BARNCAMPREPORT"
+      ],
+      "boundaries": [],
+      "rationale": "The 'Diet' field, which can be considered health data, is directly displayed without any form of masking, encryption, hashing, or tokenization.",
+      "remediation": "Apply a masking, encryption, hashing, or tokenization operation to the 'Diet' field before displaying it."
+    },
+    {
+      "violation_id": "LLM-00011",
+      "rule_id": "R4B",
+      "gdpr_article": "Art. 32",
+      "severity": "high",
+      "pii_field": "Name",
+      "pii_category": "names",
+      "source": {
+        "program": "BARNCAMPREPORT",
+        "copybook": "",
+        "line": 76
+      },
+      "sink": {
+        "kind": "display",
+        "program": "BARNCAMPREPORT",
+        "line": 76
+      },
+      "flow_path": [
+        {
+          "program": "BARNCAMPREPORT",
+          "line": 76,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "BARNCAMPREPORT",
+          "line": 76,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "BARNCAMPREPORT"
+      ],
+      "boundaries": [],
+      "rationale": "The 'Name' field, which is personal data, is directly displayed without any encryption or masking.",
+      "remediation": "Apply encryption or masking to the 'Name' field before displaying it."
+    },
+    {
+      "violation_id": "LLM-00012",
+      "rule_id": "R4B",
+      "gdpr_article": "Art. 32",
+      "severity": "high",
+      "pii_field": "Diet",
+      "pii_category": "health data",
+      "source": {
+        "program": "BARNCAMPREPORT",
+        "copybook": "",
+        "line": 76
+      },
+      "sink": {
+        "kind": "display",
+        "program": "BARNCAMPREPORT",
+        "line": 76
+      },
+      "flow_path": [
+        {
+          "program": "BARNCAMPREPORT",
+          "line": 76,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "BARNCAMPREPORT",
+          "line": 76,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "BARNCAMPREPORT"
+      ],
+      "boundaries": [],
+      "rationale": "The 'Diet' field, which can be considered health data, is directly displayed without any encryption or masking.",
+      "remediation": "Apply encryption or masking to the 'Diet' field before displaying it."
+    },
+    {
+      "violation_id": "LLM-00013",
+      "rule_id": "R7",
+      "gdpr_article": "Art. 5(1)(e)",
+      "severity": "medium",
+      "pii_field": "Name",
+      "pii_category": "names",
+      "source": {
+        "program": "BARNCAMPREPORT",
+        "copybook": "",
+        "line": 76
+      },
+      "sink": {
+        "kind": "display",
+        "program": "BARNCAMPREPORT",
+        "line": 76
+      },
+      "flow_path": [
+        {
+          "program": "BARNCAMPREPORT",
+          "line": 76,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "BARNCAMPREPORT",
+          "line": 76,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "BARNCAMPREPORT"
+      ],
+      "boundaries": [],
+      "rationale": "The program displays the 'Name' field, which is personal data, but there is no indication of a retention or expiry period for this data.",
+      "remediation": "Ensure that any personal data written to persistent storage includes a retention or expiry marker. Since the data is displayed and not written to a file, consider adding comments or documentation indicating how long the data is retained in memory."
+    },
+    {
+      "violation_id": "LLM-00014",
+      "rule_id": "R7",
+      "gdpr_article": "Art. 5(1)(e)",
+      "severity": "medium",
+      "pii_field": "Diet",
+      "pii_category": "health data",
+      "source": {
+        "program": "BARNCAMPREPORT",
+        "copybook": "",
+        "line": 76
+      },
+      "sink": {
+        "kind": "display",
+        "program": "BARNCAMPREPORT",
+        "line": 76
+      },
+      "flow_path": [
+        {
+          "program": "BARNCAMPREPORT",
+          "line": 76,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "BARNCAMPREPORT",
+          "line": 76,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "BARNCAMPREPORT"
+      ],
+      "boundaries": [],
+      "rationale": "The program displays the 'Diet' field, which can be considered health data, but there is no indication of a retention or expiry period for this data.",
+      "remediation": "Ensure that any personal data written to persistent storage includes a retention or expiry marker. Since the data is displayed and not written to a file, consider adding comments or documentation indicating how long the data is retained in memory."
+    },
+    {
+      "violation_id": "LLM-00015",
+      "rule_id": "R8",
+      "gdpr_article": "Art. 6(4)",
+      "severity": "medium",
+      "pii_field": "Name",
+      "pii_category": "names",
+      "source": {
+        "program": "BARNCAMPREPORT",
+        "copybook": "",
+        "line": 76
+      },
+      "sink": {
+        "kind": "display",
+        "program": "BARNCAMPREPORT",
+        "line": 76
+      },
+      "flow_path": [
+        {
+          "program": "BARNCAMPREPORT",
+          "line": 76,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "BARNCAMPREPORT",
+          "line": 76,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "BARNCAMPREPORT"
+      ],
+      "boundaries": [],
+      "rationale": "The 'Name' field, which is likely to contain personal data, is displayed directly in the program without any indication of crossing a program boundary or being used for a materially different purpose.",
+      "remediation": "Ensure that the 'Name' field is not displayed or processed for purposes other than ordinary record-keeping. If it needs to be shared with another program, review the purpose compatibility of the data usage."
+    },
+    {
+      "violation_id": "LLM-00016",
+      "rule_id": "R8",
+      "gdpr_article": "Art. 6(4)",
+      "severity": "medium",
+      "pii_field": "Diet",
+      "pii_category": "health data",
+      "source": {
+        "program": "BARNCAMPREPORT",
+        "copybook": "",
+        "line": 76
+      },
+      "sink": {
+        "kind": "display",
+        "program": "BARNCAMPREPORT",
+        "line": 76
+      },
+      "flow_path": [
+        {
+          "program": "BARNCAMPREPORT",
+          "line": 76,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "BARNCAMPREPORT",
+          "line": 76,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "BARNCAMPREPORT"
+      ],
+      "boundaries": [],
+      "rationale": "The 'Diet' field, which could contain health-related personal data, is displayed directly in the program without any indication of crossing a program boundary or being used for a materially different purpose.",
+      "remediation": "Ensure that the 'Diet' field is not displayed or processed for purposes other than ordinary record-keeping. If it needs to be shared with another program, review the purpose compatibility of the data usage."
+    },
+    {
+      "violation_id": "LLM-00017",
+      "rule_id": "R1",
+      "gdpr_article": "Art. 5(1)(f)",
+      "severity": "high",
+      "pii_field": "Name",
+      "pii_category": "names",
+      "source": {
+        "program": "EXPORTATTENDEES",
+        "copybook": "",
+        "line": 58
+      },
+      "sink": {
+        "kind": "display",
+        "program": "EXPORTATTENDEES",
+        "line": 79
+      },
+      "flow_path": [
+        {
+          "program": "EXPORTATTENDEES",
+          "line": 58,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "EXPORTATTENDEES",
+          "line": 79,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "EXPORTATTENDEES"
+      ],
+      "boundaries": [],
+      "rationale": "The 'Name' field, which is personal data, is directly written to the CSVFileOutputLine and subsequently displayed in the CSV file without any masking, encryption, hashing, or tokenization.",
+      "remediation": "Apply a masking, encryption, hashing, or tokenization operation to the 'Name' field before writing it to the CSVFileOutputLine."
+    },
+    {
+      "violation_id": "LLM-00018",
+      "rule_id": "R1",
+      "gdpr_article": "Art. 5(1)(f)",
+      "severity": "high",
+      "pii_field": "Email",
+      "pii_category": "contact details",
+      "source": {
+        "program": "EXPORTATTENDEES",
+        "copybook": "",
+        "line": 60
+      },
+      "sink": {
+        "kind": "display",
+        "program": "EXPORTATTENDEES",
+        "line": 79
+      },
+      "flow_path": [
+        {
+          "program": "EXPORTATTENDEES",
+          "line": 60,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "EXPORTATTENDEES",
+          "line": 79,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "EXPORTATTENDEES"
+      ],
+      "boundaries": [],
+      "rationale": "The 'Email' field, which is personal data, is directly written to the CSVFileOutputLine and subsequently displayed in the CSV file without any masking, encryption, hashing, or tokenization.",
+      "remediation": "Apply a masking, encryption, hashing, or tokenization operation to the 'Email' field before writing it to the CSVFileOutputLine."
+    },
+    {
+      "violation_id": "LLM-00019",
+      "rule_id": "R1",
+      "gdpr_article": "Art. 5(1)(f)",
+      "severity": "high",
+      "pii_field": "Telephone",
+      "pii_category": "contact details",
+      "source": {
+        "program": "EXPORTATTENDEES",
+        "copybook": "",
+        "line": 68
+      },
+      "sink": {
+        "kind": "display",
+        "program": "EXPORTATTENDEES",
+        "line": 79
+      },
+      "flow_path": [
+        {
+          "program": "EXPORTATTENDEES",
+          "line": 68,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "EXPORTATTENDEES",
+          "line": 79,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "EXPORTATTENDEES"
+      ],
+      "boundaries": [],
+      "rationale": "The 'Telephone' field, which is personal data, is directly written to the CSVFileOutputLine and subsequently displayed in the CSV file without any masking, encryption, hashing, or tokenization.",
+      "remediation": "Apply a masking, encryption, hashing, or tokenization operation to the 'Telephone' field before writing it to the CSVFileOutputLine."
+    },
+    {
+      "violation_id": "LLM-00020",
+      "rule_id": "R1B",
+      "gdpr_article": "Art. 32",
+      "severity": "high",
+      "pii_field": "Name",
+      "pii_category": "contact details",
+      "source": {
+        "program": "EXPORTATTENDEES",
+        "copybook": "",
+        "line": 58
+      },
+      "sink": {
+        "kind": "display",
+        "program": "EXPORTATTENDEES",
+        "line": 79
+      },
+      "flow_path": [
+        {
+          "program": "EXPORTATTENDEES",
+          "line": 58,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "EXPORTATTENDEES",
+          "line": 79,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "EXPORTATTENDEES"
+      ],
+      "boundaries": [],
+      "rationale": "The 'Name' field, which is personal data, is written to the CSVFileOutputLine and subsequently displayed in the CSV file without any masking, encryption, hashing, or tokenizing operation.",
+      "remediation": "Apply a masking, encryption, hashing, or tokenizing operation to the 'Name' field before writing it to the CSVFileOutputLine."
+    },
+    {
+      "violation_id": "LLM-00021",
+      "rule_id": "R1B",
+      "gdpr_article": "Art. 32",
+      "severity": "high",
+      "pii_field": "Email",
+      "pii_category": "contact details",
+      "source": {
+        "program": "EXPORTATTENDEES",
+        "copybook": "",
+        "line": 60
+      },
+      "sink": {
+        "kind": "display",
+        "program": "EXPORTATTENDEES",
+        "line": 79
+      },
+      "flow_path": [
+        {
+          "program": "EXPORTATTENDEES",
+          "line": 60,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "EXPORTATTENDEES",
+          "line": 79,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "EXPORTATTENDEES"
+      ],
+      "boundaries": [],
+      "rationale": "The 'Email' field, which is personal data, is written to the CSVFileOutputLine and subsequently displayed in the CSV file without any masking, encryption, hashing, or tokenizing operation.",
+      "remediation": "Apply a masking, encryption, hashing, or tokenizing operation to the 'Email' field before writing it to the CSVFileOutputLine."
+    },
+    {
+      "violation_id": "LLM-00022",
+      "rule_id": "R1B",
+      "gdpr_article": "Art. 32",
+      "severity": "high",
+      "pii_field": "Telephone",
+      "pii_category": "contact details",
+      "source": {
+        "program": "EXPORTATTENDEES",
+        "copybook": "",
+        "line": 68
+      },
+      "sink": {
+        "kind": "display",
+        "program": "EXPORTATTENDEES",
+        "line": 79
+      },
+      "flow_path": [
+        {
+          "program": "EXPORTATTENDEES",
+          "line": 68,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "EXPORTATTENDEES",
+          "line": 79,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "EXPORTATTENDEES"
+      ],
+      "boundaries": [],
+      "rationale": "The 'Telephone' field, which is personal data, is written to the CSVFileOutputLine and subsequently displayed in the CSV file without any masking, encryption, hashing, or tokenizing operation.",
+      "remediation": "Apply a masking, encryption, hashing, or tokenizing operation to the 'Telephone' field before writing it to the CSVFileOutputLine."
+    },
+    {
+      "violation_id": "LLM-00023",
+      "rule_id": "R2",
+      "gdpr_article": "Art. 6(1)",
+      "severity": "medium",
+      "pii_field": "Name",
+      "pii_category": "contact details",
+      "source": {
+        "program": "EXPORTATTENDEES",
+        "copybook": "",
+        "line": 58
+      },
+      "sink": {
+        "kind": "file",
+        "program": "EXPORTATTENDEES",
+        "line": 79
+      },
+      "flow_path": [
+        {
+          "program": "EXPORTATTENDEES",
+          "line": 58,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "EXPORTATTENDEES",
+          "line": 79,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "EXPORTATTENDEES"
+      ],
+      "boundaries": [],
+      "rationale": "The 'Name' field is written to a CSV file without checking a consent/permission indicator first.",
+      "remediation": "Add a condition to check for consent/permission before writing the 'Name' field to the CSV file."
+    },
+    {
+      "violation_id": "LLM-00024",
+      "rule_id": "R2",
+      "gdpr_article": "Art. 6(1)",
+      "severity": "medium",
+      "pii_field": "Email",
+      "pii_category": "contact details",
+      "source": {
+        "program": "EXPORTATTENDEES",
+        "copybook": "",
+        "line": 60
+      },
+      "sink": {
+        "kind": "file",
+        "program": "EXPORTATTENDEES",
+        "line": 79
+      },
+      "flow_path": [
+        {
+          "program": "EXPORTATTENDEES",
+          "line": 60,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "EXPORTATTENDEES",
+          "line": 79,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "EXPORTATTENDEES"
+      ],
+      "boundaries": [],
+      "rationale": "The 'Email' field is written to a CSV file without checking a consent/permission indicator first.",
+      "remediation": "Add a condition to check for consent/permission before writing the 'Email' field to the CSV file."
+    },
+    {
+      "violation_id": "LLM-00025",
+      "rule_id": "R2",
+      "gdpr_article": "Art. 6(1)",
+      "severity": "medium",
+      "pii_field": "Telephone",
+      "pii_category": "contact details",
+      "source": {
+        "program": "EXPORTATTENDEES",
+        "copybook": "",
+        "line": 68
+      },
+      "sink": {
+        "kind": "file",
+        "program": "EXPORTATTENDEES",
+        "line": 79
+      },
+      "flow_path": [
+        {
+          "program": "EXPORTATTENDEES",
+          "line": 68,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "EXPORTATTENDEES",
+          "line": 79,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "EXPORTATTENDEES"
+      ],
+      "boundaries": [],
+      "rationale": "The 'Telephone' field is written to a CSV file without checking a consent/permission indicator first.",
+      "remediation": "Add a condition to check for consent/permission before writing the 'Telephone' field to the CSV file."
+    },
+    {
+      "violation_id": "LLM-00026",
+      "rule_id": "R3",
+      "gdpr_article": "Art. 44",
+      "severity": "critical",
+      "pii_field": "Name",
+      "pii_category": "contact details",
+      "source": {
+        "program": "EXPORTATTENDEES",
+        "copybook": "",
+        "line": 58
+      },
+      "sink": {
+        "kind": "file",
+        "program": "EXPORTATTENDEES",
+        "line": 79
+      },
+      "flow_path": [
+        {
+          "program": "EXPORTATTENDEES",
+          "line": 58,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "EXPORTATTENDEES",
+          "line": 79,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "EXPORTATTENDEES"
+      ],
+      "boundaries": [],
+      "rationale": "The 'Name' field, which is personal data, is written to CSVFileOutputLine and subsequently written to CSVFile, which is an external file.",
+      "remediation": "Ensure that the export to CSVFile complies with GDPR requirements, including obtaining necessary consents and implementing appropriate data protection measures."
+    },
+    {
+      "violation_id": "LLM-00027",
+      "rule_id": "R3",
+      "gdpr_article": "Art. 44",
+      "severity": "critical",
+      "pii_field": "Email",
+      "pii_category": "contact details",
+      "source": {
+        "program": "EXPORTATTENDEES",
+        "copybook": "",
+        "line": 60
+      },
+      "sink": {
+        "kind": "file",
+        "program": "EXPORTATTENDEES",
+        "line": 79
+      },
+      "flow_path": [
+        {
+          "program": "EXPORTATTENDEES",
+          "line": 60,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "EXPORTATTENDEES",
+          "line": 79,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "EXPORTATTENDEES"
+      ],
+      "boundaries": [],
+      "rationale": "The 'Email' field, which is personal data, is written to CSVFileOutputLine and subsequently written to CSVFile, which is an external file.",
+      "remediation": "Ensure that the export to CSVFile complies with GDPR requirements, including obtaining necessary consents and implementing appropriate data protection measures."
+    },
+    {
+      "violation_id": "LLM-00028",
+      "rule_id": "R3",
+      "gdpr_article": "Art. 44",
+      "severity": "critical",
+      "pii_field": "Telephone",
+      "pii_category": "contact details",
+      "source": {
+        "program": "EXPORTATTENDEES",
+        "copybook": "",
+        "line": 68
+      },
+      "sink": {
+        "kind": "file",
+        "program": "EXPORTATTENDEES",
+        "line": 79
+      },
+      "flow_path": [
+        {
+          "program": "EXPORTATTENDEES",
+          "line": 68,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "EXPORTATTENDEES",
+          "line": 79,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "EXPORTATTENDEES"
+      ],
+      "boundaries": [],
+      "rationale": "The 'Telephone' field, which is personal data, is written to CSVFileOutputLine and subsequently written to CSVFile, which is an external file.",
+      "remediation": "Ensure that the export to CSVFile complies with GDPR requirements, including obtaining necessary consents and implementing appropriate data protection measures."
+    },
+    {
+      "violation_id": "LLM-00029",
+      "rule_id": "R4",
+      "gdpr_article": "Art. 5(1)(f)",
+      "severity": "high",
+      "pii_field": "Name",
+      "pii_category": "contact details",
+      "source": {
+        "program": "EXPORTATTENDEES",
+        "copybook": "",
+        "line": 58
+      },
+      "sink": {
+        "kind": "file",
+        "program": "EXPORTATTENDEES",
+        "line": 79
+      },
+      "flow_path": [
+        {
+          "program": "EXPORTATTENDEES",
+          "line": 58,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "EXPORTATTENDEES",
+          "line": 79,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "EXPORTATTENDEES"
+      ],
+      "boundaries": [],
+      "rationale": "The 'Name' field, which is personal data, is directly written to the CSVFile without any encryption, masking, hashing, or tokenization.",
+      "remediation": "Apply encryption, masking, hashing, or tokenization to the 'Name' field before writing it to the CSVFile."
+    },
+    {
+      "violation_id": "LLM-00030",
+      "rule_id": "R4",
+      "gdpr_article": "Art. 5(1)(f)",
+      "severity": "high",
+      "pii_field": "Email",
+      "pii_category": "contact details",
+      "source": {
+        "program": "EXPORTATTENDEES",
+        "copybook": "",
+        "line": 60
+      },
+      "sink": {
+        "kind": "file",
+        "program": "EXPORTATTENDEES",
+        "line": 79
+      },
+      "flow_path": [
+        {
+          "program": "EXPORTATTENDEES",
+          "line": 60,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "EXPORTATTENDEES",
+          "line": 79,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "EXPORTATTENDEES"
+      ],
+      "boundaries": [],
+      "rationale": "The 'Email' field, which is personal data, is directly written to the CSVFile without any encryption, masking, hashing, or tokenization.",
+      "remediation": "Apply encryption, masking, hashing, or tokenization to the 'Email' field before writing it to the CSVFile."
+    },
+    {
+      "violation_id": "LLM-00031",
+      "rule_id": "R4",
+      "gdpr_article": "Art. 5(1)(f)",
+      "severity": "high",
+      "pii_field": "Telephone",
+      "pii_category": "contact details",
+      "source": {
+        "program": "EXPORTATTENDEES",
+        "copybook": "",
+        "line": 68
+      },
+      "sink": {
+        "kind": "file",
+        "program": "EXPORTATTENDEES",
+        "line": 79
+      },
+      "flow_path": [
+        {
+          "program": "EXPORTATTENDEES",
+          "line": 68,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "EXPORTATTENDEES",
+          "line": 79,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "EXPORTATTENDEES"
+      ],
+      "boundaries": [],
+      "rationale": "The 'Telephone' field, which is personal data, is directly written to the CSVFile without any encryption, masking, hashing, or tokenization.",
+      "remediation": "Apply encryption, masking, hashing, or tokenization to the 'Telephone' field before writing it to the CSVFile."
+    },
+    {
+      "violation_id": "LLM-00032",
+      "rule_id": "R4B",
+      "gdpr_article": "Art. 32",
+      "severity": "high",
+      "pii_field": "Name",
+      "pii_category": "contact details",
+      "source": {
+        "program": "EXPORTATTENDEES",
+        "copybook": "",
+        "line": 58
+      },
+      "sink": {
+        "kind": "write",
+        "program": "EXPORTATTENDEES",
+        "line": 79
+      },
+      "flow_path": [
+        {
+          "program": "EXPORTATTENDEES",
+          "line": 58,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "EXPORTATTENDEES",
+          "line": 79,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "EXPORTATTENDEES"
+      ],
+      "boundaries": [],
+      "rationale": "The 'Name' field, which contains personal data, is directly written to the CSVFile without any encryption or masking.",
+      "remediation": "Apply encryption or masking to the 'Name' field before writing it to the CSVFile."
+    },
+    {
+      "violation_id": "LLM-00033",
+      "rule_id": "R4B",
+      "gdpr_article": "Art. 32",
+      "severity": "high",
+      "pii_field": "Email",
+      "pii_category": "contact details",
+      "source": {
+        "program": "EXPORTATTENDEES",
+        "copybook": "",
+        "line": 60
+      },
+      "sink": {
+        "kind": "write",
+        "program": "EXPORTATTENDEES",
+        "line": 79
+      },
+      "flow_path": [
+        {
+          "program": "EXPORTATTENDEES",
+          "line": 60,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "EXPORTATTENDEES",
+          "line": 79,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "EXPORTATTENDEES"
+      ],
+      "boundaries": [],
+      "rationale": "The 'Email' field, which contains personal data, is directly written to the CSVFile without any encryption or masking.",
+      "remediation": "Apply encryption or masking to the 'Email' field before writing it to the CSVFile."
+    },
+    {
+      "violation_id": "LLM-00034",
+      "rule_id": "R4B",
+      "gdpr_article": "Art. 32",
+      "severity": "high",
+      "pii_field": "Telephone",
+      "pii_category": "contact details",
+      "source": {
+        "program": "EXPORTATTENDEES",
+        "copybook": "",
+        "line": 68
+      },
+      "sink": {
+        "kind": "write",
+        "program": "EXPORTATTENDEES",
+        "line": 79
+      },
+      "flow_path": [
+        {
+          "program": "EXPORTATTENDEES",
+          "line": 68,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "EXPORTATTENDEES",
+          "line": 79,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "EXPORTATTENDEES"
+      ],
+      "boundaries": [],
+      "rationale": "The 'Telephone' field, which contains personal data, is directly written to the CSVFile without any encryption or masking.",
+      "remediation": "Apply encryption or masking to the 'Telephone' field before writing it to the CSVFile."
+    },
+    {
+      "violation_id": "LLM-00035",
+      "rule_id": "R7",
+      "gdpr_article": "Art. 5(1)(e)",
+      "severity": "medium",
+      "pii_field": "Name",
+      "pii_category": "contact details",
+      "source": {
+        "program": "EXPORTATTENDEES",
+        "copybook": "",
+        "line": 58
+      },
+      "sink": {
+        "kind": "write",
+        "program": "EXPORTATTENDEES",
+        "line": 79
+      },
+      "flow_path": [
+        {
+          "program": "EXPORTATTENDEES",
+          "line": 58,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "EXPORTATTENDEES",
+          "line": 79,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "EXPORTATTENDEES"
+      ],
+      "boundaries": [],
+      "rationale": "The 'Name' field, which is personal data, is written to the CSVFile without any indication of a retention period, expiry date, or time-to-live.",
+      "remediation": "Add a retention or expiry marker to the CSVFileOutputLine before writing it to the CSVFile. For example, include a column for the retention period or expiry date."
+    },
+    {
+      "violation_id": "LLM-00036",
+      "rule_id": "R7",
+      "gdpr_article": "Art. 5(1)(e)",
+      "severity": "medium",
+      "pii_field": "Email",
+      "pii_category": "contact details",
+      "source": {
+        "program": "EXPORTATTENDEES",
+        "copybook": "",
+        "line": 60
+      },
+      "sink": {
+        "kind": "write",
+        "program": "EXPORTATTENDEES",
+        "line": 79
+      },
+      "flow_path": [
+        {
+          "program": "EXPORTATTENDEES",
+          "line": 60,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "EXPORTATTENDEES",
+          "line": 79,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "EXPORTATTENDEES"
+      ],
+      "boundaries": [],
+      "rationale": "The 'Email' field, which is personal data, is written to the CSVFile without any indication of a retention period, expiry date, or time-to-live.",
+      "remediation": "Add a retention or expiry marker to the CSVFileOutputLine before writing it to the CSVFile. For example, include a column for the retention period or expiry date."
+    },
+    {
+      "violation_id": "LLM-00037",
+      "rule_id": "R7",
+      "gdpr_article": "Art. 5(1)(e)",
+      "severity": "medium",
+      "pii_field": "Telephone",
+      "pii_category": "contact details",
+      "source": {
+        "program": "EXPORTATTENDEES",
+        "copybook": "",
+        "line": 68
+      },
+      "sink": {
+        "kind": "write",
+        "program": "EXPORTATTENDEES",
+        "line": 79
+      },
+      "flow_path": [
+        {
+          "program": "EXPORTATTENDEES",
+          "line": 68,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "EXPORTATTENDEES",
+          "line": 79,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "EXPORTATTENDEES"
+      ],
+      "boundaries": [],
+      "rationale": "The 'Telephone' field, which is personal data, is written to the CSVFile without any indication of a retention period, expiry date, or time-to-live.",
+      "remediation": "Add a retention or expiry marker to the CSVFileOutputLine before writing it to the CSVFile. For example, include a column for the retention period or expiry date."
+    },
+    {
+      "violation_id": "LLM-00038",
+      "rule_id": "R8",
+      "gdpr_article": "Art. 6(4)",
+      "severity": "medium",
+      "pii_field": "Name",
+      "pii_category": "contact details",
+      "source": {
+        "program": "EXPORTATTENDEES",
+        "copybook": "",
+        "line": 58
+      },
+      "sink": {
+        "kind": "external transfer",
+        "program": "EXPORTATTENDEES",
+        "line": 79
+      },
+      "flow_path": [
+        {
+          "program": "EXPORTATTENDEES",
+          "line": 58,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "EXPORTATTENDEES",
+          "line": 79,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "EXPORTATTENDEES"
+      ],
+      "boundaries": [],
+      "rationale": "The 'Name' field, which is personal data, is written to an external CSV file, which is a different sink than the original record-keeping file.",
+      "remediation": "Ensure that the export to CSV is justified under GDPR Article 6(4) and that appropriate safeguards are in place for the external transfer of personal data."
+    },
+    {
+      "violation_id": "LLM-00039",
+      "rule_id": "R8",
+      "gdpr_article": "Art. 6(4)",
+      "severity": "medium",
+      "pii_field": "Email",
+      "pii_category": "contact details",
+      "source": {
+        "program": "EXPORTATTENDEES",
+        "copybook": "",
+        "line": 60
+      },
+      "sink": {
+        "kind": "external transfer",
+        "program": "EXPORTATTENDEES",
+        "line": 79
+      },
+      "flow_path": [
+        {
+          "program": "EXPORTATTENDEES",
+          "line": 60,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "EXPORTATTENDEES",
+          "line": 79,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "EXPORTATTENDEES"
+      ],
+      "boundaries": [],
+      "rationale": "The 'Email' field, which is personal data, is written to an external CSV file, which is a different sink than the original record-keeping file.",
+      "remediation": "Ensure that the export to CSV is justified under GDPR Article 6(4) and that appropriate safeguards are in place for the external transfer of personal data."
+    },
+    {
+      "violation_id": "LLM-00040",
+      "rule_id": "R8",
+      "gdpr_article": "Art. 6(4)",
+      "severity": "medium",
+      "pii_field": "Telephone",
+      "pii_category": "contact details",
+      "source": {
+        "program": "EXPORTATTENDEES",
+        "copybook": "",
+        "line": 68
+      },
+      "sink": {
+        "kind": "external transfer",
+        "program": "EXPORTATTENDEES",
+        "line": 79
+      },
+      "flow_path": [
+        {
+          "program": "EXPORTATTENDEES",
+          "line": 68,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "EXPORTATTENDEES",
+          "line": 79,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "EXPORTATTENDEES"
+      ],
+      "boundaries": [],
+      "rationale": "The 'Telephone' field, which is personal data, is written to an external CSV file, which is a different sink than the original record-keeping file.",
+      "remediation": "Ensure that the export to CSV is justified under GDPR Article 6(4) and that appropriate safeguards are in place for the external transfer of personal data."
+    },
+    {
+      "violation_id": "LLM-00041",
+      "rule_id": "R1",
+      "gdpr_article": "Art. 5(1)(f)",
+      "severity": "high",
+      "pii_field": "Name of Attendee",
+      "pii_category": "names",
+      "source": {
+        "program": "IMPORTATTENDEES",
+        "copybook": "",
+        "line": 70
+      },
+      "sink": {
+        "kind": "display",
+        "program": "IMPORTATTENDEES",
+        "line": 106
+      },
+      "flow_path": [
+        {
+          "program": "IMPORTATTENDEES",
+          "line": 70,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "IMPORTATTENDEES",
+          "line": 106,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "IMPORTATTENDEES"
+      ],
+      "boundaries": [],
+      "rationale": "The 'Name of Attendee' field, which contains personal data, is displayed in the program without any masking, encryption, hashing, or tokenizing operation.",
+      "remediation": "Mask the 'Name of Attendee' field before displaying it, e.g., MOVE ALL '*' TO Name of Attendee."
+    },
+    {
+      "violation_id": "LLM-00042",
+      "rule_id": "R1",
+      "gdpr_article": "Art. 5(1)(f)",
+      "severity": "high",
+      "pii_field": "Email of Attendee",
+      "pii_category": "contact details",
+      "source": {
+        "program": "IMPORTATTENDEES",
+        "copybook": "",
+        "line": 71
+      },
+      "sink": {
+        "kind": "display",
+        "program": "IMPORTATTENDEES",
+        "line": 106
+      },
+      "flow_path": [
+        {
+          "program": "IMPORTATTENDEES",
+          "line": 71,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "IMPORTATTENDEES",
+          "line": 106,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "IMPORTATTENDEES"
+      ],
+      "boundaries": [],
+      "rationale": "The 'Email of Attendee' field, which contains personal data, is displayed in the program without any masking, encryption, hashing, or tokenizing operation.",
+      "remediation": "Mask the 'Email of Attendee' field before displaying it, e.g., MOVE ALL '*' TO Email of Attendee."
+    },
+    {
+      "violation_id": "LLM-00043",
+      "rule_id": "R1",
+      "gdpr_article": "Art. 5(1)(f)",
+      "severity": "high",
+      "pii_field": "Telephone of Attendee",
+      "pii_category": "contact details",
+      "source": {
+        "program": "IMPORTATTENDEES",
+        "copybook": "",
+        "line": 76
+      },
+      "sink": {
+        "kind": "display",
+        "program": "IMPORTATTENDEES",
+        "line": 106
+      },
+      "flow_path": [
+        {
+          "program": "IMPORTATTENDEES",
+          "line": 76,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "IMPORTATTENDEES",
+          "line": 106,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "IMPORTATTENDEES"
+      ],
+      "boundaries": [],
+      "rationale": "The 'Telephone of Attendee' field, which contains personal data, is displayed in the program without any masking, encryption, hashing, or tokenizing operation.",
+      "remediation": "Mask the 'Telephone of Attendee' field before displaying it, e.g., MOVE ALL '*' TO Telephone of Attendee."
+    },
+    {
+      "violation_id": "LLM-00044",
+      "rule_id": "R1B",
+      "gdpr_article": "Art. 32",
+      "severity": "high",
+      "pii_field": "Name of Attendee",
+      "pii_category": "names",
+      "source": {
+        "program": "IMPORTATTENDEES",
+        "copybook": "",
+        "line": 70
+      },
+      "sink": {
+        "kind": "display",
+        "program": "IMPORTATTENDEES",
+        "line": 107
+      },
+      "flow_path": [
+        {
+          "program": "IMPORTATTENDEES",
+          "line": 70,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "IMPORTATTENDEES",
+          "line": 107,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "IMPORTATTENDEES"
+      ],
+      "boundaries": [],
+      "rationale": "The 'Name of Attendee' field, which contains personal data, is displayed in the program without any masking, encryption, hashing, or tokenizing operation.",
+      "remediation": "Apply a masking, encryption, hashing, or tokenizing operation to the 'Name of Attendee' field before displaying it."
+    },
+    {
+      "violation_id": "LLM-00045",
+      "rule_id": "R1B",
+      "gdpr_article": "Art. 32",
+      "severity": "high",
+      "pii_field": "Email of Attendee",
+      "pii_category": "contact details",
+      "source": {
+        "program": "IMPORTATTENDEES",
+        "copybook": "",
+        "line": 71
+      },
+      "sink": {
+        "kind": "display",
+        "program": "IMPORTATTENDEES",
+        "line": 107
+      },
+      "flow_path": [
+        {
+          "program": "IMPORTATTENDEES",
+          "line": 71,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "IMPORTATTENDEES",
+          "line": 107,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "IMPORTATTENDEES"
+      ],
+      "boundaries": [],
+      "rationale": "The 'Email of Attendee' field, which contains personal data, is displayed in the program without any masking, encryption, hashing, or tokenizing operation.",
+      "remediation": "Apply a masking, encryption, hashing, or tokenizing operation to the 'Email of Attendee' field before displaying it."
+    },
+    {
+      "violation_id": "LLM-00046",
+      "rule_id": "R1B",
+      "gdpr_article": "Art. 32",
+      "severity": "high",
+      "pii_field": "Telephone of Attendee",
+      "pii_category": "contact details",
+      "source": {
+        "program": "IMPORTATTENDEES",
+        "copybook": "",
+        "line": 76
+      },
+      "sink": {
+        "kind": "display",
+        "program": "IMPORTATTENDEES",
+        "line": 107
+      },
+      "flow_path": [
+        {
+          "program": "IMPORTATTENDEES",
+          "line": 76,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "IMPORTATTENDEES",
+          "line": 107,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "IMPORTATTENDEES"
+      ],
+      "boundaries": [],
+      "rationale": "The 'Telephone of Attendee' field, which contains personal data, is displayed in the program without any masking, encryption, hashing, or tokenizing operation.",
+      "remediation": "Apply a masking, encryption, hashing, or tokenizing operation to the 'Telephone of Attendee' field before displaying it."
+    },
+    {
+      "violation_id": "LLM-00047",
+      "rule_id": "R2",
+      "gdpr_article": "Art. 6(1)",
+      "severity": "medium",
+      "pii_field": "Name of Attendee",
+      "pii_category": "names",
+      "source": {
+        "program": "IMPORTATTENDEES",
+        "copybook": "",
+        "line": 70
+      },
+      "sink": {
+        "kind": "write",
+        "program": "IMPORTATTENDEES",
+        "line": 104
+      },
+      "flow_path": [
+        {
+          "program": "IMPORTATTENDEES",
+          "line": 70,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "IMPORTATTENDEES",
+          "line": 104,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "IMPORTATTENDEES"
+      ],
+      "boundaries": [],
+      "rationale": "The 'Name of Attendee' field is processed and written to the AttendeesFile without checking a consent/permission indicator first.",
+      "remediation": "Add a check for a consent/permission indicator before writing the 'Name of Attendee' field to the AttendeesFile."
+    },
+    {
+      "violation_id": "LLM-00048",
+      "rule_id": "R2",
+      "gdpr_article": "Art. 6(1)",
+      "severity": "medium",
+      "pii_field": "Email of Attendee",
+      "pii_category": "contact details",
+      "source": {
+        "program": "IMPORTATTENDEES",
+        "copybook": "",
+        "line": 71
+      },
+      "sink": {
+        "kind": "write",
+        "program": "IMPORTATTENDEES",
+        "line": 104
+      },
+      "flow_path": [
+        {
+          "program": "IMPORTATTENDEES",
+          "line": 71,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "IMPORTATTENDEES",
+          "line": 104,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "IMPORTATTENDEES"
+      ],
+      "boundaries": [],
+      "rationale": "The 'Email of Attendee' field is processed and written to the AttendeesFile without checking a consent/permission indicator first.",
+      "remediation": "Add a check for a consent/permission indicator before writing the 'Email of Attendee' field to the AttendeesFile."
+    },
+    {
+      "violation_id": "LLM-00049",
+      "rule_id": "R2",
+      "gdpr_article": "Art. 6(1)",
+      "severity": "medium",
+      "pii_field": "Telephone of Attendee",
+      "pii_category": "contact details",
+      "source": {
+        "program": "IMPORTATTENDEES",
+        "copybook": "",
+        "line": 76
+      },
+      "sink": {
+        "kind": "write",
+        "program": "IMPORTATTENDEES",
+        "line": 104
+      },
+      "flow_path": [
+        {
+          "program": "IMPORTATTENDEES",
+          "line": 76,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "IMPORTATTENDEES",
+          "line": 104,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "IMPORTATTENDEES"
+      ],
+      "boundaries": [],
+      "rationale": "The 'Telephone of Attendee' field is processed and written to the AttendeesFile without checking a consent/permission indicator first.",
+      "remediation": "Add a check for a consent/permission indicator before writing the 'Telephone of Attendee' field to the AttendeesFile."
+    },
+    {
+      "violation_id": "LLM-00050",
+      "rule_id": "R3",
+      "gdpr_article": "Art. 44",
+      "severity": "critical",
+      "pii_field": "Name of Attendee",
+      "pii_category": "names",
+      "source": {
+        "program": "IMPORTATTENDEES",
+        "copybook": "",
+        "line": 70
+      },
+      "sink": {
+        "kind": "write",
+        "program": "IMPORTATTENDEES",
+        "line": 104
+      },
+      "flow_path": [
+        {
+          "program": "IMPORTATTENDEES",
+          "line": 70,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "IMPORTATTENDEES",
+          "line": 104,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "IMPORTATTENDEES"
+      ],
+      "boundaries": [],
+      "rationale": "The 'Name of Attendee' field, which contains personal data, is written to the AttendeesFile, which could be an external system.",
+      "remediation": "Ensure that the transfer of 'Name of Attendee' to AttendeesFile complies with Article 44 and that appropriate mechanisms (Article 45-49) are in place if the data is transferred to a third country."
+    },
+    {
+      "violation_id": "LLM-00051",
+      "rule_id": "R3",
+      "gdpr_article": "Art. 44",
+      "severity": "critical",
+      "pii_field": "Email of Attendee",
+      "pii_category": "contact details",
+      "source": {
+        "program": "IMPORTATTENDEES",
+        "copybook": "",
+        "line": 71
+      },
+      "sink": {
+        "kind": "write",
+        "program": "IMPORTATTENDEES",
+        "line": 104
+      },
+      "flow_path": [
+        {
+          "program": "IMPORTATTENDEES",
+          "line": 71,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "IMPORTATTENDEES",
+          "line": 104,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "IMPORTATTENDEES"
+      ],
+      "boundaries": [],
+      "rationale": "The 'Email of Attendee' field, which contains personal data, is written to the AttendeesFile, which could be an external system.",
+      "remediation": "Ensure that the transfer of 'Email of Attendee' to AttendeesFile complies with Article 44 and that appropriate mechanisms (Article 45-49) are in place if the data is transferred to a third country."
+    },
+    {
+      "violation_id": "LLM-00052",
+      "rule_id": "R3",
+      "gdpr_article": "Art. 44",
+      "severity": "critical",
+      "pii_field": "Telephone of Attendee",
+      "pii_category": "contact details",
+      "source": {
+        "program": "IMPORTATTENDEES",
+        "copybook": "",
+        "line": 76
+      },
+      "sink": {
+        "kind": "write",
+        "program": "IMPORTATTENDEES",
+        "line": 104
+      },
+      "flow_path": [
+        {
+          "program": "IMPORTATTENDEES",
+          "line": 76,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "IMPORTATTENDEES",
+          "line": 104,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "IMPORTATTENDEES"
+      ],
+      "boundaries": [],
+      "rationale": "The 'Telephone of Attendee' field, which contains personal data, is written to the AttendeesFile, which could be an external system.",
+      "remediation": "Ensure that the transfer of 'Telephone of Attendee' to AttendeesFile complies with Article 44 and that appropriate mechanisms (Article 45-49) are in place if the data is transferred to a third country."
+    },
+    {
+      "violation_id": "LLM-00053",
+      "rule_id": "R4",
+      "gdpr_article": "Art. 5(1)(f)",
+      "severity": "high",
+      "pii_field": "Name of Attendee",
+      "pii_category": "names",
+      "source": {
+        "program": "IMPORTATTENDEES",
+        "copybook": "",
+        "line": 70
+      },
+      "sink": {
+        "kind": "write",
+        "program": "IMPORTATTENDEES",
+        "line": 104
+      },
+      "flow_path": [
+        {
+          "program": "IMPORTATTENDEES",
+          "line": 70,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "IMPORTATTENDEES",
+          "line": 104,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "IMPORTATTENDEES"
+      ],
+      "boundaries": [],
+      "rationale": "The 'Name of Attendee' field, which contains personal data, is directly written to the AttendeesFile without any encryption or masking.",
+      "remediation": "Apply encryption or masking to the 'Name of Attendee' field before writing it to the AttendeesFile."
+    },
+    {
+      "violation_id": "LLM-00054",
+      "rule_id": "R4",
+      "gdpr_article": "Art. 5(1)(f)",
+      "severity": "high",
+      "pii_field": "Email of Attendee",
+      "pii_category": "contact details",
+      "source": {
+        "program": "IMPORTATTENDEES",
+        "copybook": "",
+        "line": 71
+      },
+      "sink": {
+        "kind": "write",
+        "program": "IMPORTATTENDEES",
+        "line": 104
+      },
+      "flow_path": [
+        {
+          "program": "IMPORTATTENDEES",
+          "line": 71,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "IMPORTATTENDEES",
+          "line": 104,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "IMPORTATTENDEES"
+      ],
+      "boundaries": [],
+      "rationale": "The 'Email of Attendee' field, which contains personal data, is directly written to the AttendeesFile without any encryption or masking.",
+      "remediation": "Apply encryption or masking to the 'Email of Attendee' field before writing it to the AttendeesFile."
+    },
+    {
+      "violation_id": "LLM-00055",
+      "rule_id": "R4",
+      "gdpr_article": "Art. 5(1)(f)",
+      "severity": "high",
+      "pii_field": "Telephone of Attendee",
+      "pii_category": "contact details",
+      "source": {
+        "program": "IMPORTATTENDEES",
+        "copybook": "",
+        "line": 76
+      },
+      "sink": {
+        "kind": "write",
+        "program": "IMPORTATTENDEES",
+        "line": 104
+      },
+      "flow_path": [
+        {
+          "program": "IMPORTATTENDEES",
+          "line": 76,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "IMPORTATTENDEES",
+          "line": 104,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "IMPORTATTENDEES"
+      ],
+      "boundaries": [],
+      "rationale": "The 'Telephone of Attendee' field, which contains personal data, is directly written to the AttendeesFile without any encryption or masking.",
+      "remediation": "Apply encryption or masking to the 'Telephone of Attendee' field before writing it to the AttendeesFile."
+    },
+    {
+      "violation_id": "LLM-00056",
+      "rule_id": "R4B",
+      "gdpr_article": "Art. 32",
+      "severity": "high",
+      "pii_field": "Name of Attendee",
+      "pii_category": "names",
+      "source": {
+        "program": "IMPORTATTENDEES",
+        "copybook": "",
+        "line": 70
+      },
+      "sink": {
+        "kind": "write",
+        "program": "IMPORTATTENDEES",
+        "line": 104
+      },
+      "flow_path": [
+        {
+          "program": "IMPORTATTENDEES",
+          "line": 70,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "IMPORTATTENDEES",
+          "line": 104,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "IMPORTATTENDEES"
+      ],
+      "boundaries": [],
+      "rationale": "The 'Name of Attendee' field, which contains personal data, is directly written to the AttendeesFile without any encryption or masking.",
+      "remediation": "Encrypt the 'Name of Attendee' field before writing it to the AttendeesFile."
+    },
+    {
+      "violation_id": "LLM-00057",
+      "rule_id": "R4B",
+      "gdpr_article": "Art. 32",
+      "severity": "high",
+      "pii_field": "Email of Attendee",
+      "pii_category": "contact details",
+      "source": {
+        "program": "IMPORTATTENDEES",
+        "copybook": "",
+        "line": 71
+      },
+      "sink": {
+        "kind": "write",
+        "program": "IMPORTATTENDEES",
+        "line": 104
+      },
+      "flow_path": [
+        {
+          "program": "IMPORTATTENDEES",
+          "line": 71,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "IMPORTATTENDEES",
+          "line": 104,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "IMPORTATTENDEES"
+      ],
+      "boundaries": [],
+      "rationale": "The 'Email of Attendee' field, which contains personal data, is directly written to the AttendeesFile without any encryption or masking.",
+      "remediation": "Encrypt the 'Email of Attendee' field before writing it to the AttendeesFile."
+    },
+    {
+      "violation_id": "LLM-00058",
+      "rule_id": "R4B",
+      "gdpr_article": "Art. 32",
+      "severity": "high",
+      "pii_field": "Telephone of Attendee",
+      "pii_category": "contact details",
+      "source": {
+        "program": "IMPORTATTENDEES",
+        "copybook": "",
+        "line": 76
+      },
+      "sink": {
+        "kind": "write",
+        "program": "IMPORTATTENDEES",
+        "line": 104
+      },
+      "flow_path": [
+        {
+          "program": "IMPORTATTENDEES",
+          "line": 76,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "IMPORTATTENDEES",
+          "line": 104,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "IMPORTATTENDEES"
+      ],
+      "boundaries": [],
+      "rationale": "The 'Telephone of Attendee' field, which contains personal data, is directly written to the AttendeesFile without any encryption or masking.",
+      "remediation": "Encrypt the 'Telephone of Attendee' field before writing it to the AttendeesFile."
+    },
+    {
+      "violation_id": "LLM-00059",
+      "rule_id": "R7",
+      "gdpr_article": "Art. 5(1)(e)",
+      "severity": "medium",
+      "pii_field": "Name of Attendee",
+      "pii_category": "names",
+      "source": {
+        "program": "IMPORTATTENDEES",
+        "copybook": "",
+        "line": 70
+      },
+      "sink": {
+        "kind": "write",
+        "program": "IMPORTATTENDEES",
+        "line": 104
+      },
+      "flow_path": [
+        {
+          "program": "IMPORTATTENDEES",
+          "line": 70,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "IMPORTATTENDEES",
+          "line": 104,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "IMPORTATTENDEES"
+      ],
+      "boundaries": [],
+      "rationale": "The 'Name of Attendee' field, which contains personal data, is written to the 'AttendeesFile' without any indication of a retention or expiry period.",
+      "remediation": "Add a retention or expiry marker to the 'Attendee' record before writing it to 'AttendeesFile'."
+    },
+    {
+      "violation_id": "LLM-00060",
+      "rule_id": "R7",
+      "gdpr_article": "Art. 5(1)(e)",
+      "severity": "medium",
+      "pii_field": "Email of Attendee",
+      "pii_category": "contact details",
+      "source": {
+        "program": "IMPORTATTENDEES",
+        "copybook": "",
+        "line": 71
+      },
+      "sink": {
+        "kind": "write",
+        "program": "IMPORTATTENDEES",
+        "line": 104
+      },
+      "flow_path": [
+        {
+          "program": "IMPORTATTENDEES",
+          "line": 71,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "IMPORTATTENDEES",
+          "line": 104,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "IMPORTATTENDEES"
+      ],
+      "boundaries": [],
+      "rationale": "The 'Email of Attendee' field, which contains personal data, is written to the 'AttendeesFile' without any indication of a retention or expiry period.",
+      "remediation": "Add a retention or expiry marker to the 'Attendee' record before writing it to 'AttendeesFile'."
+    },
+    {
+      "violation_id": "LLM-00061",
+      "rule_id": "R7",
+      "gdpr_article": "Art. 5(1)(e)",
+      "severity": "medium",
+      "pii_field": "Telephone of Attendee",
+      "pii_category": "contact details",
+      "source": {
+        "program": "IMPORTATTENDEES",
+        "copybook": "",
+        "line": 76
+      },
+      "sink": {
+        "kind": "write",
+        "program": "IMPORTATTENDEES",
+        "line": 104
+      },
+      "flow_path": [
+        {
+          "program": "IMPORTATTENDEES",
+          "line": 76,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "IMPORTATTENDEES",
+          "line": 104,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "IMPORTATTENDEES"
+      ],
+      "boundaries": [],
+      "rationale": "The 'Telephone of Attendee' field, which contains personal data, is written to the 'AttendeesFile' without any indication of a retention or expiry period.",
+      "remediation": "Add a retention or expiry marker to the 'Attendee' record before writing it to 'AttendeesFile'."
+    },
+    {
+      "violation_id": "LLM-00062",
+      "rule_id": "R8",
+      "gdpr_article": "Art. 6(4)",
+      "severity": "medium",
+      "pii_field": "Name of Attendee",
+      "pii_category": "names",
+      "source": {
+        "program": "IMPORTATTENDEES",
+        "copybook": "",
+        "line": 70
+      },
+      "sink": {
+        "kind": "database write",
+        "program": "IMPORTATTENDEES",
+        "line": 104
+      },
+      "flow_path": [
+        {
+          "program": "IMPORTATTENDEES",
+          "line": 70,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "IMPORTATTENDEES",
+          "line": 104,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "IMPORTATTENDEES"
+      ],
+      "boundaries": [],
+      "rationale": "The name of the attendee is read from the CSV file and written to the AttendeesFile, which is a different program boundary.",
+      "remediation": "Assess whether the write operation to AttendeesFile serves a different purpose from the original record-keeping. If so, ensure compliance with Art. 6(4) by obtaining additional legal basis or consent."
+    },
+    {
+      "violation_id": "LLM-00063",
+      "rule_id": "R8",
+      "gdpr_article": "Art. 6(4)",
+      "severity": "medium",
+      "pii_field": "Email of Attendee",
+      "pii_category": "contact details",
+      "source": {
+        "program": "IMPORTATTENDEES",
+        "copybook": "",
+        "line": 71
+      },
+      "sink": {
+        "kind": "database write",
+        "program": "IMPORTATTENDEES",
+        "line": 104
+      },
+      "flow_path": [
+        {
+          "program": "IMPORTATTENDEES",
+          "line": 71,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "IMPORTATTENDEES",
+          "line": 104,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "IMPORTATTENDEES"
+      ],
+      "boundaries": [],
+      "rationale": "The email of the attendee is read from the CSV file and written to the AttendeesFile, which is a different program boundary.",
+      "remediation": "Assess whether the write operation to AttendeesFile serves a different purpose from the original record-keeping. If so, ensure compliance with Art. 6(4) by obtaining additional legal basis or consent."
+    },
+    {
+      "violation_id": "LLM-00064",
+      "rule_id": "R8",
+      "gdpr_article": "Art. 6(4)",
+      "severity": "medium",
+      "pii_field": "Telephone of Attendee",
+      "pii_category": "contact details",
+      "source": {
+        "program": "IMPORTATTENDEES",
+        "copybook": "",
+        "line": 76
+      },
+      "sink": {
+        "kind": "database write",
+        "program": "IMPORTATTENDEES",
+        "line": 104
+      },
+      "flow_path": [
+        {
+          "program": "IMPORTATTENDEES",
+          "line": 76,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "IMPORTATTENDEES",
+          "line": 104,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "IMPORTATTENDEES"
+      ],
+      "boundaries": [],
+      "rationale": "The telephone number of the attendee is read from the CSV file and written to the AttendeesFile, which is a different program boundary.",
+      "remediation": "Assess whether the write operation to AttendeesFile serves a different purpose from the original record-keeping. If so, ensure compliance with Art. 6(4) by obtaining additional legal basis or consent."
+    },
+    {
+      "violation_id": "LLM-00065",
+      "rule_id": "R1",
+      "gdpr_article": "Art. 5(1)(f)",
+      "severity": "high",
+      "pii_field": "Name of CurrentAttendee",
+      "pii_category": "names",
+      "source": {
+        "program": "BAMS",
+        "copybook": "",
+        "line": 159
+      },
+      "sink": {
+        "kind": "display",
+        "program": "BAMS",
+        "line": 159
+      },
+      "flow_path": [
+        {
+          "program": "BAMS",
+          "line": 159,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "BAMS",
+          "line": 159,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "BAMS"
+      ],
+      "boundaries": [],
+      "rationale": "The name of the current attendee is directly displayed on the EditScreen.",
+      "remediation": "Mask or encrypt the name before displaying it."
+    },
+    {
+      "violation_id": "LLM-00066",
+      "rule_id": "R1",
+      "gdpr_article": "Art. 5(1)(f)",
+      "severity": "high",
+      "pii_field": "Email of CurrentAttendee",
+      "pii_category": "contact details",
+      "source": {
+        "program": "BAMS",
+        "copybook": "",
+        "line": 161
+      },
+      "sink": {
+        "kind": "display",
+        "program": "BAMS",
+        "line": 161
+      },
+      "flow_path": [
+        {
+          "program": "BAMS",
+          "line": 161,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "BAMS",
+          "line": 161,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "BAMS"
+      ],
+      "boundaries": [],
+      "rationale": "The email of the current attendee is directly displayed on the EditScreen.",
+      "remediation": "Mask or encrypt the email before displaying it."
+    },
+    {
+      "violation_id": "LLM-00067",
+      "rule_id": "R1",
+      "gdpr_article": "Art. 5(1)(f)",
+      "severity": "high",
+      "pii_field": "Telephone of CurrentAttendee",
+      "pii_category": "contact details",
+      "source": {
+        "program": "BAMS",
+        "copybook": "",
+        "line": 163
+      },
+      "sink": {
+        "kind": "display",
+        "program": "BAMS",
+        "line": 163
+      },
+      "flow_path": [
+        {
+          "program": "BAMS",
+          "line": 163,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "BAMS",
+          "line": 163,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "BAMS"
+      ],
+      "boundaries": [],
+      "rationale": "The telephone number of the current attendee is directly displayed on the EditScreen.",
+      "remediation": "Mask or encrypt the telephone number before displaying it."
+    },
+    {
+      "violation_id": "LLM-00068",
+      "rule_id": "R1",
+      "gdpr_article": "Art. 5(1)(f)",
+      "severity": "high",
+      "pii_field": "AuthCode of CurrentAttendee",
+      "pii_category": "customer/account/card/policy numbers",
+      "source": {
+        "program": "BAMS",
+        "copybook": "",
+        "line": 155
+      },
+      "sink": {
+        "kind": "display",
+        "program": "BAMS",
+        "line": 155
+      },
+      "flow_path": [
+        {
+          "program": "BAMS",
+          "line": 155,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "BAMS",
+          "line": 155,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "BAMS"
+      ],
+      "boundaries": [],
+      "rationale": "The authentication code of the current attendee is directly displayed on the EditScreen.",
+      "remediation": "Mask or encrypt the authentication code before displaying it."
+    },
+    {
+      "violation_id": "LLM-00069",
+      "rule_id": "R1",
+      "gdpr_article": "Art. 5(1)(f)",
+      "severity": "high",
+      "pii_field": "Name of CurrentAttendee",
+      "pii_category": "names",
+      "source": {
+        "program": "BAMS",
+        "copybook": "",
+        "line": 209
+      },
+      "sink": {
+        "kind": "display",
+        "program": "BAMS",
+        "line": 209
+      },
+      "flow_path": [
+        {
+          "program": "BAMS",
+          "line": 209,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "BAMS",
+          "line": 209,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "BAMS"
+      ],
+      "boundaries": [],
+      "rationale": "The name of the current attendee is directly displayed on the ViewScreen.",
+      "remediation": "Mask or encrypt the name before displaying it."
+    },
+    {
+      "violation_id": "LLM-00070",
+      "rule_id": "R1",
+      "gdpr_article": "Art. 5(1)(f)",
+      "severity": "high",
+      "pii_field": "Email of CurrentAttendee",
+      "pii_category": "contact details",
+      "source": {
+        "program": "BAMS",
+        "copybook": "",
+        "line": 211
+      },
+      "sink": {
+        "kind": "display",
+        "program": "BAMS",
+        "line": 211
+      },
+      "flow_path": [
+        {
+          "program": "BAMS",
+          "line": 211,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "BAMS",
+          "line": 211,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "BAMS"
+      ],
+      "boundaries": [],
+      "rationale": "The email of the current attendee is directly displayed on the ViewScreen.",
+      "remediation": "Mask or encrypt the email before displaying it."
+    },
+    {
+      "violation_id": "LLM-00071",
+      "rule_id": "R1",
+      "gdpr_article": "Art. 5(1)(f)",
+      "severity": "high",
+      "pii_field": "Telephone of CurrentAttendee",
+      "pii_category": "contact details",
+      "source": {
+        "program": "BAMS",
+        "copybook": "",
+        "line": 213
+      },
+      "sink": {
+        "kind": "display",
+        "program": "BAMS",
+        "line": 213
+      },
+      "flow_path": [
+        {
+          "program": "BAMS",
+          "line": 213,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "BAMS",
+          "line": 213,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "BAMS"
+      ],
+      "boundaries": [],
+      "rationale": "The telephone number of the current attendee is directly displayed on the ViewScreen.",
+      "remediation": "Mask or encrypt the telephone number before displaying it."
+    },
+    {
+      "violation_id": "LLM-00072",
+      "rule_id": "R1",
+      "gdpr_article": "Art. 5(1)(f)",
+      "severity": "high",
+      "pii_field": "AuthCode of CurrentAttendee",
+      "pii_category": "customer/account/card/policy numbers",
+      "source": {
+        "program": "BAMS",
+        "copybook": "",
+        "line": 207
+      },
+      "sink": {
+        "kind": "display",
+        "program": "BAMS",
+        "line": 207
+      },
+      "flow_path": [
+        {
+          "program": "BAMS",
+          "line": 207,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "BAMS",
+          "line": 207,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "BAMS"
+      ],
+      "boundaries": [],
+      "rationale": "The authentication code of the current attendee is directly displayed on the ViewScreen.",
+      "remediation": "Mask or encrypt the authentication code before displaying it."
+    },
+    {
+      "violation_id": "LLM-00073",
+      "rule_id": "R1",
+      "gdpr_article": "Art. 5(1)(f)",
+      "severity": "high",
+      "pii_field": "Name of Attendee(CurrentAttendeeNumber)",
+      "pii_category": "names",
+      "source": {
+        "program": "BAMS",
+        "copybook": "",
+        "line": 354
+      },
+      "sink": {
+        "kind": "display",
+        "program": "BAMS",
+        "line": 354
+      },
+      "flow_path": [
+        {
+          "program": "BAMS",
+          "line": 354,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "BAMS",
+          "line": 354,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "BAMS"
+      ],
+      "boundaries": [],
+      "rationale": "The name of the attendee is directly displayed on the ListScreen.",
+      "remediation": "Mask or encrypt the name before displaying it."
+    },
+    {
+      "violation_id": "LLM-00074",
+      "rule_id": "R1",
+      "gdpr_article": "Art. 5(1)(f)",
+      "severity": "high",
+      "pii_field": "Email of Attendee(CurrentAttendeeNumber)",
+      "pii_category": "contact details",
+      "source": {
+        "program": "BAMS",
+        "copybook": "",
+        "line": 360
+      },
+      "sink": {
+        "kind": "display",
+        "program": "BAMS",
+        "line": 360
+      },
+      "flow_path": [
+        {
+          "program": "BAMS",
+          "line": 360,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "BAMS",
+          "line": 360,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "BAMS"
+      ],
+      "boundaries": [],
+      "rationale": "The email of the attendee is directly displayed on the ListScreen.",
+      "remediation": "Mask or encrypt the email before displaying it."
+    },
+    {
+      "violation_id": "LLM-00075",
+      "rule_id": "R1",
+      "gdpr_article": "Art. 5(1)(f)",
+      "severity": "high",
+      "pii_field": "AuthCode of Attendee(CurrentAttendeeNumber)",
+      "pii_category": "customer/account/card/policy numbers",
+      "source": {
+        "program": "BAMS",
+        "copybook": "",
+        "line": 366
+      },
+      "sink": {
+        "kind": "display",
+        "program": "BAMS",
+        "line": 366
+      },
+      "flow_path": [
+        {
+          "program": "BAMS",
+          "line": 366,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "BAMS",
+          "line": 366,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "BAMS"
+      ],
+      "boundaries": [],
+      "rationale": "The authentication code of the attendee is directly displayed on the ListScreen.",
+      "remediation": "Mask or encrypt the authentication code before displaying it."
+    },
+    {
+      "violation_id": "LLM-00076",
+      "rule_id": "R1B",
+      "gdpr_article": "Art. 32",
+      "severity": "high",
+      "pii_field": "Name of CurrentAttendee",
+      "pii_category": "name",
+      "source": {
+        "program": "BAMS",
+        "copybook": "",
+        "line": 159
+      },
+      "sink": {
+        "kind": "display",
+        "program": "BAMS",
+        "line": 159
+      },
+      "flow_path": [
+        {
+          "program": "BAMS",
+          "line": 159,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "BAMS",
+          "line": 159,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "BAMS"
+      ],
+      "boundaries": [],
+      "rationale": "The name of the current attendee is directly displayed on the EditScreen.",
+      "remediation": "Mask or encrypt the name before displaying it."
+    },
+    {
+      "violation_id": "LLM-00077",
+      "rule_id": "R1B",
+      "gdpr_article": "Art. 32",
+      "severity": "high",
+      "pii_field": "Email of CurrentAttendee",
+      "pii_category": "contact details",
+      "source": {
+        "program": "BAMS",
+        "copybook": "",
+        "line": 161
+      },
+      "sink": {
+        "kind": "display",
+        "program": "BAMS",
+        "line": 161
+      },
+      "flow_path": [
+        {
+          "program": "BAMS",
+          "line": 161,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "BAMS",
+          "line": 161,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "BAMS"
+      ],
+      "boundaries": [],
+      "rationale": "The email of the current attendee is directly displayed on the EditScreen.",
+      "remediation": "Mask or encrypt the email before displaying it."
+    },
+    {
+      "violation_id": "LLM-00078",
+      "rule_id": "R1B",
+      "gdpr_article": "Art. 32",
+      "severity": "high",
+      "pii_field": "Telephone of CurrentAttendee",
+      "pii_category": "contact details",
+      "source": {
+        "program": "BAMS",
+        "copybook": "",
+        "line": 163
+      },
+      "sink": {
+        "kind": "display",
+        "program": "BAMS",
+        "line": 163
+      },
+      "flow_path": [
+        {
+          "program": "BAMS",
+          "line": 163,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "BAMS",
+          "line": 163,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "BAMS"
+      ],
+      "boundaries": [],
+      "rationale": "The telephone number of the current attendee is directly displayed on the EditScreen.",
+      "remediation": "Mask or encrypt the telephone number before displaying it."
+    },
+    {
+      "violation_id": "LLM-00079",
+      "rule_id": "R1B",
+      "gdpr_article": "Art. 32",
+      "severity": "high",
+      "pii_field": "Name of CurrentAttendee",
+      "pii_category": "name",
+      "source": {
+        "program": "BAMS",
+        "copybook": "",
+        "line": 354
+      },
+      "sink": {
+        "kind": "display",
+        "program": "BAMS",
+        "line": 354
+      },
+      "flow_path": [
+        {
+          "program": "BAMS",
+          "line": 354,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "BAMS",
+          "line": 354,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "BAMS"
+      ],
+      "boundaries": [],
+      "rationale": "The name of the current attendee is directly displayed on the ListScreen.",
+      "remediation": "Mask or encrypt the name before displaying it."
+    },
+    {
+      "violation_id": "LLM-00080",
+      "rule_id": "R1B",
+      "gdpr_article": "Art. 32",
+      "severity": "high",
+      "pii_field": "Email of CurrentAttendee",
+      "pii_category": "contact details",
+      "source": {
+        "program": "BAMS",
+        "copybook": "",
+        "line": 360
+      },
+      "sink": {
+        "kind": "display",
+        "program": "BAMS",
+        "line": 360
+      },
+      "flow_path": [
+        {
+          "program": "BAMS",
+          "line": 360,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "BAMS",
+          "line": 360,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "BAMS"
+      ],
+      "boundaries": [],
+      "rationale": "The email of the current attendee is directly displayed on the ListScreen.",
+      "remediation": "Mask or encrypt the email before displaying it."
+    },
+    {
+      "violation_id": "LLM-00081",
+      "rule_id": "R1B",
+      "gdpr_article": "Art. 32",
+      "severity": "high",
+      "pii_field": "AuthCode of CurrentAttendee",
+      "pii_category": "customer/account/card/policy numbers",
+      "source": {
+        "program": "BAMS",
+        "copybook": "",
+        "line": 366
+      },
+      "sink": {
+        "kind": "display",
+        "program": "BAMS",
+        "line": 366
+      },
+      "flow_path": [
+        {
+          "program": "BAMS",
+          "line": 366,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "BAMS",
+          "line": 366,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "BAMS"
+      ],
+      "boundaries": [],
+      "rationale": "The auth code of the current attendee is directly displayed on the ListScreen.",
+      "remediation": "Mask or encrypt the auth code before displaying it."
+    },
+    {
+      "violation_id": "LLM-00082",
+      "rule_id": "R1B",
+      "gdpr_article": "Art. 32",
+      "severity": "high",
+      "pii_field": "Name of CurrentAttendee",
+      "pii_category": "name",
+      "source": {
+        "program": "BAMS",
+        "copybook": "",
+        "line": 209
+      },
+      "sink": {
+        "kind": "display",
+        "program": "BAMS",
+        "line": 209
+      },
+      "flow_path": [
+        {
+          "program": "BAMS",
+          "line": 209,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "BAMS",
+          "line": 209,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "BAMS"
+      ],
+      "boundaries": [],
+      "rationale": "The name of the current attendee is directly displayed on the ViewScreen.",
+      "remediation": "Mask or encrypt the name before displaying it."
+    },
+    {
+      "violation_id": "LLM-00083",
+      "rule_id": "R1B",
+      "gdpr_article": "Art. 32",
+      "severity": "high",
+      "pii_field": "Email of CurrentAttendee",
+      "pii_category": "contact details",
+      "source": {
+        "program": "BAMS",
+        "copybook": "",
+        "line": 211
+      },
+      "sink": {
+        "kind": "display",
+        "program": "BAMS",
+        "line": 211
+      },
+      "flow_path": [
+        {
+          "program": "BAMS",
+          "line": 211,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "BAMS",
+          "line": 211,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "BAMS"
+      ],
+      "boundaries": [],
+      "rationale": "The email of the current attendee is directly displayed on the ViewScreen.",
+      "remediation": "Mask or encrypt the email before displaying it."
+    },
+    {
+      "violation_id": "LLM-00084",
+      "rule_id": "R1B",
+      "gdpr_article": "Art. 32",
+      "severity": "high",
+      "pii_field": "Telephone of CurrentAttendee",
+      "pii_category": "contact details",
+      "source": {
+        "program": "BAMS",
+        "copybook": "",
+        "line": 213
+      },
+      "sink": {
+        "kind": "display",
+        "program": "BAMS",
+        "line": 213
+      },
+      "flow_path": [
+        {
+          "program": "BAMS",
+          "line": 213,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "BAMS",
+          "line": 213,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "BAMS"
+      ],
+      "boundaries": [],
+      "rationale": "The telephone number of the current attendee is directly displayed on the ViewScreen.",
+      "remediation": "Mask or encrypt the telephone number before displaying it."
+    },
+    {
+      "violation_id": "LLM-00085",
+      "rule_id": "R2",
+      "gdpr_article": "Art. 6(1)",
+      "severity": "medium",
+      "pii_field": "Name of CurrentAttendee",
+      "pii_category": "names",
+      "source": {
+        "program": "BAMS",
+        "copybook": "",
+        "line": 159
+      },
+      "sink": {
+        "kind": "display",
+        "program": "BAMS",
+        "line": 159
+      },
+      "flow_path": [
+        {
+          "program": "BAMS",
+          "line": 159,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "BAMS",
+          "line": 159,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "BAMS"
+      ],
+      "boundaries": [],
+      "rationale": "The name of the current attendee is displayed without checking a consent/permission indicator.",
+      "remediation": "Add a check for a consent/permission indicator before displaying the name."
+    },
+    {
+      "violation_id": "LLM-00086",
+      "rule_id": "R2",
+      "gdpr_article": "Art. 6(1)",
+      "severity": "medium",
+      "pii_field": "Email of CurrentAttendee",
+      "pii_category": "contact details",
+      "source": {
+        "program": "BAMS",
+        "copybook": "",
+        "line": 161
+      },
+      "sink": {
+        "kind": "display",
+        "program": "BAMS",
+        "line": 161
+      },
+      "flow_path": [
+        {
+          "program": "BAMS",
+          "line": 161,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "BAMS",
+          "line": 161,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "BAMS"
+      ],
+      "boundaries": [],
+      "rationale": "The email of the current attendee is displayed without checking a consent/permission indicator.",
+      "remediation": "Add a check for a consent/permission indicator before displaying the email."
+    },
+    {
+      "violation_id": "LLM-00087",
+      "rule_id": "R2",
+      "gdpr_article": "Art. 6(1)",
+      "severity": "medium",
+      "pii_field": "Telephone of CurrentAttendee",
+      "pii_category": "contact details",
+      "source": {
+        "program": "BAMS",
+        "copybook": "",
+        "line": 163
+      },
+      "sink": {
+        "kind": "display",
+        "program": "BAMS",
+        "line": 163
+      },
+      "flow_path": [
+        {
+          "program": "BAMS",
+          "line": 163,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "BAMS",
+          "line": 163,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "BAMS"
+      ],
+      "boundaries": [],
+      "rationale": "The telephone of the current attendee is displayed without checking a consent/permission indicator.",
+      "remediation": "Add a check for a consent/permission indicator before displaying the telephone."
+    },
+    {
+      "violation_id": "LLM-00088",
+      "rule_id": "R2",
+      "gdpr_article": "Art. 6(1)",
+      "severity": "medium",
+      "pii_field": "Name of Attendee(CurrentRow)",
+      "pii_category": "names",
+      "source": {
+        "program": "BAMS",
+        "copybook": "",
+        "line": 353
+      },
+      "sink": {
+        "kind": "display",
+        "program": "BAMS",
+        "line": 353
+      },
+      "flow_path": [
+        {
+          "program": "BAMS",
+          "line": 353,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "BAMS",
+          "line": 353,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "BAMS"
+      ],
+      "boundaries": [],
+      "rationale": "The name of the attendee is displayed without checking a consent/permission indicator.",
+      "remediation": "Add a check for a consent/permission indicator before displaying the name."
+    },
+    {
+      "violation_id": "LLM-00089",
+      "rule_id": "R2",
+      "gdpr_article": "Art. 6(1)",
+      "severity": "medium",
+      "pii_field": "Email of Attendee(CurrentRow)",
+      "pii_category": "contact details",
+      "source": {
+        "program": "BAMS",
+        "copybook": "",
+        "line": 359
+      },
+      "sink": {
+        "kind": "display",
+        "program": "BAMS",
+        "line": 359
+      },
+      "flow_path": [
+        {
+          "program": "BAMS",
+          "line": 359,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "BAMS",
+          "line": 359,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "BAMS"
+      ],
+      "boundaries": [],
+      "rationale": "The email of the attendee is displayed without checking a consent/permission indicator.",
+      "remediation": "Add a check for a consent/permission indicator before displaying the email."
+    },
+    {
+      "violation_id": "LLM-00090",
+      "rule_id": "R2",
+      "gdpr_article": "Art. 6(1)",
+      "severity": "medium",
+      "pii_field": "Name of CurrentAttendee",
+      "pii_category": "names",
+      "source": {
+        "program": "BAMS",
+        "copybook": "",
+        "line": 209
+      },
+      "sink": {
+        "kind": "display",
+        "program": "BAMS",
+        "line": 209
+      },
+      "flow_path": [
+        {
+          "program": "BAMS",
+          "line": 209,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "BAMS",
+          "line": 209,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "BAMS"
+      ],
+      "boundaries": [],
+      "rationale": "The name of the current attendee is displayed without checking a consent/permission indicator.",
+      "remediation": "Add a check for a consent/permission indicator before displaying the name."
+    },
+    {
+      "violation_id": "LLM-00091",
+      "rule_id": "R2",
+      "gdpr_article": "Art. 6(1)",
+      "severity": "medium",
+      "pii_field": "Email of CurrentAttendee",
+      "pii_category": "contact details",
+      "source": {
+        "program": "BAMS",
+        "copybook": "",
+        "line": 211
+      },
+      "sink": {
+        "kind": "display",
+        "program": "BAMS",
+        "line": 211
+      },
+      "flow_path": [
+        {
+          "program": "BAMS",
+          "line": 211,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "BAMS",
+          "line": 211,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "BAMS"
+      ],
+      "boundaries": [],
+      "rationale": "The email of the current attendee is displayed without checking a consent/permission indicator.",
+      "remediation": "Add a check for a consent/permission indicator before displaying the email."
+    },
+    {
+      "violation_id": "LLM-00092",
+      "rule_id": "R2",
+      "gdpr_article": "Art. 6(1)",
+      "severity": "medium",
+      "pii_field": "Telephone of CurrentAttendee",
+      "pii_category": "contact details",
+      "source": {
+        "program": "BAMS",
+        "copybook": "",
+        "line": 213
+      },
+      "sink": {
+        "kind": "display",
+        "program": "BAMS",
+        "line": 213
+      },
+      "flow_path": [
+        {
+          "program": "BAMS",
+          "line": 213,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "BAMS",
+          "line": 213,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "BAMS"
+      ],
+      "boundaries": [],
+      "rationale": "The telephone of the current attendee is displayed without checking a consent/permission indicator.",
+      "remediation": "Add a check for a consent/permission indicator before displaying the telephone."
+    },
+    {
+      "violation_id": "LLM-00093",
+      "rule_id": "R3",
+      "gdpr_article": "Art. 44",
+      "severity": "critical",
+      "pii_field": "Email of CurrentAttendee",
+      "pii_category": "contact details",
+      "source": {
+        "program": "BAMS",
+        "copybook": "",
+        "line": 161
+      },
+      "sink": {
+        "kind": "external file",
+        "program": "BAMS",
+        "line": 455
+      },
+      "flow_path": [
+        {
+          "program": "BAMS",
+          "line": 161,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "BAMS",
+          "line": 455,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "BAMS"
+      ],
+      "boundaries": [],
+      "rationale": "The email address of the current attendee is displayed on the screen and also written to a backup file, which can leave the processing system.",
+      "remediation": "Ensure that the transfer of personal data to external systems, such as backup files, complies with GDPR requirements, including obtaining necessary consents and implementing appropriate data protection measures."
+    },
+    {
+      "violation_id": "LLM-00094",
+      "rule_id": "R3",
+      "gdpr_article": "Art. 44",
+      "severity": "critical",
+      "pii_field": "Name of CurrentAttendee",
+      "pii_category": "names",
+      "source": {
+        "program": "BAMS",
+        "copybook": "",
+        "line": 159
+      },
+      "sink": {
+        "kind": "external file",
+        "program": "BAMS",
+        "line": 455
+      },
+      "flow_path": [
+        {
+          "program": "BAMS",
+          "line": 159,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "BAMS",
+          "line": 455,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "BAMS"
+      ],
+      "boundaries": [],
+      "rationale": "The name of the current attendee is displayed on the screen and also written to a backup file, which can leave the processing system.",
+      "remediation": "Ensure that the transfer of personal data to external systems, such as backup files, complies with GDPR requirements, including obtaining necessary consents and implementing appropriate data protection measures."
+    },
+    {
+      "violation_id": "LLM-00095",
+      "rule_id": "R3",
+      "gdpr_article": "Art. 44",
+      "severity": "critical",
+      "pii_field": "AuthCode of CurrentAttendee",
+      "pii_category": "account/policy numbers",
+      "source": {
+        "program": "BAMS",
+        "copybook": "",
+        "line": 155
+      },
+      "sink": {
+        "kind": "external file",
+        "program": "BAMS",
+        "line": 455
+      },
+      "flow_path": [
+        {
+          "program": "BAMS",
+          "line": 155,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "BAMS",
+          "line": 455,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "BAMS"
+      ],
+      "boundaries": [],
+      "rationale": "The authentication code of the current attendee is displayed on the screen and also written to a backup file, which can leave the processing system.",
+      "remediation": "Ensure that the transfer of personal data to external systems, such as backup files, complies with GDPR requirements, including obtaining necessary consents and implementing appropriate data protection measures."
+    },
+    {
+      "violation_id": "LLM-00096",
+      "rule_id": "R3",
+      "gdpr_article": "Art. 44",
+      "severity": "critical",
+      "pii_field": "Email of Attendee(CurrentRow)",
+      "pii_category": "contact details",
+      "source": {
+        "program": "BAMS",
+        "copybook": "",
+        "line": 454
+      },
+      "sink": {
+        "kind": "external file",
+        "program": "BAMS",
+        "line": 455
+      },
+      "flow_path": [
+        {
+          "program": "BAMS",
+          "line": 454,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "BAMS",
+          "line": 455,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "BAMS"
+      ],
+      "boundaries": [],
+      "rationale": "The email addresses of attendees are written to a backup file, which can leave the processing system.",
+      "remediation": "Ensure that the transfer of personal data to external systems, such as backup files, complies with GDPR requirements, including obtaining necessary consents and implementing appropriate data protection measures."
+    },
+    {
+      "violation_id": "LLM-00097",
+      "rule_id": "R3",
+      "gdpr_article": "Art. 44",
+      "severity": "critical",
+      "pii_field": "Name of Attendee(CurrentRow)",
+      "pii_category": "names",
+      "source": {
+        "program": "BAMS",
+        "copybook": "",
+        "line": 454
+      },
+      "sink": {
+        "kind": "external file",
+        "program": "BAMS",
+        "line": 455
+      },
+      "flow_path": [
+        {
+          "program": "BAMS",
+          "line": 454,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "BAMS",
+          "line": 455,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "BAMS"
+      ],
+      "boundaries": [],
+      "rationale": "The names of attendees are written to a backup file, which can leave the processing system.",
+      "remediation": "Ensure that the transfer of personal data to external systems, such as backup files, complies with GDPR requirements, including obtaining necessary consents and implementing appropriate data protection measures."
+    },
+    {
+      "violation_id": "LLM-00098",
+      "rule_id": "R3",
+      "gdpr_article": "Art. 44",
+      "severity": "critical",
+      "pii_field": "AuthCode of Attendee(CurrentRow)",
+      "pii_category": "account/policy numbers",
+      "source": {
+        "program": "BAMS",
+        "copybook": "",
+        "line": 454
+      },
+      "sink": {
+        "kind": "external file",
+        "program": "BAMS",
+        "line": 455
+      },
+      "flow_path": [
+        {
+          "program": "BAMS",
+          "line": 454,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "BAMS",
+          "line": 455,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "BAMS"
+      ],
+      "boundaries": [],
+      "rationale": "The authentication codes of attendees are written to a backup file, which can leave the processing system.",
+      "remediation": "Ensure that the transfer of personal data to external systems, such as backup files, complies with GDPR requirements, including obtaining necessary consents and implementing appropriate data protection measures."
+    },
+    {
+      "violation_id": "LLM-00099",
+      "rule_id": "R4",
+      "gdpr_article": "Art. 5(1)(f)",
+      "severity": "high",
+      "pii_field": "Name of CurrentAttendee",
+      "pii_category": "name",
+      "source": {
+        "program": "BAMS",
+        "copybook": "",
+        "line": 159
+      },
+      "sink": {
+        "kind": "write",
+        "program": "BAMS",
+        "line": 441
+      },
+      "flow_path": [
+        {
+          "program": "BAMS",
+          "line": 159,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "BAMS",
+          "line": 441,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "BAMS"
+      ],
+      "boundaries": [],
+      "rationale": "The name of the attendee is written to the AttendeesFile without any encryption or masking.",
+      "remediation": "Encrypt or mask the 'Name of CurrentAttendee' before writing it to the AttendeesFile."
+    },
+    {
+      "violation_id": "LLM-00100",
+      "rule_id": "R4",
+      "gdpr_article": "Art. 5(1)(f)",
+      "severity": "high",
+      "pii_field": "Email of CurrentAttendee",
+      "pii_category": "contact details",
+      "source": {
+        "program": "BAMS",
+        "copybook": "",
+        "line": 161
+      },
+      "sink": {
+        "kind": "write",
+        "program": "BAMS",
+        "line": 441
+      },
+      "flow_path": [
+        {
+          "program": "BAMS",
+          "line": 161,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "BAMS",
+          "line": 441,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "BAMS"
+      ],
+      "boundaries": [],
+      "rationale": "The email of the attendee is written to the AttendeesFile without any encryption or masking.",
+      "remediation": "Encrypt or mask the 'Email of CurrentAttendee' before writing it to the AttendeesFile."
+    },
+    {
+      "violation_id": "LLM-00101",
+      "rule_id": "R4",
+      "gdpr_article": "Art. 5(1)(f)",
+      "severity": "high",
+      "pii_field": "Telephone of CurrentAttendee",
+      "pii_category": "contact details",
+      "source": {
+        "program": "BAMS",
+        "copybook": "",
+        "line": 163
+      },
+      "sink": {
+        "kind": "write",
+        "program": "BAMS",
+        "line": 441
+      },
+      "flow_path": [
+        {
+          "program": "BAMS",
+          "line": 163,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "BAMS",
+          "line": 441,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "BAMS"
+      ],
+      "boundaries": [],
+      "rationale": "The telephone number of the attendee is written to the AttendeesFile without any encryption or masking.",
+      "remediation": "Encrypt or mask the 'Telephone of CurrentAttendee' before writing it to the AttendeesFile."
+    },
+    {
+      "violation_id": "LLM-00102",
+      "rule_id": "R4",
+      "gdpr_article": "Art. 5(1)(f)",
+      "severity": "high",
+      "pii_field": "AuthCode of CurrentAttendee",
+      "pii_category": "customer/account/card/policy numbers",
+      "source": {
+        "program": "BAMS",
+        "copybook": "",
+        "line": 155
+      },
+      "sink": {
+        "kind": "write",
+        "program": "BAMS",
+        "line": 441
+      },
+      "flow_path": [
+        {
+          "program": "BAMS",
+          "line": 155,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "BAMS",
+          "line": 441,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "BAMS"
+      ],
+      "boundaries": [],
+      "rationale": "The authentication code of the attendee is written to the AttendeesFile without any encryption or masking.",
+      "remediation": "Encrypt or mask the 'AuthCode of CurrentAttendee' before writing it to the AttendeesFile."
+    },
+    {
+      "violation_id": "LLM-00103",
+      "rule_id": "R4",
+      "gdpr_article": "Art. 5(1)(f)",
+      "severity": "high",
+      "pii_field": "Name of Attendee(CurrentRow)",
+      "pii_category": "name",
+      "source": {
+        "program": "BAMS",
+        "copybook": "",
+        "line": 454
+      },
+      "sink": {
+        "kind": "write",
+        "program": "BAMS",
+        "line": 455
+      },
+      "flow_path": [
+        {
+          "program": "BAMS",
+          "line": 454,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "BAMS",
+          "line": 455,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "BAMS"
+      ],
+      "boundaries": [],
+      "rationale": "The name of the attendee is written to the BackupFile without any encryption or masking.",
+      "remediation": "Encrypt or mask the 'Name of Attendee(CurrentRow)' before writing it to the BackupFile."
+    },
+    {
+      "violation_id": "LLM-00104",
+      "rule_id": "R4",
+      "gdpr_article": "Art. 5(1)(f)",
+      "severity": "high",
+      "pii_field": "Email of Attendee(CurrentRow)",
+      "pii_category": "contact details",
+      "source": {
+        "program": "BAMS",
+        "copybook": "",
+        "line": 454
+      },
+      "sink": {
+        "kind": "write",
+        "program": "BAMS",
+        "line": 455
+      },
+      "flow_path": [
+        {
+          "program": "BAMS",
+          "line": 454,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "BAMS",
+          "line": 455,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "BAMS"
+      ],
+      "boundaries": [],
+      "rationale": "The email of the attendee is written to the BackupFile without any encryption or masking.",
+      "remediation": "Encrypt or mask the 'Email of Attendee(CurrentRow)' before writing it to the BackupFile."
+    },
+    {
+      "violation_id": "LLM-00105",
+      "rule_id": "R4",
+      "gdpr_article": "Art. 5(1)(f)",
+      "severity": "high",
+      "pii_field": "Telephone of Attendee(CurrentRow)",
+      "pii_category": "contact details",
+      "source": {
+        "program": "BAMS",
+        "copybook": "",
+        "line": 454
+      },
+      "sink": {
+        "kind": "write",
+        "program": "BAMS",
+        "line": 455
+      },
+      "flow_path": [
+        {
+          "program": "BAMS",
+          "line": 454,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "BAMS",
+          "line": 455,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "BAMS"
+      ],
+      "boundaries": [],
+      "rationale": "The telephone number of the attendee is written to the BackupFile without any encryption or masking.",
+      "remediation": "Encrypt or mask the 'Telephone of Attendee(CurrentRow)' before writing it to the BackupFile."
+    },
+    {
+      "violation_id": "LLM-00106",
+      "rule_id": "R4",
+      "gdpr_article": "Art. 5(1)(f)",
+      "severity": "high",
+      "pii_field": "AuthCode of Attendee(CurrentRow)",
+      "pii_category": "customer/account/card/policy numbers",
+      "source": {
+        "program": "BAMS",
+        "copybook": "",
+        "line": 454
+      },
+      "sink": {
+        "kind": "write",
+        "program": "BAMS",
+        "line": 455
+      },
+      "flow_path": [
+        {
+          "program": "BAMS",
+          "line": 454,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "BAMS",
+          "line": 455,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "BAMS"
+      ],
+      "boundaries": [],
+      "rationale": "The authentication code of the attendee is written to the BackupFile without any encryption or masking.",
+      "remediation": "Encrypt or mask the 'AuthCode of Attendee(CurrentRow)' before writing it to the BackupFile."
+    },
+    {
+      "violation_id": "LLM-00107",
+      "rule_id": "R4B",
+      "gdpr_article": "Art. 32",
+      "severity": "high",
+      "pii_field": "Name of CurrentAttendee",
+      "pii_category": "name",
+      "source": {
+        "program": "BAMS",
+        "copybook": "",
+        "line": 159
+      },
+      "sink": {
+        "kind": "write",
+        "program": "BAMS",
+        "line": 441
+      },
+      "flow_path": [
+        {
+          "program": "BAMS",
+          "line": 159,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "BAMS",
+          "line": 441,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "BAMS"
+      ],
+      "boundaries": [],
+      "rationale": "The name of the attendee is written to the AttendeesFile without any encryption or masking.",
+      "remediation": "Encrypt or mask the 'Name of CurrentAttendee' field before writing it to the AttendeesFile."
+    },
+    {
+      "violation_id": "LLM-00108",
+      "rule_id": "R4B",
+      "gdpr_article": "Art. 32",
+      "severity": "high",
+      "pii_field": "Email of CurrentAttendee",
+      "pii_category": "contact details",
+      "source": {
+        "program": "BAMS",
+        "copybook": "",
+        "line": 161
+      },
+      "sink": {
+        "kind": "write",
+        "program": "BAMS",
+        "line": 441
+      },
+      "flow_path": [
+        {
+          "program": "BAMS",
+          "line": 161,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "BAMS",
+          "line": 441,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "BAMS"
+      ],
+      "boundaries": [],
+      "rationale": "The email address of the attendee is written to the AttendeesFile without any encryption or masking.",
+      "remediation": "Encrypt or mask the 'Email of CurrentAttendee' field before writing it to the AttendeesFile."
+    },
+    {
+      "violation_id": "LLM-00109",
+      "rule_id": "R4B",
+      "gdpr_article": "Art. 32",
+      "severity": "high",
+      "pii_field": "Telephone of CurrentAttendee",
+      "pii_category": "contact details",
+      "source": {
+        "program": "BAMS",
+        "copybook": "",
+        "line": 163
+      },
+      "sink": {
+        "kind": "write",
+        "program": "BAMS",
+        "line": 441
+      },
+      "flow_path": [
+        {
+          "program": "BAMS",
+          "line": 163,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "BAMS",
+          "line": 441,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "BAMS"
+      ],
+      "boundaries": [],
+      "rationale": "The telephone number of the attendee is written to the AttendeesFile without any encryption or masking.",
+      "remediation": "Encrypt or mask the 'Telephone of CurrentAttendee' field before writing it to the AttendeesFile."
+    },
+    {
+      "violation_id": "LLM-00110",
+      "rule_id": "R4B",
+      "gdpr_article": "Art. 32",
+      "severity": "high",
+      "pii_field": "AuthCode of CurrentAttendee",
+      "pii_category": "customer/account/card/policy numbers",
+      "source": {
+        "program": "BAMS",
+        "copybook": "",
+        "line": 155
+      },
+      "sink": {
+        "kind": "write",
+        "program": "BAMS",
+        "line": 441
+      },
+      "flow_path": [
+        {
+          "program": "BAMS",
+          "line": 155,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "BAMS",
+          "line": 441,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "BAMS"
+      ],
+      "boundaries": [],
+      "rationale": "The authentication code of the attendee is written to the AttendeesFile without any encryption or masking.",
+      "remediation": "Encrypt or mask the 'AuthCode of CurrentAttendee' field before writing it to the AttendeesFile."
+    },
+    {
+      "violation_id": "LLM-00111",
+      "rule_id": "R4B",
+      "gdpr_article": "Art. 32",
+      "severity": "high",
+      "pii_field": "Name of Attendee(CurrentRow)",
+      "pii_category": "name",
+      "source": {
+        "program": "BAMS",
+        "copybook": "",
+        "line": 159
+      },
+      "sink": {
+        "kind": "write",
+        "program": "BAMS",
+        "line": 455
+      },
+      "flow_path": [
+        {
+          "program": "BAMS",
+          "line": 159,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "BAMS",
+          "line": 455,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "BAMS"
+      ],
+      "boundaries": [],
+      "rationale": "The name of the attendee is written to the BackupFile without any encryption or masking.",
+      "remediation": "Encrypt or mask the 'Name of Attendee(CurrentRow)' field before writing it to the BackupFile."
+    },
+    {
+      "violation_id": "LLM-00112",
+      "rule_id": "R4B",
+      "gdpr_article": "Art. 32",
+      "severity": "high",
+      "pii_field": "Email of Attendee(CurrentRow)",
+      "pii_category": "contact details",
+      "source": {
+        "program": "BAMS",
+        "copybook": "",
+        "line": 161
+      },
+      "sink": {
+        "kind": "write",
+        "program": "BAMS",
+        "line": 455
+      },
+      "flow_path": [
+        {
+          "program": "BAMS",
+          "line": 161,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "BAMS",
+          "line": 455,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "BAMS"
+      ],
+      "boundaries": [],
+      "rationale": "The email address of the attendee is written to the BackupFile without any encryption or masking.",
+      "remediation": "Encrypt or mask the 'Email of Attendee(CurrentRow)' field before writing it to the BackupFile."
+    },
+    {
+      "violation_id": "LLM-00113",
+      "rule_id": "R4B",
+      "gdpr_article": "Art. 32",
+      "severity": "high",
+      "pii_field": "Telephone of Attendee(CurrentRow)",
+      "pii_category": "contact details",
+      "source": {
+        "program": "BAMS",
+        "copybook": "",
+        "line": 163
+      },
+      "sink": {
+        "kind": "write",
+        "program": "BAMS",
+        "line": 455
+      },
+      "flow_path": [
+        {
+          "program": "BAMS",
+          "line": 163,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "BAMS",
+          "line": 455,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "BAMS"
+      ],
+      "boundaries": [],
+      "rationale": "The telephone number of the attendee is written to the BackupFile without any encryption or masking.",
+      "remediation": "Encrypt or mask the 'Telephone of Attendee(CurrentRow)' field before writing it to the BackupFile."
+    },
+    {
+      "violation_id": "LLM-00114",
+      "rule_id": "R4B",
+      "gdpr_article": "Art. 32",
+      "severity": "high",
+      "pii_field": "AuthCode of Attendee(CurrentRow)",
+      "pii_category": "customer/account/card/policy numbers",
+      "source": {
+        "program": "BAMS",
+        "copybook": "",
+        "line": 155
+      },
+      "sink": {
+        "kind": "write",
+        "program": "BAMS",
+        "line": 455
+      },
+      "flow_path": [
+        {
+          "program": "BAMS",
+          "line": 155,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "BAMS",
+          "line": 455,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "BAMS"
+      ],
+      "boundaries": [],
+      "rationale": "The authentication code of the attendee is written to the BackupFile without any encryption or masking.",
+      "remediation": "Encrypt or mask the 'AuthCode of Attendee(CurrentRow)' field before writing it to the BackupFile."
+    },
+    {
+      "violation_id": "LLM-00115",
+      "rule_id": "R7",
+      "gdpr_article": "Art. 5(1)(e)",
+      "severity": "medium",
+      "pii_field": "Name of CurrentAttendee",
+      "pii_category": "name",
+      "source": {
+        "program": "BAMS",
+        "copybook": "",
+        "line": 159
+      },
+      "sink": {
+        "kind": "write",
+        "program": "BAMS",
+        "line": 441
+      },
+      "flow_path": [
+        {
+          "program": "BAMS",
+          "line": 159,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "BAMS",
+          "line": 441,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "BAMS"
+      ],
+      "boundaries": [],
+      "rationale": "The name of the attendee is written to the AttendeesFile without any indication of a retention or expiry period.",
+      "remediation": "Add a retention or expiry marker to the record before writing it to the AttendeesFile."
+    },
+    {
+      "violation_id": "LLM-00116",
+      "rule_id": "R7",
+      "gdpr_article": "Art. 5(1)(e)",
+      "severity": "medium",
+      "pii_field": "Email of CurrentAttendee",
+      "pii_category": "contact details",
+      "source": {
+        "program": "BAMS",
+        "copybook": "",
+        "line": 161
+      },
+      "sink": {
+        "kind": "write",
+        "program": "BAMS",
+        "line": 441
+      },
+      "flow_path": [
+        {
+          "program": "BAMS",
+          "line": 161,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "BAMS",
+          "line": 441,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "BAMS"
+      ],
+      "boundaries": [],
+      "rationale": "The email of the attendee is written to the AttendeesFile without any indication of a retention or expiry period.",
+      "remediation": "Add a retention or expiry marker to the record before writing it to the AttendeesFile."
+    },
+    {
+      "violation_id": "LLM-00117",
+      "rule_id": "R7",
+      "gdpr_article": "Art. 5(1)(e)",
+      "severity": "medium",
+      "pii_field": "Telephone of CurrentAttendee",
+      "pii_category": "contact details",
+      "source": {
+        "program": "BAMS",
+        "copybook": "",
+        "line": 163
+      },
+      "sink": {
+        "kind": "write",
+        "program": "BAMS",
+        "line": 441
+      },
+      "flow_path": [
+        {
+          "program": "BAMS",
+          "line": 163,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "BAMS",
+          "line": 441,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "BAMS"
+      ],
+      "boundaries": [],
+      "rationale": "The telephone number of the attendee is written to the AttendeesFile without any indication of a retention or expiry period.",
+      "remediation": "Add a retention or expiry marker to the record before writing it to the AttendeesFile."
+    },
+    {
+      "violation_id": "LLM-00118",
+      "rule_id": "R7",
+      "gdpr_article": "Art. 5(1)(e)",
+      "severity": "medium",
+      "pii_field": "AuthCode of CurrentAttendee",
+      "pii_category": "customer/account/card/policy numbers",
+      "source": {
+        "program": "BAMS",
+        "copybook": "",
+        "line": 155
+      },
+      "sink": {
+        "kind": "write",
+        "program": "BAMS",
+        "line": 441
+      },
+      "flow_path": [
+        {
+          "program": "BAMS",
+          "line": 155,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "BAMS",
+          "line": 441,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "BAMS"
+      ],
+      "boundaries": [],
+      "rationale": "The authentication code of the attendee is written to the AttendeesFile without any indication of a retention or expiry period.",
+      "remediation": "Add a retention or expiry marker to the record before writing it to the AttendeesFile."
+    },
+    {
+      "violation_id": "LLM-00119",
+      "rule_id": "R7",
+      "gdpr_article": "Art. 5(1)(e)",
+      "severity": "medium",
+      "pii_field": "Name of Attendee(CurrentRow)",
+      "pii_category": "name",
+      "source": {
+        "program": "BAMS",
+        "copybook": "",
+        "line": 454
+      },
+      "sink": {
+        "kind": "write",
+        "program": "BAMS",
+        "line": 455
+      },
+      "flow_path": [
+        {
+          "program": "BAMS",
+          "line": 454,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "BAMS",
+          "line": 455,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "BAMS"
+      ],
+      "boundaries": [],
+      "rationale": "The name of the attendee is written to the BackupFile without any indication of a retention or expiry period.",
+      "remediation": "Add a retention or expiry marker to the record before writing it to the BackupFile."
+    },
+    {
+      "violation_id": "LLM-00120",
+      "rule_id": "R7",
+      "gdpr_article": "Art. 5(1)(e)",
+      "severity": "medium",
+      "pii_field": "Email of Attendee(CurrentRow)",
+      "pii_category": "contact details",
+      "source": {
+        "program": "BAMS",
+        "copybook": "",
+        "line": 454
+      },
+      "sink": {
+        "kind": "write",
+        "program": "BAMS",
+        "line": 455
+      },
+      "flow_path": [
+        {
+          "program": "BAMS",
+          "line": 454,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "BAMS",
+          "line": 455,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "BAMS"
+      ],
+      "boundaries": [],
+      "rationale": "The email of the attendee is written to the BackupFile without any indication of a retention or expiry period.",
+      "remediation": "Add a retention or expiry marker to the record before writing it to the BackupFile."
+    },
+    {
+      "violation_id": "LLM-00121",
+      "rule_id": "R7",
+      "gdpr_article": "Art. 5(1)(e)",
+      "severity": "medium",
+      "pii_field": "Telephone of Attendee(CurrentRow)",
+      "pii_category": "contact details",
+      "source": {
+        "program": "BAMS",
+        "copybook": "",
+        "line": 454
+      },
+      "sink": {
+        "kind": "write",
+        "program": "BAMS",
+        "line": 455
+      },
+      "flow_path": [
+        {
+          "program": "BAMS",
+          "line": 454,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "BAMS",
+          "line": 455,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "BAMS"
+      ],
+      "boundaries": [],
+      "rationale": "The telephone number of the attendee is written to the BackupFile without any indication of a retention or expiry period.",
+      "remediation": "Add a retention or expiry marker to the record before writing it to the BackupFile."
+    },
+    {
+      "violation_id": "LLM-00122",
+      "rule_id": "R7",
+      "gdpr_article": "Art. 5(1)(e)",
+      "severity": "medium",
+      "pii_field": "AuthCode of Attendee(CurrentRow)",
+      "pii_category": "customer/account/card/policy numbers",
+      "source": {
+        "program": "BAMS",
+        "copybook": "",
+        "line": 454
+      },
+      "sink": {
+        "kind": "write",
+        "program": "BAMS",
+        "line": 455
+      },
+      "flow_path": [
+        {
+          "program": "BAMS",
+          "line": 454,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "BAMS",
+          "line": 455,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "BAMS"
+      ],
+      "boundaries": [],
+      "rationale": "The authentication code of the attendee is written to the BackupFile without any indication of a retention or expiry period.",
+      "remediation": "Add a retention or expiry marker to the record before writing it to the BackupFile."
+    },
+    {
+      "violation_id": "LLM-00123",
+      "rule_id": "R8",
+      "gdpr_article": "Art. 6(4)",
+      "severity": "medium",
+      "pii_field": "Name of CurrentAttendee",
+      "pii_category": "name",
+      "source": {
+        "program": "BAMS",
+        "copybook": "",
+        "line": 159
+      },
+      "sink": {
+        "kind": "external transfer",
+        "program": "NULL",
+        "line": 0
+      },
+      "flow_path": [
+        {
+          "program": "BAMS",
+          "line": 159,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "NULL",
+          "line": 0,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "cross_program",
+      "boundary_crossings": [
+        "BAMS -> NULL"
+      ],
+      "programs_crossed": [
+        "BAMS",
+        "NULL"
+      ],
+      "boundaries": [],
+      "rationale": "The name of the current attendee is displayed on the EditScreen and can be modified, which suggests it may be further processed for a different purpose.",
+      "remediation": "Ensure that any modifications or displays of personal data are compliant with the intended purpose and obtain necessary consents if the data is used for purposes other than ordinary record-keeping."
+    },
+    {
+      "violation_id": "LLM-00124",
+      "rule_id": "R8",
+      "gdpr_article": "Art. 6(4)",
+      "severity": "medium",
+      "pii_field": "Email of CurrentAttendee",
+      "pii_category": "contact details",
+      "source": {
+        "program": "BAMS",
+        "copybook": "",
+        "line": 161
+      },
+      "sink": {
+        "kind": "external transfer",
+        "program": "NULL",
+        "line": 0
+      },
+      "flow_path": [
+        {
+          "program": "BAMS",
+          "line": 161,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "NULL",
+          "line": 0,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "cross_program",
+      "boundary_crossings": [
+        "BAMS -> NULL"
+      ],
+      "programs_crossed": [
+        "BAMS",
+        "NULL"
+      ],
+      "boundaries": [],
+      "rationale": "The email of the current attendee is displayed on the EditScreen and can be modified, which suggests it may be further processed for a different purpose.",
+      "remediation": "Ensure that any modifications or displays of personal data are compliant with the intended purpose and obtain necessary consents if the data is used for purposes other than ordinary record-keeping."
+    },
+    {
+      "violation_id": "LLM-00125",
+      "rule_id": "R8",
+      "gdpr_article": "Art. 6(4)",
+      "severity": "medium",
+      "pii_field": "Telephone of CurrentAttendee",
+      "pii_category": "contact details",
+      "source": {
+        "program": "BAMS",
+        "copybook": "",
+        "line": 163
+      },
+      "sink": {
+        "kind": "external transfer",
+        "program": "NULL",
+        "line": 0
+      },
+      "flow_path": [
+        {
+          "program": "BAMS",
+          "line": 163,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "NULL",
+          "line": 0,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "cross_program",
+      "boundary_crossings": [
+        "BAMS -> NULL"
+      ],
+      "programs_crossed": [
+        "BAMS",
+        "NULL"
+      ],
+      "boundaries": [],
+      "rationale": "The telephone number of the current attendee is displayed on the EditScreen and can be modified, which suggests it may be further processed for a different purpose.",
+      "remediation": "Ensure that any modifications or displays of personal data are compliant with the intended purpose and obtain necessary consents if the data is used for purposes other than ordinary record-keeping."
+    },
+    {
+      "violation_id": "LLM-00126",
+      "rule_id": "R8",
+      "gdpr_article": "Art. 6(4)",
+      "severity": "medium",
+      "pii_field": "AuthCode of CurrentAttendee",
+      "pii_category": "customer/account/card/policy numbers",
+      "source": {
+        "program": "BAMS",
+        "copybook": "",
+        "line": 155
+      },
+      "sink": {
+        "kind": "external transfer",
+        "program": "NULL",
+        "line": 0
+      },
+      "flow_path": [
+        {
+          "program": "BAMS",
+          "line": 155,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "NULL",
+          "line": 0,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "cross_program",
+      "boundary_crossings": [
+        "BAMS -> NULL"
+      ],
+      "programs_crossed": [
+        "BAMS",
+        "NULL"
+      ],
+      "boundaries": [],
+      "rationale": "The AuthCode of the current attendee is displayed on the EditScreen and can be modified, which suggests it may be further processed for a different purpose.",
+      "remediation": "Ensure that any modifications or displays of personal data are compliant with the intended purpose and obtain necessary consents if the data is used for purposes other than ordinary record-keeping."
+    },
+    {
+      "violation_id": "LLM-00127",
+      "rule_id": "R8",
+      "gdpr_article": "Art. 6(4)",
+      "severity": "medium",
+      "pii_field": "Name of Attendee(CurrentRow)",
+      "pii_category": "name",
+      "source": {
+        "program": "BAMS",
+        "copybook": "",
+        "line": 353
+      },
+      "sink": {
+        "kind": "external transfer",
+        "program": "NULL",
+        "line": 0
+      },
+      "flow_path": [
+        {
+          "program": "BAMS",
+          "line": 353,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "NULL",
+          "line": 0,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "cross_program",
+      "boundary_crossings": [
+        "BAMS -> NULL"
+      ],
+      "programs_crossed": [
+        "BAMS",
+        "NULL"
+      ],
+      "boundaries": [],
+      "rationale": "The name of attendees is displayed on the ListScreen, which suggests it may be further processed for a different purpose.",
+      "remediation": "Ensure that any displays of personal data are compliant with the intended purpose and obtain necessary consents if the data is used for purposes other than ordinary record-keeping."
+    },
+    {
+      "violation_id": "LLM-00128",
+      "rule_id": "R8",
+      "gdpr_article": "Art. 6(4)",
+      "severity": "medium",
+      "pii_field": "Email of Attendee(CurrentRow)",
+      "pii_category": "contact details",
+      "source": {
+        "program": "BAMS",
+        "copybook": "",
+        "line": 359
+      },
+      "sink": {
+        "kind": "external transfer",
+        "program": "NULL",
+        "line": 0
+      },
+      "flow_path": [
+        {
+          "program": "BAMS",
+          "line": 359,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "NULL",
+          "line": 0,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "cross_program",
+      "boundary_crossings": [
+        "BAMS -> NULL"
+      ],
+      "programs_crossed": [
+        "BAMS",
+        "NULL"
+      ],
+      "boundaries": [],
+      "rationale": "The email of attendees is displayed on the ListScreen, which suggests it may be further processed for a different purpose.",
+      "remediation": "Ensure that any displays of personal data are compliant with the intended purpose and obtain necessary consents if the data is used for purposes other than ordinary record-keeping."
+    },
+    {
+      "violation_id": "LLM-00129",
+      "rule_id": "R8",
+      "gdpr_article": "Art. 6(4)",
+      "severity": "medium",
+      "pii_field": "AuthCode of Attendee(CurrentRow)",
+      "pii_category": "customer/account/card/policy numbers",
+      "source": {
+        "program": "BAMS",
+        "copybook": "",
+        "line": 365
+      },
+      "sink": {
+        "kind": "external transfer",
+        "program": "NULL",
+        "line": 0
+      },
+      "flow_path": [
+        {
+          "program": "BAMS",
+          "line": 365,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "NULL",
+          "line": 0,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "cross_program",
+      "boundary_crossings": [
+        "BAMS -> NULL"
+      ],
+      "programs_crossed": [
+        "BAMS",
+        "NULL"
+      ],
+      "boundaries": [],
+      "rationale": "The AuthCode of attendees is displayed on the ListScreen, which suggests it may be further processed for a different purpose.",
+      "remediation": "Ensure that any displays of personal data are compliant with the intended purpose and obtain necessary consents if the data is used for purposes other than ordinary record-keeping."
+    },
+    {
+      "violation_id": "LLM-00130",
+      "rule_id": "R8",
+      "gdpr_article": "Art. 6(4)",
+      "severity": "medium",
+      "pii_field": "Name of CurrentAttendee",
+      "pii_category": "name",
+      "source": {
+        "program": "BAMS",
+        "copybook": "",
+        "line": 209
+      },
+      "sink": {
+        "kind": "external transfer",
+        "program": "NULL",
+        "line": 0
+      },
+      "flow_path": [
+        {
+          "program": "BAMS",
+          "line": 209,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "NULL",
+          "line": 0,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "cross_program",
+      "boundary_crossings": [
+        "BAMS -> NULL"
+      ],
+      "programs_crossed": [
+        "BAMS",
+        "NULL"
+      ],
+      "boundaries": [],
+      "rationale": "The name of the current attendee is displayed on the ViewScreen, which suggests it may be further processed for a different purpose.",
+      "remediation": "Ensure that any displays of personal data are compliant with the intended purpose and obtain necessary consents if the data is used for purposes other than ordinary record-keeping."
+    },
+    {
+      "violation_id": "LLM-00131",
+      "rule_id": "R8",
+      "gdpr_article": "Art. 6(4)",
+      "severity": "medium",
+      "pii_field": "Email of CurrentAttendee",
+      "pii_category": "contact details",
+      "source": {
+        "program": "BAMS",
+        "copybook": "",
+        "line": 211
+      },
+      "sink": {
+        "kind": "external transfer",
+        "program": "NULL",
+        "line": 0
+      },
+      "flow_path": [
+        {
+          "program": "BAMS",
+          "line": 211,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "NULL",
+          "line": 0,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "cross_program",
+      "boundary_crossings": [
+        "BAMS -> NULL"
+      ],
+      "programs_crossed": [
+        "BAMS",
+        "NULL"
+      ],
+      "boundaries": [],
+      "rationale": "The email of the current attendee is displayed on the ViewScreen, which suggests it may be further processed for a different purpose.",
+      "remediation": "Ensure that any displays of personal data are compliant with the intended purpose and obtain necessary consents if the data is used for purposes other than ordinary record-keeping."
+    },
+    {
+      "violation_id": "LLM-00132",
+      "rule_id": "R8",
+      "gdpr_article": "Art. 6(4)",
+      "severity": "medium",
+      "pii_field": "Telephone of CurrentAttendee",
+      "pii_category": "contact details",
+      "source": {
+        "program": "BAMS",
+        "copybook": "",
+        "line": 213
+      },
+      "sink": {
+        "kind": "external transfer",
+        "program": "NULL",
+        "line": 0
+      },
+      "flow_path": [
+        {
+          "program": "BAMS",
+          "line": 213,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "NULL",
+          "line": 0,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "cross_program",
+      "boundary_crossings": [
+        "BAMS -> NULL"
+      ],
+      "programs_crossed": [
+        "BAMS",
+        "NULL"
+      ],
+      "boundaries": [],
+      "rationale": "The telephone number of the current attendee is displayed on the ViewScreen, which suggests it may be further processed for a different purpose.",
+      "remediation": "Ensure that any displays of personal data are compliant with the intended purpose and obtain necessary consents if the data is used for purposes other than ordinary record-keeping."
+    },
+    {
+      "violation_id": "LLM-00133",
+      "rule_id": "R8",
+      "gdpr_article": "Art. 6(4)",
+      "severity": "medium",
+      "pii_field": "AuthCode of CurrentAttendee",
+      "pii_category": "customer/account/card/policy numbers",
+      "source": {
+        "program": "BAMS",
+        "copybook": "",
+        "line": 207
+      },
+      "sink": {
+        "kind": "external transfer",
+        "program": "NULL",
+        "line": 0
+      },
+      "flow_path": [
+        {
+          "program": "BAMS",
+          "line": 207,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "NULL",
+          "line": 0,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "cross_program",
+      "boundary_crossings": [
+        "BAMS -> NULL"
+      ],
+      "programs_crossed": [
+        "BAMS",
+        "NULL"
+      ],
+      "boundaries": [],
+      "rationale": "The AuthCode of the current attendee is displayed on the ViewScreen, which suggests it may be further processed for a different purpose.",
+      "remediation": "Ensure that any displays of personal data are compliant with the intended purpose and obtain necessary consents if the data is used for purposes other than ordinary record-keeping."
+    },
+    {
+      "violation_id": "LLM-00134",
+      "rule_id": "R2",
+      "gdpr_article": "Art. 6(1)",
+      "severity": "medium",
+      "pii_field": "NewAuthCode",
+      "pii_category": "financial",
+      "source": {
+        "program": "CREATEAUTHCODE",
+        "copybook": "",
+        "line": 15
+      },
+      "sink": {
+        "kind": "transfer",
+        "program": "CREATEAUTHCODE",
+        "line": 25
+      },
+      "flow_path": [
+        {
+          "program": "CREATEAUTHCODE",
+          "line": 15,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CREATEAUTHCODE",
+          "line": 25,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CREATEAUTHCODE"
+      ],
+      "boundaries": [],
+      "rationale": "The program generates an authorization code (NewAuthCode) which could be considered financial data if used for transactions. This data is then transferred back to the calling program via the GOBACK statement without any consent/permission check.",
+      "remediation": "Ensure that there is an IF/EVALUATE statement before the GOBACK that checks for a consent/permission indicator for the data subject."
+    },
+    {
+      "violation_id": "LLM-00135",
+      "rule_id": "R8",
+      "gdpr_article": "Art. 6(4)",
+      "severity": "medium",
+      "pii_field": "NewAuthCode",
+      "pii_category": "financial",
+      "source": {
+        "program": "CREATEAUTHCODE",
+        "copybook": "",
+        "line": 15
+      },
+      "sink": {
+        "kind": "external transfer",
+        "program": "CREATEAUTHCODE",
+        "line": 0
+      },
+      "flow_path": [
+        {
+          "program": "CREATEAUTHCODE",
+          "line": 15,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CREATEAUTHCODE",
+          "line": 0,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CREATEAUTHCODE"
+      ],
+      "boundaries": [],
+      "rationale": "The NewAuthCode field, which could potentially contain personal data (e.g., financial data), is used as an output parameter in the procedure division and is not shown to be used for ordinary record-keeping within the provided code. It is unclear where this data goes after the program ends.",
+      "remediation": "Assess the purpose of the NewAuthCode field and ensure that any external transfer complies with GDPR requirements. If it contains personal data, consider implementing appropriate safeguards and obtaining necessary consents."
+    },
+    {
+      "violation_id": "LLM-00136",
+      "rule_id": "R1B",
+      "gdpr_article": "Art. 32",
+      "severity": "high",
+      "pii_field": "AuthCode",
+      "pii_category": "financial",
+      "source": {
+        "program": "CREATEAUTHCODETEST",
+        "copybook": "",
+        "line": 13
+      },
+      "sink": {
+        "kind": "display",
+        "program": "CREATEAUTHCODETEST",
+        "line": 18
+      },
+      "flow_path": [
+        {
+          "program": "CREATEAUTHCODETEST",
+          "line": 13,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CREATEAUTHCODETEST",
+          "line": 18,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CREATEAUTHCODETEST"
+      ],
+      "boundaries": [],
+      "rationale": "The AuthCode field, which could potentially contain financial data, is displayed directly without any form of masking, encryption, hashing, or tokenisation.",
+      "remediation": "Apply a masking, encryption, hashing, or tokenisation operation to the AuthCode field before displaying it. Alternatively, overwrite the field with a constant (e.g., MOVE ALL '*') before the DISPLAY statement."
+    },
+    {
+      "violation_id": "LLM-00137",
+      "rule_id": "R1B",
+      "gdpr_article": "Art. 32",
+      "severity": "high",
+      "pii_field": "AuthCode",
+      "pii_category": "financial",
+      "source": {
+        "program": "CREATEAUTHCODETEST",
+        "copybook": "",
+        "line": 13
+      },
+      "sink": {
+        "kind": "display",
+        "program": "CREATEAUTHCODETEST",
+        "line": 20
+      },
+      "flow_path": [
+        {
+          "program": "CREATEAUTHCODETEST",
+          "line": 13,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CREATEAUTHCODETEST",
+          "line": 20,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CREATEAUTHCODETEST"
+      ],
+      "boundaries": [],
+      "rationale": "The AuthCode field, which could potentially contain financial data, is displayed directly without any form of masking, encryption, hashing, or tokenisation.",
+      "remediation": "Apply a masking, encryption, hashing, or tokenisation operation to the AuthCode field before displaying it. Alternatively, overwrite the field with a constant (e.g., MOVE ALL '*') before the DISPLAY statement."
+    },
+    {
+      "violation_id": "LLM-00138",
+      "rule_id": "R2",
+      "gdpr_article": "Art. 6(1)",
+      "severity": "medium",
+      "pii_field": "AuthCode",
+      "pii_category": "financial",
+      "source": {
+        "program": "CREATEAUTHCODETEST",
+        "copybook": "",
+        "line": 16
+      },
+      "sink": {
+        "kind": "display",
+        "program": "CREATEAUTHCODETEST",
+        "line": 18
+      },
+      "flow_path": [
+        {
+          "program": "CREATEAUTHCODETEST",
+          "line": 16,
+          "stmt": "(LLM-identified source; no recovered flow path)"
+        },
+        {
+          "program": "CREATEAUTHCODETEST",
+          "line": 18,
+          "stmt": "(LLM-identified sink; no recovered flow path)"
+        }
+      ],
+      "sanitised": false,
+      "consent_checked": false,
+      "retention_checked": false,
+      "locality": "intra_program",
+      "boundary_crossings": [],
+      "programs_crossed": [
+        "CREATEAUTHCODETEST"
+      ],
+      "boundaries": [],
+      "rationale": "The program displays the AuthCode without checking for a consent/permission indicator first.",
+      "remediation": "Add a condition before displaying AuthCode to check for a consent/permission indicator."
+    }
+  ],
+  "arm": "llm-only",
+  "model": "Qwen/Qwen2.5-Coder-32B-Instruct-AWQ",
+  "provider": "local",
+  "settings": {
+    "temperature": 0.0,
+    "max_tokens": 6000,
+    "seed": 0
+  },
+  "backend": {
+    "provider": "local",
+    "model": "Qwen/Qwen2.5-Coder-32B-Instruct-AWQ",
+    "settings": {
+      "temperature": 0.0,
+      "max_tokens": 6000,
+      "seed": 0
+    },
+    "base_url": "http://127.0.0.1:8000/v1",
+    "server": {
+      "models": [
+        {
+          "id": "Qwen/Qwen2.5-Coder-32B-Instruct-AWQ",
+          "root": "Qwen/Qwen2.5-Coder-32B-Instruct-AWQ",
+          "max_model_len": 131072,
+          "owned_by": "vllm"
+        }
+      ],
+      "server_version": "0.35.0"
+    }
+  },
+  "prompt_version": "llm-only-v2",
+  "codebook_version": "codebook-v2",
+  "rules_evaluated": [
+    "R1",
+    "R1B",
+    "R2",
+    "R3",
+    "R4",
+    "R4B",
+    "R5",
+    "R6",
+    "R7",
+    "R8",
+    "R9"
+  ],
+  "programs_analysed": [
+    "BARNCAMPREPORT",
+    "DD-SCREENHEADER",
+    "EXPORTATTENDEES",
+    "IMPORTATTENDEES",
+    "BAMS",
+    "CREATEAUTHCODE",
+    "CREATEAUTHCODETEST"
+  ],
+  "skipped_programs": [],
+  "requests": {
+    "total": 77,
+    "sent": 77,
+    "cached": 0,
+    "failed": 0
+  },
+  "request_log": [
+    {
+      "program": "BARNCAMPREPORT",
+      "file": "testbeds/wild/xcobol/mikebharris_BAMS/BarnCampReport.cbl",
+      "rule": "R1",
+      "status": "sent",
+      "seconds": 9.4,
+      "answers": 2
+    },
+    {
+      "program": "BARNCAMPREPORT",
+      "file": "testbeds/wild/xcobol/mikebharris_BAMS/BarnCampReport.cbl",
+      "rule": "R1B",
+      "status": "sent",
+      "seconds": 9.8,
+      "answers": 2
+    },
+    {
+      "program": "BARNCAMPREPORT",
+      "file": "testbeds/wild/xcobol/mikebharris_BAMS/BarnCampReport.cbl",
+      "rule": "R2",
+      "status": "sent",
+      "seconds": 9.2,
+      "answers": 2
+    },
+    {
+      "program": "BARNCAMPREPORT",
+      "file": "testbeds/wild/xcobol/mikebharris_BAMS/BarnCampReport.cbl",
+      "rule": "R3",
+      "status": "sent",
+      "seconds": 12.6,
+      "answers": 2
+    },
+    {
+      "program": "BARNCAMPREPORT",
+      "file": "testbeds/wild/xcobol/mikebharris_BAMS/BarnCampReport.cbl",
+      "rule": "R4",
+      "status": "sent",
+      "seconds": 13.0,
+      "answers": 2
+    },
+    {
+      "program": "BARNCAMPREPORT",
+      "file": "testbeds/wild/xcobol/mikebharris_BAMS/BarnCampReport.cbl",
+      "rule": "R4B",
+      "status": "sent",
+      "seconds": 10.3,
+      "answers": 2
+    },
+    {
+      "program": "BARNCAMPREPORT",
+      "file": "testbeds/wild/xcobol/mikebharris_BAMS/BarnCampReport.cbl",
+      "rule": "R5",
+      "status": "sent",
+      "seconds": 2.3,
+      "answers": 0
+    },
+    {
+      "program": "BARNCAMPREPORT",
+      "file": "testbeds/wild/xcobol/mikebharris_BAMS/BarnCampReport.cbl",
+      "rule": "R6",
+      "status": "sent",
+      "seconds": 2.3,
+      "answers": 0
+    },
+    {
+      "program": "BARNCAMPREPORT",
+      "file": "testbeds/wild/xcobol/mikebharris_BAMS/BarnCampReport.cbl",
+      "rule": "R7",
+      "status": "sent",
+      "seconds": 12.1,
+      "answers": 2
+    },
+    {
+      "program": "BARNCAMPREPORT",
+      "file": "testbeds/wild/xcobol/mikebharris_BAMS/BarnCampReport.cbl",
+      "rule": "R8",
+      "status": "sent",
+      "seconds": 12.5,
+      "answers": 2
+    },
+    {
+      "program": "BARNCAMPREPORT",
+      "file": "testbeds/wild/xcobol/mikebharris_BAMS/BarnCampReport.cbl",
+      "rule": "R9",
+      "status": "sent",
+      "seconds": 0.2,
+      "answers": 0
+    },
+    {
+      "program": "DD-SCREENHEADER",
+      "file": "testbeds/wild/xcobol/mikebharris_BAMS/DD-ScreenHeader.cbl",
+      "rule": "R1",
+      "status": "sent",
+      "seconds": 0.4,
+      "answers": 0
+    },
+    {
+      "program": "DD-SCREENHEADER",
+      "file": "testbeds/wild/xcobol/mikebharris_BAMS/DD-ScreenHeader.cbl",
+      "rule": "R1B",
+      "status": "sent",
+      "seconds": 0.4,
+      "answers": 0
+    },
+    {
+      "program": "DD-SCREENHEADER",
+      "file": "testbeds/wild/xcobol/mikebharris_BAMS/DD-ScreenHeader.cbl",
+      "rule": "R2",
+      "status": "sent",
+      "seconds": 0.5,
+      "answers": 0
+    },
+    {
+      "program": "DD-SCREENHEADER",
+      "file": "testbeds/wild/xcobol/mikebharris_BAMS/DD-ScreenHeader.cbl",
+      "rule": "R3",
+      "status": "sent",
+      "seconds": 0.5,
+      "answers": 0
+    },
+    {
+      "program": "DD-SCREENHEADER",
+      "file": "testbeds/wild/xcobol/mikebharris_BAMS/DD-ScreenHeader.cbl",
+      "rule": "R4",
+      "status": "sent",
+      "seconds": 0.5,
+      "answers": 0
+    },
+    {
+      "program": "DD-SCREENHEADER",
+      "file": "testbeds/wild/xcobol/mikebharris_BAMS/DD-ScreenHeader.cbl",
+      "rule": "R4B",
+      "status": "sent",
+      "seconds": 0.6,
+      "answers": 0
+    },
+    {
+      "program": "DD-SCREENHEADER",
+      "file": "testbeds/wild/xcobol/mikebharris_BAMS/DD-ScreenHeader.cbl",
+      "rule": "R5",
+      "status": "sent",
+      "seconds": 0.6,
+      "answers": 0
+    },
+    {
+      "program": "DD-SCREENHEADER",
+      "file": "testbeds/wild/xcobol/mikebharris_BAMS/DD-ScreenHeader.cbl",
+      "rule": "R6",
+      "status": "sent",
+      "seconds": 0.6,
+      "answers": 0
+    },
+    {
+      "program": "DD-SCREENHEADER",
+      "file": "testbeds/wild/xcobol/mikebharris_BAMS/DD-ScreenHeader.cbl",
+      "rule": "R7",
+      "status": "sent",
+      "seconds": 0.6,
+      "answers": 0
+    },
+    {
+      "program": "DD-SCREENHEADER",
+      "file": "testbeds/wild/xcobol/mikebharris_BAMS/DD-ScreenHeader.cbl",
+      "rule": "R8",
+      "status": "sent",
+      "seconds": 1.2,
+      "answers": 0
+    },
+    {
+      "program": "DD-SCREENHEADER",
+      "file": "testbeds/wild/xcobol/mikebharris_BAMS/DD-ScreenHeader.cbl",
+      "rule": "R9",
+      "status": "sent",
+      "seconds": 1.2,
+      "answers": 0
+    },
+    {
+      "program": "EXPORTATTENDEES",
+      "file": "testbeds/wild/xcobol/mikebharris_BAMS/ExportAttendees.cbl",
+      "rule": "R1",
+      "status": "sent",
+      "seconds": 16.3,
+      "answers": 3
+    },
+    {
+      "program": "EXPORTATTENDEES",
+      "file": "testbeds/wild/xcobol/mikebharris_BAMS/ExportAttendees.cbl",
+      "rule": "R1B",
+      "status": "sent",
+      "seconds": 16.3,
+      "answers": 3
+    },
+    {
+      "program": "EXPORTATTENDEES",
+      "file": "testbeds/wild/xcobol/mikebharris_BAMS/ExportAttendees.cbl",
+      "rule": "R2",
+      "status": "sent",
+      "seconds": 11.8,
+      "answers": 3
+    },
+    {
+      "program": "EXPORTATTENDEES",
+      "file": "testbeds/wild/xcobol/mikebharris_BAMS/ExportAttendees.cbl",
+      "rule": "R3",
+      "status": "sent",
+      "seconds": 14.2,
+      "answers": 3
+    },
+    {
+      "program": "EXPORTATTENDEES",
+      "file": "testbeds/wild/xcobol/mikebharris_BAMS/ExportAttendees.cbl",
+      "rule": "R4",
+      "status": "sent",
+      "seconds": 13.9,
+      "answers": 3
+    },
+    {
+      "program": "EXPORTATTENDEES",
+      "file": "testbeds/wild/xcobol/mikebharris_BAMS/ExportAttendees.cbl",
+      "rule": "R4B",
+      "status": "sent",
+      "seconds": 12.6,
+      "answers": 3
+    },
+    {
+      "program": "EXPORTATTENDEES",
+      "file": "testbeds/wild/xcobol/mikebharris_BAMS/ExportAttendees.cbl",
+      "rule": "R5",
+      "status": "sent",
+      "seconds": 0.2,
+      "answers": 0
+    },
+    {
+      "program": "EXPORTATTENDEES",
+      "file": "testbeds/wild/xcobol/mikebharris_BAMS/ExportAttendees.cbl",
+      "rule": "R6",
+      "status": "sent",
+      "seconds": 0.2,
+      "answers": 0
+    },
+    {
+      "program": "EXPORTATTENDEES",
+      "file": "testbeds/wild/xcobol/mikebharris_BAMS/ExportAttendees.cbl",
+      "rule": "R7",
+      "status": "sent",
+      "seconds": 15.0,
+      "answers": 3
+    },
+    {
+      "program": "EXPORTATTENDEES",
+      "file": "testbeds/wild/xcobol/mikebharris_BAMS/ExportAttendees.cbl",
+      "rule": "R8",
+      "status": "sent",
+      "seconds": 14.6,
+      "answers": 3
+    },
+    {
+      "program": "EXPORTATTENDEES",
+      "file": "testbeds/wild/xcobol/mikebharris_BAMS/ExportAttendees.cbl",
+      "rule": "R9",
+      "status": "sent",
+      "seconds": 0.2,
+      "answers": 0
+    },
+    {
+      "program": "IMPORTATTENDEES",
+      "file": "testbeds/wild/xcobol/mikebharris_BAMS/ImportAttendees.cbl",
+      "rule": "R1",
+      "status": "sent",
+      "seconds": 14.4,
+      "answers": 3
+    },
+    {
+      "program": "IMPORTATTENDEES",
+      "file": "testbeds/wild/xcobol/mikebharris_BAMS/ImportAttendees.cbl",
+      "rule": "R1B",
+      "status": "sent",
+      "seconds": 18.3,
+      "answers": 3
+    },
+    {
+      "program": "IMPORTATTENDEES",
+      "file": "testbeds/wild/xcobol/mikebharris_BAMS/ImportAttendees.cbl",
+      "rule": "R2",
+      "status": "sent",
+      "seconds": 17.7,
+      "answers": 3
+    },
+    {
+      "program": "IMPORTATTENDEES",
+      "file": "testbeds/wild/xcobol/mikebharris_BAMS/ImportAttendees.cbl",
+      "rule": "R3",
+      "status": "sent",
+      "seconds": 20.4,
+      "answers": 3
+    },
+    {
+      "program": "IMPORTATTENDEES",
+      "file": "testbeds/wild/xcobol/mikebharris_BAMS/ImportAttendees.cbl",
+      "rule": "R4",
+      "status": "sent",
+      "seconds": 17.8,
+      "answers": 3
+    },
+    {
+      "program": "IMPORTATTENDEES",
+      "file": "testbeds/wild/xcobol/mikebharris_BAMS/ImportAttendees.cbl",
+      "rule": "R4B",
+      "status": "sent",
+      "seconds": 17.4,
+      "answers": 3
+    },
+    {
+      "program": "IMPORTATTENDEES",
+      "file": "testbeds/wild/xcobol/mikebharris_BAMS/ImportAttendees.cbl",
+      "rule": "R5",
+      "status": "sent",
+      "seconds": 0.2,
+      "answers": 0
+    },
+    {
+      "program": "IMPORTATTENDEES",
+      "file": "testbeds/wild/xcobol/mikebharris_BAMS/ImportAttendees.cbl",
+      "rule": "R6",
+      "status": "sent",
+      "seconds": 0.3,
+      "answers": 0
+    },
+    {
+      "program": "IMPORTATTENDEES",
+      "file": "testbeds/wild/xcobol/mikebharris_BAMS/ImportAttendees.cbl",
+      "rule": "R7",
+      "status": "sent",
+      "seconds": 18.5,
+      "answers": 3
+    },
+    {
+      "program": "IMPORTATTENDEES",
+      "file": "testbeds/wild/xcobol/mikebharris_BAMS/ImportAttendees.cbl",
+      "rule": "R8",
+      "status": "sent",
+      "seconds": 19.9,
+      "answers": 3
+    },
+    {
+      "program": "IMPORTATTENDEES",
+      "file": "testbeds/wild/xcobol/mikebharris_BAMS/ImportAttendees.cbl",
+      "rule": "R9",
+      "status": "sent",
+      "seconds": 0.2,
+      "answers": 0
+    },
+    {
+      "program": "BAMS",
+      "file": "testbeds/wild/xcobol/mikebharris_BAMS/bams.cbl",
+      "rule": "R1",
+      "status": "sent",
+      "seconds": 48.1,
+      "answers": 11
+    },
+    {
+      "program": "BAMS",
+      "file": "testbeds/wild/xcobol/mikebharris_BAMS/bams.cbl",
+      "rule": "R1B",
+      "status": "sent",
+      "seconds": 34.5,
+      "answers": 9
+    },
+    {
+      "program": "BAMS",
+      "file": "testbeds/wild/xcobol/mikebharris_BAMS/bams.cbl",
+      "rule": "R2",
+      "status": "sent",
+      "seconds": 31.8,
+      "answers": 8
+    },
+    {
+      "program": "BAMS",
+      "file": "testbeds/wild/xcobol/mikebharris_BAMS/bams.cbl",
+      "rule": "R3",
+      "status": "sent",
+      "seconds": 28.9,
+      "answers": 6
+    },
+    {
+      "program": "BAMS",
+      "file": "testbeds/wild/xcobol/mikebharris_BAMS/bams.cbl",
+      "rule": "R4",
+      "status": "sent",
+      "seconds": 34.9,
+      "answers": 8
+    },
+    {
+      "program": "BAMS",
+      "file": "testbeds/wild/xcobol/mikebharris_BAMS/bams.cbl",
+      "rule": "R4B",
+      "status": "sent",
+      "seconds": 35.8,
+      "answers": 8
+    },
+    {
+      "program": "BAMS",
+      "file": "testbeds/wild/xcobol/mikebharris_BAMS/bams.cbl",
+      "rule": "R5",
+      "status": "sent",
+      "seconds": 0.3,
+      "answers": 0
+    },
+    {
+      "program": "BAMS",
+      "file": "testbeds/wild/xcobol/mikebharris_BAMS/bams.cbl",
+      "rule": "R6",
+      "status": "sent",
+      "seconds": 0.3,
+      "answers": 0
+    },
+    {
+      "program": "BAMS",
+      "file": "testbeds/wild/xcobol/mikebharris_BAMS/bams.cbl",
+      "rule": "R7",
+      "status": "sent",
+      "seconds": 35.5,
+      "answers": 8
+    },
+    {
+      "program": "BAMS",
+      "file": "testbeds/wild/xcobol/mikebharris_BAMS/bams.cbl",
+      "rule": "R8",
+      "status": "sent",
+      "seconds": 52.3,
+      "answers": 11
+    },
+    {
+      "program": "BAMS",
+      "file": "testbeds/wild/xcobol/mikebharris_BAMS/bams.cbl",
+      "rule": "R9",
+      "status": "sent",
+      "seconds": 0.3,
+      "answers": 0
+    },
+    {
+      "program": "CREATEAUTHCODE",
+      "file": "testbeds/wild/xcobol/mikebharris_BAMS/createAuthCode.cbl",
+      "rule": "R1",
+      "status": "sent",
+      "seconds": 0.5,
+      "answers": 0
+    },
+    {
+      "program": "CREATEAUTHCODE",
+      "file": "testbeds/wild/xcobol/mikebharris_BAMS/createAuthCode.cbl",
+      "rule": "R1B",
+      "status": "sent",
+      "seconds": 0.2,
+      "answers": 0
+    },
+    {
+      "program": "CREATEAUTHCODE",
+      "file": "testbeds/wild/xcobol/mikebharris_BAMS/createAuthCode.cbl",
+      "rule": "R2",
+      "status": "sent",
+      "seconds": 6.2,
+      "answers": 1
+    },
+    {
+      "program": "CREATEAUTHCODE",
+      "file": "testbeds/wild/xcobol/mikebharris_BAMS/createAuthCode.cbl",
+      "rule": "R3",
+      "status": "sent",
+      "seconds": 0.2,
+      "answers": 0
+    },
+    {
+      "program": "CREATEAUTHCODE",
+      "file": "testbeds/wild/xcobol/mikebharris_BAMS/createAuthCode.cbl",
+      "rule": "R4",
+      "status": "sent",
+      "seconds": 0.2,
+      "answers": 0
+    },
+    {
+      "program": "CREATEAUTHCODE",
+      "file": "testbeds/wild/xcobol/mikebharris_BAMS/createAuthCode.cbl",
+      "rule": "R4B",
+      "status": "sent",
+      "seconds": 0.3,
+      "answers": 0
+    },
+    {
+      "program": "CREATEAUTHCODE",
+      "file": "testbeds/wild/xcobol/mikebharris_BAMS/createAuthCode.cbl",
+      "rule": "R5",
+      "status": "sent",
+      "seconds": 0.2,
+      "answers": 0
+    },
+    {
+      "program": "CREATEAUTHCODE",
+      "file": "testbeds/wild/xcobol/mikebharris_BAMS/createAuthCode.cbl",
+      "rule": "R6",
+      "status": "sent",
+      "seconds": 0.2,
+      "answers": 0
+    },
+    {
+      "program": "CREATEAUTHCODE",
+      "file": "testbeds/wild/xcobol/mikebharris_BAMS/createAuthCode.cbl",
+      "rule": "R7",
+      "status": "sent",
+      "seconds": 0.2,
+      "answers": 0
+    },
+    {
+      "program": "CREATEAUTHCODE",
+      "file": "testbeds/wild/xcobol/mikebharris_BAMS/createAuthCode.cbl",
+      "rule": "R8",
+      "status": "sent",
+      "seconds": 6.9,
+      "answers": 1
+    },
+    {
+      "program": "CREATEAUTHCODE",
+      "file": "testbeds/wild/xcobol/mikebharris_BAMS/createAuthCode.cbl",
+      "rule": "R9",
+      "status": "sent",
+      "seconds": 0.2,
+      "answers": 0
+    },
+    {
+      "program": "CREATEAUTHCODETEST",
+      "file": "testbeds/wild/xcobol/mikebharris_BAMS/createAuthCodeTest.cbl",
+      "rule": "R1",
+      "status": "sent",
+      "seconds": 0.4,
+      "answers": 0
+    },
+    {
+      "program": "CREATEAUTHCODETEST",
+      "file": "testbeds/wild/xcobol/mikebharris_BAMS/createAuthCodeTest.cbl",
+      "rule": "R1B",
+      "status": "sent",
+      "seconds": 10.6,
+      "answers": 2
+    },
+    {
+      "program": "CREATEAUTHCODETEST",
+      "file": "testbeds/wild/xcobol/mikebharris_BAMS/createAuthCodeTest.cbl",
+      "rule": "R2",
+      "status": "sent",
+      "seconds": 4.7,
+      "answers": 1
+    },
+    {
+      "program": "CREATEAUTHCODETEST",
+      "file": "testbeds/wild/xcobol/mikebharris_BAMS/createAuthCodeTest.cbl",
+      "rule": "R3",
+      "status": "sent",
+      "seconds": 0.2,
+      "answers": 0
+    },
+    {
+      "program": "CREATEAUTHCODETEST",
+      "file": "testbeds/wild/xcobol/mikebharris_BAMS/createAuthCodeTest.cbl",
+      "rule": "R4",
+      "status": "sent",
+      "seconds": 0.3,
+      "answers": 0
+    },
+    {
+      "program": "CREATEAUTHCODETEST",
+      "file": "testbeds/wild/xcobol/mikebharris_BAMS/createAuthCodeTest.cbl",
+      "rule": "R4B",
+      "status": "sent",
+      "seconds": 0.3,
+      "answers": 0
+    },
+    {
+      "program": "CREATEAUTHCODETEST",
+      "file": "testbeds/wild/xcobol/mikebharris_BAMS/createAuthCodeTest.cbl",
+      "rule": "R5",
+      "status": "sent",
+      "seconds": 0.2,
+      "answers": 0
+    },
+    {
+      "program": "CREATEAUTHCODETEST",
+      "file": "testbeds/wild/xcobol/mikebharris_BAMS/createAuthCodeTest.cbl",
+      "rule": "R6",
+      "status": "sent",
+      "seconds": 0.2,
+      "answers": 0
+    },
+    {
+      "program": "CREATEAUTHCODETEST",
+      "file": "testbeds/wild/xcobol/mikebharris_BAMS/createAuthCodeTest.cbl",
+      "rule": "R7",
+      "status": "sent",
+      "seconds": 0.3,
+      "answers": 0
+    },
+    {
+      "program": "CREATEAUTHCODETEST",
+      "file": "testbeds/wild/xcobol/mikebharris_BAMS/createAuthCodeTest.cbl",
+      "rule": "R8",
+      "status": "sent",
+      "seconds": 4.9,
+      "answers": 1
+    },
+    {
+      "program": "CREATEAUTHCODETEST",
+      "file": "testbeds/wild/xcobol/mikebharris_BAMS/createAuthCodeTest.cbl",
+      "rule": "R9",
+      "status": "sent",
+      "seconds": 0.2,
+      "answers": 0
+    }
+  ],
+  "failed": [],
+  "complete": true,
+  "malformed_answers": 0,
+  "truncation_retry_max_tokens": 16000,
+  "truncated_answers": [],
+  "total_insufficient_evidence": 1,
+  "insufficient_evidence": [
+    {
+      "rule_id": "R8",
+      "gdpr_article": "Art. 6(4)",
+      "pii_field": "AuthCode",
+      "source_program": "CREATEAUTHCODETEST",
+      "source_copybook": "",
+      "source_line": 13,
+      "sink_program": "CREATEAUTHCODE",
+      "sink_line": 0,
+      "sink_kind": "call",
+      "rationale": "The field AuthCode is passed to the program createAuthCode, but there is no evidence that it contains personal data or that it is used for a purpose materially different from ordinary record-keeping."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+arm=llm-flow-only  tol=5  findings=627  on injections=60  unattributed=368  line0=199  duplicates=30  off-label=5
+Flow arm: one FLOW slot per injection; traps only for benign_source twins.
+
+All expected articles
+article           n   TP   FN  traps   FP  recall   prec    F1
+FLOW             48   24   24     10    1    0.50   0.96  0.66
+
+Primary article only
+article           n   TP   FN  traps   FP  recall   prec    F1
+FLOW             48   24   24     10    1    0.50   0.96  0.66
+
+overall: TP=24 FN=24 FP=1 recall=0.50 precision=0.96 F1=0.66
+
+Recall by locality
+  FLOW          cross_program: 5/8 (0.62)  intra_program: 19/40 (0.47)
+
+Per scenario (expected slots filled, traps hit)
+  ART10_DISPLAY             0/4   traps 0/0
+  ART10_DISPLAY_CONSENT     1/4   traps 0/0
+  ART9_DISPLAY              2/4   traps 0/0
+  ART9_DISPLAY_GUARDED      1/4   traps 0/0
+  ATREST_TS                 1/4   traps 0/0
+  ATREST_TS_BENIGN          0/0   traps 1/4
+  BASIS_MARKETING           3/4   traps 0/0
+  BASIS_MARKETING_GUARDED   0/0   traps 0/0
+  LOG_CICS_TD               3/4   traps 0/0
+  LOG_CICS_TD_BENIGN        0/0   traps 0/4
+  LOG_DISPLAY               2/4   traps 0/0
+  LOG_DISPLAY_BENIGN        0/0   traps 0/2
+  LOG_DISPLAY_MASKED        0/0   traps 0/0
+  MIN_CALL                  2/4   traps 0/0
+  MIN_CALL_NARROWED         0/0   traps 0/0
+  PURPOSE_CALL              3/4   traps 0/0
+  RETENTION_TS              3/4   traps 0/0
+  TRANSFER_EXT_CALL         3/4   traps 0/0

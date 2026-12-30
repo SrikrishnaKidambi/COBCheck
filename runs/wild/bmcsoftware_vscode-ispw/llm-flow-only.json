@@ -1,0 +1,4725 @@
+{
+  "arm": "llm-flow-only",
+  "model": "Qwen/Qwen2.5-Coder-32B-Instruct-AWQ",
+  "provider": "local",
+  "settings": {
+    "temperature": 0.0,
+    "max_tokens": 6000,
+    "seed": 0
+  },
+  "backend": {
+    "provider": "local",
+    "model": "Qwen/Qwen2.5-Coder-32B-Instruct-AWQ",
+    "settings": {
+      "temperature": 0.0,
+      "max_tokens": 6000,
+      "seed": 0
+    },
+    "base_url": "http://127.0.0.1:8000/v1",
+    "server": {
+      "models": [
+        {
+          "id": "Qwen/Qwen2.5-Coder-32B-Instruct-AWQ",
+          "root": "Qwen/Qwen2.5-Coder-32B-Instruct-AWQ",
+          "max_model_len": 131072,
+          "owned_by": "vllm"
+        }
+      ],
+      "server_version": "0.35.0"
+    }
+  },
+  "prompt_version": "flow-v2",
+  "programs_analysed": [
+    "CWBWCOBX",
+    "CWBWDATE",
+    "CWBWSUBC",
+    "CWKTCOBX",
+    "CWKTDATE",
+    "CWKTDB2X",
+    "CWKTSUBC",
+    "CWXTCOB",
+    "CWXTDATE",
+    "CWXTSUBC",
+    "DFSIVA34",
+    "DFSIVP34",
+    "IB4OP01",
+    "SAM2021",
+    "TPROG01",
+    "TPROG01B",
+    "TPROG03",
+    "TPROG04",
+    "TPROG05",
+    "TPROG06",
+    "TPROG07",
+    "TPROG08",
+    "TPROG09",
+    "TPROG10",
+    "TSUBR01",
+    "TSUBR02",
+    "TSUBR03",
+    "TSUBR04",
+    "TSUBR05",
+    "TSUBR06",
+    "TSUBR07",
+    "TSUBR08",
+    "TSUBR09",
+    "TSUBR10",
+    "SAM2020"
+  ],
+  "skipped_programs": [],
+  "requests": {
+    "total": 35,
+    "sent": 35,
+    "cached": 0,
+    "failed": 0
+  },
+  "request_log": [
+    {
+      "program": "CWBWCOBX",
+      "file": "testbeds/wild/xcobol/bmcsoftware_vscode-ispw/CWBWCOBX.cbl",
+      "status": "sent",
+      "seconds": 115.3,
+      "answers": 7
+    },
+    {
+      "program": "CWBWDATE",
+      "file": "testbeds/wild/xcobol/bmcsoftware_vscode-ispw/CWBWDATE.cbl",
+      "status": "sent",
+      "seconds": 49.5,
+      "answers": 2
+    },
+    {
+      "program": "CWBWSUBC",
+      "file": "testbeds/wild/xcobol/bmcsoftware_vscode-ispw/CWBWSUBC.cbl",
+      "status": "sent",
+      "seconds": 4.4,
+      "answers": 0
+    },
+    {
+      "program": "CWKTCOBX",
+      "file": "testbeds/wild/xcobol/bmcsoftware_vscode-ispw/CWKTCOBX.cbl",
+      "status": "sent",
+      "seconds": 106.9,
+      "answers": 7
+    },
+    {
+      "program": "CWKTDATE",
+      "file": "testbeds/wild/xcobol/bmcsoftware_vscode-ispw/CWKTDATE.cbl",
+      "status": "sent",
+      "seconds": 80.3,
+      "answers": 5
+    },
+    {
+      "program": "CWKTDB2X",
+      "file": "testbeds/wild/xcobol/bmcsoftware_vscode-ispw/CWKTDB2X.cbl",
+      "status": "sent",
+      "seconds": 372.8,
+      "answers": 18
+    },
+    {
+      "program": "CWKTSUBC",
+      "file": "testbeds/wild/xcobol/bmcsoftware_vscode-ispw/CWKTSUBC.cbl",
+      "status": "sent",
+      "seconds": 5.6,
+      "answers": 0
+    },
+    {
+      "program": "CWXTCOB",
+      "file": "testbeds/wild/xcobol/bmcsoftware_vscode-ispw/CWXTCOB.cbl",
+      "status": "sent",
+      "seconds": 71.6,
+      "answers": 4
+    },
+    {
+      "program": "CWXTDATE",
+      "file": "testbeds/wild/xcobol/bmcsoftware_vscode-ispw/CWXTDATE.cbl",
+      "status": "sent",
+      "seconds": 99.3,
+      "answers": 8
+    },
+    {
+      "program": "CWXTSUBC",
+      "file": "testbeds/wild/xcobol/bmcsoftware_vscode-ispw/CWXTSUBC.cbl",
+      "status": "sent",
+      "seconds": 27.8,
+      "answers": 0
+    },
+    {
+      "program": "DFSIVA34",
+      "file": "testbeds/wild/xcobol/bmcsoftware_vscode-ispw/DFSIVA34.cbl",
+      "status": "sent",
+      "seconds": 150.7,
+      "answers": 12
+    },
+    {
+      "program": "DFSIVP34",
+      "file": "testbeds/wild/xcobol/bmcsoftware_vscode-ispw/DFSIVP34.cbl",
+      "status": "sent",
+      "seconds": 180.9,
+      "answers": 23
+    },
+    {
+      "program": "IB4OP01",
+      "file": "testbeds/wild/xcobol/bmcsoftware_vscode-ispw/IB4OP01.cbl",
+      "status": "sent",
+      "seconds": 476.6,
+      "answers": 18
+    },
+    {
+      "program": "SAM2021",
+      "file": "testbeds/wild/xcobol/bmcsoftware_vscode-ispw/SAM2021.cbl",
+      "status": "sent",
+      "seconds": 9.7,
+      "answers": 1
+    },
+    {
+      "program": "TPROG01",
+      "file": "testbeds/wild/xcobol/bmcsoftware_vscode-ispw/TPROG01.cbl",
+      "status": "sent",
+      "seconds": 20.3,
+      "answers": 2
+    },
+    {
+      "program": "TPROG01B",
+      "file": "testbeds/wild/xcobol/bmcsoftware_vscode-ispw/TPROG01B.cbl",
+      "status": "sent",
+      "seconds": 20.8,
+      "answers": 2
+    },
+    {
+      "program": "TPROG03",
+      "file": "testbeds/wild/xcobol/bmcsoftware_vscode-ispw/TPROG03.cbl",
+      "status": "sent",
+      "seconds": 20.3,
+      "answers": 2
+    },
+    {
+      "program": "TPROG04",
+      "file": "testbeds/wild/xcobol/bmcsoftware_vscode-ispw/TPROG04.cbl",
+      "status": "sent",
+      "seconds": 21.6,
+      "answers": 2
+    },
+    {
+      "program": "TPROG05",
+      "file": "testbeds/wild/xcobol/bmcsoftware_vscode-ispw/TPROG05.cbl",
+      "status": "sent",
+      "seconds": 20.0,
+      "answers": 2
+    },
+    {
+      "program": "TPROG06",
+      "file": "testbeds/wild/xcobol/bmcsoftware_vscode-ispw/TPROG06.cbl",
+      "status": "sent",
+      "seconds": 17.2,
+      "answers": 2
+    },
+    {
+      "program": "TPROG07",
+      "file": "testbeds/wild/xcobol/bmcsoftware_vscode-ispw/TPROG07.cbl",
+      "status": "sent",
+      "seconds": 17.8,
+      "answers": 2
+    },
+    {
+      "program": "TPROG08",
+      "file": "testbeds/wild/xcobol/bmcsoftware_vscode-ispw/TPROG08.cbl",
+      "status": "sent",
+      "seconds": 20.0,
+      "answers": 2
+    },
+    {
+      "program": "TPROG09",
+      "file": "testbeds/wild/xcobol/bmcsoftware_vscode-ispw/TPROG09.cbl",
+      "status": "sent",
+      "seconds": 18.1,
+      "answers": 2
+    },
+    {
+      "program": "TPROG10",
+      "file": "testbeds/wild/xcobol/bmcsoftware_vscode-ispw/TPROG10.cbl",
+      "status": "sent",
+      "seconds": 18.0,
+      "answers": 2
+    },
+    {
+      "program": "TSUBR01",
+      "file": "testbeds/wild/xcobol/bmcsoftware_vscode-ispw/TSUBR01.cbl",
+      "status": "sent",
+      "seconds": 8.3,
+      "answers": 1
+    },
+    {
+      "program": "TSUBR02",
+      "file": "testbeds/wild/xcobol/bmcsoftware_vscode-ispw/TSUBR02.cbl",
+      "status": "sent",
+      "seconds": 8.9,
+      "answers": 1
+    },
+    {
+      "program": "TSUBR03",
+      "file": "testbeds/wild/xcobol/bmcsoftware_vscode-ispw/TSUBR03.cbl",
+      "status": "sent",
+      "seconds": 10.8,
+      "answers": 1
+    },
+    {
+      "program": "TSUBR04",
+      "file": "testbeds/wild/xcobol/bmcsoftware_vscode-ispw/TSUBR04.cbl",
+      "status": "sent",
+      "seconds": 8.8,
+      "answers": 1
+    },
+    {
+      "program": "TSUBR05",
+      "file": "testbeds/wild/xcobol/bmcsoftware_vscode-ispw/TSUBR05.cbl",
+      "status": "sent",
+      "seconds": 17.7,
+      "answers": 2
+    },
+    {
+      "program": "TSUBR06",
+      "file": "testbeds/wild/xcobol/bmcsoftware_vscode-ispw/TSUBR06.cbl",
+      "status": "sent",
+      "seconds": 10.3,
+      "answers": 1
+    },
+    {
+      "program": "TSUBR07",
+      "file": "testbeds/wild/xcobol/bmcsoftware_vscode-ispw/TSUBR07.cbl",
+      "status": "sent",
+      "seconds": 7.9,
+      "answers": 1
+    },
+    {
+      "program": "TSUBR08",
+      "file": "testbeds/wild/xcobol/bmcsoftware_vscode-ispw/TSUBR08.cbl",
+      "status": "sent",
+      "seconds": 8.4,
+      "answers": 1
+    },
+    {
+      "program": "TSUBR09",
+      "file": "testbeds/wild/xcobol/bmcsoftware_vscode-ispw/TSUBR09.cbl",
+      "status": "sent",
+      "seconds": 8.4,
+      "answers": 1
+    },
+    {
+      "program": "TSUBR10",
+      "file": "testbeds/wild/xcobol/bmcsoftware_vscode-ispw/TSUBR10.cbl",
+      "status": "sent",
+      "seconds": 9.4,
+      "answers": 1
+    },
+    {
+      "program": "SAM2020",
+      "file": "testbeds/wild/xcobol/bmcsoftware_vscode-ispw/sam2020.cbl",
+      "status": "sent",
+      "seconds": 0.7,
+      "answers": 0
+    }
+  ],
+  "failed": [],
+  "complete": true,
+  "malformed_answers": 0,
+  "truncation_retry_max_tokens": 16000,
+  "truncated_answers": [],
+  "total_flows": 136,
+  "flows": [
+    {
+      "pii_field": "WA-EMP-NAME",
+      "pii_category": "names",
+      "source_program": "CWBWCOBX",
+      "source_copybook": "",
+      "source_line": 162,
+      "sink_program": "CWBWCOBX",
+      "sink_line": 522,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "CWBWCOBX",
+          "line": 613,
+          "statement": "READ EMPLOYEE-FILE INTO EMPLOYEE-WORK-AREA"
+        },
+        {
+          "program": "CWBWCOBX",
+          "line": 522,
+          "statement": "MOVE HOLD-NAME (REG-IX, HOLD-IX) TO EMP-DTL-NAME"
+        },
+        {
+          "program": "CWBWCOBX",
+          "line": 535,
+          "statement": "WRITE REPORT-RECORD FROM EMPLOYEE-DTL"
+        }
+      ],
+      "evidence": "The employee name is read from EMPLOYEE-FILE into WA-EMP-NAME and then moved to EMP-DTL-NAME before being written to REPORT-FILE.",
+      "analysed_program": "CWBWCOBX",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "WA-EMP-HIRE-DATE",
+      "pii_category": "dates of birth",
+      "source_program": "CWBWCOBX",
+      "source_copybook": "",
+      "source_line": 181,
+      "sink_program": "CWBWCOBX",
+      "sink_line": 525,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "CWBWCOBX",
+          "line": 613,
+          "statement": "READ EMPLOYEE-FILE INTO EMPLOYEE-WORK-AREA"
+        },
+        {
+          "program": "CWBWCOBX",
+          "line": 525,
+          "statement": "MOVE HOLD-HIRE-MM (REG-IX, HOLD-IX) TO EMP-DTL-HIRE-MM"
+        },
+        {
+          "program": "CWBWCOBX",
+          "line": 535,
+          "statement": "WRITE REPORT-RECORD FROM EMPLOYEE-DTL"
+        }
+      ],
+      "evidence": "The employee hire date is read from EMPLOYEE-FILE into WA-EMP-HIRE-DATE and then moved to EMP-DTL-HIRE-MM, EMP-DTL-HIRE-DD, EMP-DTL-HIRE-YY before being written to REPORT-FILE.",
+      "analysed_program": "CWBWCOBX",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "REGION-MANAGER",
+      "pii_category": "names",
+      "source_program": "CWBWCOBX",
+      "source_copybook": "",
+      "source_line": 435,
+      "sink_program": "CWBWCOBX",
+      "sink_line": 569,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "CWBWCOBX",
+          "line": 435,
+          "statement": "MOVE WA-EMP-NAME TO REGION-MANAGER (WA-EMP-REGION)"
+        },
+        {
+          "program": "CWBWCOBX",
+          "line": 569,
+          "statement": "MOVE REGION-MANAGER (REGION-SUB) TO REG-DTL-MANAGER"
+        },
+        {
+          "program": "CWBWCOBX",
+          "line": 583,
+          "statement": "WRITE REPORT-RECORD FROM REGION-DETAIL"
+        }
+      ],
+      "evidence": "The region manager's name is moved from WA-EMP-NAME to REGION-MANAGER and then to REG-DTL-MANAGER before being written to REPORT-FILE.",
+      "analysed_program": "CWBWCOBX",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "TODAYS-DATE",
+      "pii_category": "dates of birth",
+      "source_program": "CWBWCOBX",
+      "source_copybook": "",
+      "source_line": 647,
+      "sink_program": "CWBWCOBX",
+      "sink_line": 544,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "CWBWCOBX",
+          "line": 647,
+          "statement": "MOVE RUN-DATE TO TODAYS-DATE"
+        },
+        {
+          "program": "CWBWCOBX",
+          "line": 544,
+          "statement": "MOVE DATE-YY TO EMP-RUN-YY"
+        },
+        {
+          "program": "CWBWCOBX",
+          "line": 553,
+          "statement": "WRITE REPORT-RECORD FROM EMPLOYEE-HDR2"
+        },
+        {
+          "program": "CWBWCOBX",
+          "line": 554,
+          "statement": "WRITE REPORT-RECORD FROM EMPLOYEE-HDR3"
+        }
+      ],
+      "evidence": "The run date is moved from RUN-DATE to TODAYS-DATE and then to EMP-RUN-YY, EMP-RUN-MM, EMP-RUN-DD before being written to REPORT-FILE in headers.",
+      "analysed_program": "CWBWCOBX",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "TODAYS-DATE",
+      "pii_category": "dates of birth",
+      "source_program": "CWBWCOBX",
+      "source_copybook": "",
+      "source_line": 647,
+      "sink_program": "CWBWCOBX",
+      "sink_line": 601,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "CWBWCOBX",
+          "line": 647,
+          "statement": "MOVE RUN-DATE TO TODAYS-DATE"
+        },
+        {
+          "program": "CWBWCOBX",
+          "line": 601,
+          "statement": "MOVE DATE-YY TO REG-RUN-YEAR"
+        },
+        {
+          "program": "CWBWCOBX",
+          "line": 606,
+          "statement": "WRITE REPORT-RECORD FROM REGION-HDR2"
+        }
+      ],
+      "evidence": "The run date is moved from RUN-DATE to TODAYS-DATE and then to REG-RUN-YEAR, REG-RUN-MONTH, REG-RUN-DAY before being written to REPORT-FILE in regional headers.",
+      "analysed_program": "CWBWCOBX",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "ERROR-LINE",
+      "pii_category": "other",
+      "source_program": "CWBWCOBX",
+      "source_copybook": "",
+      "source_line": 374,
+      "sink_program": "CWBWCOBX",
+      "sink_line": 375,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "CWBWCOBX",
+          "line": 374,
+          "statement": "MOVE ' INVALID EMPLOYEE TYPE ' TO ERROR-LINE"
+        },
+        {
+          "program": "CWBWCOBX",
+          "line": 375,
+          "statement": "WRITE REPORT-RECORD FROM ERROR-LINE"
+        }
+      ],
+      "evidence": "An error message is moved to ERROR-LINE and then written to REPORT-FILE.",
+      "analysed_program": "CWBWCOBX",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "ERROR-LINE",
+      "pii_category": "other",
+      "source_program": "CWBWCOBX",
+      "source_copybook": "",
+      "source_line": 664,
+      "sink_program": "CWBWCOBX",
+      "sink_line": 666,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "CWBWCOBX",
+          "line": 664,
+          "statement": "MOVE '   PARAMETER LENGTH OR DATA IS INCORRECT   ' TO ERROR-LINE"
+        },
+        {
+          "program": "CWBWCOBX",
+          "line": 666,
+          "statement": "WRITE REPORT-RECORD FROM ERROR-LINE"
+        }
+      ],
+      "evidence": "An error message is moved to ERROR-LINE and then written to REPORT-FILE.",
+      "analysed_program": "CWBWCOBX",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "HIRE-DATE",
+      "pii_category": "dates of birth",
+      "source_program": "CWBWDATE",
+      "source_copybook": "",
+      "source_line": 50,
+      "sink_program": "CWBWDATE",
+      "sink_line": 74,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "CWBWDATE",
+          "line": 50,
+          "statement": "01  HIRE-DATE."
+        },
+        {
+          "program": "CWBWDATE",
+          "line": 74,
+          "statement": "IF HIRE-YY > RUN-YY"
+        }
+      ],
+      "evidence": "The HIRE-DATE field is used in the calculation of years of service, which could be related to an employee's date of birth.",
+      "analysed_program": "CWBWDATE",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "RUN-DATE",
+      "pii_category": "current date",
+      "source_program": "CWBWDATE",
+      "source_copybook": "",
+      "source_line": 46,
+      "sink_program": "CWBWDATE",
+      "sink_line": 74,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "CWBWDATE",
+          "line": 46,
+          "statement": "01  RUN-DATE."
+        },
+        {
+          "program": "CWBWDATE",
+          "line": 74,
+          "statement": "IF HIRE-YY > RUN-YY"
+        }
+      ],
+      "evidence": "The RUN-DATE field is used in the calculation of years of service, which involves comparing it with the HIRE-DATE.",
+      "analysed_program": "CWBWDATE",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "WA-EMP-NAME",
+      "pii_category": "names",
+      "source_program": "CWKTCOBX",
+      "source_copybook": "",
+      "source_line": 162,
+      "sink_program": "CWKTCOBX",
+      "sink_line": 520,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "CWKTCOBX",
+          "line": 811,
+          "statement": "READ EMPLOYEE-FILE INTO EMPLOYEE-WORK-AREA"
+        },
+        {
+          "program": "CWKTCOBX",
+          "line": 520,
+          "statement": "MOVE HOLD-NAME (REG-IX, HOLD-IX) TO EMP-DTL-NAME"
+        },
+        {
+          "program": "CWKTCOBX",
+          "line": 533,
+          "statement": "WRITE REPORT-RECORD FROM EMPLOYEE-DTL"
+        }
+      ],
+      "evidence": "The employee name is read from EMPLOYEE-FILE into WA-EMP-NAME and then moved to EMP-DTL-NAME before being written to REPORT-FILE.",
+      "analysed_program": "CWKTCOBX",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "WA-EMP-ADDRESS",
+      "pii_category": "contact_details",
+      "source_program": "CWKTCOBX",
+      "source_copybook": "",
+      "source_line": 163,
+      "sink_program": "CWKTCOBX",
+      "sink_line": 0,
+      "sink_kind": "unknown",
+      "sink_kind_raw": "None",
+      "flow_path": [],
+      "evidence": "The employee address is read into WA-EMP-ADDRESS but not used in any sink operation.",
+      "analysed_program": "CWKTCOBX",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "WA-EMP-HIRE-DATE",
+      "pii_category": "dates_of_birth",
+      "source_program": "CWKTCOBX",
+      "source_copybook": "",
+      "source_line": 181,
+      "sink_program": "CWKTCOBX",
+      "sink_line": 523,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "CWKTCOBX",
+          "line": 811,
+          "statement": "READ EMPLOYEE-FILE INTO EMPLOYEE-WORK-AREA"
+        },
+        {
+          "program": "CWKTCOBX",
+          "line": 523,
+          "statement": "MOVE HOLD-HIRE-MM (REG-IX, HOLD-IX) TO EMP-DTL-HIRE-MM"
+        },
+        {
+          "program": "CWKTCOBX",
+          "line": 533,
+          "statement": "WRITE REPORT-RECORD FROM EMPLOYEE-DTL"
+        }
+      ],
+      "evidence": "The employee hire date is read from EMPLOYEE-FILE into WA-EMP-HIRE-DATE and then moved to EMP-DTL-HIRE-MM before being written to REPORT-FILE.",
+      "analysed_program": "CWKTCOBX",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "REGION-MANAGER",
+      "pii_category": "names",
+      "source_program": "CWKTCOBX",
+      "source_copybook": "",
+      "source_line": 433,
+      "sink_program": "CWKTCOBX",
+      "sink_line": 567,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "CWKTCOBX",
+          "line": 433,
+          "statement": "MOVE WA-EMP-NAME TO REGION-MANAGER (WA-EMP-REGION)"
+        },
+        {
+          "program": "CWKTCOBX",
+          "line": 567,
+          "statement": "MOVE MGMT-COMPENSATION TO REG-DTL-TOTAL"
+        },
+        {
+          "program": "CWKTCOBX",
+          "line": 581,
+          "statement": "WRITE REPORT-RECORD FROM REGION-DETAIL"
+        }
+      ],
+      "evidence": "The employee name is moved to REGION-MANAGER and then written to REPORT-FILE as part of the region detail report.",
+      "analysed_program": "CWKTCOBX",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "TODAYS-DATE",
+      "pii_category": "dates_of_birth",
+      "source_program": "CWKTCOBX",
+      "source_copybook": "",
+      "source_line": 645,
+      "sink_program": "CWKTCOBX",
+      "sink_line": 542,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "CWKTCOBX",
+          "line": 645,
+          "statement": "ACCEPT TODAYS-DATE FROM DATE"
+        },
+        {
+          "program": "CWKTCOBX",
+          "line": 542,
+          "statement": "MOVE DATE-YY TO EMP-RUN-YY"
+        },
+        {
+          "program": "CWKTCOBX",
+          "line": 548,
+          "statement": "WRITE REPORT-RECORD FROM EMPLOYEE-HDR1"
+        }
+      ],
+      "evidence": "Today's date is accepted into TODAYS-DATE and then moved to EMP-RUN-YY before being written to REPORT-FILE as part of the employee report headers.",
+      "analysed_program": "CWKTCOBX",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "ERROR-LINE",
+      "pii_category": "other",
+      "source_program": "CWKTCOBX",
+      "source_copybook": "",
+      "source_line": 372,
+      "sink_program": "CWKTCOBX",
+      "sink_line": 373,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "CWKTCOBX",
+          "line": 372,
+          "statement": "MOVE ' INVALID EMPLOYEE TYPE ' TO ERROR-LINE"
+        },
+        {
+          "program": "CWKTCOBX",
+          "line": 373,
+          "statement": "WRITE REPORT-RECORD FROM ERROR-LINE"
+        }
+      ],
+      "evidence": "An error message is moved to ERROR-LINE and then written to REPORT-FILE.",
+      "analysed_program": "CWKTCOBX",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "ERROR-LINE",
+      "pii_category": "other",
+      "source_program": "CWKTCOBX",
+      "source_copybook": "",
+      "source_line": 662,
+      "sink_program": "CWKTCOBX",
+      "sink_line": 664,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "CWKTCOBX",
+          "line": 662,
+          "statement": "MOVE '   PARAMETER LENGTH OR DATA IS INCORRECT   ' TO ERROR-LINE"
+        },
+        {
+          "program": "CWKTCOBX",
+          "line": 664,
+          "statement": "WRITE REPORT-RECORD FROM ERROR-LINE"
+        }
+      ],
+      "evidence": "An error message is moved to ERROR-LINE and then written to REPORT-FILE.",
+      "analysed_program": "CWKTCOBX",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "HIRE-DATE",
+      "pii_category": "dates of birth",
+      "source_program": "CWKTDATE",
+      "source_copybook": "",
+      "source_line": 50,
+      "sink_program": "CWKTDATE",
+      "sink_line": 74,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "CWKTDATE",
+          "line": 50,
+          "statement": "01  HIRE-DATE."
+        },
+        {
+          "program": "CWKTDATE",
+          "line": 74,
+          "statement": "IF HIRE-YY > RUN-YY"
+        }
+      ],
+      "evidence": "The HIRE-DATE field is used in the calculation of years of service in the procedure division.",
+      "analysed_program": "CWKTDATE",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "HIRE-DATE",
+      "pii_category": "dates of birth",
+      "source_program": "CWKTDATE",
+      "source_copybook": "",
+      "source_line": 50,
+      "sink_program": "CWKTDATE",
+      "sink_line": 79,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "CWKTDATE",
+          "line": 50,
+          "statement": "01  HIRE-DATE."
+        },
+        {
+          "program": "CWKTDATE",
+          "line": 79,
+          "statement": "IF HIRE-MM > RUN-MM"
+        }
+      ],
+      "evidence": "The HIRE-DATE field is used in the calculation of years of service in the procedure division.",
+      "analysed_program": "CWKTDATE",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "HIRE-DATE",
+      "pii_category": "dates of birth",
+      "source_program": "CWKTDATE",
+      "source_copybook": "",
+      "source_line": 50,
+      "sink_program": "CWKTDATE",
+      "sink_line": 83,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "CWKTDATE",
+          "line": 50,
+          "statement": "01  HIRE-DATE."
+        },
+        {
+          "program": "CWKTDATE",
+          "line": 83,
+          "statement": "IF HIRE-DD > RUN-DD"
+        }
+      ],
+      "evidence": "The HIRE-DATE field is used in the calculation of years of service in the procedure division.",
+      "analysed_program": "CWKTDATE",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "RUN-DATE",
+      "pii_category": "current date",
+      "source_program": "CWKTDATE",
+      "source_copybook": "",
+      "source_line": 46,
+      "sink_program": "CWKTDATE",
+      "sink_line": 94,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "CWKTDATE",
+          "line": 46,
+          "statement": "01  RUN-DATE."
+        },
+        {
+          "program": "CWKTDATE",
+          "line": 94,
+          "statement": "IF DATE-DD(RUN-MM) = RUN-DD"
+        }
+      ],
+      "evidence": "The RUN-DATE field is used to check if the current date is the end of the month in the procedure division.",
+      "analysed_program": "CWKTDATE",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "RUN-DATE",
+      "pii_category": "current date",
+      "source_program": "CWKTDATE",
+      "source_copybook": "",
+      "source_line": 46,
+      "sink_program": "CWKTDATE",
+      "sink_line": 102,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "CWKTDATE",
+          "line": 46,
+          "statement": "01  RUN-DATE."
+        },
+        {
+          "program": "CWKTDATE",
+          "line": 102,
+          "statement": "DIVIDE RUN-YY BY 4"
+        }
+      ],
+      "evidence": "The RUN-DATE field is used to determine if the current year is a leap year in the procedure division.",
+      "analysed_program": "CWKTDATE",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "FIRST-LAST-NAME",
+      "pii_category": "names",
+      "source_program": "CWKTDB2X",
+      "source_copybook": "",
+      "source_line": 54,
+      "sink_program": "CWKTDB2X",
+      "sink_line": 79,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "CWKTDB2X",
+          "line": 114,
+          "statement": "SELECT * FROM KT_DEMOTAB1 WHERE EMP_NUM = :EMP-NUM"
+        },
+        {
+          "program": "CWKTDB2X",
+          "line": 80,
+          "statement": "PIC X(15)"
+        }
+      ],
+      "evidence": "The field FIRST-LAST-NAME is read from the database and stored in FIRST-LAST-NAME-TEXT.",
+      "analysed_program": "CWKTDB2X",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "STREET_ADDR",
+      "pii_category": "contact_details",
+      "source_program": "CWKTDB2X",
+      "source_copybook": "",
+      "source_line": 55,
+      "sink_program": "CWKTDB2X",
+      "sink_line": 85,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "CWKTDB2X",
+          "line": 114,
+          "statement": "SELECT * FROM KT_DEMOTAB1 WHERE EMP_NUM = :EMP-NUM"
+        },
+        {
+          "program": "CWKTDB2X",
+          "line": 85,
+          "statement": "PIC X(15)"
+        }
+      ],
+      "evidence": "The field STREET_ADDR is read from the database and stored in STREET-ADDR-TEXT.",
+      "analysed_program": "CWKTDB2X",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CITY",
+      "pii_category": "contact_details",
+      "source_program": "CWKTDB2X",
+      "source_copybook": "",
+      "source_line": 56,
+      "sink_program": "CWKTDB2X",
+      "sink_line": 89,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "CWKTDB2X",
+          "line": 114,
+          "statement": "SELECT * FROM KT_DEMOTAB1 WHERE EMP_NUM = :EMP-NUM"
+        },
+        {
+          "program": "CWKTDB2X",
+          "line": 89,
+          "statement": "PIC X(8)"
+        }
+      ],
+      "evidence": "The field CITY is read from the database and stored in CITY-TEXT.",
+      "analysed_program": "CWKTDB2X",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "STATE",
+      "pii_category": "contact_details",
+      "source_program": "CWKTDB2X",
+      "source_copybook": "",
+      "source_line": 57,
+      "sink_program": "CWKTDB2X",
+      "sink_line": 91,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "CWKTDB2X",
+          "line": 114,
+          "statement": "SELECT * FROM KT_DEMOTAB1 WHERE EMP_NUM = :EMP-NUM"
+        },
+        {
+          "program": "CWKTDB2X",
+          "line": 91,
+          "statement": "PIC X(2)"
+        }
+      ],
+      "evidence": "The field STATE is read from the database and stored in STATE.",
+      "analysed_program": "CWKTDB2X",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "ZIP",
+      "pii_category": "contact_details",
+      "source_program": "CWKTDB2X",
+      "source_copybook": "",
+      "source_line": 58,
+      "sink_program": "CWKTDB2X",
+      "sink_line": 93,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "CWKTDB2X",
+          "line": 114,
+          "statement": "SELECT * FROM KT_DEMOTAB1 WHERE EMP_NUM = :EMP-NUM"
+        },
+        {
+          "program": "CWKTDB2X",
+          "line": 93,
+          "statement": "PIC X(6)"
+        }
+      ],
+      "evidence": "The field ZIP is read from the database and stored in ZIP.",
+      "analysed_program": "CWKTDB2X",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "HIREDATE",
+      "pii_category": "dates_of_birth",
+      "source_program": "CWKTDB2X",
+      "source_copybook": "",
+      "source_line": 59,
+      "sink_program": "CWKTDB2X",
+      "sink_line": 95,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "CWKTDB2X",
+          "line": 114,
+          "statement": "SELECT * FROM KT_DEMOTAB1 WHERE EMP_NUM = :EMP-NUM"
+        },
+        {
+          "program": "CWKTDB2X",
+          "line": 95,
+          "statement": "PIC X(6)"
+        }
+      ],
+      "evidence": "The field HIREDATE is read from the database and stored in HIREDATE.",
+      "analysed_program": "CWKTDB2X",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "FIRST-LAST-NAME",
+      "pii_category": "names",
+      "source_program": "CWKTDB2X",
+      "source_copybook": "",
+      "source_line": 79,
+      "sink_program": "CWKTDB2X",
+      "sink_line": 728,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "CWKTDB2X",
+          "line": 728,
+          "statement": "MOVE HOLD-NAME (REG-IX, HOLD-IX) TO EMP-DTL-NAME"
+        }
+      ],
+      "evidence": "The field FIRST-LAST-NAME-TEXT is moved to EMP-DTL-NAME and then written to REPORT-FILE.",
+      "analysed_program": "CWKTDB2X",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "HIREDATE",
+      "pii_category": "dates_of_birth",
+      "source_program": "CWKTDB2X",
+      "source_copybook": "",
+      "source_line": 95,
+      "sink_program": "CWKTDB2X",
+      "sink_line": 731,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "CWKTDB2X",
+          "line": 731,
+          "statement": "MOVE HOLD-HIRE-MM (REG-IX, HOLD-IX) TO EMP-DTL-HIRE-MM"
+        }
+      ],
+      "evidence": "The field HIREDATE is moved to EMP-DTL-HIRE-MM, EMP-DTL-HIRE-DD, EMP-DTL-HIRE-YY and then written to REPORT-FILE.",
+      "analysed_program": "CWKTDB2X",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "REGION-MANAGER",
+      "pii_category": "names",
+      "source_program": "CWKTDB2X",
+      "source_copybook": "",
+      "source_line": 596,
+      "sink_program": "CWKTDB2X",
+      "sink_line": 777,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "CWKTDB2X",
+          "line": 777,
+          "statement": "MOVE REGION-MANAGER (REGION-SUB) TO REG-DTL-MANAGER"
+        }
+      ],
+      "evidence": "The field REGION-MANAGER is moved to REG-DTL-MANAGER and then written to REPORT-FILE.",
+      "analysed_program": "CWKTDB2X",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "FIRST-LAST-NAME",
+      "pii_category": "names",
+      "source_program": "CWKTDB2X",
+      "source_copybook": "",
+      "source_line": 79,
+      "sink_program": "CWKTDB2X",
+      "sink_line": 901,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "CWKTDB2X",
+          "line": 901,
+          "statement": ":WA-EMP-NAME"
+        }
+      ],
+      "evidence": "The field FIRST-LAST-NAME-TEXT is used in an INSERT statement to store data in the database.",
+      "analysed_program": "CWKTDB2X",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "STREET_ADDR",
+      "pii_category": "contact_details",
+      "source_program": "CWKTDB2X",
+      "source_copybook": "",
+      "source_line": 85,
+      "sink_program": "CWKTDB2X",
+      "sink_line": 902,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "CWKTDB2X",
+          "line": 902,
+          "statement": ":WA-EMP-STREET"
+        }
+      ],
+      "evidence": "The field STREET-ADDR-TEXT is used in an INSERT statement to store data in the database.",
+      "analysed_program": "CWKTDB2X",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CITY",
+      "pii_category": "contact_details",
+      "source_program": "CWKTDB2X",
+      "source_copybook": "",
+      "source_line": 89,
+      "sink_program": "CWKTDB2X",
+      "sink_line": 903,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "CWKTDB2X",
+          "line": 903,
+          "statement": ":WA-EMP-CITY"
+        }
+      ],
+      "evidence": "The field CITY-TEXT is used in an INSERT statement to store data in the database.",
+      "analysed_program": "CWKTDB2X",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "STATE",
+      "pii_category": "contact_details",
+      "source_program": "CWKTDB2X",
+      "source_copybook": "",
+      "source_line": 91,
+      "sink_program": "CWKTDB2X",
+      "sink_line": 904,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "CWKTDB2X",
+          "line": 904,
+          "statement": ":WA-EMP-STATE"
+        }
+      ],
+      "evidence": "The field STATE is used in an INSERT statement to store data in the database.",
+      "analysed_program": "CWKTDB2X",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "ZIP",
+      "pii_category": "contact_details",
+      "source_program": "CWKTDB2X",
+      "source_copybook": "",
+      "source_line": 93,
+      "sink_program": "CWKTDB2X",
+      "sink_line": 905,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "CWKTDB2X",
+          "line": 905,
+          "statement": ":WA-EMP-ZIP"
+        }
+      ],
+      "evidence": "The field ZIP is used in an INSERT statement to store data in the database.",
+      "analysed_program": "CWKTDB2X",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "HIREDATE",
+      "pii_category": "dates_of_birth",
+      "source_program": "CWKTDB2X",
+      "source_copybook": "",
+      "source_line": 95,
+      "sink_program": "CWKTDB2X",
+      "sink_line": 906,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "CWKTDB2X",
+          "line": 906,
+          "statement": ":HIREDATE"
+        }
+      ],
+      "evidence": "The field HIREDATE is used in an INSERT statement to store data in the database.",
+      "analysed_program": "CWKTDB2X",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "FIRST-LAST-NAME",
+      "pii_category": "names",
+      "source_program": "CWKTDB2X",
+      "source_copybook": "",
+      "source_line": 79,
+      "sink_program": "CWKTDB2X",
+      "sink_line": 907,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "CWKTDB2X",
+          "line": 907,
+          "statement": ":WA-EMP-NAME"
+        }
+      ],
+      "evidence": "The field FIRST-LAST-NAME-TEXT is used in an INSERT statement to store data in the database.",
+      "analysed_program": "CWKTDB2X",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "FIRST-LAST-NAME",
+      "pii_category": "names",
+      "source_program": "CWKTDB2X",
+      "source_copybook": "",
+      "source_line": 79,
+      "sink_program": "CWKTDB2X",
+      "sink_line": 913,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "CWKTDB2X",
+          "line": 913,
+          "statement": ":WA-EMP-NAME"
+        }
+      ],
+      "evidence": "The field FIRST-LAST-NAME-TEXT is used in an UPDATE statement to store data in the database.",
+      "analysed_program": "CWKTDB2X",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "HIREDATE",
+      "pii_category": "dates_of_birth",
+      "source_program": "CWKTDB2X",
+      "source_copybook": "",
+      "source_line": 95,
+      "sink_program": "CWKTDB2X",
+      "sink_line": 914,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "CWKTDB2X",
+          "line": 914,
+          "statement": ":HIREDATE"
+        }
+      ],
+      "evidence": "The field HIREDATE is used in an UPDATE statement to store data in the database.",
+      "analysed_program": "CWKTDB2X",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "WA-EMP-NAME",
+      "pii_category": "names",
+      "source_program": "CWXTCOB",
+      "source_copybook": "EMPWORK",
+      "source_line": 17,
+      "sink_program": "CWXTCOB",
+      "sink_line": 506,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "CWXTCOB",
+          "line": "587",
+          "statement": "READ EMPLOYEE-FILE INTO EMPLOYEE-WORK-AREA"
+        },
+        {
+          "program": "CWXTCOB",
+          "line": "506",
+          "statement": "MOVE HOLD-NAME (REG-IX, HOLD-IX) TO EMP-DTL-NAME"
+        }
+      ],
+      "evidence": "The employee name is read from EMPLOYEE-FILE into WA-EMP-NAME and then moved to EMP-DTL-NAME, which is written to REPORT-FILE.",
+      "analysed_program": "CWXTCOB",
+      "source_copybook_path": "/home/ms_venkat/snap/snapd-desktop-integration/391/Documents/Github/COLLAB/COBCheck/testbeds/wild/xcobol/bmcsoftware_vscode-ispw/EMPWORK.cpy",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "WA-EMP-ADDRESS",
+      "pii_category": "contact_details",
+      "source_program": "CWXTCOB",
+      "source_copybook": "EMPWORK",
+      "source_line": 18,
+      "sink_program": "CWXTCOB",
+      "sink_line": 0,
+      "sink_kind": "unknown",
+      "sink_kind_raw": "null",
+      "flow_path": [
+        {
+          "program": "CWXTCOB",
+          "line": "587",
+          "statement": "READ EMPLOYEE-FILE INTO EMPLOYEE-WORK-AREA"
+        }
+      ],
+      "evidence": "The employee address is read from EMPLOYEE-FILE into WA-EMP-ADDRESS but is not used further in the provided code.",
+      "analysed_program": "CWXTCOB",
+      "source_copybook_path": "/home/ms_venkat/snap/snapd-desktop-integration/391/Documents/Github/COLLAB/COBCheck/testbeds/wild/xcobol/bmcsoftware_vscode-ispw/EMPWORK.cpy",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "WA-EMP-HIRE-DATE",
+      "pii_category": "dates_of_birth",
+      "source_program": "CWXTCOB",
+      "source_copybook": "EMPWORK",
+      "source_line": 36,
+      "sink_program": "CWXTCOB",
+      "sink_line": 509,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "CWXTCOB",
+          "line": "587",
+          "statement": "READ EMPLOYEE-FILE INTO EMPLOYEE-WORK-AREA"
+        },
+        {
+          "program": "CWXTCOB",
+          "line": "509",
+          "statement": "WRITE REPORT-RECORD FROM EMPLOYEE-DTL"
+        }
+      ],
+      "evidence": "The employee hire date is read from EMPLOYEE-FILE into WA-EMP-HIRE-DATE and then moved to EMP-DTL-HIRE-MM, EMP-DTL-HIRE-DD, EMP-DTL-HIRE-YY, which are written to REPORT-FILE.",
+      "analysed_program": "CWXTCOB",
+      "source_copybook_path": "/home/ms_venkat/snap/snapd-desktop-integration/391/Documents/Github/COLLAB/COBCheck/testbeds/wild/xcobol/bmcsoftware_vscode-ispw/EMPWORK.cpy",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "REGION-MANAGER",
+      "pii_category": "names",
+      "source_program": "CWXTCOB",
+      "source_copybook": "",
+      "source_line": 409,
+      "sink_program": "CWXTCOB",
+      "sink_line": 543,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "CWXTCOB",
+          "line": "409",
+          "statement": "MOVE WA-EMP-NAME TO REGION-MANAGER (WA-EMP-REGION)"
+        },
+        {
+          "program": "CWXTCOB",
+          "line": "543",
+          "statement": "MOVE REGION-MANAGER (REGION-SUB) TO REG-DTL-MANAGER"
+        }
+      ],
+      "evidence": "The region manager's name is moved from WA-EMP-NAME to REGION-MANAGER and then to REG-DTL-MANAGER, which is written to REPORT-FILE.",
+      "analysed_program": "CWXTCOB",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "HIRE-DATE",
+      "pii_category": "date of birth",
+      "source_program": "CWXTDATE",
+      "source_copybook": "",
+      "source_line": 51,
+      "sink_program": "CWXTDATE",
+      "sink_line": 75,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "CWXTDATE",
+          "line": 51,
+          "statement": "01  HIRE-DATE."
+        },
+        {
+          "program": "CWXTDATE",
+          "line": 75,
+          "statement": "IF HIRE-YY > RUN-YY"
+        }
+      ],
+      "evidence": "The HIRE-DATE field, which contains the date of birth, is used in the calculation of years of service.",
+      "analysed_program": "CWXTDATE",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "RUN-DATE",
+      "pii_category": "current date",
+      "source_program": "CWXTDATE",
+      "source_copybook": "",
+      "source_line": 47,
+      "sink_program": "CWXTDATE",
+      "sink_line": 75,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "CWXTDATE",
+          "line": 47,
+          "statement": "01  RUN-DATE."
+        },
+        {
+          "program": "CWXTDATE",
+          "line": 75,
+          "statement": "IF HIRE-YY > RUN-YY"
+        }
+      ],
+      "evidence": "The RUN-DATE field, which contains the current date, is used in the calculation of years of service.",
+      "analysed_program": "CWXTDATE",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "HIRE-DATE",
+      "pii_category": "date of birth",
+      "source_program": "CWXTDATE",
+      "source_copybook": "",
+      "source_line": 51,
+      "sink_program": "CWXTDATE",
+      "sink_line": 80,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "CWXTDATE",
+          "line": 51,
+          "statement": "01  HIRE-DATE."
+        },
+        {
+          "program": "CWXTDATE",
+          "line": 80,
+          "statement": "IF HIRE-MM > RUN-MM"
+        }
+      ],
+      "evidence": "The HIRE-DATE field, which contains the date of birth, is used in the calculation of years of service.",
+      "analysed_program": "CWXTDATE",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "RUN-DATE",
+      "pii_category": "current date",
+      "source_program": "CWXTDATE",
+      "source_copybook": "",
+      "source_line": 47,
+      "sink_program": "CWXTDATE",
+      "sink_line": 80,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "CWXTDATE",
+          "line": 47,
+          "statement": "01  RUN-DATE."
+        },
+        {
+          "program": "CWXTDATE",
+          "line": 80,
+          "statement": "IF HIRE-MM > RUN-MM"
+        }
+      ],
+      "evidence": "The RUN-DATE field, which contains the current date, is used in the calculation of years of service.",
+      "analysed_program": "CWXTDATE",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "HIRE-DATE",
+      "pii_category": "date of birth",
+      "source_program": "CWXTDATE",
+      "source_copybook": "",
+      "source_line": 51,
+      "sink_program": "CWXTDATE",
+      "sink_line": 84,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "CWXTDATE",
+          "line": 51,
+          "statement": "01  HIRE-DATE."
+        },
+        {
+          "program": "CWXTDATE",
+          "line": 84,
+          "statement": "IF HIRE-DD > RUN-DD"
+        }
+      ],
+      "evidence": "The HIRE-DATE field, which contains the date of birth, is used in the calculation of years of service.",
+      "analysed_program": "CWXTDATE",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "RUN-DATE",
+      "pii_category": "current date",
+      "source_program": "CWXTDATE",
+      "source_copybook": "",
+      "source_line": 47,
+      "sink_program": "CWXTDATE",
+      "sink_line": 84,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "CWXTDATE",
+          "line": 47,
+          "statement": "01  RUN-DATE."
+        },
+        {
+          "program": "CWXTDATE",
+          "line": 84,
+          "statement": "IF HIRE-DD > RUN-DD"
+        }
+      ],
+      "evidence": "The RUN-DATE field, which contains the current date, is used in the calculation of years of service.",
+      "analysed_program": "CWXTDATE",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "RUN-DATE",
+      "pii_category": "current date",
+      "source_program": "CWXTDATE",
+      "source_copybook": "",
+      "source_line": 47,
+      "sink_program": "CWXTDATE",
+      "sink_line": 95,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "CWXTDATE",
+          "line": 47,
+          "statement": "01  RUN-DATE."
+        },
+        {
+          "program": "CWXTDATE",
+          "line": 95,
+          "statement": "IF DATE-DD(RUN-MM) = RUN-DD"
+        }
+      ],
+      "evidence": "The RUN-DATE field, which contains the current date, is used to check if the run date is the end of the month.",
+      "analysed_program": "CWXTDATE",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "HIRE-DATE",
+      "pii_category": "date of birth",
+      "source_program": "CWXTDATE",
+      "source_copybook": "",
+      "source_line": 51,
+      "sink_program": "CWXTDATE",
+      "sink_line": 95,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "CWXTDATE",
+          "line": 51,
+          "statement": "01  HIRE-DATE."
+        },
+        {
+          "program": "CWXTDATE",
+          "line": 95,
+          "statement": "IF DATE-DD(RUN-MM) = RUN-DD"
+        }
+      ],
+      "evidence": "The HIRE-DATE field, which contains the date of birth, is indirectly used in the check for the end of the month by comparing RUN-DATE.",
+      "analysed_program": "CWXTDATE",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "IN-LAST-NAME",
+      "pii_category": "names",
+      "source_program": "DFSIVA34",
+      "source_copybook": "",
+      "source_line": 115,
+      "sink_program": "DFSIVA34",
+      "sink_line": 290,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "DFSIVA34",
+          "line": 215,
+          "statement": "CALL 'CBLTDLI' USING GET-NEXT, IOPCB, INPUT-MSG"
+        },
+        {
+          "program": "DFSIVA34",
+          "line": 231,
+          "statement": "PERFORM PROCESS-INPUT THRU PROCESS-INPUT-END"
+        },
+        {
+          "program": "DFSIVA34",
+          "line": 290,
+          "statement": "MOVE IN-LAST-NAME TO IO-LAST-NAME"
+        }
+      ],
+      "evidence": "The last name from the input message is moved to IO-LAST-NAME and then used in subsequent calls to CBLTDLI.",
+      "analysed_program": "DFSIVA34",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "IN-FIRST-NAME",
+      "pii_category": "names",
+      "source_program": "DFSIVA34",
+      "source_copybook": "",
+      "source_line": 116,
+      "sink_program": "DFSIVA34",
+      "sink_line": 341,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "DFSIVA34",
+          "line": 215,
+          "statement": "CALL 'CBLTDLI' USING GET-NEXT, IOPCB, INPUT-MSG"
+        },
+        {
+          "program": "DFSIVA34",
+          "line": 231,
+          "statement": "PERFORM PROCESS-INPUT THRU PROCESS-INPUT-END"
+        },
+        {
+          "program": "DFSIVA34",
+          "line": 341,
+          "statement": "MOVE IN-FIRST-NAME TO IO-FIRST-NAME"
+        }
+      ],
+      "evidence": "The first name from the input message is moved to IO-FIRST-NAME and then used in subsequent calls to CBLTDLI.",
+      "analysed_program": "DFSIVA34",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "IN-EXTENSION",
+      "pii_category": "contact_details",
+      "source_program": "DFSIVA34",
+      "source_copybook": "",
+      "source_line": 117,
+      "sink_program": "DFSIVA34",
+      "sink_line": 342,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "DFSIVA34",
+          "line": 215,
+          "statement": "CALL 'CBLTDLI' USING GET-NEXT, IOPCB, INPUT-MSG"
+        },
+        {
+          "program": "DFSIVA34",
+          "line": 231,
+          "statement": "PERFORM PROCESS-INPUT THRU PROCESS-INPUT-END"
+        },
+        {
+          "program": "DFSIVA34",
+          "line": 342,
+          "statement": "MOVE IN-EXTENSION TO IO-EXTENSION"
+        }
+      ],
+      "evidence": "The extension from the input message is moved to IO-EXTENSION and then used in subsequent calls to CBLTDLI.",
+      "analysed_program": "DFSIVA34",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "IN-ZIP-CODE",
+      "pii_category": "contact_details",
+      "source_program": "DFSIVA34",
+      "source_copybook": "",
+      "source_line": 118,
+      "sink_program": "DFSIVA34",
+      "sink_line": 343,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "DFSIVA34",
+          "line": 215,
+          "statement": "CALL 'CBLTDLI' USING GET-NEXT, IOPCB, INPUT-MSG"
+        },
+        {
+          "program": "DFSIVA34",
+          "line": 231,
+          "statement": "PERFORM PROCESS-INPUT THRU PROCESS-INPUT-END"
+        },
+        {
+          "program": "DFSIVA34",
+          "line": 343,
+          "statement": "MOVE IN-ZIP-CODE TO IO-ZIP-CODE"
+        }
+      ],
+      "evidence": "The zip code from the input message is moved to IO-ZIP-CODE and then used in subsequent calls to CBLTDLI.",
+      "analysed_program": "DFSIVA34",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "IO-LAST-NAME",
+      "pii_category": "names",
+      "source_program": "DFSIVA34",
+      "source_copybook": "",
+      "source_line": 290,
+      "sink_program": "DFSIVA34",
+      "sink_line": 422,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "DFSIVA34",
+          "line": 290,
+          "statement": "MOVE IN-LAST-NAME TO IO-LAST-NAME"
+        },
+        {
+          "program": "DFSIVA34",
+          "line": 311,
+          "statement": "PERFORM TO-ADD THRU TO-ADD-END"
+        },
+        {
+          "program": "DFSIVA34",
+          "line": 344,
+          "statement": "MOVE IO-DATA TO SPA-DATA"
+        },
+        {
+          "program": "DFSIVA34",
+          "line": 422,
+          "statement": "CALL 'CBLTDLI' USING ISRT, DBPCB, IOAREA, SSA1"
+        }
+      ],
+      "evidence": "The last name from IO-LAST-NAME is moved to SPA-DATA and then used in a call to CBLTDLI for insertion.",
+      "analysed_program": "DFSIVA34",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "IO-FIRST-NAME",
+      "pii_category": "names",
+      "source_program": "DFSIVA34",
+      "source_copybook": "",
+      "source_line": 341,
+      "sink_program": "DFSIVA34",
+      "sink_line": 422,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "DFSIVA34",
+          "line": 341,
+          "statement": "MOVE IN-FIRST-NAME TO IO-FIRST-NAME"
+        },
+        {
+          "program": "DFSIVA34",
+          "line": 344,
+          "statement": "MOVE IO-DATA TO SPA-DATA"
+        },
+        {
+          "program": "DFSIVA34",
+          "line": 422,
+          "statement": "CALL 'CBLTDLI' USING ISRT, DBPCB, IOAREA, SSA1"
+        }
+      ],
+      "evidence": "The first name from IO-FIRST-NAME is moved to SPA-DATA and then used in a call to CBLTDLI for insertion.",
+      "analysed_program": "DFSIVA34",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "IO-EXTENSION",
+      "pii_category": "contact_details",
+      "source_program": "DFSIVA34",
+      "source_copybook": "",
+      "source_line": 342,
+      "sink_program": "DFSIVA34",
+      "sink_line": 422,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "DFSIVA34",
+          "line": 342,
+          "statement": "MOVE IN-EXTENSION TO IO-EXTENSION"
+        },
+        {
+          "program": "DFSIVA34",
+          "line": 344,
+          "statement": "MOVE IO-DATA TO SPA-DATA"
+        },
+        {
+          "program": "DFSIVA34",
+          "line": 422,
+          "statement": "CALL 'CBLTDLI' USING ISRT, DBPCB, IOAREA, SSA1"
+        }
+      ],
+      "evidence": "The extension from IO-EXTENSION is moved to SPA-DATA and then used in a call to CBLTDLI for insertion.",
+      "analysed_program": "DFSIVA34",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "IO-ZIP-CODE",
+      "pii_category": "contact_details",
+      "source_program": "DFSIVA34",
+      "source_copybook": "",
+      "source_line": 343,
+      "sink_program": "DFSIVA34",
+      "sink_line": 422,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "DFSIVA34",
+          "line": 343,
+          "statement": "MOVE IN-ZIP-CODE TO IO-ZIP-CODE"
+        },
+        {
+          "program": "DFSIVA34",
+          "line": 344,
+          "statement": "MOVE IO-DATA TO SPA-DATA"
+        },
+        {
+          "program": "DFSIVA34",
+          "line": 422,
+          "statement": "CALL 'CBLTDLI' USING ISRT, DBPCB, IOAREA, SSA1"
+        }
+      ],
+      "evidence": "The zip code from IO-ZIP-CODE is moved to SPA-DATA and then used in a call to CBLTDLI for insertion.",
+      "analysed_program": "DFSIVA34",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "IO-LAST-NAME",
+      "pii_category": "names",
+      "source_program": "DFSIVA34",
+      "source_copybook": "",
+      "source_line": 290,
+      "sink_program": "DFSIVA34",
+      "sink_line": 445,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "DFSIVA34",
+          "line": 290,
+          "statement": "MOVE IN-LAST-NAME TO IO-LAST-NAME"
+        },
+        {
+          "program": "DFSIVA34",
+          "line": 318,
+          "statement": "PERFORM TO-DEL THRU TO-DEL-END"
+        },
+        {
+          "program": "DFSIVA34",
+          "line": 385,
+          "statement": "MOVE IO-LAST-NAME TO SSA-KEY"
+        },
+        {
+          "program": "DFSIVA34",
+          "line": 386,
+          "statement": "PERFORM GET-HOLD-UNIQUE-DB THRU GET-HOLD-UNIQUE-DB-END"
+        },
+        {
+          "program": "DFSIVA34",
+          "line": 445,
+          "statement": "CALL 'CBLTDLI' USING GET-HOLD-UNIQUE, DBPCB, IOAREA, SSA"
+        }
+      ],
+      "evidence": "The last name from IO-LAST-NAME is moved to SSA-KEY and then used in a call to CBLTDLI for deletion.",
+      "analysed_program": "DFSIVA34",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "IO-LAST-NAME",
+      "pii_category": "names",
+      "source_program": "DFSIVA34",
+      "source_copybook": "",
+      "source_line": 290,
+      "sink_program": "DFSIVA34",
+      "sink_line": 474,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "DFSIVA34",
+          "line": 290,
+          "statement": "MOVE IN-LAST-NAME TO IO-LAST-NAME"
+        },
+        {
+          "program": "DFSIVA34",
+          "line": 316,
+          "statement": "PERFORM TO-UPD THRU TO-UPD-END"
+        },
+        {
+          "program": "DFSIVA34",
+          "line": 355,
+          "statement": "MOVE IO-LAST-NAME TO SSA-KEY"
+        },
+        {
+          "program": "DFSIVA34",
+          "line": 356,
+          "statement": "PERFORM GET-HOLD-UNIQUE-DB THRU GET-HOLD-UNIQUE-DB-END"
+        },
+        {
+          "program": "DFSIVA34",
+          "line": 474,
+          "statement": "CALL 'CBLTDLI' USING REPL, DBPCB, IOAREA"
+        }
+      ],
+      "evidence": "The last name from IO-LAST-NAME is moved to SSA-KEY and then used in a call to CBLTDLI for update.",
+      "analysed_program": "DFSIVA34",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "IO-LAST-NAME",
+      "pii_category": "names",
+      "source_program": "DFSIVA34",
+      "source_copybook": "",
+      "source_line": 290,
+      "sink_program": "DFSIVA34",
+      "sink_line": 491,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "DFSIVA34",
+          "line": 290,
+          "statement": "MOVE IN-LAST-NAME TO IO-LAST-NAME"
+        },
+        {
+          "program": "DFSIVA34",
+          "line": 317,
+          "statement": "PERFORM TO-DIS THRU TO-DIS-END"
+        },
+        {
+          "program": "DFSIVA34",
+          "line": 398,
+          "statement": "MOVE IO-LAST-NAME TO SSA-KEY"
+        },
+        {
+          "program": "DFSIVA34",
+          "line": 399,
+          "statement": "PERFORM GET-UNIQUE-DB THRU GET-UNIQUE-DB-END"
+        },
+        {
+          "program": "DFSIVA34",
+          "line": 491,
+          "statement": "CALL 'CBLTDLI' USING DLET, DBPCB, IOAREA"
+        }
+      ],
+      "evidence": "The last name from IO-LAST-NAME is moved to SSA-KEY and then used in a call to CBLTDLI for display.",
+      "analysed_program": "DFSIVA34",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "IO-LAST-NAME",
+      "pii_category": "names",
+      "source_program": "DFSIVA34",
+      "source_copybook": "",
+      "source_line": 290,
+      "sink_program": "DFSIVA34",
+      "sink_line": 533,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "DFSIVA34",
+          "line": 290,
+          "statement": "MOVE IN-LAST-NAME TO IO-LAST-NAME"
+        },
+        {
+          "program": "DFSIVA34",
+          "line": 322,
+          "statement": "PERFORM TO-END THRU TO-END-END"
+        },
+        {
+          "program": "DFSIVA34",
+          "line": 412,
+          "statement": "MOVE SPACES TO SPA-TRANCODE"
+        },
+        {
+          "program": "DFSIVA34",
+          "line": 413,
+          "statement": "MOVE MEND TO OUT-MESSAGE"
+        },
+        {
+          "program": "DFSIVA34",
+          "line": 414,
+          "statement": "PERFORM TERM-ROUTINE THRU TERM-ROUTINE-END"
+        },
+        {
+          "program": "DFSIVA34",
+          "line": 533,
+          "statement": "CALL 'CBLTDLI' USING ISRT, IOPCB, OUTPUT-AREA, MODNAME"
+        }
+      ],
+      "evidence": "The last name from IO-LAST-NAME is used in a call to CBLTDLI for ending the conversation.",
+      "analysed_program": "DFSIVA34",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "IN-LAST-NAME",
+      "pii_category": "names",
+      "source_program": "DFSIVP34",
+      "source_copybook": "",
+      "source_line": 115,
+      "sink_program": "DFSIVP34",
+      "sink_line": 290,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "DFSIVP34",
+          "line": 290,
+          "statement": "MOVE IN-LAST-NAME TO IO-LAST-NAME."
+        }
+      ],
+      "evidence": "The last name from the input message is moved to the IOAREA, which is then used in a call to another program or service.",
+      "analysed_program": "DFSIVP34",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "IN-FIRST-NAME",
+      "pii_category": "names",
+      "source_program": "DFSIVP34",
+      "source_copybook": "",
+      "source_line": 116,
+      "sink_program": "DFSIVP34",
+      "sink_line": 341,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "DFSIVP34",
+          "line": 341,
+          "statement": "MOVE IN-FIRST-NAME TO IO-FIRST-NAME"
+        }
+      ],
+      "evidence": "The first name from the input message is moved to the IOAREA, which is then used in a call to another program or service.",
+      "analysed_program": "DFSIVP34",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "IN-EXTENSION",
+      "pii_category": "contact_details",
+      "source_program": "DFSIVP34",
+      "source_copybook": "",
+      "source_line": 117,
+      "sink_program": "DFSIVP34",
+      "sink_line": 342,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "DFSIVP34",
+          "line": 342,
+          "statement": "MOVE IN-EXTENSION TO IO-EXTENSION"
+        }
+      ],
+      "evidence": "The extension from the input message is moved to the IOAREA, which is then used in a call to another program or service.",
+      "analysed_program": "DFSIVP34",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "IN-ZIP-CODE",
+      "pii_category": "contact_details",
+      "source_program": "DFSIVP34",
+      "source_copybook": "",
+      "source_line": 118,
+      "sink_program": "DFSIVP34",
+      "sink_line": 343,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "DFSIVP34",
+          "line": 343,
+          "statement": "MOVE IN-ZIP-CODE TO IO-ZIP-CODE"
+        }
+      ],
+      "evidence": "The zip code from the input message is moved to the IOAREA, which is then used in a call to another program or service.",
+      "analysed_program": "DFSIVP34",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "IO-LAST-NAME",
+      "pii_category": "names",
+      "source_program": "DFSIVP34",
+      "source_copybook": "",
+      "source_line": 290,
+      "sink_program": "DFSIVP34",
+      "sink_line": 445,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "DFSIVP34",
+          "line": 290,
+          "statement": "MOVE IN-LAST-NAME TO IO-LAST-NAME."
+        },
+        {
+          "program": "DFSIVP34",
+          "line": 445,
+          "statement": "CALL 'CBLTDLI' USING GET-UNIQUE, DBPCB, IOAREA, SSA."
+        }
+      ],
+      "evidence": "The last name from the IOAREA is used in a database operation.",
+      "analysed_program": "DFSIVP34",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "IO-LAST-NAME",
+      "pii_category": "names",
+      "source_program": "DFSIVP34",
+      "source_copybook": "",
+      "source_line": 290,
+      "sink_program": "DFSIVP34",
+      "sink_line": 460,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "DFSIVP34",
+          "line": 290,
+          "statement": "MOVE IN-LAST-NAME TO IO-LAST-NAME."
+        },
+        {
+          "program": "DFSIVP34",
+          "line": 460,
+          "statement": "CALL 'CBLTDLI' USING GET-HOLD-UNIQUE, DBPCB, IOAREA, SSA."
+        }
+      ],
+      "evidence": "The last name from the IOAREA is used in a database operation.",
+      "analysed_program": "DFSIVP34",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "IO-LAST-NAME",
+      "pii_category": "names",
+      "source_program": "DFSIVP34",
+      "source_copybook": "",
+      "source_line": 290,
+      "sink_program": "DFSIVP34",
+      "sink_line": 474,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "DFSIVP34",
+          "line": 290,
+          "statement": "MOVE IN-LAST-NAME TO IO-LAST-NAME."
+        },
+        {
+          "program": "DFSIVP34",
+          "line": 474,
+          "statement": "CALL 'CBLTDLI' USING REPL, DBPCB, IOAREA."
+        }
+      ],
+      "evidence": "The last name from the IOAREA is used in a database operation.",
+      "analysed_program": "DFSIVP34",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "IO-LAST-NAME",
+      "pii_category": "names",
+      "source_program": "DFSIVP34",
+      "source_copybook": "",
+      "source_line": 290,
+      "sink_program": "DFSIVP34",
+      "sink_line": 491,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "DFSIVP34",
+          "line": 290,
+          "statement": "MOVE IN-LAST-NAME TO IO-LAST-NAME."
+        },
+        {
+          "program": "DFSIVP34",
+          "line": 491,
+          "statement": "CALL 'CBLTDLI' USING DLET, DBPCB, IOAREA."
+        }
+      ],
+      "evidence": "The last name from the IOAREA is used in a database operation.",
+      "analysed_program": "DFSIVP34",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "IO-LAST-NAME",
+      "pii_category": "names",
+      "source_program": "DFSIVP34",
+      "source_copybook": "",
+      "source_line": 290,
+      "sink_program": "DFSIVP34",
+      "sink_line": 523,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "DFSIVP34",
+          "line": 290,
+          "statement": "MOVE IN-LAST-NAME TO IO-LAST-NAME."
+        },
+        {
+          "program": "DFSIVP34",
+          "line": 523,
+          "statement": "CALL 'CBLTDLI' USING ISRT, IOPCB, SPA."
+        }
+      ],
+      "evidence": "The last name from the IOAREA is moved to the SPA, which is then used in a call to another program or service.",
+      "analysed_program": "DFSIVP34",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "IO-LAST-NAME",
+      "pii_category": "names",
+      "source_program": "DFSIVP34",
+      "source_copybook": "",
+      "source_line": 290,
+      "sink_program": "DFSIVP34",
+      "sink_line": 535,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "DFSIVP34",
+          "line": 290,
+          "statement": "MOVE IN-LAST-NAME TO IO-LAST-NAME."
+        },
+        {
+          "program": "DFSIVP34",
+          "line": 535,
+          "statement": "CALL 'CBLTDLI' USING ISRT, IOPCB, OUTPUT-AREA"
+        }
+      ],
+      "evidence": "The last name from the IOAREA is moved to the OUTPUT-AREA, which is then used in a call to another program or service.",
+      "analysed_program": "DFSIVP34",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "IO-FIRST-NAME",
+      "pii_category": "names",
+      "source_program": "DFSIVP34",
+      "source_copybook": "",
+      "source_line": 341,
+      "sink_program": "DFSIVP34",
+      "sink_line": 523,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "DFSIVP34",
+          "line": 341,
+          "statement": "MOVE IN-FIRST-NAME TO IO-FIRST-NAME"
+        },
+        {
+          "program": "DFSIVP34",
+          "line": 523,
+          "statement": "CALL 'CBLTDLI' USING ISRT, IOPCB, SPA."
+        }
+      ],
+      "evidence": "The first name from the IOAREA is moved to the SPA, which is then used in a call to another program or service.",
+      "analysed_program": "DFSIVP34",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "IO-FIRST-NAME",
+      "pii_category": "names",
+      "source_program": "DFSIVP34",
+      "source_copybook": "",
+      "source_line": 341,
+      "sink_program": "DFSIVP34",
+      "sink_line": 535,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "DFSIVP34",
+          "line": 341,
+          "statement": "MOVE IN-FIRST-NAME TO IO-FIRST-NAME"
+        },
+        {
+          "program": "DFSIVP34",
+          "line": 535,
+          "statement": "CALL 'CBLTDLI' USING ISRT, IOPCB, OUTPUT-AREA"
+        }
+      ],
+      "evidence": "The first name from the IOAREA is moved to the OUTPUT-AREA, which is then used in a call to another program or service.",
+      "analysed_program": "DFSIVP34",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "IO-EXTENSION",
+      "pii_category": "contact_details",
+      "source_program": "DFSIVP34",
+      "source_copybook": "",
+      "source_line": 342,
+      "sink_program": "DFSIVP34",
+      "sink_line": 523,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "DFSIVP34",
+          "line": 342,
+          "statement": "MOVE IN-EXTENSION TO IO-EXTENSION"
+        },
+        {
+          "program": "DFSIVP34",
+          "line": 523,
+          "statement": "CALL 'CBLTDLI' USING ISRT, IOPCB, SPA."
+        }
+      ],
+      "evidence": "The extension from the IOAREA is moved to the SPA, which is then used in a call to another program or service.",
+      "analysed_program": "DFSIVP34",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "IO-EXTENSION",
+      "pii_category": "contact_details",
+      "source_program": "DFSIVP34",
+      "source_copybook": "",
+      "source_line": 342,
+      "sink_program": "DFSIVP34",
+      "sink_line": 535,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "DFSIVP34",
+          "line": 342,
+          "statement": "MOVE IN-EXTENSION TO IO-EXTENSION"
+        },
+        {
+          "program": "DFSIVP34",
+          "line": 535,
+          "statement": "CALL 'CBLTDLI' USING ISRT, IOPCB, OUTPUT-AREA"
+        }
+      ],
+      "evidence": "The extension from the IOAREA is moved to the OUTPUT-AREA, which is then used in a call to another program or service.",
+      "analysed_program": "DFSIVP34",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "IO-ZIP-CODE",
+      "pii_category": "contact_details",
+      "source_program": "DFSIVP34",
+      "source_copybook": "",
+      "source_line": 343,
+      "sink_program": "DFSIVP34",
+      "sink_line": 523,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "DFSIVP34",
+          "line": 343,
+          "statement": "MOVE IN-ZIP-CODE TO IO-ZIP-CODE"
+        },
+        {
+          "program": "DFSIVP34",
+          "line": 523,
+          "statement": "CALL 'CBLTDLI' USING ISRT, IOPCB, SPA."
+        }
+      ],
+      "evidence": "The zip code from the IOAREA is moved to the SPA, which is then used in a call to another program or service.",
+      "analysed_program": "DFSIVP34",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "IO-ZIP-CODE",
+      "pii_category": "contact_details",
+      "source_program": "DFSIVP34",
+      "source_copybook": "",
+      "source_line": 343,
+      "sink_program": "DFSIVP34",
+      "sink_line": 535,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "DFSIVP34",
+          "line": 343,
+          "statement": "MOVE IN-ZIP-CODE TO IO-ZIP-CODE"
+        },
+        {
+          "program": "DFSIVP34",
+          "line": 535,
+          "statement": "CALL 'CBLTDLI' USING ISRT, IOPCB, OUTPUT-AREA"
+        }
+      ],
+      "evidence": "The zip code from the IOAREA is moved to the OUTPUT-AREA, which is then used in a call to another program or service.",
+      "analysed_program": "DFSIVP34",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "OUT-MESSAGE",
+      "pii_category": "messages",
+      "source_program": "DFSIVP34",
+      "source_copybook": "",
+      "source_line": 404,
+      "sink_program": "DFSIVP34",
+      "sink_line": 548,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "DFSIVP34",
+          "line": 404,
+          "statement": "MOVE MDIS TO OUT-MESSAGE"
+        },
+        {
+          "program": "DFSIVP34",
+          "line": 548,
+          "statement": "DISPLAY DC-TEXT UPON CONSOLE."
+        }
+      ],
+      "evidence": "The message indicating that the specified person was not found is logged to the console.",
+      "analysed_program": "DFSIVP34",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "OUT-MESSAGE",
+      "pii_category": "messages",
+      "source_program": "DFSIVP34",
+      "source_copybook": "",
+      "source_line": 430,
+      "sink_program": "DFSIVP34",
+      "sink_line": 548,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "DFSIVP34",
+          "line": 430,
+          "statement": "MOVE MADD TO OUT-MESSAGE"
+        },
+        {
+          "program": "DFSIVP34",
+          "line": 548,
+          "statement": "DISPLAY DC-TEXT UPON CONSOLE."
+        }
+      ],
+      "evidence": "The message indicating that an entry was added is logged to the console.",
+      "analysed_program": "DFSIVP34",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "OUT-MESSAGE",
+      "pii_category": "messages",
+      "source_program": "DFSIVP34",
+      "source_copybook": "",
+      "source_line": 433,
+      "sink_program": "DFSIVP34",
+      "sink_line": 548,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "DFSIVP34",
+          "line": 433,
+          "statement": "MOVE MISRTE TO OUT-MESSAGE"
+        },
+        {
+          "program": "DFSIVP34",
+          "line": 548,
+          "statement": "DISPLAY DC-TEXT UPON CONSOLE."
+        }
+      ],
+      "evidence": "The message indicating that the addition of an entry has failed is logged to the console.",
+      "analysed_program": "DFSIVP34",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "OUT-MESSAGE",
+      "pii_category": "messages",
+      "source_program": "DFSIVP34",
+      "source_copybook": "",
+      "source_line": 477,
+      "sink_program": "DFSIVP34",
+      "sink_line": 548,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "DFSIVP34",
+          "line": 477,
+          "statement": "MOVE MUPD TO OUT-MESSAGE"
+        },
+        {
+          "program": "DFSIVP34",
+          "line": 548,
+          "statement": "DISPLAY DC-TEXT UPON CONSOLE."
+        }
+      ],
+      "evidence": "The message indicating that an entry was updated is logged to the console.",
+      "analysed_program": "DFSIVP34",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "OUT-MESSAGE",
+      "pii_category": "messages",
+      "source_program": "DFSIVP34",
+      "source_copybook": "",
+      "source_line": 480,
+      "sink_program": "DFSIVP34",
+      "sink_line": 548,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "DFSIVP34",
+          "line": 480,
+          "statement": "MOVE MREPLE TO OUT-MESSAGE"
+        },
+        {
+          "program": "DFSIVP34",
+          "line": 548,
+          "statement": "DISPLAY DC-TEXT UPON CONSOLE."
+        }
+      ],
+      "evidence": "The message indicating that the update of an entry has failed is logged to the console.",
+      "analysed_program": "DFSIVP34",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "OUT-MESSAGE",
+      "pii_category": "messages",
+      "source_program": "DFSIVP34",
+      "source_copybook": "",
+      "source_line": 494,
+      "sink_program": "DFSIVP34",
+      "sink_line": 548,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "DFSIVP34",
+          "line": 494,
+          "statement": "MOVE MDEL TO OUT-MESSAGE"
+        },
+        {
+          "program": "DFSIVP34",
+          "line": 548,
+          "statement": "DISPLAY DC-TEXT UPON CONSOLE."
+        }
+      ],
+      "evidence": "The message indicating that an entry was deleted is logged to the console.",
+      "analysed_program": "DFSIVP34",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "OUT-MESSAGE",
+      "pii_category": "messages",
+      "source_program": "DFSIVP34",
+      "source_copybook": "",
+      "source_line": 497,
+      "sink_program": "DFSIVP34",
+      "sink_line": 548,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "DFSIVP34",
+          "line": 497,
+          "statement": "MOVE MDLETE TO OUT-MESSAGE"
+        },
+        {
+          "program": "DFSIVP34",
+          "line": 548,
+          "statement": "DISPLAY DC-TEXT UPON CONSOLE."
+        }
+      ],
+      "evidence": "The message indicating that the deletion of an entry has failed is logged to the console.",
+      "analysed_program": "DFSIVP34",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "TB-CUST-NO",
+      "pii_category": "identifiers",
+      "source_program": "IB4OP01",
+      "source_copybook": "TRANS",
+      "source_line": 12,
+      "sink_program": "IB4OP01",
+      "sink_line": 602,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "IB4OP01",
+          "line": "238",
+          "statement": "READ TRANS-FILE"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "241",
+          "statement": "PERFORM P100-VALIDATE"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "412",
+          "statement": "MOVE TB-CUST-NO TO CUSTOMER-NUMBER"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "420",
+          "statement": "CALL 'CBLTDLI'"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "440",
+          "statement": "PERFORM P500-REPORT"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "528",
+          "statement": "MOVE CUSTOMER-NUMBER TO P-CUST-NO OF PRT-DTL"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "600",
+          "statement": "MOVE PRT-DTL TO RPT-REC"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "601",
+          "statement": "PERFORM P750-PRINT"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "620",
+          "statement": "WRITE RPT-REC"
+        }
+      ],
+      "evidence": "TB-CUST-NO is moved to CUSTOMER-NUMBER and then included in the report written to RPT-FILE.",
+      "analysed_program": "IB4OP01",
+      "source_copybook_path": "/home/ms_venkat/snap/snapd-desktop-integration/391/Documents/Github/COLLAB/COBCheck/testbeds/wild/xcobol/bmcsoftware_vscode-ispw/TRANS.cpy",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "TB-CUST-NO",
+      "pii_category": "identifiers",
+      "source_program": "IB4OP01",
+      "source_copybook": "TRANS",
+      "source_line": 12,
+      "sink_program": "IB4OP01",
+      "sink_line": 646,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "IB4OP01",
+          "line": "238",
+          "statement": "READ TRANS-FILE"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "241",
+          "statement": "PERFORM P100-VALIDATE"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "412",
+          "statement": "MOVE TB-CUST-NO TO CUSTOMER-NUMBER"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "420",
+          "statement": "CALL 'CBLTDLI'"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "440",
+          "statement": "PERFORM P500-REPORT"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "528",
+          "statement": "MOVE CUSTOMER-NUMBER TO P-CUST-NO OF PRT-DTL"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "646",
+          "statement": "MOVE ORDER-ROOT-KEY TO P-ORD-NUM OF ERR-DTL"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "649",
+          "statement": "MOVE ERR-DTL TO ERR-REC"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "650",
+          "statement": "PERFORM P850-ERR-PRINT"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "664",
+          "statement": "WRITE ERR-REC"
+        }
+      ],
+      "evidence": "TB-CUST-NO is moved to CUSTOMER-NUMBER and then included in the error report written to ERR-FILE.",
+      "analysed_program": "IB4OP01",
+      "source_copybook_path": "/home/ms_venkat/snap/snapd-desktop-integration/391/Documents/Github/COLLAB/COBCheck/testbeds/wild/xcobol/bmcsoftware_vscode-ispw/TRANS.cpy",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "TB-CUST-NO",
+      "pii_category": "identifiers",
+      "source_program": "IB4OP01",
+      "source_copybook": "TRANS",
+      "source_line": 12,
+      "sink_program": "IB4OP01",
+      "sink_line": 602,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "IB4OP01",
+          "line": "238",
+          "statement": "READ TRANS-FILE"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "241",
+          "statement": "PERFORM P100-VALIDATE"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "445",
+          "statement": "MOVE TB-CUST-NO TO CUSTOMER-NUMBER"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "464",
+          "statement": "CALL 'CBLTDLI'"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "479",
+          "statement": "PERFORM P500-REPORT"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "528",
+          "statement": "MOVE CUSTOMER-NUMBER TO P-CUST-NO OF PRT-DTL"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "600",
+          "statement": "MOVE PRT-DTL TO RPT-REC"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "601",
+          "statement": "PERFORM P750-PRINT"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "620",
+          "statement": "WRITE RPT-REC"
+        }
+      ],
+      "evidence": "TB-CUST-NO is moved to CUSTOMER-NUMBER and then included in the report written to RPT-FILE.",
+      "analysed_program": "IB4OP01",
+      "source_copybook_path": "/home/ms_venkat/snap/snapd-desktop-integration/391/Documents/Github/COLLAB/COBCheck/testbeds/wild/xcobol/bmcsoftware_vscode-ispw/TRANS.cpy",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "TB-CUST-NO",
+      "pii_category": "identifiers",
+      "source_program": "IB4OP01",
+      "source_copybook": "TRANS",
+      "source_line": 12,
+      "sink_program": "IB4OP01",
+      "sink_line": 646,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "IB4OP01",
+          "line": "238",
+          "statement": "READ TRANS-FILE"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "241",
+          "statement": "PERFORM P100-VALIDATE"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "445",
+          "statement": "MOVE TB-CUST-NO TO CUSTOMER-NUMBER"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "464",
+          "statement": "CALL 'CBLTDLI'"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "479",
+          "statement": "PERFORM P500-REPORT"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "528",
+          "statement": "MOVE CUSTOMER-NUMBER TO P-CUST-NO OF PRT-DTL"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "646",
+          "statement": "MOVE ORDER-ROOT-KEY TO P-ORD-NUM OF ERR-DTL"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "649",
+          "statement": "MOVE ERR-DTL TO ERR-REC"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "650",
+          "statement": "PERFORM P850-ERR-PRINT"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "664",
+          "statement": "WRITE ERR-REC"
+        }
+      ],
+      "evidence": "TB-CUST-NO is moved to CUSTOMER-NUMBER and then included in the error report written to ERR-FILE.",
+      "analysed_program": "IB4OP01",
+      "source_copybook_path": "/home/ms_venkat/snap/snapd-desktop-integration/391/Documents/Github/COLLAB/COBCheck/testbeds/wild/xcobol/bmcsoftware_vscode-ispw/TRANS.cpy",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "TB-CUST-NO",
+      "pii_category": "identifiers",
+      "source_program": "IB4OP01",
+      "source_copybook": "TRANS",
+      "source_line": 12,
+      "sink_program": "IB4OP01",
+      "sink_line": 602,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "IB4OP01",
+          "line": "238",
+          "statement": "READ TRANS-FILE"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "241",
+          "statement": "PERFORM P100-VALIDATE"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "454",
+          "statement": "MOVE TB-CUST-NO TO CUSTOMER-NUMBER"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "464",
+          "statement": "CALL 'CBLTDLI'"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "479",
+          "statement": "PERFORM P500-REPORT"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "528",
+          "statement": "MOVE CUSTOMER-NUMBER TO P-CUST-NO OF PRT-DTL"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "600",
+          "statement": "MOVE PRT-DTL TO RPT-REC"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "601",
+          "statement": "PERFORM P750-PRINT"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "620",
+          "statement": "WRITE RPT-REC"
+        }
+      ],
+      "evidence": "TB-CUST-NO is moved to CUSTOMER-NUMBER and then included in the report written to RPT-FILE.",
+      "analysed_program": "IB4OP01",
+      "source_copybook_path": "/home/ms_venkat/snap/snapd-desktop-integration/391/Documents/Github/COLLAB/COBCheck/testbeds/wild/xcobol/bmcsoftware_vscode-ispw/TRANS.cpy",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "TB-CUST-NO",
+      "pii_category": "identifiers",
+      "source_program": "IB4OP01",
+      "source_copybook": "TRANS",
+      "source_line": 12,
+      "sink_program": "IB4OP01",
+      "sink_line": 646,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "IB4OP01",
+          "line": "238",
+          "statement": "READ TRANS-FILE"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "241",
+          "statement": "PERFORM P100-VALIDATE"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "454",
+          "statement": "MOVE TB-CUST-NO TO CUSTOMER-NUMBER"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "464",
+          "statement": "CALL 'CBLTDLI'"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "479",
+          "statement": "PERFORM P500-REPORT"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "528",
+          "statement": "MOVE CUSTOMER-NUMBER TO P-CUST-NO OF PRT-DTL"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "646",
+          "statement": "MOVE ORDER-ROOT-KEY TO P-ORD-NUM OF ERR-DTL"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "649",
+          "statement": "MOVE ERR-DTL TO ERR-REC"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "650",
+          "statement": "PERFORM P850-ERR-PRINT"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "664",
+          "statement": "WRITE ERR-REC"
+        }
+      ],
+      "evidence": "TB-CUST-NO is moved to CUSTOMER-NUMBER and then included in the error report written to ERR-FILE.",
+      "analysed_program": "IB4OP01",
+      "source_copybook_path": "/home/ms_venkat/snap/snapd-desktop-integration/391/Documents/Github/COLLAB/COBCheck/testbeds/wild/xcobol/bmcsoftware_vscode-ispw/TRANS.cpy",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "TB-DESCR",
+      "pii_category": "descriptions",
+      "source_program": "IB4OP01",
+      "source_copybook": "TRANS",
+      "source_line": 13,
+      "sink_program": "IB4OP01",
+      "sink_line": 602,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "IB4OP01",
+          "line": "238",
+          "statement": "READ TRANS-FILE"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "241",
+          "statement": "PERFORM P100-VALIDATE"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "413",
+          "statement": "MOVE TB-DESCR TO ORDER-DESCRIPTION"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "420",
+          "statement": "CALL 'CBLTDLI'"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "440",
+          "statement": "PERFORM P500-REPORT"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "527",
+          "statement": "MOVE ORDER-DESCRIPTION TO P-DESCR OF PRT-DTL"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "600",
+          "statement": "MOVE PRT-DTL TO RPT-REC"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "601",
+          "statement": "PERFORM P750-PRINT"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "620",
+          "statement": "WRITE RPT-REC"
+        }
+      ],
+      "evidence": "TB-DESCR is moved to ORDER-DESCRIPTION and then included in the report written to RPT-FILE.",
+      "analysed_program": "IB4OP01",
+      "source_copybook_path": "/home/ms_venkat/snap/snapd-desktop-integration/391/Documents/Github/COLLAB/COBCheck/testbeds/wild/xcobol/bmcsoftware_vscode-ispw/TRANS.cpy",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "TB-DESCR",
+      "pii_category": "descriptions",
+      "source_program": "IB4OP01",
+      "source_copybook": "TRANS",
+      "source_line": 13,
+      "sink_program": "IB4OP01",
+      "sink_line": 646,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "IB4OP01",
+          "line": "238",
+          "statement": "READ TRANS-FILE"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "241",
+          "statement": "PERFORM P100-VALIDATE"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "413",
+          "statement": "MOVE TB-DESCR TO ORDER-DESCRIPTION"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "420",
+          "statement": "CALL 'CBLTDLI'"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "440",
+          "statement": "PERFORM P500-REPORT"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "527",
+          "statement": "MOVE ORDER-DESCRIPTION TO P-DESCR OF PRT-DTL"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "646",
+          "statement": "MOVE ORDER-ROOT-KEY TO P-ORD-NUM OF ERR-DTL"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "649",
+          "statement": "MOVE ERR-DTL TO ERR-REC"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "650",
+          "statement": "PERFORM P850-ERR-PRINT"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "664",
+          "statement": "WRITE ERR-REC"
+        }
+      ],
+      "evidence": "TB-DESCR is moved to ORDER-DESCRIPTION and then included in the error report written to ERR-FILE.",
+      "analysed_program": "IB4OP01",
+      "source_copybook_path": "/home/ms_venkat/snap/snapd-desktop-integration/391/Documents/Github/COLLAB/COBCheck/testbeds/wild/xcobol/bmcsoftware_vscode-ispw/TRANS.cpy",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "TB-DESCR",
+      "pii_category": "descriptions",
+      "source_program": "IB4OP01",
+      "source_copybook": "TRANS",
+      "source_line": 13,
+      "sink_program": "IB4OP01",
+      "sink_line": 602,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "IB4OP01",
+          "line": "238",
+          "statement": "READ TRANS-FILE"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "241",
+          "statement": "PERFORM P100-VALIDATE"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "448",
+          "statement": "MOVE TB-DESCR TO ORDER-DESCRIPTION"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "464",
+          "statement": "CALL 'CBLTDLI'"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "479",
+          "statement": "PERFORM P500-REPORT"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "527",
+          "statement": "MOVE ORDER-DESCRIPTION TO P-DESCR OF PRT-DTL"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "600",
+          "statement": "MOVE PRT-DTL TO RPT-REC"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "601",
+          "statement": "PERFORM P750-PRINT"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "620",
+          "statement": "WRITE RPT-REC"
+        }
+      ],
+      "evidence": "TB-DESCR is moved to ORDER-DESCRIPTION and then included in the report written to RPT-FILE.",
+      "analysed_program": "IB4OP01",
+      "source_copybook_path": "/home/ms_venkat/snap/snapd-desktop-integration/391/Documents/Github/COLLAB/COBCheck/testbeds/wild/xcobol/bmcsoftware_vscode-ispw/TRANS.cpy",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "TB-DESCR",
+      "pii_category": "descriptions",
+      "source_program": "IB4OP01",
+      "source_copybook": "TRANS",
+      "source_line": 13,
+      "sink_program": "IB4OP01",
+      "sink_line": 646,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "IB4OP01",
+          "line": "238",
+          "statement": "READ TRANS-FILE"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "241",
+          "statement": "PERFORM P100-VALIDATE"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "448",
+          "statement": "MOVE TB-DESCR TO ORDER-DESCRIPTION"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "464",
+          "statement": "CALL 'CBLTDLI'"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "479",
+          "statement": "PERFORM P500-REPORT"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "527",
+          "statement": "MOVE ORDER-DESCRIPTION TO P-DESCR OF PRT-DTL"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "646",
+          "statement": "MOVE ORDER-ROOT-KEY TO P-ORD-NUM OF ERR-DTL"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "649",
+          "statement": "MOVE ERR-DTL TO ERR-REC"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "650",
+          "statement": "PERFORM P850-ERR-PRINT"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "664",
+          "statement": "WRITE ERR-REC"
+        }
+      ],
+      "evidence": "TB-DESCR is moved to ORDER-DESCRIPTION and then included in the error report written to ERR-FILE.",
+      "analysed_program": "IB4OP01",
+      "source_copybook_path": "/home/ms_venkat/snap/snapd-desktop-integration/391/Documents/Github/COLLAB/COBCheck/testbeds/wild/xcobol/bmcsoftware_vscode-ispw/TRANS.cpy",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "TA-ACT-DATE",
+      "pii_category": "dates",
+      "source_program": "IB4OP01",
+      "source_copybook": "TRANS",
+      "source_line": 24,
+      "sink_program": "IB4OP01",
+      "sink_line": 602,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "IB4OP01",
+          "line": "238",
+          "statement": "READ TRANS-FILE"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "241",
+          "statement": "PERFORM P100-VALIDATE"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "487",
+          "statement": "MOVE TA-ACT-DATE TO FIRST-ACTIVITY-DATE"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "496",
+          "statement": "CALL 'CBLTDLI'"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "509",
+          "statement": "PERFORM P500-REPORT"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "539",
+          "statement": "MOVE W-DATE-FMT TO P-DATE OF PRT-DTL"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "600",
+          "statement": "MOVE PRT-DTL TO RPT-REC"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "601",
+          "statement": "PERFORM P750-PRINT"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "620",
+          "statement": "WRITE RPT-REC"
+        }
+      ],
+      "evidence": "TA-ACT-DATE is moved to FIRST-ACTIVITY-DATE and then formatted and included in the report written to RPT-FILE.",
+      "analysed_program": "IB4OP01",
+      "source_copybook_path": "/home/ms_venkat/snap/snapd-desktop-integration/391/Documents/Github/COLLAB/COBCheck/testbeds/wild/xcobol/bmcsoftware_vscode-ispw/TRANS.cpy",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "TA-LAST-ACT-DATE",
+      "pii_category": "dates",
+      "source_program": "IB4OP01",
+      "source_copybook": "TRANS",
+      "source_line": 25,
+      "sink_program": "IB4OP01",
+      "sink_line": 602,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "IB4OP01",
+          "line": "238",
+          "statement": "READ TRANS-FILE"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "241",
+          "statement": "PERFORM P100-VALIDATE"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "490",
+          "statement": "MOVE TA-LAST-ACT-DATE TO LAST-ACTIVITY-DATE"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "496",
+          "statement": "CALL 'CBLTDLI'"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "509",
+          "statement": "PERFORM P500-REPORT"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "543",
+          "statement": "MOVE W-DATE-FMT TO P-DATE-L OF PRT-DTL"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "600",
+          "statement": "MOVE PRT-DTL TO RPT-REC"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "601",
+          "statement": "PERFORM P750-PRINT"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "620",
+          "statement": "WRITE RPT-REC"
+        }
+      ],
+      "evidence": "TA-LAST-ACT-DATE is moved to LAST-ACTIVITY-DATE and then formatted and included in the report written to RPT-FILE.",
+      "analysed_program": "IB4OP01",
+      "source_copybook_path": "/home/ms_venkat/snap/snapd-desktop-integration/391/Documents/Github/COLLAB/COBCheck/testbeds/wild/xcobol/bmcsoftware_vscode-ispw/TRANS.cpy",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "TA-ACT-DATE",
+      "pii_category": "dates",
+      "source_program": "IB4OP01",
+      "source_copybook": "TRANS",
+      "source_line": 24,
+      "sink_program": "IB4OP01",
+      "sink_line": 646,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "IB4OP01",
+          "line": "238",
+          "statement": "READ TRANS-FILE"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "241",
+          "statement": "PERFORM P100-VALIDATE"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "487",
+          "statement": "MOVE TA-ACT-DATE TO FIRST-ACTIVITY-DATE"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "496",
+          "statement": "CALL 'CBLTDLI'"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "509",
+          "statement": "PERFORM P500-REPORT"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "539",
+          "statement": "MOVE W-DATE-FMT TO P-DATE OF PRT-DTL"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "646",
+          "statement": "MOVE ORDER-ROOT-KEY TO P-ORD-NUM OF ERR-DTL"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "649",
+          "statement": "MOVE ERR-DTL TO ERR-REC"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "650",
+          "statement": "PERFORM P850-ERR-PRINT"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "664",
+          "statement": "WRITE ERR-REC"
+        }
+      ],
+      "evidence": "TA-ACT-DATE is moved to FIRST-ACTIVITY-DATE and then formatted and included in the error report written to ERR-FILE.",
+      "analysed_program": "IB4OP01",
+      "source_copybook_path": "/home/ms_venkat/snap/snapd-desktop-integration/391/Documents/Github/COLLAB/COBCheck/testbeds/wild/xcobol/bmcsoftware_vscode-ispw/TRANS.cpy",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "TA-LAST-ACT-DATE",
+      "pii_category": "dates",
+      "source_program": "IB4OP01",
+      "source_copybook": "TRANS",
+      "source_line": 25,
+      "sink_program": "IB4OP01",
+      "sink_line": 646,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "IB4OP01",
+          "line": "238",
+          "statement": "READ TRANS-FILE"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "241",
+          "statement": "PERFORM P100-VALIDATE"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "490",
+          "statement": "MOVE TA-LAST-ACT-DATE TO LAST-ACTIVITY-DATE"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "496",
+          "statement": "CALL 'CBLTDLI'"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "509",
+          "statement": "PERFORM P500-REPORT"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "543",
+          "statement": "MOVE W-DATE-FMT TO P-DATE-L OF PRT-DTL"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "646",
+          "statement": "MOVE ORDER-ROOT-KEY TO P-ORD-NUM OF ERR-DTL"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "649",
+          "statement": "MOVE ERR-DTL TO ERR-REC"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "650",
+          "statement": "PERFORM P850-ERR-PRINT"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "664",
+          "statement": "WRITE ERR-REC"
+        }
+      ],
+      "evidence": "TA-LAST-ACT-DATE is moved to LAST-ACTIVITY-DATE and then formatted and included in the error report written to ERR-FILE.",
+      "analysed_program": "IB4OP01",
+      "source_copybook_path": "/home/ms_venkat/snap/snapd-desktop-integration/391/Documents/Github/COLLAB/COBCheck/testbeds/wild/xcobol/bmcsoftware_vscode-ispw/TRANS.cpy",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "FIRST-ACTIVITY-DATE",
+      "pii_category": "dates",
+      "source_program": "IB4OP01",
+      "source_copybook": "ORDR",
+      "source_line": 18,
+      "sink_program": "IB4OP01",
+      "sink_line": 602,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "IB4OP01",
+          "line": "238",
+          "statement": "READ TRANS-FILE"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "241",
+          "statement": "PERFORM P100-VALIDATE"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "487",
+          "statement": "MOVE TA-ACT-DATE TO FIRST-ACTIVITY-DATE"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "496",
+          "statement": "CALL 'CBLTDLI'"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "509",
+          "statement": "PERFORM P500-REPORT"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "539",
+          "statement": "MOVE W-DATE-FMT TO P-DATE OF PRT-DTL"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "600",
+          "statement": "MOVE PRT-DTL TO RPT-REC"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "601",
+          "statement": "PERFORM P750-PRINT"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "620",
+          "statement": "WRITE RPT-REC"
+        }
+      ],
+      "evidence": "FIRST-ACTIVITY-DATE is set from TA-ACT-DATE and then formatted and included in the report written to RPT-FILE.",
+      "analysed_program": "IB4OP01",
+      "source_copybook_path": "/home/ms_venkat/snap/snapd-desktop-integration/391/Documents/Github/COLLAB/COBCheck/testbeds/wild/xcobol/bmcsoftware_vscode-ispw/ORDR.cpy",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "LAST-ACTIVITY-DATE",
+      "pii_category": "dates",
+      "source_program": "IB4OP01",
+      "source_copybook": "ORDR",
+      "source_line": 22,
+      "sink_program": "IB4OP01",
+      "sink_line": 602,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "IB4OP01",
+          "line": "238",
+          "statement": "READ TRANS-FILE"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "241",
+          "statement": "PERFORM P100-VALIDATE"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "490",
+          "statement": "MOVE TA-LAST-ACT-DATE TO LAST-ACTIVITY-DATE"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "496",
+          "statement": "CALL 'CBLTDLI'"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "509",
+          "statement": "PERFORM P500-REPORT"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "543",
+          "statement": "MOVE W-DATE-FMT TO P-DATE-L OF PRT-DTL"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "600",
+          "statement": "MOVE PRT-DTL TO RPT-REC"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "601",
+          "statement": "PERFORM P750-PRINT"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "620",
+          "statement": "WRITE RPT-REC"
+        }
+      ],
+      "evidence": "LAST-ACTIVITY-DATE is set from TA-LAST-ACT-DATE and then formatted and included in the report written to RPT-FILE.",
+      "analysed_program": "IB4OP01",
+      "source_copybook_path": "/home/ms_venkat/snap/snapd-desktop-integration/391/Documents/Github/COLLAB/COBCheck/testbeds/wild/xcobol/bmcsoftware_vscode-ispw/ORDR.cpy",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "FIRST-ACTIVITY-DATE",
+      "pii_category": "dates",
+      "source_program": "IB4OP01",
+      "source_copybook": "ORDR",
+      "source_line": 18,
+      "sink_program": "IB4OP01",
+      "sink_line": 646,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "IB4OP01",
+          "line": "238",
+          "statement": "READ TRANS-FILE"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "241",
+          "statement": "PERFORM P100-VALIDATE"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "487",
+          "statement": "MOVE TA-ACT-DATE TO FIRST-ACTIVITY-DATE"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "496",
+          "statement": "CALL 'CBLTDLI'"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "509",
+          "statement": "PERFORM P500-REPORT"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "539",
+          "statement": "MOVE W-DATE-FMT TO P-DATE OF PRT-DTL"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "646",
+          "statement": "MOVE ORDER-ROOT-KEY TO P-ORD-NUM OF ERR-DTL"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "649",
+          "statement": "MOVE ERR-DTL TO ERR-REC"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "650",
+          "statement": "PERFORM P850-ERR-PRINT"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "664",
+          "statement": "WRITE ERR-REC"
+        }
+      ],
+      "evidence": "FIRST-ACTIVITY-DATE is set from TA-ACT-DATE and then formatted and included in the error report written to ERR-FILE.",
+      "analysed_program": "IB4OP01",
+      "source_copybook_path": "/home/ms_venkat/snap/snapd-desktop-integration/391/Documents/Github/COLLAB/COBCheck/testbeds/wild/xcobol/bmcsoftware_vscode-ispw/ORDR.cpy",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "LAST-ACTIVITY-DATE",
+      "pii_category": "dates",
+      "source_program": "IB4OP01",
+      "source_copybook": "ORDR",
+      "source_line": 22,
+      "sink_program": "IB4OP01",
+      "sink_line": 646,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "IB4OP01",
+          "line": "238",
+          "statement": "READ TRANS-FILE"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "241",
+          "statement": "PERFORM P100-VALIDATE"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "490",
+          "statement": "MOVE TA-LAST-ACT-DATE TO LAST-ACTIVITY-DATE"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "496",
+          "statement": "CALL 'CBLTDLI'"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "509",
+          "statement": "PERFORM P500-REPORT"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "543",
+          "statement": "MOVE W-DATE-FMT TO P-DATE-L OF PRT-DTL"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "646",
+          "statement": "MOVE ORDER-ROOT-KEY TO P-ORD-NUM OF ERR-DTL"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "649",
+          "statement": "MOVE ERR-DTL TO ERR-REC"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "650",
+          "statement": "PERFORM P850-ERR-PRINT"
+        },
+        {
+          "program": "IB4OP01",
+          "line": "664",
+          "statement": "WRITE ERR-REC"
+        }
+      ],
+      "evidence": "LAST-ACTIVITY-DATE is set from TA-LAST-ACT-DATE and then formatted and included in the error report written to ERR-FILE.",
+      "analysed_program": "IB4OP01",
+      "source_copybook_path": "/home/ms_venkat/snap/snapd-desktop-integration/391/Documents/Github/COLLAB/COBCheck/testbeds/wild/xcobol/bmcsoftware_vscode-ispw/ORDR.cpy",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "INPUT-REC",
+      "pii_category": "personal data",
+      "source_program": "TSUBR03",
+      "source_copybook": "",
+      "source_line": 45,
+      "sink_program": "TSUBR03",
+      "sink_line": 86,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "TSUBR03",
+          "line": 45,
+          "statement": "FD  INFILE"
+        },
+        {
+          "program": "TSUBR03",
+          "line": 76,
+          "statement": "PERFORM GET-ME-A-RECORD THRU GET-ME-A-RECORD-X"
+        },
+        {
+          "program": "TSUBR03",
+          "line": 86,
+          "statement": "IF NOT INFILE-EOF MOVE INPUT-REC TO INCOMING-DATA."
+        }
+      ],
+      "evidence": "The personal data in INPUT-REC is moved to INCOMING-DATA, which could be passed to another program or service.",
+      "analysed_program": "SAM2021",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "MESSANGER",
+      "pii_category": "contact_details",
+      "source_program": "TPROG01",
+      "source_copybook": "",
+      "source_line": 92,
+      "sink_program": "TPROG01",
+      "sink_line": 116,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "TPROG01",
+          "line": 92,
+          "statement": "MOVE TEXT-PORTION TO MESSANGER"
+        },
+        {
+          "program": "TPROG01",
+          "line": 114,
+          "statement": "MOVE MESSAGE-LINE TO BODY-TEXT"
+        },
+        {
+          "program": "TPROG01",
+          "line": 116,
+          "statement": "WRITE OUTPUT-REC"
+        }
+      ],
+      "evidence": "The value of TEXT-PORTION, which could contain personal data, is moved to MESSANGER and then written to the output file.",
+      "analysed_program": "TPROG01",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "BODY-TEXT",
+      "pii_category": "personal_data",
+      "source_program": "TPROG01",
+      "source_copybook": "",
+      "source_line": 146,
+      "sink_program": "TPROG01",
+      "sink_line": 148,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "TPROG01",
+          "line": 146,
+          "statement": "MOVE TEXT-PORTION TO BODY-TEXT"
+        },
+        {
+          "program": "TPROG01",
+          "line": 147,
+          "statement": "MOVE BODY-LINE TO OUTPUT-REC"
+        },
+        {
+          "program": "TPROG01",
+          "line": 148,
+          "statement": "WRITE OUTPUT-REC"
+        }
+      ],
+      "evidence": "The value of TEXT-PORTION, which could contain personal data, is moved to BODY-TEXT and then written to the output file.",
+      "analysed_program": "TPROG01",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "MESSANGER",
+      "pii_category": "contact_details",
+      "source_program": "TPROG01B",
+      "source_copybook": "",
+      "source_line": 92,
+      "sink_program": "TPROG01B",
+      "sink_line": 116,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "TPROG01B",
+          "line": 92,
+          "statement": "MOVE TEXT-PORTION TO MESSANGER"
+        },
+        {
+          "program": "TPROG01B",
+          "line": 114,
+          "statement": "MOVE MESSAGE-LINE TO BODY-TEXT"
+        },
+        {
+          "program": "TPROG01B",
+          "line": 116,
+          "statement": "WRITE OUTPUT-REC"
+        }
+      ],
+      "evidence": "The value of TEXT-PORTION, which could contain personal data, is moved to MESSANGER and then written to the output file.",
+      "analysed_program": "TPROG01B",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "BODY-TEXT",
+      "pii_category": "personal_data",
+      "source_program": "TPROG01B",
+      "source_copybook": "",
+      "source_line": 146,
+      "sink_program": "TPROG01B",
+      "sink_line": 148,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "TPROG01B",
+          "line": 146,
+          "statement": "MOVE TEXT-PORTION TO BODY-TEXT"
+        },
+        {
+          "program": "TPROG01B",
+          "line": 147,
+          "statement": "MOVE BODY-LINE TO OUTPUT-REC"
+        },
+        {
+          "program": "TPROG01B",
+          "line": 148,
+          "statement": "WRITE OUTPUT-REC"
+        }
+      ],
+      "evidence": "The value of TEXT-PORTION, which could contain personal data, is moved to BODY-TEXT and then written to the output file.",
+      "analysed_program": "TPROG01B",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "MESSANGER",
+      "pii_category": "contact_details",
+      "source_program": "TPROG03",
+      "source_copybook": "",
+      "source_line": 92,
+      "sink_program": "TPROG03",
+      "sink_line": 116,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "TPROG03",
+          "line": 92,
+          "statement": "MOVE TEXT-PORTION TO MESSANGER"
+        },
+        {
+          "program": "TPROG03",
+          "line": 114,
+          "statement": "MOVE MESSAGE-LINE TO BODY-TEXT"
+        },
+        {
+          "program": "TPROG03",
+          "line": 116,
+          "statement": "WRITE OUTPUT-REC"
+        }
+      ],
+      "evidence": "The field MESSANGER, which could contain personal data such as contact details, is moved from TEXT-PORTION and then written to the output file.",
+      "analysed_program": "TPROG03",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "BODY-TEXT",
+      "pii_category": "personal_data",
+      "source_program": "TPROG03",
+      "source_copybook": "",
+      "source_line": 146,
+      "sink_program": "TPROG03",
+      "sink_line": 148,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "TPROG03",
+          "line": 146,
+          "statement": "MOVE TEXT-PORTION TO BODY-TEXT"
+        },
+        {
+          "program": "TPROG03",
+          "line": 147,
+          "statement": "MOVE BODY-LINE TO OUTPUT-REC"
+        },
+        {
+          "program": "TPROG03",
+          "line": 148,
+          "statement": "WRITE OUTPUT-REC"
+        }
+      ],
+      "evidence": "The field BODY-TEXT, which could contain personal data, is moved from TEXT-PORTION and then written to the output file.",
+      "analysed_program": "TPROG03",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "TEXT-PORTION",
+      "pii_category": "personal_data",
+      "source_program": "TPROG04",
+      "source_copybook": "TCPYB04",
+      "source_line": 11,
+      "sink_program": "TPROG04",
+      "sink_line": 92,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "TPROG04",
+          "line": "92",
+          "statement": "MOVE TEXT-PORTION TO MESSANGER"
+        },
+        {
+          "program": "TPROG04",
+          "line": "114",
+          "statement": "MOVE MESSAGE-LINE TO BODY-TEXT"
+        },
+        {
+          "program": "TPROG04",
+          "line": "115",
+          "statement": "MOVE BODY-LINE TO OUTPUT-REC"
+        },
+        {
+          "program": "TPROG04",
+          "line": "116",
+          "statement": "WRITE OUTPUT-REC"
+        }
+      ],
+      "evidence": "TEXT-PORTION is moved to MESSANGER, then to BODY-TEXT, and finally written to OUTFILE.",
+      "analysed_program": "TPROG04",
+      "source_copybook_path": "/home/ms_venkat/snap/snapd-desktop-integration/391/Documents/Github/COLLAB/COBCheck/testbeds/wild/xcobol/bmcsoftware_vscode-ispw/TCPYB04.cpy",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "TEXT-PORTION",
+      "pii_category": "personal_data",
+      "source_program": "TPROG04",
+      "source_copybook": "TCPYB04",
+      "source_line": 11,
+      "sink_program": "TPROG04",
+      "sink_line": 146,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "TPROG04",
+          "line": "146",
+          "statement": "MOVE TEXT-PORTION TO BODY-TEXT"
+        },
+        {
+          "program": "TPROG04",
+          "line": "147",
+          "statement": "MOVE BODY-LINE TO OUTPUT-REC"
+        },
+        {
+          "program": "TPROG04",
+          "line": "148",
+          "statement": "WRITE OUTPUT-REC"
+        }
+      ],
+      "evidence": "TEXT-PORTION is moved to BODY-TEXT, then to OUTPUT-REC, and finally written to OUTFILE.",
+      "analysed_program": "TPROG04",
+      "source_copybook_path": "/home/ms_venkat/snap/snapd-desktop-integration/391/Documents/Github/COLLAB/COBCheck/testbeds/wild/xcobol/bmcsoftware_vscode-ispw/TCPYB04.cpy",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "MESSANGER",
+      "pii_category": "contact_details",
+      "source_program": "TPROG05",
+      "source_copybook": "",
+      "source_line": 92,
+      "sink_program": "TPROG05",
+      "sink_line": 116,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "TPROG05",
+          "line": 92,
+          "statement": "MOVE TEXT-PORTION TO MESSANGER"
+        },
+        {
+          "program": "TPROG05",
+          "line": 114,
+          "statement": "MOVE MESSAGE-LINE TO BODY-TEXT"
+        },
+        {
+          "program": "TPROG05",
+          "line": 116,
+          "statement": "WRITE OUTPUT-REC"
+        }
+      ],
+      "evidence": "The field MESSANGER, which could contain personal data such as contact details, is moved to BODY-TEXT and then written to OUTFILE.",
+      "analysed_program": "TPROG05",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "BODY-TEXT",
+      "pii_category": "personal_data",
+      "source_program": "TPROG05",
+      "source_copybook": "",
+      "source_line": 146,
+      "sink_program": "TPROG05",
+      "sink_line": 148,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "TPROG05",
+          "line": 146,
+          "statement": "MOVE TEXT-PORTION TO BODY-TEXT"
+        },
+        {
+          "program": "TPROG05",
+          "line": 147,
+          "statement": "MOVE BODY-LINE TO OUTPUT-REC"
+        },
+        {
+          "program": "TPROG05",
+          "line": 148,
+          "statement": "WRITE OUTPUT-REC"
+        }
+      ],
+      "evidence": "The field BODY-TEXT, which could contain personal data, is moved from TEXT-PORTION and then written to OUTFILE.",
+      "analysed_program": "TPROG05",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "MESSANGER",
+      "pii_category": "contact_details",
+      "source_program": "TPROG06",
+      "source_copybook": "",
+      "source_line": 95,
+      "sink_program": "TPROG06",
+      "sink_line": 99,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "TPROG06",
+          "line": 95,
+          "statement": "MOVE TEXT-PORTION TO MESSANGER"
+        },
+        {
+          "program": "TPROG06",
+          "line": 99,
+          "statement": "WRITE OUTPUT-REC"
+        }
+      ],
+      "evidence": "The personal data in MESSANGER is moved from TEXT-PORTION and then written to the output file.",
+      "analysed_program": "TPROG06",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "BODY-TEXT",
+      "pii_category": "contact_details",
+      "source_program": "TPROG06",
+      "source_copybook": "",
+      "source_line": 149,
+      "sink_program": "TPROG06",
+      "sink_line": 151,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "TPROG06",
+          "line": 149,
+          "statement": "MOVE TEXT-PORTION TO BODY-TEXT"
+        },
+        {
+          "program": "TPROG06",
+          "line": 151,
+          "statement": "WRITE OUTPUT-REC"
+        }
+      ],
+      "evidence": "The personal data in BODY-TEXT is moved from TEXT-PORTION and then written to the output file.",
+      "analysed_program": "TPROG06",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "MESSANGER",
+      "pii_category": "contact_details",
+      "source_program": "TPROG07",
+      "source_copybook": "",
+      "source_line": 92,
+      "sink_program": "TPROG07",
+      "sink_line": 116,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "TPROG07",
+          "line": 92,
+          "statement": "MOVE TEXT-PORTION TO MESSANGER"
+        },
+        {
+          "program": "TPROG07",
+          "line": 116,
+          "statement": "WRITE OUTPUT-REC"
+        }
+      ],
+      "evidence": "The field MESSANGER, which could contain personal data such as contact details, is moved from TEXT-PORTION and then written to the output file.",
+      "analysed_program": "TPROG07",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "BODY-TEXT",
+      "pii_category": "personal_data",
+      "source_program": "TPROG07",
+      "source_copybook": "",
+      "source_line": 146,
+      "sink_program": "TPROG07",
+      "sink_line": 148,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "TPROG07",
+          "line": 146,
+          "statement": "MOVE TEXT-PORTION TO BODY-TEXT"
+        },
+        {
+          "program": "TPROG07",
+          "line": 148,
+          "statement": "WRITE OUTPUT-REC"
+        }
+      ],
+      "evidence": "The field BODY-TEXT, which could contain personal data, is moved from TEXT-PORTION and then written to the output file.",
+      "analysed_program": "TPROG07",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "MESSANGER",
+      "pii_category": "contact_details",
+      "source_program": "TPROG08",
+      "source_copybook": "",
+      "source_line": 92,
+      "sink_program": "TPROG08",
+      "sink_line": 116,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "TPROG08",
+          "line": 92,
+          "statement": "MOVE TEXT-PORTION TO MESSANGER"
+        },
+        {
+          "program": "TPROG08",
+          "line": 114,
+          "statement": "MOVE MESSAGE-LINE TO BODY-TEXT"
+        },
+        {
+          "program": "TPROG08",
+          "line": 116,
+          "statement": "WRITE OUTPUT-REC"
+        }
+      ],
+      "evidence": "The field MESSANGER, which could contain personal data such as a name or identifier, is moved from TEXT-PORTION and then written to the output file.",
+      "analysed_program": "TPROG08",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "BODY-TEXT",
+      "pii_category": "contact_details",
+      "source_program": "TPROG08",
+      "source_copybook": "",
+      "source_line": 146,
+      "sink_program": "TPROG08",
+      "sink_line": 148,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "TPROG08",
+          "line": 146,
+          "statement": "MOVE TEXT-PORTION TO BODY-TEXT"
+        },
+        {
+          "program": "TPROG08",
+          "line": 147,
+          "statement": "MOVE BODY-LINE TO OUTPUT-REC"
+        },
+        {
+          "program": "TPROG08",
+          "line": 148,
+          "statement": "WRITE OUTPUT-REC"
+        }
+      ],
+      "evidence": "The field BODY-TEXT, which could contain personal data such as a name or identifier, is moved from TEXT-PORTION and then written to the output file.",
+      "analysed_program": "TPROG08",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "MESSANGER",
+      "pii_category": "contact_details",
+      "source_program": "TPROG09",
+      "source_copybook": "",
+      "source_line": 94,
+      "sink_program": "TPROG09",
+      "sink_line": 116,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "TPROG09",
+          "line": "94",
+          "statement": "MOVE TEXT-PORTION TO MESSANGER"
+        },
+        {
+          "program": "TPROG09",
+          "line": "116",
+          "statement": "MOVE MESSAGE-LINE TO BODY-TEXT"
+        }
+      ],
+      "evidence": "The field MESSANGER, which could contain personal data such as contact details, is moved to BODY-TEXT and then written to OUTFILE.",
+      "analysed_program": "TPROG09",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "BODY-TEXT",
+      "pii_category": "contact_details",
+      "source_program": "TPROG09",
+      "source_copybook": "",
+      "source_line": 148,
+      "sink_program": "TPROG09",
+      "sink_line": 150,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "TPROG09",
+          "line": "148",
+          "statement": "MOVE TEXT-PORTION TO BODY-TEXT"
+        },
+        {
+          "program": "TPROG09",
+          "line": "149",
+          "statement": "MOVE BODY-LINE TO OUTPUT-REC"
+        },
+        {
+          "program": "TPROG09",
+          "line": "150",
+          "statement": "WRITE OUTPUT-REC"
+        }
+      ],
+      "evidence": "The field BODY-TEXT, which could contain personal data such as contact details, is moved from TEXT-PORTION and then written to OUTFILE.",
+      "analysed_program": "TPROG09",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "MESSANGER",
+      "pii_category": "contact_details",
+      "source_program": "TPROG10",
+      "source_copybook": "",
+      "source_line": 92,
+      "sink_program": "TPROG10",
+      "sink_line": 114,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "TPROG10",
+          "line": 92,
+          "statement": "MOVE TEXT-PORTION TO MESSANGER"
+        },
+        {
+          "program": "TPROG10",
+          "line": 114,
+          "statement": "MOVE MESSAGE-LINE TO BODY-TEXT"
+        }
+      ],
+      "evidence": "The field MESSANGER, which could contain personal data such as contact details, is moved to BODY-TEXT and then written to OUTPUT-REC.",
+      "analysed_program": "TPROG10",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "BODY-TEXT",
+      "pii_category": "contact_details",
+      "source_program": "TPROG10",
+      "source_copybook": "",
+      "source_line": 146,
+      "sink_program": "TPROG10",
+      "sink_line": 148,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "TPROG10",
+          "line": 146,
+          "statement": "MOVE TEXT-PORTION TO BODY-TEXT"
+        },
+        {
+          "program": "TPROG10",
+          "line": 147,
+          "statement": "MOVE BODY-LINE TO OUTPUT-REC"
+        },
+        {
+          "program": "TPROG10",
+          "line": 148,
+          "statement": "WRITE OUTPUT-REC"
+        }
+      ],
+      "evidence": "The field BODY-TEXT, which could contain personal data such as contact details, is moved from TEXT-PORTION and then written to OUTPUT-REC.",
+      "analysed_program": "TPROG10",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "INPUT-REC",
+      "pii_category": "personal_data",
+      "source_program": "TSUBR01",
+      "source_copybook": "",
+      "source_line": 54,
+      "sink_program": "TSUBR01",
+      "sink_line": 89,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "TSUBR01",
+          "line": 54,
+          "statement": "01  INPUT-REC         PIC X(80)."
+        },
+        {
+          "program": "TSUBR01",
+          "line": 89,
+          "statement": "IF NOT INFILE-EOF MOVE INPUT-REC TO INCOMING-DATA."
+        }
+      ],
+      "evidence": "The personal data in INPUT-REC is moved to INCOMING-DATA, which could be passed to another program or service.",
+      "analysed_program": "TSUBR01",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "INPUT-REC",
+      "pii_category": "contact_details",
+      "source_program": "TSUBR02",
+      "source_copybook": "",
+      "source_line": 45,
+      "sink_program": "TSUBR02",
+      "sink_line": 86,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "TSUBR02",
+          "line": 45,
+          "statement": "FD  INFILE"
+        },
+        {
+          "program": "TSUBR02",
+          "line": 86,
+          "statement": "IF NOT INFILE-EOF MOVE INPUT-REC TO INCOMING-DATA."
+        }
+      ],
+      "evidence": "The personal data in INPUT-REC is moved to INCOMING-DATA, which could be passed to another program or service.",
+      "analysed_program": "TSUBR02",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "INPUT-REC",
+      "pii_category": "personal data",
+      "source_program": "TSUBR03",
+      "source_copybook": "",
+      "source_line": 45,
+      "sink_program": "TSUBR03",
+      "sink_line": 86,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "TSUBR03",
+          "line": 45,
+          "statement": "FD  INFILE"
+        },
+        {
+          "program": "TSUBR03",
+          "line": 85,
+          "statement": "READ INFILE AT END MOVE 'Y' TO INFILE-EOF-FLAG."
+        },
+        {
+          "program": "TSUBR03",
+          "line": 86,
+          "statement": "IF NOT INFILE-EOF MOVE INPUT-REC TO INCOMING-DATA."
+        }
+      ],
+      "evidence": "The personal data from INPUT-REC is moved to INCOMING-DATA, which could be passed to another program or service.",
+      "analysed_program": "TSUBR03",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "INPUT-REC",
+      "pii_category": "personal data",
+      "source_program": "TSUBR04",
+      "source_copybook": "",
+      "source_line": 45,
+      "sink_program": "TSUBR04",
+      "sink_line": 86,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "TSUBR04",
+          "line": 45,
+          "statement": "FD  INFILE"
+        },
+        {
+          "program": "TSUBR04",
+          "line": 86,
+          "statement": "IF NOT INFILE-EOF MOVE INPUT-REC TO INCOMING-DATA."
+        }
+      ],
+      "evidence": "The personal data in INPUT-REC is moved to INCOMING-DATA, which could be passed to another program or service.",
+      "analysed_program": "TSUBR04",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "INPUT-REC",
+      "pii_category": "personal_data",
+      "source_program": "TSUBR05",
+      "source_copybook": "",
+      "source_line": 45,
+      "sink_program": "TSUBR05",
+      "sink_line": 86,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "TSUBR05",
+          "line": 45,
+          "statement": "FD  INFILE"
+        },
+        {
+          "program": "TSUBR05",
+          "line": 86,
+          "statement": "IF NOT INFILE-EOF MOVE INPUT-REC TO INCOMING-DATA."
+        }
+      ],
+      "evidence": "The personal data in INPUT-REC is moved to INCOMING-DATA, which could be passed to another program or service.",
+      "analysed_program": "TSUBR05",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "INCOMING-DATA",
+      "pii_category": "personal_data",
+      "source_program": "TSUBR05",
+      "source_copybook": "TCPYB05",
+      "source_line": 11,
+      "sink_program": "TSUBR05",
+      "sink_line": 86,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "TSUBR05",
+          "line": "TCPYB05:11",
+          "statement": "05  INCOMING-DATA."
+        },
+        {
+          "program": "TSUBR05",
+          "line": 86,
+          "statement": "IF NOT INFILE-EOF MOVE INPUT-REC TO INCOMING-DATA."
+        }
+      ],
+      "evidence": "The personal data in INPUT-REC is moved to INCOMING-DATA, which could be passed to another program or service.",
+      "analysed_program": "TSUBR05",
+      "source_copybook_path": "/home/ms_venkat/snap/snapd-desktop-integration/391/Documents/Github/COLLAB/COBCheck/testbeds/wild/xcobol/bmcsoftware_vscode-ispw/TCPYB05.cpy",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "INPUT-REC",
+      "pii_category": "personal data",
+      "source_program": "TSUBR06",
+      "source_copybook": "",
+      "source_line": 45,
+      "sink_program": "TSUBR06",
+      "sink_line": 86,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "TSUBR06",
+          "line": 45,
+          "statement": "FD  INFILE"
+        },
+        {
+          "program": "TSUBR06",
+          "line": 85,
+          "statement": "READ INFILE AT END MOVE 'Y' TO INFILE-EOF-FLAG."
+        },
+        {
+          "program": "TSUBR06",
+          "line": 86,
+          "statement": "IF NOT INFILE-EOF MOVE INPUT-REC TO INCOMING-DATA."
+        }
+      ],
+      "evidence": "The personal data from INPUT-REC is moved to INCOMING-DATA when a record is successfully read from INFILE.",
+      "analysed_program": "TSUBR06",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "INPUT-REC",
+      "pii_category": "contact_details",
+      "source_program": "TSUBR07",
+      "source_copybook": "",
+      "source_line": 45,
+      "sink_program": "TSUBR07",
+      "sink_line": 86,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "TSUBR07",
+          "line": 45,
+          "statement": "FD  INFILE"
+        },
+        {
+          "program": "TSUBR07",
+          "line": 86,
+          "statement": "IF NOT INFILE-EOF MOVE INPUT-REC TO INCOMING-DATA."
+        }
+      ],
+      "evidence": "The personal data in INPUT-REC is moved to INCOMING-DATA, which could be passed to another program or service.",
+      "analysed_program": "TSUBR07",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "INPUT-REC",
+      "pii_category": "personal data",
+      "source_program": "TSUBR08",
+      "source_copybook": "",
+      "source_line": 45,
+      "sink_program": "TSUBR08",
+      "sink_line": 86,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "TSUBR08",
+          "line": 45,
+          "statement": "FD  INFILE"
+        },
+        {
+          "program": "TSUBR08",
+          "line": 86,
+          "statement": "IF NOT INFILE-EOF MOVE INPUT-REC TO INCOMING-DATA."
+        }
+      ],
+      "evidence": "The personal data in INPUT-REC is moved to INCOMING-DATA, which could be passed to another program or service.",
+      "analysed_program": "TSUBR08",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "INPUT-REC",
+      "pii_category": "contact_details",
+      "source_program": "TSUBR09",
+      "source_copybook": "",
+      "source_line": 45,
+      "sink_program": "TSUBR09",
+      "sink_line": 86,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "TSUBR09",
+          "line": 45,
+          "statement": "FD  INFILE"
+        },
+        {
+          "program": "TSUBR09",
+          "line": 86,
+          "statement": "IF NOT INFILE-EOF MOVE INPUT-REC TO INCOMING-DATA."
+        }
+      ],
+      "evidence": "The personal data in INPUT-REC is moved to INCOMING-DATA, which could be passed to another program or service.",
+      "analysed_program": "TSUBR09",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "INPUT-REC",
+      "pii_category": "contact_details",
+      "source_program": "TSUBR10",
+      "source_copybook": "",
+      "source_line": 45,
+      "sink_program": "TSUBR10",
+      "sink_line": 86,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "TSUBR10",
+          "line": 45,
+          "statement": "FD  INFILE"
+        },
+        {
+          "program": "TSUBR10",
+          "line": 85,
+          "statement": "READ INFILE AT END MOVE 'Y' TO INFILE-EOF-FLAG."
+        },
+        {
+          "program": "TSUBR10",
+          "line": 86,
+          "statement": "IF NOT INFILE-EOF MOVE INPUT-REC TO INCOMING-DATA."
+        }
+      ],
+      "evidence": "The personal data from INPUT-REC is moved to INCOMING-DATA, which could be passed to another program or service.",
+      "analysed_program": "TSUBR10",
+      "locality": "intra_program"
+    }
+  ]
+}

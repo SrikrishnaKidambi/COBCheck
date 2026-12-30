@@ -1,0 +1,6003 @@
+{
+  "arm": "llm-flow-only",
+  "model": "Qwen/Qwen2.5-Coder-32B-Instruct-AWQ",
+  "provider": "local",
+  "settings": {
+    "temperature": 0.0,
+    "max_tokens": 6000,
+    "seed": 0
+  },
+  "backend": {
+    "provider": "local",
+    "model": "Qwen/Qwen2.5-Coder-32B-Instruct-AWQ",
+    "settings": {
+      "temperature": 0.0,
+      "max_tokens": 6000,
+      "seed": 0
+    },
+    "base_url": "http://127.0.0.1:8000/v1",
+    "server": {
+      "models": [
+        {
+          "id": "Qwen/Qwen2.5-Coder-32B-Instruct-AWQ",
+          "root": "Qwen/Qwen2.5-Coder-32B-Instruct-AWQ",
+          "max_model_len": 131072,
+          "owned_by": "vllm"
+        }
+      ],
+      "server_version": "0.35.0"
+    }
+  },
+  "prompt_version": "flow-v2",
+  "programs_analysed": [
+    "MSCMTICS",
+    "WBGCASH",
+    "WBGETACC",
+    "WBGETBAL",
+    "WBGSTMT",
+    "WBVALUSR",
+    "WBXFER",
+    "WGRVADDA",
+    "WGRVADDC",
+    "WGRVCUSL",
+    "WGRVGACC",
+    "WGRVGBAL",
+    "WGRVGCUS",
+    "WGRVGDET",
+    "WTIADDA",
+    "WTIADDC",
+    "WTIGACC",
+    "WTIGBAL",
+    "WTIGCUSI",
+    "WTIGSTMT",
+    "WTISCUSI"
+  ],
+  "skipped_programs": [],
+  "requests": {
+    "total": 21,
+    "sent": 1,
+    "cached": 20,
+    "failed": 0
+  },
+  "request_log": [
+    {
+      "program": "MSCMTICS",
+      "file": "testbeds/wild/xcobol/bhbandam_AZ-Legacy-Engineering/mscmtics.cbl",
+      "status": "cached",
+      "answers": 9
+    },
+    {
+      "program": "WBGCASH",
+      "file": "testbeds/wild/xcobol/bhbandam_AZ-Legacy-Engineering/wbgcash.cbl",
+      "status": "cached",
+      "answers": 6
+    },
+    {
+      "program": "WBGETACC",
+      "file": "testbeds/wild/xcobol/bhbandam_AZ-Legacy-Engineering/wbgetacc.cbl",
+      "status": "cached",
+      "answers": 5
+    },
+    {
+      "program": "WBGETBAL",
+      "file": "testbeds/wild/xcobol/bhbandam_AZ-Legacy-Engineering/wbgetbal.cbl",
+      "status": "cached",
+      "answers": 16
+    },
+    {
+      "program": "WBGSTMT",
+      "file": "testbeds/wild/xcobol/bhbandam_AZ-Legacy-Engineering/wbgstmt.cbl",
+      "status": "cached",
+      "answers": 14
+    },
+    {
+      "program": "WBVALUSR",
+      "file": "testbeds/wild/xcobol/bhbandam_AZ-Legacy-Engineering/wbvalusr.cbl",
+      "status": "cached",
+      "answers": 9
+    },
+    {
+      "program": "WBXFER",
+      "file": "testbeds/wild/xcobol/bhbandam_AZ-Legacy-Engineering/wbxfer.cbl",
+      "status": "sent",
+      "seconds": 60.6,
+      "answers": 8
+    },
+    {
+      "program": "WGRVADDA",
+      "file": "testbeds/wild/xcobol/bhbandam_AZ-Legacy-Engineering/wgrvadda.cbl",
+      "status": "cached",
+      "answers": 16
+    },
+    {
+      "program": "WGRVADDC",
+      "file": "testbeds/wild/xcobol/bhbandam_AZ-Legacy-Engineering/wgrvaddc.cbl",
+      "status": "cached",
+      "answers": 9
+    },
+    {
+      "program": "WGRVCUSL",
+      "file": "testbeds/wild/xcobol/bhbandam_AZ-Legacy-Engineering/wgrvcusl.cbl",
+      "status": "cached",
+      "answers": 10
+    },
+    {
+      "program": "WGRVGACC",
+      "file": "testbeds/wild/xcobol/bhbandam_AZ-Legacy-Engineering/wgrvgacc.cbl",
+      "status": "cached",
+      "answers": 7
+    },
+    {
+      "program": "WGRVGBAL",
+      "file": "testbeds/wild/xcobol/bhbandam_AZ-Legacy-Engineering/wgrvgbal.cbl",
+      "status": "cached",
+      "answers": 7
+    },
+    {
+      "program": "WGRVGCUS",
+      "file": "testbeds/wild/xcobol/bhbandam_AZ-Legacy-Engineering/wgrvgcus.cbl",
+      "status": "cached",
+      "answers": 6
+    },
+    {
+      "program": "WGRVGDET",
+      "file": "testbeds/wild/xcobol/bhbandam_AZ-Legacy-Engineering/wgrvgdet.cbl",
+      "status": "cached",
+      "answers": 6
+    },
+    {
+      "program": "WTIADDA",
+      "file": "testbeds/wild/xcobol/bhbandam_AZ-Legacy-Engineering/wtiadda.cbl",
+      "status": "cached",
+      "answers": 5
+    },
+    {
+      "program": "WTIADDC",
+      "file": "testbeds/wild/xcobol/bhbandam_AZ-Legacy-Engineering/wtiaddc.cbl",
+      "status": "cached",
+      "answers": 9
+    },
+    {
+      "program": "WTIGACC",
+      "file": "testbeds/wild/xcobol/bhbandam_AZ-Legacy-Engineering/wtigacc.cbl",
+      "status": "cached",
+      "answers": 9
+    },
+    {
+      "program": "WTIGBAL",
+      "file": "testbeds/wild/xcobol/bhbandam_AZ-Legacy-Engineering/wtigbal.cbl",
+      "status": "cached",
+      "answers": 5
+    },
+    {
+      "program": "WTIGCUSI",
+      "file": "testbeds/wild/xcobol/bhbandam_AZ-Legacy-Engineering/wtigcusi.cbl",
+      "status": "cached",
+      "answers": 10
+    },
+    {
+      "program": "WTIGSTMT",
+      "file": "testbeds/wild/xcobol/bhbandam_AZ-Legacy-Engineering/wtigstmt.cbl",
+      "status": "cached",
+      "answers": 5
+    },
+    {
+      "program": "WTISCUSI",
+      "file": "testbeds/wild/xcobol/bhbandam_AZ-Legacy-Engineering/wtiscusi.cbl",
+      "status": "cached",
+      "answers": 11
+    }
+  ],
+  "failed": [],
+  "complete": true,
+  "malformed_answers": 0,
+  "truncation_retry_max_tokens": 16000,
+  "truncated_answers": [],
+  "total_flows": 182,
+  "flows": [
+    {
+      "pii_field": "CID-USERID",
+      "pii_category": "identifier",
+      "source_program": "MSCMTICS",
+      "source_copybook": "",
+      "source_line": 106,
+      "sink_program": "MSCMTICS",
+      "sink_line": 1577,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "MSCMTICS",
+          "line": 106,
+          "statement": "05 CID-USERID PIC X(8)."
+        },
+        {
+          "program": "MSCMTICS",
+          "line": 556,
+          "statement": "MOVE LSTN-CLIENT-IN-DATA TO CLIENT-IN-DATA-RECV-AREA"
+        },
+        {
+          "program": "MSCMTICS",
+          "line": 564,
+          "statement": "MOVE CID-IBM-USERID TO CID-USERID"
+        },
+        {
+          "program": "MSCMTICS",
+          "line": 572,
+          "statement": "MOVE CID-MS-USERID TO CID-USERID"
+        },
+        {
+          "program": "MSCMTICS",
+          "line": 1315,
+          "statement": "STRING ' LINK PROGRAM=\"' DELIMITED SIZE CID-LINK-TO-PROG DELIMITED SIZE '\"' DELIMITED SIZE INTO LOG-MSG-BUFFER"
+        },
+        {
+          "program": "MSCMTICS",
+          "line": 1577,
+          "statement": "EDIT-NUM-3 DELIMITED SIZE"
+        }
+      ],
+      "evidence": "CID-USERID is moved from CLIENT-IN-DATA-RECV-AREA to CID-USERID and then logged in TRACE-POINTS.",
+      "analysed_program": "MSCMTICS",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CID-PASSWORD",
+      "pii_category": "password",
+      "source_program": "MSCMTICS",
+      "source_copybook": "",
+      "source_line": 107,
+      "sink_program": "MSCMTICS",
+      "sink_line": 1582,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "MSCMTICS",
+          "line": 107,
+          "statement": "05 CID-PASSWORD PIC X(8)."
+        },
+        {
+          "program": "MSCMTICS",
+          "line": 556,
+          "statement": "MOVE LSTN-CLIENT-IN-DATA TO CLIENT-IN-DATA-RECV-AREA"
+        },
+        {
+          "program": "MSCMTICS",
+          "line": 565,
+          "statement": "MOVE CID-IBM-PASSWORD TO CID-PASSWORD"
+        },
+        {
+          "program": "MSCMTICS",
+          "line": 573,
+          "statement": "MOVE CID-MS-PASSWORD TO CID-PASSWORD"
+        },
+        {
+          "program": "MSCMTICS",
+          "line": 1582,
+          "statement": "STRING ' LINK COMMAREA=\"' DELIMITED SIZE COMMAREA-DATA(1:RECV-COMMAREA-LEN) DELIMITED SIZE '\"' DELIMITED SIZE INTO LOG-MSG-BUFFER"
+        }
+      ],
+      "evidence": "CID-PASSWORD is moved from CLIENT-IN-DATA-RECV-AREA to CID-PASSWORD and then logged in TRACE-POINTS.",
+      "analysed_program": "MSCMTICS",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CID-LINK-TO-PROG",
+      "pii_category": "program_name",
+      "source_program": "MSCMTICS",
+      "source_copybook": "",
+      "source_line": 108,
+      "sink_program": "MSCMTICS",
+      "sink_line": 1315,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "MSCMTICS",
+          "line": 108,
+          "statement": "05 CID-LINK-TO-PROG PIC X(8)."
+        },
+        {
+          "program": "MSCMTICS",
+          "line": 556,
+          "statement": "MOVE LSTN-CLIENT-IN-DATA TO CLIENT-IN-DATA-RECV-AREA"
+        },
+        {
+          "program": "MSCMTICS",
+          "line": 566,
+          "statement": "MOVE CID-IBM-LINK-TO-PROG TO CID-LINK-TO-PROG"
+        },
+        {
+          "program": "MSCMTICS",
+          "line": 574,
+          "statement": "MOVE CID-MS-LINK-TO-PROG TO CID-LINK-TO-PROG"
+        },
+        {
+          "program": "MSCMTICS",
+          "line": 1315,
+          "statement": "STRING ' LINK PROGRAM=\"' DELIMITED SIZE CID-LINK-TO-PROG DELIMITED SIZE '\"' DELIMITED SIZE INTO LOG-MSG-BUFFER"
+        }
+      ],
+      "evidence": "CID-LINK-TO-PROG is moved from CLIENT-IN-DATA-RECV-AREA to CID-LINK-TO-PROG and then logged in TRACE-POINTS.",
+      "analysed_program": "MSCMTICS",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CID-USERID",
+      "pii_category": "identifier",
+      "source_program": "MSCMTICS",
+      "source_copybook": "",
+      "source_line": 106,
+      "sink_program": "MSCMTICS",
+      "sink_line": 1474,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "MSCMTICS",
+          "line": 106,
+          "statement": "05 CID-USERID PIC X(8)."
+        },
+        {
+          "program": "MSCMTICS",
+          "line": 556,
+          "statement": "MOVE LSTN-CLIENT-IN-DATA TO CLIENT-IN-DATA-RECV-AREA"
+        },
+        {
+          "program": "MSCMTICS",
+          "line": 564,
+          "statement": "MOVE CID-IBM-USERID TO CID-USERID"
+        },
+        {
+          "program": "MSCMTICS",
+          "line": 572,
+          "statement": "MOVE CID-MS-USERID TO CID-USERID"
+        },
+        {
+          "program": "MSCMTICS",
+          "line": 1474,
+          "statement": "STRING ' DATA SENT=' DELIMITED SIZE TCP-BUF(SNDRCV-BUF-AT-BYTE:TCP-RETCODE) DELIMITED SIZE INTO LOG-MSG-BUFFER"
+        }
+      ],
+      "evidence": "CID-USERID is moved from CLIENT-IN-DATA-RECV-AREA to CID-USERID and then logged in TRACE-POINTS.",
+      "analysed_program": "MSCMTICS",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CID-PASSWORD",
+      "pii_category": "password",
+      "source_program": "MSCMTICS",
+      "source_copybook": "",
+      "source_line": 107,
+      "sink_program": "MSCMTICS",
+      "sink_line": 1474,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "MSCMTICS",
+          "line": 107,
+          "statement": "05 CID-PASSWORD PIC X(8)."
+        },
+        {
+          "program": "MSCMTICS",
+          "line": 556,
+          "statement": "MOVE LSTN-CLIENT-IN-DATA TO CLIENT-IN-DATA-RECV-AREA"
+        },
+        {
+          "program": "MSCMTICS",
+          "line": 565,
+          "statement": "MOVE CID-IBM-PASSWORD TO CID-PASSWORD"
+        },
+        {
+          "program": "MSCMTICS",
+          "line": 573,
+          "statement": "MOVE CID-MS-PASSWORD TO CID-PASSWORD"
+        },
+        {
+          "program": "MSCMTICS",
+          "line": 1474,
+          "statement": "STRING ' DATA SENT=' DELIMITED SIZE TCP-BUF(SNDRCV-BUF-AT-BYTE:TCP-RETCODE) DELIMITED SIZE INTO LOG-MSG-BUFFER"
+        }
+      ],
+      "evidence": "CID-PASSWORD is moved from CLIENT-IN-DATA-RECV-AREA to CID-PASSWORD and then logged in TRACE-POINTS.",
+      "analysed_program": "MSCMTICS",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CID-LINK-TO-PROG",
+      "pii_category": "program_name",
+      "source_program": "MSCMTICS",
+      "source_copybook": "",
+      "source_line": 108,
+      "sink_program": "MSCMTICS",
+      "sink_line": 1474,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "MSCMTICS",
+          "line": 108,
+          "statement": "05 CID-LINK-TO-PROG PIC X(8)."
+        },
+        {
+          "program": "MSCMTICS",
+          "line": 556,
+          "statement": "MOVE LSTN-CLIENT-IN-DATA TO CLIENT-IN-DATA-RECV-AREA"
+        },
+        {
+          "program": "MSCMTICS",
+          "line": 566,
+          "statement": "MOVE CID-IBM-LINK-TO-PROG TO CID-LINK-TO-PROG"
+        },
+        {
+          "program": "MSCMTICS",
+          "line": 574,
+          "statement": "MOVE CID-MS-LINK-TO-PROG TO CID-LINK-TO-PROG"
+        },
+        {
+          "program": "MSCMTICS",
+          "line": 1474,
+          "statement": "STRING ' DATA SENT=' DELIMITED SIZE TCP-BUF(SNDRCV-BUF-AT-BYTE:TCP-RETCODE) DELIMITED SIZE INTO LOG-MSG-BUFFER"
+        }
+      ],
+      "evidence": "CID-LINK-TO-PROG is moved from CLIENT-IN-DATA-RECV-AREA to CID-LINK-TO-PROG and then logged in TRACE-POINTS.",
+      "analysed_program": "MSCMTICS",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CID-USERID",
+      "pii_category": "identifier",
+      "source_program": "MSCMTICS",
+      "source_copybook": "",
+      "source_line": 106,
+      "sink_program": "MSCMTICS",
+      "sink_line": 1510,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "MSCMTICS",
+          "line": 106,
+          "statement": "05 CID-USERID PIC X(8)."
+        },
+        {
+          "program": "MSCMTICS",
+          "line": 556,
+          "statement": "MOVE LSTN-CLIENT-IN-DATA TO CLIENT-IN-DATA-RECV-AREA"
+        },
+        {
+          "program": "MSCMTICS",
+          "line": 564,
+          "statement": "MOVE CID-IBM-USERID TO CID-USERID"
+        },
+        {
+          "program": "MSCMTICS",
+          "line": 572,
+          "statement": "MOVE CID-MS-USERID TO CID-USERID"
+        },
+        {
+          "program": "MSCMTICS",
+          "line": 1510,
+          "statement": "STRING ' LSTN CID-USERID=' DELIMITED SIZE CID-USERID DELIMITED SIZE INTO LOG-MSG-BUFFER"
+        }
+      ],
+      "evidence": "CID-USERID is moved from CLIENT-IN-DATA-RECV-AREA to CID-USERID and then logged in TRACE-POINTS.",
+      "analysed_program": "MSCMTICS",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CID-PASSWORD",
+      "pii_category": "password",
+      "source_program": "MSCMTICS",
+      "source_copybook": "",
+      "source_line": 107,
+      "sink_program": "MSCMTICS",
+      "sink_line": 1518,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "MSCMTICS",
+          "line": 107,
+          "statement": "05 CID-PASSWORD PIC X(8)."
+        },
+        {
+          "program": "MSCMTICS",
+          "line": 556,
+          "statement": "MOVE LSTN-CLIENT-IN-DATA TO CLIENT-IN-DATA-RECV-AREA"
+        },
+        {
+          "program": "MSCMTICS",
+          "line": 565,
+          "statement": "MOVE CID-IBM-PASSWORD TO CID-PASSWORD"
+        },
+        {
+          "program": "MSCMTICS",
+          "line": 573,
+          "statement": "MOVE CID-MS-PASSWORD TO CID-PASSWORD"
+        },
+        {
+          "program": "MSCMTICS",
+          "line": 1518,
+          "statement": "STRING ' LSTN CID-PASSWORD=' DELIMITED SIZE CID-PASSWORD DELIMITED SIZE INTO LOG-MSG-BUFFER"
+        }
+      ],
+      "evidence": "CID-PASSWORD is moved from CLIENT-IN-DATA-RECV-AREA to CID-PASSWORD and then logged in TRACE-POINTS.",
+      "analysed_program": "MSCMTICS",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CID-LINK-TO-PROG",
+      "pii_category": "program_name",
+      "source_program": "MSCMTICS",
+      "source_copybook": "",
+      "source_line": 108,
+      "sink_program": "MSCMTICS",
+      "sink_line": 1527,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "MSCMTICS",
+          "line": 108,
+          "statement": "05 CID-LINK-TO-PROG PIC X(8)."
+        },
+        {
+          "program": "MSCMTICS",
+          "line": 556,
+          "statement": "MOVE LSTN-CLIENT-IN-DATA TO CLIENT-IN-DATA-RECV-AREA"
+        },
+        {
+          "program": "MSCMTICS",
+          "line": 566,
+          "statement": "MOVE CID-IBM-LINK-TO-PROG TO CID-LINK-TO-PROG"
+        },
+        {
+          "program": "MSCMTICS",
+          "line": 574,
+          "statement": "MOVE CID-MS-LINK-TO-PROG TO CID-LINK-TO-PROG"
+        },
+        {
+          "program": "MSCMTICS",
+          "line": 1527,
+          "statement": "STRING ' LSTN CID-LINK-PROG=' DELIMITED SIZE CID-LINK-TO-PROG DELIMITED SIZE INTO LOG-MSG-BUFFER"
+        }
+      ],
+      "evidence": "CID-LINK-TO-PROG is moved from CLIENT-IN-DATA-RECV-AREA to CID-LINK-TO-PROG and then logged in TRACE-POINTS.",
+      "analysed_program": "MSCMTICS",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "IA-SSN",
+      "pii_category": "identifier",
+      "source_program": "WBGCASH",
+      "source_copybook": "",
+      "source_line": 89,
+      "sink_program": "WBGCASH",
+      "sink_line": 442,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "WBGCASH",
+          "line": 135,
+          "statement": "EXEC CICS RECEIVE INTO(INPUT-AREA)"
+        },
+        {
+          "program": "WBGCASH",
+          "line": 160,
+          "statement": "STRING 'Input Area:' DELIMITED SIZE INPUT-AREA DELIMITED SIZE INTO LOG-MSG-BUFFER"
+        },
+        {
+          "program": "WBGCASH",
+          "line": 163,
+          "statement": "PERFORM WRITE-LOG-MSG THRU WRITE-LOG-MSG-EXIT"
+        },
+        {
+          "program": "WBGCASH",
+          "line": 442,
+          "statement": "EXEC CICS WRITEQ TD QUEUE('CSMT') FROM(LOG-MSG) LENGTH(HW-LENGTH) NOHANDLE END-EXEC"
+        }
+      ],
+      "evidence": "The SSN from INPUT-AREA is moved to LOG-MSG-BUFFER and then logged via CICS WRITEQ TD.",
+      "analysed_program": "WBGCASH",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "TXN-SSN",
+      "pii_category": "identifier",
+      "source_program": "WBGCASH",
+      "source_copybook": "",
+      "source_line": 309,
+      "sink_program": "WBGCASH",
+      "sink_line": 442,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "WBGCASH",
+          "line": 309,
+          "statement": "MOVE ACCOUNT-SSN TO TXN-SSN SSN OF TXN-REC-KEY."
+        },
+        {
+          "program": "WBGCASH",
+          "line": 331,
+          "statement": "EXEC CICS WRITE DATASET(WBTXNDB-DD) FROM(TXN-DETAILS) LENGTH(LENGTH OF TXN-DETAILS) KEYLENGTH(LENGTH OF TXN-REC-KEY) RIDFLD(TXN-REC-KEY) RESP(RESP-CODE) END-EXEC."
+        },
+        {
+          "program": "WBGCASH",
+          "line": 340,
+          "statement": "EVALUATE RESP-CODE"
+        },
+        {
+          "program": "WBGCASH",
+          "line": 352,
+          "statement": "GO TO ADD-TX-DETAIL-EXIT"
+        },
+        {
+          "program": "WBGCASH",
+          "line": 160,
+          "statement": "STRING 'Input Area:' DELIMITED SIZE INPUT-AREA DELIMITED SIZE INTO LOG-MSG-BUFFER"
+        },
+        {
+          "program": "WBGCASH",
+          "line": 163,
+          "statement": "PERFORM WRITE-LOG-MSG THRU WRITE-LOG-MSG-EXIT"
+        },
+        {
+          "program": "WBGCASH",
+          "line": 442,
+          "statement": "EXEC CICS WRITEQ TD QUEUE('CSMT') FROM(LOG-MSG) LENGTH(HW-LENGTH) NOHANDLE END-EXEC"
+        }
+      ],
+      "evidence": "The SSN from TXN-DETAILS is included in the log message via CICS WRITEQ TD.",
+      "analysed_program": "WBGCASH",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "ACCOUNT-SSN",
+      "pii_category": "identifier",
+      "source_program": "WBGCASH",
+      "source_copybook": "",
+      "source_line": 39,
+      "sink_program": "WBGCASH",
+      "sink_line": 442,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "WBGCASH",
+          "line": 196,
+          "statement": "MOVE IA-SSN TO SSN OF ACCT-REC-KEY."
+        },
+        {
+          "program": "WBGCASH",
+          "line": 198,
+          "statement": "EXEC CICS READ DATASET(WBACCTDB-DD) INTO(ACCOUNT-RECORD) LENGTH(LENGTH OF ACCOUNT-RECORD) RIDFLD(ACCT-REC-KEY) KEYLENGTH(LENGTH OF ACCT-REC-KEY) RESP(RESP-CODE) UPDATE END-EXEC."
+        },
+        {
+          "program": "WBGCASH",
+          "line": 309,
+          "statement": "MOVE ACCOUNT-SSN TO TXN-SSN SSN OF TXN-REC-KEY."
+        },
+        {
+          "program": "WBGCASH",
+          "line": 331,
+          "statement": "EXEC CICS WRITE DATASET(WBTXNDB-DD) FROM(TXN-DETAILS) LENGTH(LENGTH OF TXN-DETAILS) KEYLENGTH(LENGTH OF TXN-REC-KEY) RIDFLD(TXN-REC-KEY) RESP(RESP-CODE) END-EXEC."
+        },
+        {
+          "program": "WBGCASH",
+          "line": 340,
+          "statement": "EVALUATE RESP-CODE"
+        },
+        {
+          "program": "WBGCASH",
+          "line": 352,
+          "statement": "GO TO ADD-TX-DETAIL-EXIT"
+        },
+        {
+          "program": "WBGCASH",
+          "line": 160,
+          "statement": "STRING 'Input Area:' DELIMITED SIZE INPUT-AREA DELIMITED SIZE INTO LOG-MSG-BUFFER"
+        },
+        {
+          "program": "WBGCASH",
+          "line": 163,
+          "statement": "PERFORM WRITE-LOG-MSG THRU WRITE-LOG-MSG-EXIT"
+        },
+        {
+          "program": "WBGCASH",
+          "line": 442,
+          "statement": "EXEC CICS WRITEQ TD QUEUE('CSMT') FROM(LOG-MSG) LENGTH(HW-LENGTH) NOHANDLE END-EXEC"
+        }
+      ],
+      "evidence": "The SSN from ACCOUNT-RECORD is included in the log message via CICS WRITEQ TD.",
+      "analysed_program": "WBGCASH",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "ACCOUNT-SSN",
+      "pii_category": "identifier",
+      "source_program": "WBGCASH",
+      "source_copybook": "",
+      "source_line": 39,
+      "sink_program": "WBGCASH",
+      "sink_line": 442,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "WBGCASH",
+          "line": 196,
+          "statement": "MOVE IA-SSN TO SSN OF ACCT-REC-KEY."
+        },
+        {
+          "program": "WBGCASH",
+          "line": 198,
+          "statement": "EXEC CICS READ DATASET(WBACCTDB-DD) INTO(ACCOUNT-RECORD) LENGTH(LENGTH OF ACCOUNT-RECORD) RIDFLD(ACCT-REC-KEY) KEYLENGTH(LENGTH OF ACCT-REC-KEY) RESP(RESP-CODE) UPDATE END-EXEC."
+        },
+        {
+          "program": "WBGCASH",
+          "line": 245,
+          "statement": "MOVE SPACES TO LOG-MSG-BUFFER."
+        },
+        {
+          "program": "WBGCASH",
+          "line": 246,
+          "statement": "MOVE RESP-CODE TO EDIT-NUM."
+        },
+        {
+          "program": "WBGCASH",
+          "line": 247,
+          "statement": "STRING 'I/O error read update on  Accounts: RESP-CODE=' DELIMITED SIZE EDIT-NUM DELIMITED SIZE INTO LOG-MSG-BUFFER"
+        },
+        {
+          "program": "WBGCASH",
+          "line": 252,
+          "statement": "PERFORM WRITE-LOG-MSG THRU WRITE-LOG-MSG-EXIT"
+        },
+        {
+          "program": "WBGCASH",
+          "line": 442,
+          "statement": "EXEC CICS WRITEQ TD QUEUE('CSMT') FROM(LOG-MSG) LENGTH(HW-LENGTH) NOHANDLE END-EXEC"
+        }
+      ],
+      "evidence": "The SSN from ACCOUNT-RECORD is included in the log message via CICS WRITEQ TD in case of an I/O error.",
+      "analysed_program": "WBGCASH",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "ACCOUNT-SSN",
+      "pii_category": "identifier",
+      "source_program": "WBGCASH",
+      "source_copybook": "",
+      "source_line": 39,
+      "sink_program": "WBGCASH",
+      "sink_line": 442,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "WBGCASH",
+          "line": 196,
+          "statement": "MOVE IA-SSN TO SSN OF ACCT-REC-KEY."
+        },
+        {
+          "program": "WBGCASH",
+          "line": 198,
+          "statement": "EXEC CICS READ DATASET(WBACCTDB-DD) INTO(ACCOUNT-RECORD) LENGTH(LENGTH OF ACCOUNT-RECORD) RIDFLD(ACCT-REC-KEY) KEYLENGTH(LENGTH OF ACCT-REC-KEY) RESP(RESP-CODE) UPDATE END-EXEC."
+        },
+        {
+          "program": "WBGCASH",
+          "line": 258,
+          "statement": "MOVE SPACES TO LOG-MSG-BUFFER."
+        },
+        {
+          "program": "WBGCASH",
+          "line": 259,
+          "statement": "MOVE RESP-CODE TO EDIT-NUM."
+        },
+        {
+          "program": "WBGCASH",
+          "line": 260,
+          "statement": "MOVE 'Account file not open' TO LOG-MSG-BUFFER."
+        },
+        {
+          "program": "WBGCASH",
+          "line": 261,
+          "statement": "PERFORM WRITE-LOG-MSG THRU WRITE-LOG-MSG-EXIT"
+        },
+        {
+          "program": "WBGCASH",
+          "line": 442,
+          "statement": "EXEC CICS WRITEQ TD QUEUE('CSMT') FROM(LOG-MSG) LENGTH(HW-LENGTH) NOHANDLE END-EXEC"
+        }
+      ],
+      "evidence": "The SSN from ACCOUNT-RECORD is included in the log message via CICS WRITEQ TD when the account file is not open.",
+      "analysed_program": "WBGCASH",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "ACCOUNT-SSN",
+      "pii_category": "identifier",
+      "source_program": "WBGCASH",
+      "source_copybook": "",
+      "source_line": 39,
+      "sink_program": "WBGCASH",
+      "sink_line": 442,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "WBGCASH",
+          "line": 196,
+          "statement": "MOVE IA-SSN TO SSN OF ACCT-REC-KEY."
+        },
+        {
+          "program": "WBGCASH",
+          "line": 198,
+          "statement": "EXEC CICS READ DATASET(WBACCTDB-DD) INTO(ACCOUNT-RECORD) LENGTH(LENGTH OF ACCOUNT-RECORD) RIDFLD(ACCT-REC-KEY) KEYLENGTH(LENGTH OF ACCT-REC-KEY) RESP(RESP-CODE) UPDATE END-EXEC."
+        },
+        {
+          "program": "WBGCASH",
+          "line": 290,
+          "statement": "MOVE SPACES TO LOG-MSG-BUFFER."
+        },
+        {
+          "program": "WBGCASH",
+          "line": 291,
+          "statement": "MOVE RESP-CODE TO EDIT-NUM."
+        },
+        {
+          "program": "WBGCASH",
+          "line": 292,
+          "statement": "STRING 'I/O error update on  Accounts: RESP-CODE=' DELIMITED SIZE EDIT-NUM DELIMITED SIZE INTO LOG-MSG-BUFFER"
+        },
+        {
+          "program": "WBGCASH",
+          "line": 297,
+          "statement": "PERFORM WRITE-LOG-MSG THRU WRITE-LOG-MSG-EXIT"
+        },
+        {
+          "program": "WBGCASH",
+          "line": 442,
+          "statement": "EXEC CICS WRITEQ TD QUEUE('CSMT') FROM(LOG-MSG) LENGTH(HW-LENGTH) NOHANDLE END-EXEC"
+        }
+      ],
+      "evidence": "The SSN from ACCOUNT-RECORD is included in the log message via CICS WRITEQ TD in case of an I/O error during update.",
+      "analysed_program": "WBGCASH",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "IA-SSN",
+      "pii_category": "identifier",
+      "source_program": "WBGETACC",
+      "source_copybook": "",
+      "source_line": 82,
+      "sink_program": "WBGETACC",
+      "sink_line": 156,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "WBGETACC",
+          "line": 128,
+          "statement": "EXEC CICS RECEIVE INTO(INPUT-AREA)"
+        },
+        {
+          "program": "WBGETACC",
+          "line": 152,
+          "statement": "STRING 'Input Area:' DELIMITED SIZE INPUT-AREA DELIMITED SIZE INTO LOG-MSG-BUFFER"
+        },
+        {
+          "program": "WBGETACC",
+          "line": 156,
+          "statement": "PERFORM WRITE-LOG-MSG THRU WRITE-LOG-MSG-EXIT"
+        }
+      ],
+      "evidence": "The SSN from IA-SSN is included in the log message buffer and written to a queue for logging.",
+      "analysed_program": "WBGETACC",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "ACCOUNT-SSN",
+      "pii_category": "identifier",
+      "source_program": "WBGETACC",
+      "source_copybook": "",
+      "source_line": 39,
+      "sink_program": "WBGETACC",
+      "sink_line": 225,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "WBGETACC",
+          "line": 208,
+          "statement": "EXEC CICS READNEXT DATASET(WBACCTDB-DD) INTO(ACCOUNT-RECORD) LENGTH(LENGTH OF ACCOUNT-RECORD) RIDFLD(ACCT-REC-KEY) KEYLENGTH(LENGTH OF ACCT-REC-KEY) RESP(RESP-CODE) END-EXEC"
+        },
+        {
+          "program": "WBGETACC",
+          "line": 220,
+          "statement": "IF ACCOUNT-SSN = IA-SSN THEN"
+        },
+        {
+          "program": "WBGETACC",
+          "line": 225,
+          "statement": "MOVE ACCOUNT-NUMBER TO OA-AI-NUM(CNT-OF-ACCTS)"
+        }
+      ],
+      "evidence": "The SSN from ACCOUNT-SSN is compared with IA-SSN and then the account number is moved to the output area, which is sent to another program or service.",
+      "analysed_program": "WBGETACC",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "ACCOUNT-SSN",
+      "pii_category": "identifier",
+      "source_program": "WBGETACC",
+      "source_copybook": "",
+      "source_line": 39,
+      "sink_program": "WBGETACC",
+      "sink_line": 246,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "WBGETACC",
+          "line": 208,
+          "statement": "EXEC CICS READNEXT DATASET(WBACCTDB-DD) INTO(ACCOUNT-RECORD) LENGTH(LENGTH OF ACCOUNT-RECORD) RIDFLD(ACCT-REC-KEY) KEYLENGTH(LENGTH OF ACCT-REC-KEY) RESP(RESP-CODE) END-EXEC"
+        },
+        {
+          "program": "WBGETACC",
+          "line": 229,
+          "statement": "ELSE"
+        },
+        {
+          "program": "WBGETACC",
+          "line": 242,
+          "statement": "STRING 'Account number not found: ' DELIMITED SIZE ACCOUNT-NUMBER DELIMITED SIZE INTO LOG-MSG-BUFFER"
+        },
+        {
+          "program": "WBGETACC",
+          "line": 246,
+          "statement": "PERFORM WRITE-LOG-MSG THRU WRITE-LOG-MSG-EXIT"
+        }
+      ],
+      "evidence": "The SSN from ACCOUNT-SSN is used to determine if the account number is not found, and this information is logged.",
+      "analysed_program": "WBGETACC",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "ACCOUNT-SSN",
+      "pii_category": "identifier",
+      "source_program": "WBGETACC",
+      "source_copybook": "",
+      "source_line": 39,
+      "sink_program": "WBGETACC",
+      "sink_line": 255,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "WBGETACC",
+          "line": 208,
+          "statement": "EXEC CICS READNEXT DATASET(WBACCTDB-DD) INTO(ACCOUNT-RECORD) LENGTH(LENGTH OF ACCOUNT-RECORD) RIDFLD(ACCT-REC-KEY) KEYLENGTH(LENGTH OF ACCT-REC-KEY) RESP(RESP-CODE) END-EXEC"
+        },
+        {
+          "program": "WBGETACC",
+          "line": 235,
+          "statement": "WHEN OTHER"
+        },
+        {
+          "program": "WBGETACC",
+          "line": 254,
+          "statement": "MOVE RESP-CODE TO EDIT-NUM"
+        },
+        {
+          "program": "WBGETACC",
+          "line": 255,
+          "statement": "STRING 'I/O error reading Accounts file: Response code=' DELIMITED SIZE EDIT-NUM DELIMITED SIZE INTO LOG-MSG-BUFFER"
+        },
+        {
+          "program": "WBGETACC",
+          "line": 259,
+          "statement": "PERFORM WRITE-LOG-MSG THRU WRITE-LOG-MSG-EXIT"
+        }
+      ],
+      "evidence": "The SSN from ACCOUNT-SSN is involved in an I/O error scenario, and the response code is logged.",
+      "analysed_program": "WBGETACC",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "ACCOUNT-SSN",
+      "pii_category": "identifier",
+      "source_program": "WBGETACC",
+      "source_copybook": "",
+      "source_line": 39,
+      "sink_program": "WBGETACC",
+      "sink_line": 266,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "WBGETACC",
+          "line": 186,
+          "statement": "EXEC CICS STARTBR DATASET(WBACCTDB-DD) RIDFLD(ACCT-REC-KEY) KEYLENGTH(LENGTH OF SSN OF ACCT-REC-KEY) GENERIC RESP(RESP-CODE) END-EXEC"
+        },
+        {
+          "program": "WBGETACC",
+          "line": 204,
+          "statement": "WHEN OTHER"
+        },
+        {
+          "program": "WBGETACC",
+          "line": 266,
+          "statement": "STRING 'I/O error startbr Accounts file: Response code=' DELIMITED SIZE EDIT-NUM DELIMITED SIZE INTO LOG-MSG-BUFFER"
+        },
+        {
+          "program": "WBGETACC",
+          "line": 271,
+          "statement": "PERFORM WRITE-LOG-MSG THRU WRITE-LOG-MSG-EXIT"
+        }
+      ],
+      "evidence": "The SSN from ACCOUNT-SSN is involved in an I/O error during startbr, and the response code is logged.",
+      "analysed_program": "WBGETACC",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "IA-SSN",
+      "pii_category": "identifiers",
+      "source_program": "WBGETBAL",
+      "source_copybook": "",
+      "source_line": 83,
+      "sink_program": "WBGETBAL",
+      "sink_line": 175,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "WBGETBAL",
+          "line": 125,
+          "statement": "EXEC CICS RECEIVE INTO(INPUT-AREA)"
+        },
+        {
+          "program": "WBGETBAL",
+          "line": 175,
+          "statement": "MOVE IA-SSN TO SSN OF ACCT-REC-KEY"
+        }
+      ],
+      "evidence": "The SSN from the input area is moved to the ACCT-REC-KEY for use in a CICS READ operation.",
+      "analysed_program": "WBGETBAL",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "IA-ACCT-NUM",
+      "pii_category": "identifiers",
+      "source_program": "WBGETBAL",
+      "source_copybook": "",
+      "source_line": 82,
+      "sink_program": "WBGETBAL",
+      "sink_line": 176,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "WBGETBAL",
+          "line": 125,
+          "statement": "EXEC CICS RECEIVE INTO(INPUT-AREA)"
+        },
+        {
+          "program": "WBGETBAL",
+          "line": 176,
+          "statement": "MOVE IA-ACCT-NUM TO NUM OF ACCT-REC-KEY"
+        }
+      ],
+      "evidence": "The account number from the input area is moved to the ACCT-REC-KEY for use in a CICS READ operation.",
+      "analysed_program": "WBGETBAL",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "ACCOUNT-SSN",
+      "pii_category": "identifiers",
+      "source_program": "WBGETBAL",
+      "source_copybook": "",
+      "source_line": 39,
+      "sink_program": "WBGETBAL",
+      "sink_line": 222,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "WBGETBAL",
+          "line": 178,
+          "statement": "EXEC CICS READ"
+        },
+        {
+          "program": "WBGETBAL",
+          "line": 222,
+          "statement": "STRING 'Account number not found: ' DELIMITED SIZE"
+        }
+      ],
+      "evidence": "The SSN from the account record is included in a log message when an account is not found.",
+      "analysed_program": "WBGETBAL",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "ACCOUNT-NUMBER",
+      "pii_category": "identifiers",
+      "source_program": "WBGETBAL",
+      "source_copybook": "",
+      "source_line": 40,
+      "sink_program": "WBGETBAL",
+      "sink_line": 222,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "WBGETBAL",
+          "line": 178,
+          "statement": "EXEC CICS READ"
+        },
+        {
+          "program": "WBGETBAL",
+          "line": 222,
+          "statement": "STRING 'Account number not found: ' DELIMITED SIZE"
+        }
+      ],
+      "evidence": "The account number from the account record is included in a log message when an account is not found.",
+      "analysed_program": "WBGETBAL",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "LOG-MSG-BUFFER",
+      "pii_category": "other",
+      "source_program": "WBGETBAL",
+      "source_copybook": "",
+      "source_line": 152,
+      "sink_program": "WBGETBAL",
+      "sink_line": 331,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "WBGETBAL",
+          "line": 152,
+          "statement": "PERFORM WRITE-LOG-MSG THRU WRITE-LOG-MSG-EXIT"
+        },
+        {
+          "program": "WBGETBAL",
+          "line": 331,
+          "statement": "EXEC CICS WRITEQ TD QUEUE('CSMT')"
+        }
+      ],
+      "evidence": "The contents of LOG-MSG-BUFFER, which may include personal data, are written to a CICS queue for logging.",
+      "analysed_program": "WBGETBAL",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "LOG-MSG-BUFFER",
+      "pii_category": "other",
+      "source_program": "WBGETBAL",
+      "source_copybook": "",
+      "source_line": 190,
+      "sink_program": "WBGETBAL",
+      "sink_line": 331,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "WBGETBAL",
+          "line": 190,
+          "statement": "PERFORM WRITE-LOG-MSG THRU WRITE-LOG-MSG-EXIT"
+        },
+        {
+          "program": "WBGETBAL",
+          "line": 331,
+          "statement": "EXEC CICS WRITEQ TD QUEUE('CSMT')"
+        }
+      ],
+      "evidence": "The contents of LOG-MSG-BUFFER, which may include personal data, are written to a CICS queue for logging.",
+      "analysed_program": "WBGETBAL",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "LOG-MSG-BUFFER",
+      "pii_category": "other",
+      "source_program": "WBGETBAL",
+      "source_copybook": "",
+      "source_line": 214,
+      "sink_program": "WBGETBAL",
+      "sink_line": 331,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "WBGETBAL",
+          "line": 214,
+          "statement": "PERFORM WRITE-LOG-MSG THRU WRITE-LOG-MSG-EXIT"
+        },
+        {
+          "program": "WBGETBAL",
+          "line": 331,
+          "statement": "EXEC CICS WRITEQ TD QUEUE('CSMT')"
+        }
+      ],
+      "evidence": "The contents of LOG-MSG-BUFFER, which may include personal data, are written to a CICS queue for logging.",
+      "analysed_program": "WBGETBAL",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "LOG-MSG-BUFFER",
+      "pii_category": "other",
+      "source_program": "WBGETBAL",
+      "source_copybook": "",
+      "source_line": 225,
+      "sink_program": "WBGETBAL",
+      "sink_line": 331,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "WBGETBAL",
+          "line": 225,
+          "statement": "PERFORM WRITE-LOG-MSG THRU WRITE-LOG-MSG-EXIT"
+        },
+        {
+          "program": "WBGETBAL",
+          "line": 331,
+          "statement": "EXEC CICS WRITEQ TD QUEUE('CSMT')"
+        }
+      ],
+      "evidence": "The contents of LOG-MSG-BUFFER, which may include personal data, are written to a CICS queue for logging.",
+      "analysed_program": "WBGETBAL",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "LOG-MSG-BUFFER",
+      "pii_category": "other",
+      "source_program": "WBGETBAL",
+      "source_copybook": "",
+      "source_line": 238,
+      "sink_program": "WBGETBAL",
+      "sink_line": 331,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "WBGETBAL",
+          "line": 238,
+          "statement": "PERFORM WRITE-LOG-MSG THRU WRITE-LOG-MSG-EXIT"
+        },
+        {
+          "program": "WBGETBAL",
+          "line": 331,
+          "statement": "EXEC CICS WRITEQ TD QUEUE('CSMT')"
+        }
+      ],
+      "evidence": "The contents of LOG-MSG-BUFFER, which may include personal data, are written to a CICS queue for logging.",
+      "analysed_program": "WBGETBAL",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "LOG-MSG-BUFFER",
+      "pii_category": "other",
+      "source_program": "WBGETBAL",
+      "source_copybook": "",
+      "source_line": 249,
+      "sink_program": "WBGETBAL",
+      "sink_line": 331,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "WBGETBAL",
+          "line": 249,
+          "statement": "PERFORM WRITE-LOG-MSG THRU WRITE-LOG-MSG-EXIT"
+        },
+        {
+          "program": "WBGETBAL",
+          "line": 331,
+          "statement": "EXEC CICS WRITEQ TD QUEUE('CSMT')"
+        }
+      ],
+      "evidence": "The contents of LOG-MSG-BUFFER, which may include personal data, are written to a CICS queue for logging.",
+      "analysed_program": "WBGETBAL",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "LOG-MSG-BUFFER",
+      "pii_category": "other",
+      "source_program": "WBGETBAL",
+      "source_copybook": "",
+      "source_line": 265,
+      "sink_program": "WBGETBAL",
+      "sink_line": 331,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "WBGETBAL",
+          "line": 265,
+          "statement": "PERFORM WRITE-LOG-MSG THRU WRITE-LOG-MSG-EXIT"
+        },
+        {
+          "program": "WBGETBAL",
+          "line": 331,
+          "statement": "EXEC CICS WRITEQ TD QUEUE('CSMT')"
+        }
+      ],
+      "evidence": "The contents of LOG-MSG-BUFFER, which may include personal data, are written to a CICS queue for logging.",
+      "analysed_program": "WBGETBAL",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "LOG-MSG-BUFFER",
+      "pii_category": "other",
+      "source_program": "WBGETBAL",
+      "source_copybook": "",
+      "source_line": 281,
+      "sink_program": "WBGETBAL",
+      "sink_line": 331,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "WBGETBAL",
+          "line": 281,
+          "statement": "PERFORM WRITE-LOG-MSG THRU WRITE-LOG-MSG-EXIT"
+        },
+        {
+          "program": "WBGETBAL",
+          "line": 331,
+          "statement": "EXEC CICS WRITEQ TD QUEUE('CSMT')"
+        }
+      ],
+      "evidence": "The contents of LOG-MSG-BUFFER, which may include personal data, are written to a CICS queue for logging.",
+      "analysed_program": "WBGETBAL",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "LOG-MSG-BUFFER",
+      "pii_category": "other",
+      "source_program": "WBGETBAL",
+      "source_copybook": "",
+      "source_line": 299,
+      "sink_program": "WBGETBAL",
+      "sink_line": 331,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "WBGETBAL",
+          "line": 299,
+          "statement": "PERFORM WRITE-LOG-MSG THRU WRITE-LOG-MSG-EXIT"
+        },
+        {
+          "program": "WBGETBAL",
+          "line": 331,
+          "statement": "EXEC CICS WRITEQ TD QUEUE('CSMT')"
+        }
+      ],
+      "evidence": "The contents of LOG-MSG-BUFFER, which may include personal data, are written to a CICS queue for logging.",
+      "analysed_program": "WBGETBAL",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "LOG-MSG-BUFFER",
+      "pii_category": "other",
+      "source_program": "WBGETBAL",
+      "source_copybook": "",
+      "source_line": 309,
+      "sink_program": "WBGETBAL",
+      "sink_line": 331,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "WBGETBAL",
+          "line": 309,
+          "statement": "PERFORM WRITE-LOG-MSG THRU WRITE-LOG-MSG-EXIT"
+        },
+        {
+          "program": "WBGETBAL",
+          "line": 331,
+          "statement": "EXEC CICS WRITEQ TD QUEUE('CSMT')"
+        }
+      ],
+      "evidence": "The contents of LOG-MSG-BUFFER, which may include personal data, are written to a CICS queue for logging.",
+      "analysed_program": "WBGETBAL",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "LOG-MSG-BUFFER",
+      "pii_category": "other",
+      "source_program": "WBGETBAL",
+      "source_copybook": "",
+      "source_line": 317,
+      "sink_program": "WBGETBAL",
+      "sink_line": 331,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "WBGETBAL",
+          "line": 317,
+          "statement": "PERFORM WRITE-LOG-MSG THRU WRITE-LOG-MSG-EXIT"
+        },
+        {
+          "program": "WBGETBAL",
+          "line": 331,
+          "statement": "EXEC CICS WRITEQ TD QUEUE('CSMT')"
+        }
+      ],
+      "evidence": "The contents of LOG-MSG-BUFFER, which may include personal data, are written to a CICS queue for logging.",
+      "analysed_program": "WBGETBAL",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "LOG-MSG-BUFFER",
+      "pii_category": "other",
+      "source_program": "WBGETBAL",
+      "source_copybook": "",
+      "source_line": 333,
+      "sink_program": "WBGETBAL",
+      "sink_line": 331,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "WBGETBAL",
+          "line": 333,
+          "statement": "PERFORM WRITE-LOG-MSG THRU WRITE-LOG-MSG-EXIT"
+        },
+        {
+          "program": "WBGETBAL",
+          "line": 331,
+          "statement": "EXEC CICS WRITEQ TD QUEUE('CSMT')"
+        }
+      ],
+      "evidence": "The contents of LOG-MSG-BUFFER, which may include personal data, are written to a CICS queue for logging.",
+      "analysed_program": "WBGETBAL",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "IA-SSN",
+      "pii_category": "identifier",
+      "source_program": "WBGSTMT",
+      "source_copybook": "",
+      "source_line": 82,
+      "sink_program": "WBGSTMT",
+      "sink_line": 127,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "WBGSTMT",
+          "line": 136,
+          "statement": "EXEC CICS RECEIVE INTO(INPUT-AREA)"
+        },
+        {
+          "program": "WBGSTMT",
+          "line": 160,
+          "statement": "STRING 'Input Area:' DELIMITED SIZE"
+        },
+        {
+          "program": "WBGSTMT",
+          "line": 164,
+          "statement": "PERFORM WRITE-LOG-MSG THRU WRITE-LOG-MSG-EXIT"
+        }
+      ],
+      "evidence": "The SSN from INPUT-AREA is moved to LOG-MSG-BUFFER and then logged via WRITEQ.",
+      "analysed_program": "WBGSTMT",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "TXN-SSN",
+      "pii_category": "identifier",
+      "source_program": "WBGSTMT",
+      "source_copybook": "",
+      "source_line": 68,
+      "sink_program": "WBGSTMT",
+      "sink_line": 127,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "WBGSTMT",
+          "line": 242,
+          "statement": "EXEC CICS READNEXT"
+        },
+        {
+          "program": "WBGSTMT",
+          "line": 276,
+          "statement": "MOVE TXN-AMOUNT TO OA-TD-AMOUNT(OA-CNT)"
+        },
+        {
+          "program": "WBGSTMT",
+          "line": 300,
+          "statement": "MOVE SPACES TO LOG-MSG-BUFFER"
+        },
+        {
+          "program": "WBGSTMT",
+          "line": 307,
+          "statement": "PERFORM WRITE-LOG-MSG THRU WRITE-LOG-MSG-EXIT"
+        }
+      ],
+      "evidence": "The SSN from TXN-DETAILS is included in the log message when an I/O error occurs.",
+      "analysed_program": "WBGSTMT",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "IA-SSN",
+      "pii_category": "identifier",
+      "source_program": "WBGSTMT",
+      "source_copybook": "",
+      "source_line": 82,
+      "sink_program": "WBGSTMT",
+      "sink_line": 127,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "WBGSTMT",
+          "line": 198,
+          "statement": "MOVE IA-SSN TO SSN OF TXN-REC-KEY"
+        },
+        {
+          "program": "WBGSTMT",
+          "line": 300,
+          "statement": "MOVE SPACES TO LOG-MSG-BUFFER"
+        },
+        {
+          "program": "WBGSTMT",
+          "line": 307,
+          "statement": "PERFORM WRITE-LOG-MSG THRU WRITE-LOG-MSG-EXIT"
+        }
+      ],
+      "evidence": "The SSN from INPUT-AREA is included in the log message when an I/O error occurs during startbr.",
+      "analysed_program": "WBGSTMT",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "IA-SSN",
+      "pii_category": "identifier",
+      "source_program": "WBGSTMT",
+      "source_copybook": "",
+      "source_line": 82,
+      "sink_program": "WBGSTMT",
+      "sink_line": 127,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "WBGSTMT",
+          "line": 219,
+          "statement": "MOVE IA-SSN TO SSN OF TXN-REC-KEY"
+        },
+        {
+          "program": "WBGSTMT",
+          "line": 300,
+          "statement": "MOVE SPACES TO LOG-MSG-BUFFER"
+        },
+        {
+          "program": "WBGSTMT",
+          "line": 307,
+          "statement": "PERFORM WRITE-LOG-MSG THRU WRITE-LOG-MSG-EXIT"
+        }
+      ],
+      "evidence": "The SSN from INPUT-AREA is included in the log message when an I/O error occurs during startbr with specific key fields.",
+      "analysed_program": "WBGSTMT",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "TXN-SSN",
+      "pii_category": "identifier",
+      "source_program": "WBGSTMT",
+      "source_copybook": "",
+      "source_line": 68,
+      "sink_program": "WBGSTMT",
+      "sink_line": 127,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "WBGSTMT",
+          "line": 242,
+          "statement": "EXEC CICS READNEXT"
+        },
+        {
+          "program": "WBGSTMT",
+          "line": 276,
+          "statement": "MOVE TXN-AMOUNT TO OA-TD-AMOUNT(OA-CNT)"
+        },
+        {
+          "program": "WBGSTMT",
+          "line": 324,
+          "statement": "MOVE SPACES TO LOG-MSG-BUFFER"
+        },
+        {
+          "program": "WBGSTMT",
+          "line": 331,
+          "statement": "PERFORM WRITE-LOG-MSG THRU WRITE-LOG-MSG-EXIT"
+        }
+      ],
+      "evidence": "The SSN from TXN-DETAILS is included in the log message when an I/O error occurs during startbr with specific key fields.",
+      "analysed_program": "WBGSTMT",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "TXN-SSN",
+      "pii_category": "identifier",
+      "source_program": "WBGSTMT",
+      "source_copybook": "",
+      "source_line": 68,
+      "sink_program": "WBGSTMT",
+      "sink_line": 127,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "WBGSTMT",
+          "line": 242,
+          "statement": "EXEC CICS READNEXT"
+        },
+        {
+          "program": "WBGSTMT",
+          "line": 276,
+          "statement": "MOVE TXN-AMOUNT TO OA-TD-AMOUNT(OA-CNT)"
+        },
+        {
+          "program": "WBGSTMT",
+          "line": 339,
+          "statement": "MOVE SPACES TO OA-LR-ACCT-NUM"
+        }
+      ],
+      "evidence": "The SSN from TXN-DETAILS is included in the log message when an endfile condition occurs during readnext.",
+      "analysed_program": "WBGSTMT",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "TXN-SSN",
+      "pii_category": "identifier",
+      "source_program": "WBGSTMT",
+      "source_copybook": "",
+      "source_line": 68,
+      "sink_program": "WBGSTMT",
+      "sink_line": 127,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "WBGSTMT",
+          "line": 242,
+          "statement": "EXEC CICS READNEXT"
+        },
+        {
+          "program": "WBGSTMT",
+          "line": 276,
+          "statement": "MOVE TXN-AMOUNT TO OA-TD-AMOUNT(OA-CNT)"
+        },
+        {
+          "program": "WBGSTMT",
+          "line": 356,
+          "statement": "MOVE 'Receive Condition: EODS' to LOG-MSG-BUFFER"
+        },
+        {
+          "program": "WBGSTMT",
+          "line": 357,
+          "statement": "PERFORM WRITE-LOG-MSG THRU WRITE-LOG-MSG-EXIT"
+        }
+      ],
+      "evidence": "The SSN from TXN-DETAILS is included in the log message when a receive condition EODS occurs.",
+      "analysed_program": "WBGSTMT",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "TXN-SSN",
+      "pii_category": "identifier",
+      "source_program": "WBGSTMT",
+      "source_copybook": "",
+      "source_line": 68,
+      "sink_program": "WBGSTMT",
+      "sink_line": 127,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "WBGSTMT",
+          "line": 242,
+          "statement": "EXEC CICS READNEXT"
+        },
+        {
+          "program": "WBGSTMT",
+          "line": 276,
+          "statement": "MOVE TXN-AMOUNT TO OA-TD-AMOUNT(OA-CNT)"
+        },
+        {
+          "program": "WBGSTMT",
+          "line": 372,
+          "statement": "MOVE 'Receive Condition: LENGERR' to LOG-MSG-BUFFER"
+        },
+        {
+          "program": "WBGSTMT",
+          "line": 373,
+          "statement": "PERFORM WRITE-LOG-MSG THRU WRITE-LOG-MSG-EXIT"
+        }
+      ],
+      "evidence": "The SSN from TXN-DETAILS is included in the log message when a receive condition LENGERR occurs.",
+      "analysed_program": "WBGSTMT",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "TXN-SSN",
+      "pii_category": "identifier",
+      "source_program": "WBGSTMT",
+      "source_copybook": "",
+      "source_line": 68,
+      "sink_program": "WBGSTMT",
+      "sink_line": 127,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "WBGSTMT",
+          "line": 242,
+          "statement": "EXEC CICS READNEXT"
+        },
+        {
+          "program": "WBGSTMT",
+          "line": 276,
+          "statement": "MOVE TXN-AMOUNT TO OA-TD-AMOUNT(OA-CNT)"
+        },
+        {
+          "program": "WBGSTMT",
+          "line": 380,
+          "statement": "MOVE 'Receive Condition: INBFMH' to LOG-MSG-BUFFER"
+        },
+        {
+          "program": "WBGSTMT",
+          "line": 381,
+          "statement": "PERFORM WRITE-LOG-MSG THRU WRITE-LOG-MSG-EXIT"
+        }
+      ],
+      "evidence": "The SSN from TXN-DETAILS is included in the log message when a receive condition INBFMH occurs.",
+      "analysed_program": "WBGSTMT",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "TXN-SSN",
+      "pii_category": "identifier",
+      "source_program": "WBGSTMT",
+      "source_copybook": "",
+      "source_line": 68,
+      "sink_program": "WBGSTMT",
+      "sink_line": 127,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "WBGSTMT",
+          "line": 242,
+          "statement": "EXEC CICS READNEXT"
+        },
+        {
+          "program": "WBGSTMT",
+          "line": 276,
+          "statement": "MOVE TXN-AMOUNT TO OA-TD-AMOUNT(OA-CNT)"
+        },
+        {
+          "program": "WBGSTMT",
+          "line": 388,
+          "statement": "MOVE 'Receive Condition: SIGNAL' to LOG-MSG-BUFFER"
+        },
+        {
+          "program": "WBGSTMT",
+          "line": 389,
+          "statement": "PERFORM WRITE-LOG-MSG THRU WRITE-LOG-MSG-EXIT"
+        }
+      ],
+      "evidence": "The SSN from TXN-DETAILS is included in the log message when a receive condition SIGNAL occurs.",
+      "analysed_program": "WBGSTMT",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "TXN-SSN",
+      "pii_category": "identifier",
+      "source_program": "WBGSTMT",
+      "source_copybook": "",
+      "source_line": 68,
+      "sink_program": "WBGSTMT",
+      "sink_line": 127,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "WBGSTMT",
+          "line": 242,
+          "statement": "EXEC CICS READNEXT"
+        },
+        {
+          "program": "WBGSTMT",
+          "line": 276,
+          "statement": "MOVE TXN-AMOUNT TO OA-TD-AMOUNT(OA-CNT)"
+        },
+        {
+          "program": "WBGSTMT",
+          "line": 396,
+          "statement": "MOVE RESP-CODE TO EDIT-NUM"
+        },
+        {
+          "program": "WBGSTMT",
+          "line": 399,
+          "statement": "END-STRING"
+        },
+        {
+          "program": "WBGSTMT",
+          "line": 401,
+          "statement": "PERFORM WRITE-LOG-MSG THRU WRITE-LOG-MSG-EXIT"
+        }
+      ],
+      "evidence": "The SSN from TXN-DETAILS is included in the log message when a receive error occurs.",
+      "analysed_program": "WBGSTMT",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "TXN-SSN",
+      "pii_category": "identifier",
+      "source_program": "WBGSTMT",
+      "source_copybook": "",
+      "source_line": 68,
+      "sink_program": "WBGSTMT",
+      "sink_line": 127,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "WBGSTMT",
+          "line": 242,
+          "statement": "EXEC CICS READNEXT"
+        },
+        {
+          "program": "WBGSTMT",
+          "line": 276,
+          "statement": "MOVE TXN-AMOUNT TO OA-TD-AMOUNT(OA-CNT)"
+        },
+        {
+          "program": "WBGSTMT",
+          "line": 408,
+          "statement": "MOVE 'Send Condition: SIGNAL' to LOG-MSG-BUFFER"
+        },
+        {
+          "program": "WBGSTMT",
+          "line": 409,
+          "statement": "PERFORM WRITE-LOG-MSG THRU WRITE-LOG-MSG-EXIT"
+        }
+      ],
+      "evidence": "The SSN from TXN-DETAILS is included in the log message when a send condition SIGNAL occurs.",
+      "analysed_program": "WBGSTMT",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "TXN-SSN",
+      "pii_category": "identifier",
+      "source_program": "WBGSTMT",
+      "source_copybook": "",
+      "source_line": 68,
+      "sink_program": "WBGSTMT",
+      "sink_line": 127,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "WBGSTMT",
+          "line": 242,
+          "statement": "EXEC CICS READNEXT"
+        },
+        {
+          "program": "WBGSTMT",
+          "line": 276,
+          "statement": "MOVE TXN-AMOUNT TO OA-TD-AMOUNT(OA-CNT)"
+        },
+        {
+          "program": "WBGSTMT",
+          "line": 416,
+          "statement": "MOVE 'Send Condition: TERMERR' to LOG-MSG-BUFFER"
+        },
+        {
+          "program": "WBGSTMT",
+          "line": 417,
+          "statement": "PERFORM WRITE-LOG-MSG THRU WRITE-LOG-MSG-EXIT"
+        }
+      ],
+      "evidence": "The SSN from TXN-DETAILS is included in the log message when a send condition TERMERR occurs.",
+      "analysed_program": "WBGSTMT",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "TXN-SSN",
+      "pii_category": "identifier",
+      "source_program": "WBGSTMT",
+      "source_copybook": "",
+      "source_line": 68,
+      "sink_program": "WBGSTMT",
+      "sink_line": 127,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "WBGSTMT",
+          "line": 242,
+          "statement": "EXEC CICS READNEXT"
+        },
+        {
+          "program": "WBGSTMT",
+          "line": 276,
+          "statement": "MOVE TXN-AMOUNT TO OA-TD-AMOUNT(OA-CNT)"
+        },
+        {
+          "program": "WBGSTMT",
+          "line": 426,
+          "statement": "WRITE-LOG-MSG."
+        },
+        {
+          "program": "WBGSTMT",
+          "line": 428,
+          "statement": "EXEC CICS WRITEQ TD QUEUE('CSMT')"
+        },
+        {
+          "program": "WBGSTMT",
+          "line": 434,
+          "statement": "END-EXEC"
+        }
+      ],
+      "evidence": "The SSN from TXN-DETAILS is included in the log message when logging is enabled.",
+      "analysed_program": "WBGSTMT",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-SSN",
+      "pii_category": "account or card numbers",
+      "source_program": "WBVALUSR",
+      "source_copybook": "",
+      "source_line": 25,
+      "sink_program": "WBVALUSR",
+      "sink_line": 152,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "WBVALUSR",
+          "line": 25,
+          "statement": "05 CUSTOMER-SSN PIC X(9)."
+        },
+        {
+          "program": "WBVALUSR",
+          "line": 152,
+          "statement": "STRING 'Input Area:' DELIMITED SIZE INPUT-AREA DELIMITED SIZE INTO LOG-MSG-BUFFER END-STRING."
+        }
+      ],
+      "evidence": "The CUSTOMER-SSN field is included in the LOG-MSG-BUFFER which is then logged via WRITE-LOG-MSG.",
+      "analysed_program": "WBVALUSR",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-NAME",
+      "pii_category": "names",
+      "source_program": "WBVALUSR",
+      "source_copybook": "",
+      "source_line": 24,
+      "sink_program": "WBVALUSR",
+      "sink_line": 152,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "WBVALUSR",
+          "line": 24,
+          "statement": "05 CUSTOMER-NAME PIC X(30)."
+        },
+        {
+          "program": "WBVALUSR",
+          "line": 152,
+          "statement": "STRING 'Input Area:' DELIMITED SIZE INPUT-AREA DELIMITED SIZE INTO LOG-MSG-BUFFER END-STRING."
+        }
+      ],
+      "evidence": "The CUSTOMER-NAME field is included in the LOG-MSG-BUFFER which is then logged via WRITE-LOG-MSG.",
+      "analysed_program": "WBVALUSR",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "ACCOUNT-SSN",
+      "pii_category": "account or card numbers",
+      "source_program": "WBVALUSR",
+      "source_copybook": "",
+      "source_line": 39,
+      "sink_program": "WBVALUSR",
+      "sink_line": 152,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "WBVALUSR",
+          "line": 39,
+          "statement": "05 ACCOUNT-SSN PIC X(9)."
+        },
+        {
+          "program": "WBVALUSR",
+          "line": 152,
+          "statement": "STRING 'Input Area:' DELIMITED SIZE INPUT-AREA DELIMITED SIZE INTO LOG-MSG-BUFFER END-STRING."
+        }
+      ],
+      "evidence": "The ACCOUNT-SSN field is included in the LOG-MSG-BUFFER which is then logged via WRITE-LOG-MSG.",
+      "analysed_program": "WBVALUSR",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "TXN-SSN",
+      "pii_category": "account or card numbers",
+      "source_program": "WBVALUSR",
+      "source_copybook": "",
+      "source_line": 68,
+      "sink_program": "WBVALUSR",
+      "sink_line": 152,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "WBVALUSR",
+          "line": 68,
+          "statement": "05 TXN-SSN PIC X(9)."
+        },
+        {
+          "program": "WBVALUSR",
+          "line": 152,
+          "statement": "STRING 'Input Area:' DELIMITED SIZE INPUT-AREA DELIMITED SIZE INTO LOG-MSG-BUFFER END-STRING."
+        }
+      ],
+      "evidence": "The TXN-SSN field is included in the LOG-MSG-BUFFER which is then logged via WRITE-LOG-MSG.",
+      "analysed_program": "WBVALUSR",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "ACCOUNT-SSN",
+      "pii_category": "account or card numbers",
+      "source_program": "WBVALUSR",
+      "source_copybook": "",
+      "source_line": 39,
+      "sink_program": "WBVALUSR",
+      "sink_line": 214,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "WBVALUSR",
+          "line": 39,
+          "statement": "05 ACCOUNT-SSN PIC X(9)."
+        },
+        {
+          "program": "WBVALUSR",
+          "line": 214,
+          "statement": "MOVE ACCOUNT-SSN TO OA-SSN"
+        }
+      ],
+      "evidence": "The ACCOUNT-SSN field is moved to OA-SSN and sent via CICS SEND.",
+      "analysed_program": "WBVALUSR",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-NAME",
+      "pii_category": "names",
+      "source_program": "WBVALUSR",
+      "source_copybook": "",
+      "source_line": 24,
+      "sink_program": "WBVALUSR",
+      "sink_line": 315,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "WBVALUSR",
+          "line": 24,
+          "statement": "05 CUSTOMER-NAME PIC X(30)."
+        },
+        {
+          "program": "WBVALUSR",
+          "line": 315,
+          "statement": "MOVE CUSTOMER-NAME TO OA-NAME"
+        }
+      ],
+      "evidence": "The CUSTOMER-NAME field is moved to OA-NAME and sent via CICS SEND.",
+      "analysed_program": "WBVALUSR",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-SSN",
+      "pii_category": "account or card numbers",
+      "source_program": "WBVALUSR",
+      "source_copybook": "",
+      "source_line": 25,
+      "sink_program": "WBVALUSR",
+      "sink_line": 307,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "WBVALUSR",
+          "line": 25,
+          "statement": "05 CUSTOMER-SSN PIC X(9)."
+        },
+        {
+          "program": "WBVALUSR",
+          "line": 307,
+          "statement": "IF CUSTOMER-SSN NOT = OA-SSN THEN"
+        }
+      ],
+      "evidence": "The CUSTOMER-SSN field is compared with OA-SSN during the customer retrieval process.",
+      "analysed_program": "WBVALUSR",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "ACCOUNT-SSN",
+      "pii_category": "account or card numbers",
+      "source_program": "WBVALUSR",
+      "source_copybook": "",
+      "source_line": 39,
+      "sink_program": "WBVALUSR",
+      "sink_line": 214,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "WBVALUSR",
+          "line": 39,
+          "statement": "05 ACCOUNT-SSN PIC X(9)."
+        },
+        {
+          "program": "WBVALUSR",
+          "line": 214,
+          "statement": "MOVE ACCOUNT-SSN TO OA-SSN"
+        }
+      ],
+      "evidence": "The ACCOUNT-SSN field is moved to OA-SSN and sent via CICS SEND.",
+      "analysed_program": "WBVALUSR",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-NAME",
+      "pii_category": "names",
+      "source_program": "WBVALUSR",
+      "source_copybook": "",
+      "source_line": 24,
+      "sink_program": "WBVALUSR",
+      "sink_line": 315,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "WBVALUSR",
+          "line": 24,
+          "statement": "05 CUSTOMER-NAME PIC X(30)."
+        },
+        {
+          "program": "WBVALUSR",
+          "line": 315,
+          "statement": "MOVE CUSTOMER-NAME TO OA-NAME"
+        }
+      ],
+      "evidence": "The CUSTOMER-NAME field is moved to OA-NAME and sent via CICS SEND.",
+      "analysed_program": "WBVALUSR",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "IA-SSN",
+      "pii_category": "identifier",
+      "source_program": "WBXFER",
+      "source_copybook": "",
+      "source_line": 117,
+      "sink_program": "WBXFER",
+      "sink_line": 191,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "WBXFER",
+          "line": 163,
+          "statement": "EXEC CICS RECEIVE INTO(INPUT-AREA)"
+        },
+        {
+          "program": "WBXFER",
+          "line": 186,
+          "statement": "MOVE SPACES TO LOG-MSG-BUFFER"
+        },
+        {
+          "program": "WBXFER",
+          "line": 187,
+          "statement": "STRING 'Input Area:' DELIMITED SIZE INPUT-AREA DELIMITED SIZE INTO LOG-MSG-BUFFER END-STRING"
+        },
+        {
+          "program": "WBXFER",
+          "line": 191,
+          "statement": "PERFORM WRITE-LOG-MSG THRU WRITE-LOG-MSG-EXIT"
+        }
+      ],
+      "evidence": "The SSN from the input area is moved to the log message buffer and then written to a log queue.",
+      "analysed_program": "WBXFER",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "IA-SSN",
+      "pii_category": "identifier",
+      "source_program": "WBXFER",
+      "source_copybook": "",
+      "source_line": 117,
+      "sink_program": "WBXFER",
+      "sink_line": 355,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "WBXFER",
+          "line": 163,
+          "statement": "EXEC CICS RECEIVE INTO(INPUT-AREA)"
+        },
+        {
+          "program": "WBXFER",
+          "line": 344,
+          "statement": "MOVE IA-SSN TO SSN OF XFER-ACCT-REC-KEY"
+        },
+        {
+          "program": "WBXFER",
+          "line": 355,
+          "statement": "EVALUATE RESP-CODE"
+        }
+      ],
+      "evidence": "The SSN from the input area is moved to the XFER-ACCT-REC-KEY and used in logging if an error occurs.",
+      "analysed_program": "WBXFER",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "IA-SSN",
+      "pii_category": "identifier",
+      "source_program": "WBXFER",
+      "source_copybook": "",
+      "source_line": 117,
+      "sink_program": "WBXFER",
+      "sink_line": 317,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "WBXFER",
+          "line": 163,
+          "statement": "EXEC CICS RECEIVE INTO(INPUT-AREA)"
+        },
+        {
+          "program": "WBXFER",
+          "line": 305,
+          "statement": "EXEC CICS REWRITE DATASET(WBACCTDB-DD) FROM(ACCOUNT-RECORD) LENGTH(LENGTH OF ACCOUNT-RECORD) RESP(RESP-CODE) END-EXEC"
+        },
+        {
+          "program": "WBXFER",
+          "line": 317,
+          "statement": "PERFORM WRITE-LOG-MSG THRU WRITE-LOG-MSG-EXIT"
+        }
+      ],
+      "evidence": "The SSN from the input area is used in logging if an error occurs during the rewrite operation.",
+      "analysed_program": "WBXFER",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "IA-SSN",
+      "pii_category": "identifier",
+      "source_program": "WBXFER",
+      "source_copybook": "",
+      "source_line": 117,
+      "sink_program": "WBXFER",
+      "sink_line": 365,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "WBXFER",
+          "line": 163,
+          "statement": "EXEC CICS RECEIVE INTO(INPUT-AREA)"
+        },
+        {
+          "program": "WBXFER",
+          "line": 344,
+          "statement": "MOVE IA-SSN TO SSN OF XFER-ACCT-REC-KEY"
+        },
+        {
+          "program": "WBXFER",
+          "line": 365,
+          "statement": "PERFORM WRITE-LOG-MSG THRU WRITE-LOG-MSG-EXIT"
+        }
+      ],
+      "evidence": "The SSN from the input area is moved to the XFER-ACCT-REC-KEY and used in logging if an error occurs during the read operation.",
+      "analysed_program": "WBXFER",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "IA-SSN",
+      "pii_category": "identifier",
+      "source_program": "WBXFER",
+      "source_copybook": "",
+      "source_line": 117,
+      "sink_program": "WBXFER",
+      "sink_line": 427,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "WBXFER",
+          "line": 163,
+          "statement": "EXEC CICS RECEIVE INTO(INPUT-AREA)"
+        },
+        {
+          "program": "WBXFER",
+          "line": 382,
+          "statement": "MOVE IA-SSN TO SSN OF XFER-ACCT-REC-KEY"
+        },
+        {
+          "program": "WBXFER",
+          "line": 427,
+          "statement": "PERFORM WRITE-LOG-MSG THRU WRITE-LOG-MSG-EXIT"
+        }
+      ],
+      "evidence": "The SSN from the input area is moved to the XFER-ACCT-REC-KEY and used in logging if an error occurs during the rewrite operation.",
+      "analysed_program": "WBXFER",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "IA-SSN",
+      "pii_category": "identifier",
+      "source_program": "WBXFER",
+      "source_copybook": "",
+      "source_line": 117,
+      "sink_program": "WBXFER",
+      "sink_line": 441,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "WBXFER",
+          "line": 163,
+          "statement": "EXEC CICS RECEIVE INTO(INPUT-AREA)"
+        },
+        {
+          "program": "WBXFER",
+          "line": 382,
+          "statement": "MOVE IA-SSN TO SSN OF XFER-ACCT-REC-KEY"
+        },
+        {
+          "program": "WBXFER",
+          "line": 441,
+          "statement": "PERFORM WRITE-LOG-MSG THRU WRITE-LOG-MSG-EXIT"
+        }
+      ],
+      "evidence": "The SSN from the input area is moved to the XFER-ACCT-REC-KEY and used in logging if an error occurs during the read operation.",
+      "analysed_program": "WBXFER",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "TXN-SSN",
+      "pii_category": "identifier",
+      "source_program": "WBXFER",
+      "source_copybook": "",
+      "source_line": 465,
+      "sink_program": "WBXFER",
+      "sink_line": 489,
+      "sink_kind": "network_transfer",
+      "sink_kind_raw": "network_transfer",
+      "flow_path": [
+        {
+          "program": "WBXFER",
+          "line": 459,
+          "statement": "EXEC CICS ASKTIME ABSTIME(UTIME) END-EXEC"
+        },
+        {
+          "program": "WBXFER",
+          "line": 465,
+          "statement": "MOVE ACCOUNT-SSN TO TXN-SSN"
+        },
+        {
+          "program": "WBXFER",
+          "line": 489,
+          "statement": "EXEC CICS WRITE DATASET(WBTXNDB-DD) FROM(TXN-DETAILS) LENGTH(LENGTH OF TXN-DETAILS) KEYLENGTH(LENGTH OF TXN-REC-KEY) RIDFLD(TXN-REC-KEY) RESP(RESP-CODE) END-EXEC"
+        }
+      ],
+      "evidence": "The SSN from the ACCOUNT-RECORD is moved to TXN-SSN and then written to a dataset, which can be considered a network transfer.",
+      "analysed_program": "WBXFER",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "TXN-SSN",
+      "pii_category": "identifier",
+      "source_program": "WBXFER",
+      "source_copybook": "",
+      "source_line": 465,
+      "sink_program": "WBXFER",
+      "sink_line": 525,
+      "sink_kind": "network_transfer",
+      "sink_kind_raw": "network_transfer",
+      "flow_path": [
+        {
+          "program": "WBXFER",
+          "line": 459,
+          "statement": "EXEC CICS ASKTIME ABSTIME(UTIME) END-EXEC"
+        },
+        {
+          "program": "WBXFER",
+          "line": 465,
+          "statement": "MOVE ACCOUNT-SSN TO TXN-SSN"
+        },
+        {
+          "program": "WBXFER",
+          "line": 525,
+          "statement": "EXEC CICS WRITE DATASET(WBTXNDB-DD) FROM(TXN-DETAILS) LENGTH(LENGTH OF TXN-DETAILS) KEYLENGTH(LENGTH OF TXN-REC-KEY) RIDFLD(TXN-REC-KEY) RESP(RESP-CODE) END-EXEC"
+        }
+      ],
+      "evidence": "The SSN from the ACCOUNT-RECORD is moved to TXN-SSN and then written to a dataset, which can be considered a network transfer.",
+      "analysed_program": "WBXFER",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-NAME",
+      "pii_category": "name",
+      "source_program": "WGRVADDA",
+      "source_copybook": "",
+      "source_line": 27,
+      "sink_program": "WGRVADDA",
+      "sink_line": 205,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "WGRVADDA",
+          "line": 255,
+          "statement": "MOVE AAMNAMEI(1:AAMNAMEL) TO NAME OF CUST-REC-KEY CUSTOMER-NAME."
+        },
+        {
+          "program": "WGRVADDA",
+          "line": 280,
+          "statement": "EXEC CICS READ DATASET(WBCUSTDB-DD) INTO(CUSTOMER-RECORD) LENGTH(LENGTH OF CUSTOMER-RECORD) RIDFLD(CUST-REC-KEY) KEYLENGTH(LENGTH OF CUST-REC-KEY) RESP(RESP-CODE) END-EXEC."
+        },
+        {
+          "program": "WGRVADDA",
+          "line": 205,
+          "statement": "STRING ACCOUNT-TYPE-NAME DELIMITED SPACE ' ' DELIMITED SIZE ACCOUNT-NUMBER DELIMITED SIZE ' ' DELIMITED SIZE CUSTOMER-NAME DELIMITED SIZE INTO AAMMSG2O END-STRING."
+        }
+      ],
+      "evidence": "The CUSTOMER-NAME field is moved from AAMNAMEI to CUSTOMER-NAME and then used in the STRING statement to format a message that is sent via a CICS map.",
+      "analysed_program": "WGRVADDA",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-SSN",
+      "pii_category": "identifier",
+      "source_program": "WGRVADDA",
+      "source_copybook": "",
+      "source_line": 28,
+      "sink_program": "WGRVADDA",
+      "sink_line": 328,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "WGRVADDA",
+          "line": 255,
+          "statement": "MOVE AAMNAMEI(1:AAMNAMEL) TO NAME OF CUST-REC-KEY CUSTOMER-NAME."
+        },
+        {
+          "program": "WGRVADDA",
+          "line": 280,
+          "statement": "EXEC CICS READ DATASET(WBCUSTDB-DD) INTO(CUSTOMER-RECORD) LENGTH(LENGTH OF CUSTOMER-RECORD) RIDFLD(CUST-REC-KEY) KEYLENGTH(LENGTH OF CUST-REC-KEY) RESP(RESP-CODE) END-EXEC."
+        },
+        {
+          "program": "WGRVADDA",
+          "line": 328,
+          "statement": "MOVE CUSTOMER-SSN TO AACSSNO."
+        }
+      ],
+      "evidence": "The CUSTOMER-SSN field is read into CUSTOMER-RECORD and then moved to AACSSNO, which is part of the data sent via a CICS map.",
+      "analysed_program": "WGRVADDA",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "ACCOUNT-SSN",
+      "pii_category": "identifier",
+      "source_program": "WGRVADDA",
+      "source_copybook": "",
+      "source_line": 42,
+      "sink_program": "WGRVADDA",
+      "sink_line": 422,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "WGRVADDA",
+          "line": 472,
+          "statement": "MOVE AACSSNI TO ACCOUNT-SSN."
+        },
+        {
+          "program": "WGRVADDA",
+          "line": 422,
+          "statement": "MOVE TXN-SSN TO SSN OF TXN-REC-KEY."
+        },
+        {
+          "program": "WGRVADDA",
+          "line": 427,
+          "statement": "EXEC CICS WRITE DATASET(WBTXNDB-DD) FROM(TXN-DETAILS) LENGTH(LENGTH OF TXN-DETAILS) KEYLENGTH(LENGTH OF TXN-REC-KEY) RIDFLD(TXN-REC-KEY) RESP(RESP-CODE) END-EXEC."
+        }
+      ],
+      "evidence": "The ACCOUNT-SSN field is moved from AACSSNI to TXN-SSN and then used as part of the key to write to the WBTXNDB-DD database.",
+      "analysed_program": "WGRVADDA",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "TXN-SSN",
+      "pii_category": "identifier",
+      "source_program": "WGRVADDA",
+      "source_copybook": "",
+      "source_line": 71,
+      "sink_program": "WGRVADDA",
+      "sink_line": 422,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "WGRVADDA",
+          "line": 411,
+          "statement": "MOVE ACCOUNT-SSN TO TXN-SSN."
+        },
+        {
+          "program": "WGRVADDA",
+          "line": 422,
+          "statement": "MOVE TXN-SSN TO SSN OF TXN-REC-KEY."
+        },
+        {
+          "program": "WGRVADDA",
+          "line": 427,
+          "statement": "EXEC CICS WRITE DATASET(WBTXNDB-DD) FROM(TXN-DETAILS) LENGTH(LENGTH OF TXN-DETAILS) KEYLENGTH(LENGTH OF TXN-REC-KEY) RIDFLD(TXN-REC-KEY) RESP(RESP-CODE) END-EXEC."
+        }
+      ],
+      "evidence": "The TXN-SSN field is moved from ACCOUNT-SSN to TXN-SSN and then used as part of the key to write to the WBTXNDB-DD database.",
+      "analysed_program": "WGRVADDA",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "ACCOUNT-SSN",
+      "pii_category": "identifier",
+      "source_program": "WGRVADDA",
+      "source_copybook": "",
+      "source_line": 42,
+      "sink_program": "WGRVADDA",
+      "sink_line": 377,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "WGRVADDA",
+          "line": 472,
+          "statement": "MOVE AACSSNI TO ACCOUNT-SSN."
+        },
+        {
+          "program": "WGRVADDA",
+          "line": 377,
+          "statement": "MOVE ACCOUNT-SSN TO SSN OF ACCT-REC-KEY."
+        },
+        {
+          "program": "WGRVADDA",
+          "line": 380,
+          "statement": "EXEC CICS WRITE DATASET(WBACCTDB-DD) FROM(ACCOUNT-RECORD) LENGTH(LENGTH OF ACCOUNT-RECORD) KEYLENGTH(LENGTH OF ACCT-REC-KEY) RIDFLD(ACCT-REC-KEY) RESP(RESP-CODE) END-EXEC."
+        }
+      ],
+      "evidence": "The ACCOUNT-SSN field is moved from AACSSNI to ACCOUNT-SSN and then used as part of the key to write to the WBACCTDB-DD database.",
+      "analysed_program": "WGRVADDA",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "ACCOUNT-SSN",
+      "pii_category": "identifier",
+      "source_program": "WGRVADDA",
+      "source_copybook": "",
+      "source_line": 42,
+      "sink_program": "WGRVADDA",
+      "sink_line": 514,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "WGRVADDA",
+          "line": 472,
+          "statement": "MOVE AACSSNI TO ACCOUNT-SSN."
+        },
+        {
+          "program": "WGRVADDA",
+          "line": 514,
+          "statement": "MOVE AACSSNI TO SSN OF TEMP-ACCT-KEY."
+        },
+        {
+          "program": "WGRVADDA",
+          "line": 517,
+          "statement": "EXEC CICS READ DATASET(WBACCTDB-DD) INTO(TEMP-ACCT-REC) LENGTH(LENGTH OF TEMP-ACCT-REC) RIDFLD(TEMP-ACCT-KEY) KEYLENGTH(LENGTH OF TEMP-ACCT-KEY) RESP(RESP-CODE) END-EXEC."
+        }
+      ],
+      "evidence": "The ACCOUNT-SSN field is moved from AACSSNI to ACCOUNT-SSN and then used as part of the key to read from the WBACCTDB-DD database.",
+      "analysed_program": "WGRVADDA",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "ACCOUNT-SSN",
+      "pii_category": "identifier",
+      "source_program": "WGRVADDA",
+      "source_copybook": "",
+      "source_line": 42,
+      "sink_program": "WGRVADDA",
+      "sink_line": 525,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "WGRVADDA",
+          "line": 472,
+          "statement": "MOVE AACSSNI TO ACCOUNT-SSN."
+        },
+        {
+          "program": "WGRVADDA",
+          "line": 514,
+          "statement": "MOVE AACSSNI TO SSN OF TEMP-ACCT-KEY."
+        },
+        {
+          "program": "WGRVADDA",
+          "line": 517,
+          "statement": "EXEC CICS READ DATASET(WBACCTDB-DD) INTO(TEMP-ACCT-REC) LENGTH(LENGTH OF TEMP-ACCT-REC) RIDFLD(TEMP-ACCT-KEY) KEYLENGTH(LENGTH OF TEMP-ACCT-KEY) RESP(RESP-CODE) END-EXEC."
+        },
+        {
+          "program": "WGRVADDA",
+          "line": 525,
+          "statement": "IF RESP-CODE NOT = 0 THEN"
+        },
+        {
+          "program": "WGRVADDA",
+          "line": 526,
+          "statement": "MOVE 'Linked account is not valid' TO AACMSG1O"
+        },
+        {
+          "program": "WGRVADDA",
+          "line": 527,
+          "statement": "MOVE SPACES TO AACMSG2O"
+        },
+        {
+          "program": "WGRVADDA",
+          "line": 528,
+          "statement": "MOVE 1 TO RET-CODE"
+        },
+        {
+          "program": "WGRVADDA",
+          "line": 529,
+          "statement": "GO TO VALIDATE-INPUT-CHK-EXIT"
+        },
+        {
+          "program": "WGRVADDA",
+          "line": 531,
+          "statement": "MOVE AACODLAI TO ACCOUNT-CHK-OD-LINK-ACCT"
+        },
+        {
+          "program": "WGRVADDA",
+          "line": 859,
+          "statement": "MOVE LENGTH OF LOG-MSG TO HW-LENGTH"
+        },
+        {
+          "program": "WGRVADDA",
+          "line": 860,
+          "statement": "MOVE EIBTASKN TO TASK-NUMBER"
+        },
+        {
+          "program": "WGRVADDA",
+          "line": 861,
+          "statement": "EXEC CICS WRITEQ TD QUEUE('CSMT') FROM(LOG-MSG) LENGTH(HW-LENGTH) NOHANDLE END-EXEC"
+        }
+      ],
+      "evidence": "The ACCOUNT-SSN field is moved from AACSSNI to ACCOUNT-SSN and then used as part of the key to read from the WBACCTDB-DD database. If the read fails, an error message is logged.",
+      "analysed_program": "WGRVADDA",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "ACCOUNT-SSN",
+      "pii_category": "identifier",
+      "source_program": "WGRVADDA",
+      "source_copybook": "",
+      "source_line": 42,
+      "sink_program": "WGRVADDA",
+      "sink_line": 565,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "WGRVADDA",
+          "line": 472,
+          "statement": "MOVE AACSSNI TO ACCOUNT-SSN."
+        },
+        {
+          "program": "WGRVADDA",
+          "line": 565,
+          "statement": "STRING 'Error reading Account file, response code=' DELIMITED SIZE EDIT-NUM DELIMITED SIZE INTO AASMSG1O END-STRING."
+        },
+        {
+          "program": "WGRVADDA",
+          "line": 566,
+          "statement": "PERFORM WRITE-LOG-MSG THRU WRITE-LOG-MSG-EXIT."
+        },
+        {
+          "program": "WGRVADDA",
+          "line": 859,
+          "statement": "MOVE LENGTH OF LOG-MSG TO HW-LENGTH"
+        },
+        {
+          "program": "WGRVADDA",
+          "line": 860,
+          "statement": "MOVE EIBTASKN TO TASK-NUMBER"
+        },
+        {
+          "program": "WGRVADDA",
+          "line": 861,
+          "statement": "EXEC CICS WRITEQ TD QUEUE('CSMT') FROM(LOG-MSG) LENGTH(HW-LENGTH) NOHANDLE END-EXEC"
+        }
+      ],
+      "evidence": "The ACCOUNT-SSN field is moved from AACSSNI to ACCOUNT-SSN and then used in an error message that is logged if there is an issue reading the account file.",
+      "analysed_program": "WGRVADDA",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "ACCOUNT-SSN",
+      "pii_category": "identifier",
+      "source_program": "WGRVADDA",
+      "source_copybook": "",
+      "source_line": 42,
+      "sink_program": "WGRVADDA",
+      "sink_line": 789,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "WGRVADDA",
+          "line": 472,
+          "statement": "MOVE AACSSNI TO ACCOUNT-SSN."
+        },
+        {
+          "program": "WGRVADDA",
+          "line": 789,
+          "statement": "STRING 'Error getting acct #: RESP-CODE=' DELIMITED SIZE EDIT-NUM DELIMITED SIZE INTO LOG-MSG-BUFFER END-STRING."
+        },
+        {
+          "program": "WGRVADDA",
+          "line": 795,
+          "statement": "PERFORM WRITE-LOG-MSG THRU WRITE-LOG-MSG-EXIT."
+        },
+        {
+          "program": "WGRVADDA",
+          "line": 859,
+          "statement": "MOVE LENGTH OF LOG-MSG TO HW-LENGTH"
+        },
+        {
+          "program": "WGRVADDA",
+          "line": 860,
+          "statement": "MOVE EIBTASKN TO TASK-NUMBER"
+        },
+        {
+          "program": "WGRVADDA",
+          "line": 861,
+          "statement": "EXEC CICS WRITEQ TD QUEUE('CSMT') FROM(LOG-MSG) LENGTH(HW-LENGTH) NOHANDLE END-EXEC"
+        }
+      ],
+      "evidence": "The ACCOUNT-SSN field is moved from AACSSNI to ACCOUNT-SSN and then used in an error message that is logged if there is an issue getting a new account number.",
+      "analysed_program": "WGRVADDA",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "ACCOUNT-SSN",
+      "pii_category": "identifier",
+      "source_program": "WGRVADDA",
+      "source_copybook": "",
+      "source_line": 42,
+      "sink_program": "WGRVADDA",
+      "sink_line": 866,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "WGRVADDA",
+          "line": 472,
+          "statement": "MOVE AACSSNI TO ACCOUNT-SSN."
+        },
+        {
+          "program": "WGRVADDA",
+          "line": 866,
+          "statement": "MOVE LOG-MSG-BUFFER TO AAMMSG1O AACMSG1O AASMSG1O"
+        },
+        {
+          "program": "WGRVADDA",
+          "line": 859,
+          "statement": "MOVE LENGTH OF LOG-MSG TO HW-LENGTH"
+        },
+        {
+          "program": "WGRVADDA",
+          "line": 860,
+          "statement": "MOVE EIBTASKN TO TASK-NUMBER"
+        },
+        {
+          "program": "WGRVADDA",
+          "line": 861,
+          "statement": "EXEC CICS WRITEQ TD QUEUE('CSMT') FROM(LOG-MSG) LENGTH(HW-LENGTH) NOHANDLE END-EXEC"
+        }
+      ],
+      "evidence": "The ACCOUNT-SSN field is moved from AACSSNI to ACCOUNT-SSN and then used in an error message that is logged if there is an issue getting a new account number.",
+      "analysed_program": "WGRVADDA",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "ACCOUNT-SSN",
+      "pii_category": "identifier",
+      "source_program": "WGRVADDA",
+      "source_copybook": "",
+      "source_line": 42,
+      "sink_program": "WGRVADDA",
+      "sink_line": 866,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "WGRVADDA",
+          "line": 472,
+          "statement": "MOVE AACSSNI TO ACCOUNT-SSN."
+        },
+        {
+          "program": "WGRVADDA",
+          "line": 866,
+          "statement": "MOVE LOG-MSG-BUFFER TO AAMMSG1O AACMSG1O AASMSG1O"
+        },
+        {
+          "program": "WGRVADDA",
+          "line": 859,
+          "statement": "MOVE LENGTH OF LOG-MSG TO HW-LENGTH"
+        },
+        {
+          "program": "WGRVADDA",
+          "line": 860,
+          "statement": "MOVE EIBTASKN TO TASK-NUMBER"
+        },
+        {
+          "program": "WGRVADDA",
+          "line": 861,
+          "statement": "EXEC CICS WRITEQ TD QUEUE('CSMT') FROM(LOG-MSG) LENGTH(HW-LENGTH) NOHANDLE END-EXEC"
+        }
+      ],
+      "evidence": "The ACCOUNT-SSN field is moved from AACSSNI to ACCOUNT-SSN and then used in an error message that is logged if there is an issue getting a new account number.",
+      "analysed_program": "WGRVADDA",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "ACCOUNT-SSN",
+      "pii_category": "identifier",
+      "source_program": "WGRVADDA",
+      "source_copybook": "",
+      "source_line": 42,
+      "sink_program": "WGRVADDA",
+      "sink_line": 866,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "WGRVADDA",
+          "line": 472,
+          "statement": "MOVE AACSSNI TO ACCOUNT-SSN."
+        },
+        {
+          "program": "WGRVADDA",
+          "line": 866,
+          "statement": "MOVE LOG-MSG-BUFFER TO AAMMSG1O AACMSG1O AASMSG1O"
+        },
+        {
+          "program": "WGRVADDA",
+          "line": 859,
+          "statement": "MOVE LENGTH OF LOG-MSG TO HW-LENGTH"
+        },
+        {
+          "program": "WGRVADDA",
+          "line": 860,
+          "statement": "MOVE EIBTASKN TO TASK-NUMBER"
+        },
+        {
+          "program": "WGRVADDA",
+          "line": 861,
+          "statement": "EXEC CICS WRITEQ TD QUEUE('CSMT') FROM(LOG-MSG) LENGTH(HW-LENGTH) NOHANDLE END-EXEC"
+        }
+      ],
+      "evidence": "The ACCOUNT-SSN field is moved from AACSSNI to ACCOUNT-SSN and then used in an error message that is logged if there is an issue getting a new account number.",
+      "analysed_program": "WGRVADDA",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "ACCOUNT-SSN",
+      "pii_category": "identifier",
+      "source_program": "WGRVADDA",
+      "source_copybook": "",
+      "source_line": 42,
+      "sink_program": "WGRVADDA",
+      "sink_line": 866,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "WGRVADDA",
+          "line": 472,
+          "statement": "MOVE AACSSNI TO ACCOUNT-SSN."
+        },
+        {
+          "program": "WGRVADDA",
+          "line": 866,
+          "statement": "MOVE LOG-MSG-BUFFER TO AAMMSG1O AACMSG1O AASMSG1O"
+        },
+        {
+          "program": "WGRVADDA",
+          "line": 859,
+          "statement": "MOVE LENGTH OF LOG-MSG TO HW-LENGTH"
+        },
+        {
+          "program": "WGRVADDA",
+          "line": 860,
+          "statement": "MOVE EIBTASKN TO TASK-NUMBER"
+        },
+        {
+          "program": "WGRVADDA",
+          "line": 861,
+          "statement": "EXEC CICS WRITEQ TD QUEUE('CSMT') FROM(LOG-MSG) LENGTH(HW-LENGTH) NOHANDLE END-EXEC"
+        }
+      ],
+      "evidence": "The ACCOUNT-SSN field is moved from AACSSNI to ACCOUNT-SSN and then used in an error message that is logged if there is an issue getting a new account number.",
+      "analysed_program": "WGRVADDA",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "ACCOUNT-SSN",
+      "pii_category": "identifier",
+      "source_program": "WGRVADDA",
+      "source_copybook": "",
+      "source_line": 42,
+      "sink_program": "WGRVADDA",
+      "sink_line": 866,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "WGRVADDA",
+          "line": 472,
+          "statement": "MOVE AACSSNI TO ACCOUNT-SSN."
+        },
+        {
+          "program": "WGRVADDA",
+          "line": 866,
+          "statement": "MOVE LOG-MSG-BUFFER TO AAMMSG1O AACMSG1O AASMSG1O"
+        },
+        {
+          "program": "WGRVADDA",
+          "line": 859,
+          "statement": "MOVE LENGTH OF LOG-MSG TO HW-LENGTH"
+        },
+        {
+          "program": "WGRVADDA",
+          "line": 860,
+          "statement": "MOVE EIBTASKN TO TASK-NUMBER"
+        },
+        {
+          "program": "WGRVADDA",
+          "line": 861,
+          "statement": "EXEC CICS WRITEQ TD QUEUE('CSMT') FROM(LOG-MSG) LENGTH(HW-LENGTH) NOHANDLE END-EXEC"
+        }
+      ],
+      "evidence": "The ACCOUNT-SSN field is moved from AACSSNI to ACCOUNT-SSN and then used in an error message that is logged if there is an issue getting a new account number.",
+      "analysed_program": "WGRVADDA",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "ACCOUNT-SSN",
+      "pii_category": "identifier",
+      "source_program": "WGRVADDA",
+      "source_copybook": "",
+      "source_line": 42,
+      "sink_program": "WGRVADDA",
+      "sink_line": 866,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "WGRVADDA",
+          "line": 472,
+          "statement": "MOVE AACSSNI TO ACCOUNT-SSN."
+        },
+        {
+          "program": "WGRVADDA",
+          "line": 866,
+          "statement": "MOVE LOG-MSG-BUFFER TO AAMMSG1O AACMSG1O AASMSG1O"
+        },
+        {
+          "program": "WGRVADDA",
+          "line": 859,
+          "statement": "MOVE LENGTH OF LOG-MSG TO HW-LENGTH"
+        },
+        {
+          "program": "WGRVADDA",
+          "line": 860,
+          "statement": "MOVE EIBTASKN TO TASK-NUMBER"
+        },
+        {
+          "program": "WGRVADDA",
+          "line": 861,
+          "statement": "EXEC CICS WRITEQ TD QUEUE('CSMT') FROM(LOG-MSG) LENGTH(HW-LENGTH) NOHANDLE END-EXEC"
+        }
+      ],
+      "evidence": "The ACCOUNT-SSN field is moved from AACSSNI to ACCOUNT-SSN and then used in an error message that is logged if there is an issue getting a new account number.",
+      "analysed_program": "WGRVADDA",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "ACCOUNT-SSN",
+      "pii_category": "identifier",
+      "source_program": "WGRVADDA",
+      "source_copybook": "",
+      "source_line": 42,
+      "sink_program": "WGRVADDA",
+      "sink_line": 866,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "WGRVADDA",
+          "line": 472,
+          "statement": "MOVE AACSSNI TO ACCOUNT-SSN."
+        },
+        {
+          "program": "WGRVADDA",
+          "line": 866,
+          "statement": "MOVE LOG-MSG-BUFFER TO AAMMSG1O AACMSG1O AASMSG1O"
+        },
+        {
+          "program": "WGRVADDA",
+          "line": 859,
+          "statement": "MOVE LENGTH OF LOG-MSG TO HW-LENGTH"
+        },
+        {
+          "program": "WGRVADDA",
+          "line": 860,
+          "statement": "MOVE EIBTASKN TO TASK-NUMBER"
+        },
+        {
+          "program": "WGRVADDA",
+          "line": 861,
+          "statement": "EXEC CICS WRITEQ TD QUEUE('CSMT') FROM(LOG-MSG) LENGTH(HW-LENGTH) NOHANDLE END-EXEC"
+        }
+      ],
+      "evidence": "The ACCOUNT-SSN field is moved from AACSSNI to ACCOUNT-SSN and then used in an error message that is logged if there is an issue getting a new account number.",
+      "analysed_program": "WGRVADDA",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-NAME",
+      "pii_category": "names",
+      "source_program": "WGRVADDC",
+      "source_copybook": "",
+      "source_line": 27,
+      "sink_program": "WGRVADDC",
+      "sink_line": 155,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "WGRVADDC",
+          "line": 27,
+          "statement": "05 CUSTOMER-NAME               PIC X(30)."
+        },
+        {
+          "program": "WGRVADDC",
+          "line": 184,
+          "statement": "MOVE ACNAMEI(1:ACNAMEL)   TO CUSTOMER-NAME."
+        },
+        {
+          "program": "WGRVADDC",
+          "line": 155,
+          "statement": "MOVE CUSTOMER-NAME TO ACMSG2O."
+        }
+      ],
+      "evidence": "The CUSTOMER-NAME field is moved from ACNAMEI to CUSTOMER-NAME and then to ACMSG2O, which is sent via a map.",
+      "analysed_program": "WGRVADDC",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-SSN",
+      "pii_category": "identifiers",
+      "source_program": "WGRVADDC",
+      "source_copybook": "",
+      "source_line": 28,
+      "sink_program": "WGRVADDC",
+      "sink_line": 292,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "WGRVADDC",
+          "line": 28,
+          "statement": "05 CUSTOMER-SSN                PIC X(9)."
+        },
+        {
+          "program": "WGRVADDC",
+          "line": 192,
+          "statement": "MOVE ACSSNI               TO CUSTOMER-SSN."
+        },
+        {
+          "program": "WGRVADDC",
+          "line": 292,
+          "statement": "MOVE 'Duplicate SSN found' TO ACMSG2O."
+        }
+      ],
+      "evidence": "The CUSTOMER-SSN field is moved from ACSSNI to CUSTOMER-SSN and used in a comparison that leads to an error message being sent via a map.",
+      "analysed_program": "WGRVADDC",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-SSN",
+      "pii_category": "identifiers",
+      "source_program": "WGRVADDC",
+      "source_copybook": "",
+      "source_line": 28,
+      "sink_program": "WGRVADDC",
+      "sink_line": 384,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "WGRVADDC",
+          "line": 28,
+          "statement": "05 CUSTOMER-SSN                PIC X(9)."
+        },
+        {
+          "program": "WGRVADDC",
+          "line": 192,
+          "statement": "MOVE ACSSNI               TO CUSTOMER-SSN."
+        },
+        {
+          "program": "WGRVADDC",
+          "line": 384,
+          "statement": "STRING 'Response code=' DELIMITED SIZE"
+        }
+      ],
+      "evidence": "The CUSTOMER-SSN field is moved from ACSSNI to CUSTOMER-SSN and used in an error message that is sent via a map.",
+      "analysed_program": "WGRVADDC",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-SSN",
+      "pii_category": "identifiers",
+      "source_program": "WGRVADDC",
+      "source_copybook": "",
+      "source_line": 28,
+      "sink_program": "WGRVADDC",
+      "sink_line": 420,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "WGRVADDC",
+          "line": 28,
+          "statement": "05 CUSTOMER-SSN                PIC X(9)."
+        },
+        {
+          "program": "WGRVADDC",
+          "line": 192,
+          "statement": "MOVE ACSSNI               TO CUSTOMER-SSN."
+        },
+        {
+          "program": "WGRVADDC",
+          "line": 319,
+          "statement": "PERFORM WRITE-LOG-MSG THRU WRITE-LOG-MSG-EXIT."
+        },
+        {
+          "program": "WGRVADDC",
+          "line": 420,
+          "statement": "EXEC CICS WRITEQ TD QUEUE('CSMT')"
+        }
+      ],
+      "evidence": "The CUSTOMER-SSN field is moved from ACSSNI to CUSTOMER-SSN and included in a log message written to a queue.",
+      "analysed_program": "WGRVADDC",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-SSN",
+      "pii_category": "identifiers",
+      "source_program": "WGRVADDC",
+      "source_copybook": "",
+      "source_line": 28,
+      "sink_program": "WGRVADDC",
+      "sink_line": 420,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "WGRVADDC",
+          "line": 28,
+          "statement": "05 CUSTOMER-SSN                PIC X(9)."
+        },
+        {
+          "program": "WGRVADDC",
+          "line": 192,
+          "statement": "MOVE ACSSNI               TO CUSTOMER-SSN."
+        },
+        {
+          "program": "WGRVADDC",
+          "line": 331,
+          "statement": "PERFORM WRITE-LOG-MSG THRU WRITE-LOG-MSG-EXIT."
+        },
+        {
+          "program": "WGRVADDC",
+          "line": 420,
+          "statement": "EXEC CICS WRITEQ TD QUEUE('CSMT')"
+        }
+      ],
+      "evidence": "The CUSTOMER-SSN field is moved from ACSSNI to CUSTOMER-SSN and included in a log message written to a queue.",
+      "analysed_program": "WGRVADDC",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-SSN",
+      "pii_category": "identifiers",
+      "source_program": "WGRVADDC",
+      "source_copybook": "",
+      "source_line": 28,
+      "sink_program": "WGRVADDC",
+      "sink_line": 344,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "WGRVADDC",
+          "line": 28,
+          "statement": "05 CUSTOMER-SSN                PIC X(9)."
+        },
+        {
+          "program": "WGRVADDC",
+          "line": 192,
+          "statement": "MOVE ACSSNI               TO CUSTOMER-SSN."
+        },
+        {
+          "program": "WGRVADDC",
+          "line": 344,
+          "statement": "FROM(CUSTOMER-RECORD)"
+        }
+      ],
+      "evidence": "The CUSTOMER-SSN field is moved from ACSSNI to CUSTOMER-SSN and then written to a customer database.",
+      "analysed_program": "WGRVADDC",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-NAME",
+      "pii_category": "names",
+      "source_program": "WGRVADDC",
+      "source_copybook": "",
+      "source_line": 27,
+      "sink_program": "WGRVADDC",
+      "sink_line": 344,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "WGRVADDC",
+          "line": 27,
+          "statement": "05 CUSTOMER-NAME               PIC X(30)."
+        },
+        {
+          "program": "WGRVADDC",
+          "line": 184,
+          "statement": "MOVE ACNAMEI(1:ACNAMEL)   TO CUSTOMER-NAME."
+        },
+        {
+          "program": "WGRVADDC",
+          "line": 344,
+          "statement": "FROM(CUSTOMER-RECORD)"
+        }
+      ],
+      "evidence": "The CUSTOMER-NAME field is moved from ACNAMEI to CUSTOMER-NAME and then written to a customer database.",
+      "analysed_program": "WGRVADDC",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-ADDRESS",
+      "pii_category": "contact_details",
+      "source_program": "WGRVADDC",
+      "source_copybook": "",
+      "source_line": 29,
+      "sink_program": "WGRVADDC",
+      "sink_line": 344,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "WGRVADDC",
+          "line": 29,
+          "statement": "05 CUSTOMER-ADDRESS."
+        },
+        {
+          "program": "WGRVADDC",
+          "line": 200,
+          "statement": "MOVE ACSTREEI(1:ACSTREEL) TO CUSTOMER-STREET."
+        },
+        {
+          "program": "WGRVADDC",
+          "line": 208,
+          "statement": "MOVE ACCITYI(1:ACCITYL)   TO CUSTOMER-CITY."
+        },
+        {
+          "program": "WGRVADDC",
+          "line": 216,
+          "statement": "MOVE ACSTATEI(1:ACSTATEL) TO CUSTOMER-STATE."
+        },
+        {
+          "program": "WGRVADDC",
+          "line": 224,
+          "statement": "MOVE ACZIPI               TO CUSTOMER-ZIP."
+        },
+        {
+          "program": "WGRVADDC",
+          "line": 344,
+          "statement": "FROM(CUSTOMER-RECORD)"
+        }
+      ],
+      "evidence": "The CUSTOMER-ADDRESS fields (street, city, state, zip) are moved from their respective input fields to CUSTOMER-ADDRESS and then written to a customer database.",
+      "analysed_program": "WGRVADDC",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-PHONE",
+      "pii_category": "contact_details",
+      "source_program": "WGRVADDC",
+      "source_copybook": "",
+      "source_line": 34,
+      "sink_program": "WGRVADDC",
+      "sink_line": 344,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "WGRVADDC",
+          "line": 34,
+          "statement": "05 CUSTOMER-PHONE              PIC X(13)."
+        },
+        {
+          "program": "WGRVADDC",
+          "line": 232,
+          "statement": "MOVE ACPHONEI(1:ACPHONEL) TO CUSTOMER-PHONE."
+        },
+        {
+          "program": "WGRVADDC",
+          "line": 344,
+          "statement": "FROM(CUSTOMER-RECORD)"
+        }
+      ],
+      "evidence": "The CUSTOMER-PHONE field is moved from ACPHONEI to CUSTOMER-PHONE and then written to a customer database.",
+      "analysed_program": "WGRVADDC",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-NAME",
+      "pii_category": "name",
+      "source_program": "WGRVCUSL",
+      "source_copybook": "",
+      "source_line": 27,
+      "sink_program": "WGRVCUSL",
+      "sink_line": 110,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "WGRVCUSL",
+          "line": 27,
+          "statement": "05 CUSTOMER-NAME               PIC X(30)."
+        },
+        {
+          "program": "WGRVCUSL",
+          "line": 255,
+          "statement": "RIDFLD(CUST-REC-KEY)"
+        },
+        {
+          "program": "WGRVCUSL",
+          "line": 259,
+          "statement": "RESP(RESP-CODE)"
+        },
+        {
+          "program": "WGRVCUSL",
+          "line": 264,
+          "statement": "MOVE 0 TO RET-CODE"
+        },
+        {
+          "program": "WGRVCUSL",
+          "line": 266,
+          "statement": "GO TO GET-CUST-EXIT"
+        },
+        {
+          "program": "WGRVCUSL",
+          "line": 343,
+          "statement": "MOVE CUSTOMER-NAME       TO CINAMEO."
+        },
+        {
+          "program": "WGRVCUSL",
+          "line": 300,
+          "statement": "FROM (WGRVMCIO) ERASE END-EXEC."
+        },
+        {
+          "program": "WGRVCUSL",
+          "line": 301,
+          "statement": "INTO(WGRVMCII) ASIS END-EXEC."
+        }
+      ],
+      "evidence": "The CUSTOMER-NAME field is moved from the CUSTOMER-RECORD group to the CINAMEO field in the SET-MAP-DEFAULTS-CI paragraph, which is then sent to another map via CICS SEND MAP.",
+      "analysed_program": "WGRVCUSL",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-SSN",
+      "pii_category": "identifier",
+      "source_program": "WGRVCUSL",
+      "source_copybook": "",
+      "source_line": 28,
+      "sink_program": "WGRVCUSL",
+      "sink_line": 344,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "WGRVCUSL",
+          "line": 28,
+          "statement": "05 CUSTOMER-SSN                PIC X(9)."
+        },
+        {
+          "program": "WGRVCUSL",
+          "line": 255,
+          "statement": "RIDFLD(CUST-REC-KEY)"
+        },
+        {
+          "program": "WGRVCUSL",
+          "line": 259,
+          "statement": "RESP(RESP-CODE)"
+        },
+        {
+          "program": "WGRVCUSL",
+          "line": 264,
+          "statement": "MOVE 0 TO RET-CODE"
+        },
+        {
+          "program": "WGRVCUSL",
+          "line": 266,
+          "statement": "GO TO GET-CUST-EXIT"
+        },
+        {
+          "program": "WGRVCUSL",
+          "line": 344,
+          "statement": "MOVE CUSTOMER-SSN        TO CISSNO."
+        },
+        {
+          "program": "WGRVCUSL",
+          "line": 300,
+          "statement": "FROM (WGRVMCIO) ERASE END-EXEC."
+        },
+        {
+          "program": "WGRVCUSL",
+          "line": 301,
+          "statement": "INTO(WGRVMCII) ASIS END-EXEC."
+        }
+      ],
+      "evidence": "The CUSTOMER-SSN field is moved from the CUSTOMER-RECORD group to the CISSNO field in the SET-MAP-DEFAULTS-CI paragraph, which is then sent to another map via CICS SEND MAP.",
+      "analysed_program": "WGRVCUSL",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-STREET",
+      "pii_category": "contact_details",
+      "source_program": "WGRVCUSL",
+      "source_copybook": "",
+      "source_line": 30,
+      "sink_program": "WGRVCUSL",
+      "sink_line": 345,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "WGRVCUSL",
+          "line": 30,
+          "statement": "10 CUSTOMER-STREET          PIC X(20)."
+        },
+        {
+          "program": "WGRVCUSL",
+          "line": 255,
+          "statement": "RIDFLD(CUST-REC-KEY)"
+        },
+        {
+          "program": "WGRVCUSL",
+          "line": 259,
+          "statement": "RESP(RESP-CODE)"
+        },
+        {
+          "program": "WGRVCUSL",
+          "line": 264,
+          "statement": "MOVE 0 TO RET-CODE"
+        },
+        {
+          "program": "WGRVCUSL",
+          "line": 266,
+          "statement": "GO TO GET-CUST-EXIT"
+        },
+        {
+          "program": "WGRVCUSL",
+          "line": 345,
+          "statement": "MOVE CUSTOMER-STREET     TO CISTREEO."
+        },
+        {
+          "program": "WGRVCUSL",
+          "line": 300,
+          "statement": "FROM (WGRVMCIO) ERASE END-EXEC."
+        },
+        {
+          "program": "WGRVCUSL",
+          "line": 301,
+          "statement": "INTO(WGRVMCII) ASIS END-EXEC."
+        }
+      ],
+      "evidence": "The CUSTOMER-STREET field is moved from the CUSTOMER-RECORD group to the CISTREEO field in the SET-MAP-DEFAULTS-CI paragraph, which is then sent to another map via CICS SEND MAP.",
+      "analysed_program": "WGRVCUSL",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-CITY",
+      "pii_category": "contact_details",
+      "source_program": "WGRVCUSL",
+      "source_copybook": "",
+      "source_line": 31,
+      "sink_program": "WGRVCUSL",
+      "sink_line": 346,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "WGRVCUSL",
+          "line": 31,
+          "statement": "10 CUSTOMER-CITY            PIC X(10)."
+        },
+        {
+          "program": "WGRVCUSL",
+          "line": 255,
+          "statement": "RIDFLD(CUST-REC-KEY)"
+        },
+        {
+          "program": "WGRVCUSL",
+          "line": 259,
+          "statement": "RESP(RESP-CODE)"
+        },
+        {
+          "program": "WGRVCUSL",
+          "line": 264,
+          "statement": "MOVE 0 TO RET-CODE"
+        },
+        {
+          "program": "WGRVCUSL",
+          "line": 266,
+          "statement": "GO TO GET-CUST-EXIT"
+        },
+        {
+          "program": "WGRVCUSL",
+          "line": 346,
+          "statement": "MOVE CUSTOMER-CITY       TO CICITYO."
+        },
+        {
+          "program": "WGRVCUSL",
+          "line": 300,
+          "statement": "FROM (WGRVMCIO) ERASE END-EXEC."
+        },
+        {
+          "program": "WGRVCUSL",
+          "line": 301,
+          "statement": "INTO(WGRVMCII) ASIS END-EXEC."
+        }
+      ],
+      "evidence": "The CUSTOMER-CITY field is moved from the CUSTOMER-RECORD group to the CICITYO field in the SET-MAP-DEFAULTS-CI paragraph, which is then sent to another map via CICS SEND MAP.",
+      "analysed_program": "WGRVCUSL",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-STATE",
+      "pii_category": "contact_details",
+      "source_program": "WGRVCUSL",
+      "source_copybook": "",
+      "source_line": 32,
+      "sink_program": "WGRVCUSL",
+      "sink_line": 347,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "WGRVCUSL",
+          "line": 32,
+          "statement": "10 CUSTOMER-STATE           PIC X(4)."
+        },
+        {
+          "program": "WGRVCUSL",
+          "line": 255,
+          "statement": "RIDFLD(CUST-REC-KEY)"
+        },
+        {
+          "program": "WGRVCUSL",
+          "line": 259,
+          "statement": "RESP(RESP-CODE)"
+        },
+        {
+          "program": "WGRVCUSL",
+          "line": 264,
+          "statement": "MOVE 0 TO RET-CODE"
+        },
+        {
+          "program": "WGRVCUSL",
+          "line": 266,
+          "statement": "GO TO GET-CUST-EXIT"
+        },
+        {
+          "program": "WGRVCUSL",
+          "line": 347,
+          "statement": "MOVE CUSTOMER-STATE      TO CISTATEO."
+        },
+        {
+          "program": "WGRVCUSL",
+          "line": 300,
+          "statement": "FROM (WGRVMCIO) ERASE END-EXEC."
+        },
+        {
+          "program": "WGRVCUSL",
+          "line": 301,
+          "statement": "INTO(WGRVMCII) ASIS END-EXEC."
+        }
+      ],
+      "evidence": "The CUSTOMER-STATE field is moved from the CUSTOMER-RECORD group to the CISTATEO field in the SET-MAP-DEFAULTS-CI paragraph, which is then sent to another map via CICS SEND MAP.",
+      "analysed_program": "WGRVCUSL",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-ZIP",
+      "pii_category": "contact_details",
+      "source_program": "WGRVCUSL",
+      "source_copybook": "",
+      "source_line": 33,
+      "sink_program": "WGRVCUSL",
+      "sink_line": 348,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "WGRVCUSL",
+          "line": 33,
+          "statement": "10 CUSTOMER-ZIP             PIC 9(5)."
+        },
+        {
+          "program": "WGRVCUSL",
+          "line": 255,
+          "statement": "RIDFLD(CUST-REC-KEY)"
+        },
+        {
+          "program": "WGRVCUSL",
+          "line": 259,
+          "statement": "RESP(RESP-CODE)"
+        },
+        {
+          "program": "WGRVCUSL",
+          "line": 264,
+          "statement": "MOVE 0 TO RET-CODE"
+        },
+        {
+          "program": "WGRVCUSL",
+          "line": 266,
+          "statement": "GO TO GET-CUST-EXIT"
+        },
+        {
+          "program": "WGRVCUSL",
+          "line": 348,
+          "statement": "MOVE CUSTOMER-ZIP        TO CIZIPO."
+        },
+        {
+          "program": "WGRVCUSL",
+          "line": 300,
+          "statement": "FROM (WGRVMCIO) ERASE END-EXEC."
+        },
+        {
+          "program": "WGRVCUSL",
+          "line": 301,
+          "statement": "INTO(WGRVMCII) ASIS END-EXEC."
+        }
+      ],
+      "evidence": "The CUSTOMER-ZIP field is moved from the CUSTOMER-RECORD group to the CIZIPO field in the SET-MAP-DEFAULTS-CI paragraph, which is then sent to another map via CICS SEND MAP.",
+      "analysed_program": "WGRVCUSL",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-PHONE",
+      "pii_category": "contact_details",
+      "source_program": "WGRVCUSL",
+      "source_copybook": "",
+      "source_line": 34,
+      "sink_program": "WGRVCUSL",
+      "sink_line": 349,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "WGRVCUSL",
+          "line": 34,
+          "statement": "05 CUSTOMER-PHONE              PIC X(13)."
+        },
+        {
+          "program": "WGRVCUSL",
+          "line": 255,
+          "statement": "RIDFLD(CUST-REC-KEY)"
+        },
+        {
+          "program": "WGRVCUSL",
+          "line": 259,
+          "statement": "RESP(RESP-CODE)"
+        },
+        {
+          "program": "WGRVCUSL",
+          "line": 264,
+          "statement": "MOVE 0 TO RET-CODE"
+        },
+        {
+          "program": "WGRVCUSL",
+          "line": 266,
+          "statement": "GO TO GET-CUST-EXIT"
+        },
+        {
+          "program": "WGRVCUSL",
+          "line": 349,
+          "statement": "MOVE CUSTOMER-PHONE      TO CIPHONEO."
+        },
+        {
+          "program": "WGRVCUSL",
+          "line": 300,
+          "statement": "FROM (WGRVMCIO) ERASE END-EXEC."
+        },
+        {
+          "program": "WGRVCUSL",
+          "line": 301,
+          "statement": "INTO(WGRVMCII) ASIS END-EXEC."
+        }
+      ],
+      "evidence": "The CUSTOMER-PHONE field is moved from the CUSTOMER-RECORD group to the CIPHONEO field in the SET-MAP-DEFAULTS-CI paragraph, which is then sent to another map via CICS SEND MAP.",
+      "analysed_program": "WGRVCUSL",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-ACCESS-PIN",
+      "pii_category": "identifier",
+      "source_program": "WGRVCUSL",
+      "source_copybook": "",
+      "source_line": 35,
+      "sink_program": "WGRVCUSL",
+      "sink_line": 350,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "WGRVCUSL",
+          "line": 35,
+          "statement": "05 CUSTOMER-ACCESS-PIN         PIC X(4)."
+        },
+        {
+          "program": "WGRVCUSL",
+          "line": 255,
+          "statement": "RIDFLD(CUST-REC-KEY)"
+        },
+        {
+          "program": "WGRVCUSL",
+          "line": 259,
+          "statement": "RESP(RESP-CODE)"
+        },
+        {
+          "program": "WGRVCUSL",
+          "line": 264,
+          "statement": "MOVE 0 TO RET-CODE"
+        },
+        {
+          "program": "WGRVCUSL",
+          "line": 266,
+          "statement": "GO TO GET-CUST-EXIT"
+        },
+        {
+          "program": "WGRVCUSL",
+          "line": 350,
+          "statement": "MOVE CUSTOMER-ACCESS-PIN TO CIPINO CICPINO."
+        },
+        {
+          "program": "WGRVCUSL",
+          "line": 300,
+          "statement": "FROM (WGRVMCIO) ERASE END-EXEC."
+        },
+        {
+          "program": "WGRVCUSL",
+          "line": 301,
+          "statement": "INTO(WGRVMCII) ASIS END-EXEC."
+        }
+      ],
+      "evidence": "The CUSTOMER-ACCESS-PIN field is moved from the CUSTOMER-RECORD group to the CIPINO and CICPINO fields in the SET-MAP-DEFAULTS-CI paragraph, which are then sent to another map via CICS SEND MAP.",
+      "analysed_program": "WGRVCUSL",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CLNAMI",
+      "pii_category": "name",
+      "source_program": "WGRVCUSL",
+      "source_copybook": "",
+      "source_line": 110,
+      "sink_program": "WGRVCUSL",
+      "sink_line": 119,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "WGRVCUSL",
+          "line": 110,
+          "statement": "03  CLNAMI           PIC X(30)."
+        },
+        {
+          "program": "WGRVCUSL",
+          "line": 141,
+          "statement": "EXEC CICS RECEIVE MAP('CLNAME') MAPSET('WGRVMAP')"
+        },
+        {
+          "program": "WGRVCUSL",
+          "line": 213,
+          "statement": "MOVE CLNAMO(SEL-ENTRY) TO NAME OF CUST-REC-KEY."
+        },
+        {
+          "program": "WGRVCUSL",
+          "line": 255,
+          "statement": "RIDFLD(CUST-REC-KEY)"
+        },
+        {
+          "program": "WGRVCUSL",
+          "line": 259,
+          "statement": "RESP(RESP-CODE)"
+        },
+        {
+          "program": "WGRVCUSL",
+          "line": 264,
+          "statement": "MOVE 0 TO RET-CODE"
+        },
+        {
+          "program": "WGRVCUSL",
+          "line": 266,
+          "statement": "GO TO GET-CUST-EXIT"
+        },
+        {
+          "program": "WGRVCUSL",
+          "line": 343,
+          "statement": "MOVE CUSTOMER-NAME       TO CINAMEO."
+        },
+        {
+          "program": "WGRVCUSL",
+          "line": 300,
+          "statement": "FROM (WGRVMCIO) ERASE END-EXEC."
+        },
+        {
+          "program": "WGRVCUSL",
+          "line": 301,
+          "statement": "INTO(WGRVMCII) ASIS END-EXEC."
+        }
+      ],
+      "evidence": "The CLNAMI field is received via CICS RECEIVE MAP and used to set the NAME of CUST-REC-KEY, which is then used to read the CUSTOMER-RECORD. The CUSTOMER-NAME is subsequently moved to CINAMEO and sent to another map via CICS SEND MAP.",
+      "analysed_program": "WGRVCUSL",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CLNAMI",
+      "pii_category": "name",
+      "source_program": "WGRVCUSL",
+      "source_copybook": "",
+      "source_line": 110,
+      "sink_program": "WGRVCUSL",
+      "sink_line": 552,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "WGRVCUSL",
+          "line": 110,
+          "statement": "03  CLNAMI           PIC X(30)."
+        },
+        {
+          "program": "WGRVCUSL",
+          "line": 141,
+          "statement": "EXEC CICS RECEIVE MAP('CLNAME') MAPSET('WGRVMAP')"
+        },
+        {
+          "program": "WGRVCUSL",
+          "line": 506,
+          "statement": "MOVE CLLOCNI TO NAME OF CUST-REC-KEY"
+        },
+        {
+          "program": "WGRVCUSL",
+          "line": 510,
+          "statement": "RIDFLD(CUST-REC-KEY)"
+        },
+        {
+          "program": "WGRVCUSL",
+          "line": 513,
+          "statement": "RESP(RESP-CODE)"
+        },
+        {
+          "program": "WGRVCUSL",
+          "line": 533,
+          "statement": "INTO(CUSTOMER-RECORD)"
+        },
+        {
+          "program": "WGRVCUSL",
+          "line": 537,
+          "statement": "RESP(RESP-CODE)"
+        },
+        {
+          "program": "WGRVCUSL",
+          "line": 552,
+          "statement": "MOVE CUSTOMER-NAME TO CLNAMO(CUST-CNT) CLLOCNO."
+        }
+      ],
+      "evidence": "The CLNAMI field is received via CICS RECEIVE MAP and used to set the NAME of CUST-REC-KEY, which is then used to read the CUSTOMER-RECORD. The CUSTOMER-NAME is subsequently moved to CLNAMO(CUST-CNT) and CLLOCNO, which are stored in a file via CICS READNEXT.",
+      "analysed_program": "WGRVCUSL",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "NAME",
+      "pii_category": "name",
+      "source_program": "WGRVGACC",
+      "source_copybook": "",
+      "source_line": 24,
+      "sink_program": "WGRVGACC",
+      "sink_line": 181,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "WGRVGACC",
+          "line": 181,
+          "statement": "MOVE GANNAMEI TO NAME OF CUST-REC-KEY"
+        }
+      ],
+      "evidence": "The NAME field is moved from GANNAMEI to NAME of CUST-REC-KEY in the VALIDATE-INPUT paragraph.",
+      "analysed_program": "WGRVGACC",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-NAME",
+      "pii_category": "name",
+      "source_program": "WGRVGACC",
+      "source_copybook": "",
+      "source_line": 27,
+      "sink_program": "WGRVGACC",
+      "sink_line": 286,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "WGRVGACC",
+          "line": 190,
+          "statement": "EXEC CICS READ"
+        },
+        {
+          "program": "WGRVGACC",
+          "line": 201,
+          "statement": "MOVE CUSTOMER-SSN TO SSN OF ACCT-REC-KEY"
+        },
+        {
+          "program": "WGRVGACC",
+          "line": 264,
+          "statement": "EXEC CICS READNEXT"
+        },
+        {
+          "program": "WGRVGACC",
+          "line": 286,
+          "statement": "MOVE ACCOUNT-NUMBER TO GALACCTO"
+        }
+      ],
+      "evidence": "The CUSTOMER-NAME field is read into CUSTOMER-RECORD and then used to determine the ACCOUNT-RECORD, which is sent via map in the GET-ACCTS-NEXT paragraph.",
+      "analysed_program": "WGRVGACC",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-SSN",
+      "pii_category": "identifier",
+      "source_program": "WGRVGACC",
+      "source_copybook": "",
+      "source_line": 28,
+      "sink_program": "WGRVGACC",
+      "sink_line": 201,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "WGRVGACC",
+          "line": 190,
+          "statement": "EXEC CICS READ"
+        },
+        {
+          "program": "WGRVGACC",
+          "line": 201,
+          "statement": "MOVE CUSTOMER-SSN TO SSN OF ACCT-REC-KEY"
+        }
+      ],
+      "evidence": "The CUSTOMER-SSN field is read into CUSTOMER-RECORD and then moved to SSN of ACCT-REC-KEY in the GET-CUST-SSN paragraph.",
+      "analysed_program": "WGRVGACC",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-ADDRESS",
+      "pii_category": "contact_details",
+      "source_program": "WGRVGACC",
+      "source_copybook": "",
+      "source_line": 29,
+      "sink_program": "WGRVGACC",
+      "sink_line": 0,
+      "sink_kind": "unknown",
+      "sink_kind_raw": "None",
+      "flow_path": [],
+      "evidence": "The CUSTOMER-ADDRESS field is read into CUSTOMER-RECORD but not used further in the provided code.",
+      "analysed_program": "WGRVGACC",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-PHONE",
+      "pii_category": "contact_details",
+      "source_program": "WGRVGACC",
+      "source_copybook": "",
+      "source_line": 34,
+      "sink_program": "WGRVGACC",
+      "sink_line": 0,
+      "sink_kind": "unknown",
+      "sink_kind_raw": "None",
+      "flow_path": [],
+      "evidence": "The CUSTOMER-PHONE field is read into CUSTOMER-RECORD but not used further in the provided code.",
+      "analysed_program": "WGRVGACC",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "ACCOUNT-SSN",
+      "pii_category": "identifier",
+      "source_program": "WGRVGACC",
+      "source_copybook": "",
+      "source_line": 42,
+      "sink_program": "WGRVGACC",
+      "sink_line": 286,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "WGRVGACC",
+          "line": 264,
+          "statement": "EXEC CICS READNEXT"
+        },
+        {
+          "program": "WGRVGACC",
+          "line": 286,
+          "statement": "MOVE ACCOUNT-NUMBER TO GALACCTO"
+        }
+      ],
+      "evidence": "The ACCOUNT-SSN field is read into ACCOUNT-RECORD and then used to determine the ACCOUNT-RECORD, which is sent via map in the GET-ACCTS-NEXT paragraph.",
+      "analysed_program": "WGRVGACC",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "TXN-SSN",
+      "pii_category": "identifier",
+      "source_program": "WGRVGACC",
+      "source_copybook": "",
+      "source_line": 71,
+      "sink_program": "WGRVGACC",
+      "sink_line": 0,
+      "sink_kind": "unknown",
+      "sink_kind_raw": "None",
+      "flow_path": [],
+      "evidence": "The TXN-SSN field is read into TXN-DETAILS but not used further in the provided code.",
+      "analysed_program": "WGRVGACC",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "NAME",
+      "pii_category": "name",
+      "source_program": "WGRVGBAL",
+      "source_copybook": "",
+      "source_line": 24,
+      "sink_program": "WGRVGBAL",
+      "sink_line": 182,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "WGRVGBAL",
+          "line": "123",
+          "statement": "EXEC CICS RECEIVE MAP('WGRVMGB') MAPSET('WGRVMAP') ASIS END-EXEC"
+        },
+        {
+          "program": "WGRVGBAL",
+          "line": "177",
+          "statement": "IF NAMEL = 0 OR NAMEI = SPACES"
+        },
+        {
+          "program": "WGRVGBAL",
+          "line": "182",
+          "statement": "MOVE NAMEI TO NAME OF CUST-REC-KEY"
+        }
+      ],
+      "evidence": "The NAME field is moved from the input map to the NAME field of CUST-REC-KEY, which is used in a CICS READ operation.",
+      "analysed_program": "WGRVGBAL",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-NAME",
+      "pii_category": "name",
+      "source_program": "WGRVGBAL",
+      "source_copybook": "",
+      "source_line": 27,
+      "sink_program": "WGRVGBAL",
+      "sink_line": 0,
+      "sink_kind": "unknown",
+      "sink_kind_raw": "null",
+      "flow_path": [],
+      "evidence": "The CUSTOMER-NAME field is read into the program but not explicitly moved to any sink.",
+      "analysed_program": "WGRVGBAL",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-SSN",
+      "pii_category": "identifier",
+      "source_program": "WGRVGBAL",
+      "source_copybook": "",
+      "source_line": 28,
+      "sink_program": "WGRVGBAL",
+      "sink_line": 209,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "WGRVGBAL",
+          "line": "198",
+          "statement": "EXEC CICS READ DATASET(WBCUSTDB-DD) INTO(CUSTOMER-RECORD) LENGTH(LENGTH OF CUSTOMER-RECORD) KEYLENGTH(LENGTH OF CUST-REC-KEY) RIDFLD(CUST-REC-KEY) RESP(RESP-CODE) END-EXEC"
+        },
+        {
+          "program": "WGRVGBAL",
+          "line": "209",
+          "statement": "MOVE CUSTOMER-SSN TO SSN OF ACCT-REC-KEY"
+        }
+      ],
+      "evidence": "The CUSTOMER-SSN field is read from the customer dataset and moved to the SSN field of ACCT-REC-KEY, which is used in a subsequent CICS READ operation.",
+      "analysed_program": "WGRVGBAL",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-ADDRESS",
+      "pii_category": "contact_details",
+      "source_program": "WGRVGBAL",
+      "source_copybook": "",
+      "source_line": 29,
+      "sink_program": "WGRVGBAL",
+      "sink_line": 0,
+      "sink_kind": "unknown",
+      "sink_kind_raw": "null",
+      "flow_path": [],
+      "evidence": "The CUSTOMER-ADDRESS field is read into the program but not explicitly moved to any sink.",
+      "analysed_program": "WGRVGBAL",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-PHONE",
+      "pii_category": "contact_details",
+      "source_program": "WGRVGBAL",
+      "source_copybook": "",
+      "source_line": 34,
+      "sink_program": "WGRVGBAL",
+      "sink_line": 0,
+      "sink_kind": "unknown",
+      "sink_kind_raw": "null",
+      "flow_path": [],
+      "evidence": "The CUSTOMER-PHONE field is read into the program but not explicitly moved to any sink.",
+      "analysed_program": "WGRVGBAL",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "ACCOUNT-SSN",
+      "pii_category": "identifier",
+      "source_program": "WGRVGBAL",
+      "source_copybook": "",
+      "source_line": 42,
+      "sink_program": "WGRVGBAL",
+      "sink_line": 0,
+      "sink_kind": "unknown",
+      "sink_kind_raw": "null",
+      "flow_path": [],
+      "evidence": "The ACCOUNT-SSN field is read into the program but not explicitly moved to any sink.",
+      "analysed_program": "WGRVGBAL",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "TXN-SSN",
+      "pii_category": "identifier",
+      "source_program": "WGRVGBAL",
+      "source_copybook": "",
+      "source_line": 71,
+      "sink_program": "WGRVGBAL",
+      "sink_line": 0,
+      "sink_kind": "unknown",
+      "sink_kind_raw": "null",
+      "flow_path": [],
+      "evidence": "The TXN-SSN field is read into the program but not explicitly moved to any sink.",
+      "analysed_program": "WGRVGBAL",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "NAME",
+      "pii_category": "name",
+      "source_program": "WGRVGCUS",
+      "source_copybook": "",
+      "source_line": 24,
+      "sink_program": "WGRVGCUS",
+      "sink_line": 160,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "WGRVGCUS",
+          "line": 24,
+          "statement": "05 NAME PIC X(30) VALUE SPACES."
+        },
+        {
+          "program": "WGRVGCUS",
+          "line": 160,
+          "statement": "MOVE GCNNAMEI TO NAME OF CUST-REC-KEY."
+        }
+      ],
+      "evidence": "The NAME field is moved from GCNNAMEI to NAME in CUST-REC-KEY, which is used in a CICS STARTBR operation.",
+      "analysed_program": "WGRVGCUS",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-NAME",
+      "pii_category": "name",
+      "source_program": "WGRVGCUS",
+      "source_copybook": "",
+      "source_line": 27,
+      "sink_program": "WGRVGCUS",
+      "sink_line": 204,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "WGRVGCUS",
+          "line": 27,
+          "statement": "05 CUSTOMER-NAME PIC X(30)."
+        },
+        {
+          "program": "WGRVGCUS",
+          "line": 183,
+          "statement": "EXEC CICS READNEXT DATASET(WBCUSTDB-DD) INTO(CUSTOMER-RECORD) LENGTH(LENGTH OF CUSTOMER-RECORD) KEYLENGTH(LENGTH OF CUST-REC-KEY) RIDFLD(CUST-REC-KEY) RESP(RESP-CODE) END-EXEC."
+        },
+        {
+          "program": "WGRVGCUS",
+          "line": 204,
+          "statement": "MOVE CUSTOMER-NAME TO GCLNAMEO."
+        }
+      ],
+      "evidence": "The CUSTOMER-NAME field is read into CUSTOMER-RECORD and then moved to GCLNAMEO, which is sent in a CICS SEND MAP operation.",
+      "analysed_program": "WGRVGCUS",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-SSN",
+      "pii_category": "identifier",
+      "source_program": "WGRVGCUS",
+      "source_copybook": "",
+      "source_line": 28,
+      "sink_program": "WGRVGCUS",
+      "sink_line": 205,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "WGRVGCUS",
+          "line": 28,
+          "statement": "05 CUSTOMER-SSN PIC X(9)."
+        },
+        {
+          "program": "WGRVGCUS",
+          "line": 183,
+          "statement": "EXEC CICS READNEXT DATASET(WBCUSTDB-DD) INTO(CUSTOMER-RECORD) LENGTH(LENGTH OF CUSTOMER-RECORD) KEYLENGTH(LENGTH OF CUST-REC-KEY) RIDFLD(CUST-REC-KEY) RESP(RESP-CODE) END-EXEC."
+        },
+        {
+          "program": "WGRVGCUS",
+          "line": 205,
+          "statement": "MOVE CUSTOMER-SSN TO GCLSSNO."
+        }
+      ],
+      "evidence": "The CUSTOMER-SSN field is read into CUSTOMER-RECORD and then moved to GCLSSNO, which is sent in a CICS SEND MAP operation.",
+      "analysed_program": "WGRVGCUS",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "SSN",
+      "pii_category": "identifier",
+      "source_program": "WGRVGCUS",
+      "source_copybook": "",
+      "source_line": 38,
+      "sink_program": "WGRVGCUS",
+      "sink_line": 160,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "WGRVGCUS",
+          "line": 38,
+          "statement": "05 SSN PIC X(9) VALUE SPACES."
+        },
+        {
+          "program": "WGRVGCUS",
+          "line": 160,
+          "statement": "MOVE GCNNAMEI TO NAME OF CUST-REC-KEY."
+        }
+      ],
+      "evidence": "The SSN field in ACCT-REC-KEY is not directly used but is part of the same structure that is referenced in a CICS STARTBR operation.",
+      "analysed_program": "WGRVGCUS",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "SSN",
+      "pii_category": "identifier",
+      "source_program": "WGRVGCUS",
+      "source_copybook": "",
+      "source_line": 66,
+      "sink_program": "WGRVGCUS",
+      "sink_line": 160,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "WGRVGCUS",
+          "line": 66,
+          "statement": "05 SSN PIC X(9) VALUE SPACES."
+        },
+        {
+          "program": "WGRVGCUS",
+          "line": 160,
+          "statement": "MOVE GCNNAMEI TO NAME OF CUST-REC-KEY."
+        }
+      ],
+      "evidence": "The SSN field in TXN-REC-KEY is not directly used but is part of the same structure that is referenced in a CICS STARTBR operation.",
+      "analysed_program": "WGRVGCUS",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "TXN-SSN",
+      "pii_category": "identifier",
+      "source_program": "WGRVGCUS",
+      "source_copybook": "",
+      "source_line": 71,
+      "sink_program": "WGRVGCUS",
+      "sink_line": 0,
+      "sink_kind": "unknown",
+      "sink_kind_raw": "None",
+      "flow_path": [
+        {
+          "program": "WGRVGCUS",
+          "line": 71,
+          "statement": "05 TXN-SSN PIC X(9)."
+        }
+      ],
+      "evidence": "The TXN-SSN field is declared but not used in the provided code snippet.",
+      "analysed_program": "WGRVGCUS",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "NAME",
+      "pii_category": "name",
+      "source_program": "WGRVGDET",
+      "source_copybook": "",
+      "source_line": 24,
+      "sink_program": "WGRVGDET",
+      "sink_line": 181,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "WGRVGDET",
+          "line": 24,
+          "statement": "05 NAME PIC X(30) VALUE SPACES."
+        },
+        {
+          "program": "WGRVGDET",
+          "line": 181,
+          "statement": "MOVE GDNNAMEI TO NAME OF CUST-REC-KEY"
+        }
+      ],
+      "evidence": "The NAME field is moved from GDNNAMEI to NAME of CUST-REC-KEY in the VALIDATE-INPUT paragraph.",
+      "analysed_program": "WGRVGDET",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-NAME",
+      "pii_category": "name",
+      "source_program": "WGRVGDET",
+      "source_copybook": "",
+      "source_line": 27,
+      "sink_program": "WGRVGDET",
+      "sink_line": 320,
+      "sink_kind": "network_transfer",
+      "sink_kind_raw": "network_transfer",
+      "flow_path": [
+        {
+          "program": "WGRVGDET",
+          "line": 27,
+          "statement": "05 CUSTOMER-NAME PIC X(30)."
+        },
+        {
+          "program": "WGRVGDET",
+          "line": 197,
+          "statement": "EXEC CICS READ DATASET(WBCUSTDB-DD) INTO(CUSTOMER-RECORD) ..."
+        },
+        {
+          "program": "WGRVGDET",
+          "line": 320,
+          "statement": "EXEC CICS SEND MAP('GDLINE') MAPSET('WGRVMAP') ACCUM PAGING END-EXEC."
+        }
+      ],
+      "evidence": "The CUSTOMER-NAME field is read into CUSTOMER-RECORD from WBCUSTDB-DD and then sent via a map in the GET-TXN-DETAILS-NEXT paragraph.",
+      "analysed_program": "WGRVGDET",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-SSN",
+      "pii_category": "identifier",
+      "source_program": "WGRVGDET",
+      "source_copybook": "",
+      "source_line": 28,
+      "sink_program": "WGRVGDET",
+      "sink_line": 213,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "WGRVGDET",
+          "line": 28,
+          "statement": "05 CUSTOMER-SSN PIC X(9)."
+        },
+        {
+          "program": "WGRVGDET",
+          "line": 197,
+          "statement": "EXEC CICS READ DATASET(WBCUSTDB-DD) INTO(CUSTOMER-RECORD) ..."
+        },
+        {
+          "program": "WGRVGDET",
+          "line": 213,
+          "statement": "MOVE CUSTOMER-SSN TO SSN OF ACCT-REC-KEY."
+        }
+      ],
+      "evidence": "The CUSTOMER-SSN field is read into CUSTOMER-RECORD from WBCUSTDB-DD and then moved to SSN of ACCT-REC-KEY in the GET-CUST-SSN paragraph.",
+      "analysed_program": "WGRVGDET",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-SSN",
+      "pii_category": "identifier",
+      "source_program": "WGRVGDET",
+      "source_copybook": "",
+      "source_line": 28,
+      "sink_program": "WGRVGDET",
+      "sink_line": 245,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "WGRVGDET",
+          "line": 28,
+          "statement": "05 CUSTOMER-SSN PIC X(9)."
+        },
+        {
+          "program": "WGRVGDET",
+          "line": 197,
+          "statement": "EXEC CICS READ DATASET(WBCUSTDB-DD) INTO(CUSTOMER-RECORD) ..."
+        },
+        {
+          "program": "WGRVGDET",
+          "line": 245,
+          "statement": "EXEC CICS HANDLE CONDITION OVERFLOW(GET-TXN-DETAILS-OVERFLOW) END-EXEC."
+        },
+        {
+          "program": "WGRVGDET",
+          "line": 248,
+          "statement": "MOVE CUSTOMER-SSN TO SSN OF TXN-REC-KEY."
+        }
+      ],
+      "evidence": "The CUSTOMER-SSN field is read into CUSTOMER-RECORD from WBCUSTDB-DD and then moved to SSN of TXN-REC-KEY in the GET-TXN-DETAILS paragraph.",
+      "analysed_program": "WGRVGDET",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "TXN-SSN",
+      "pii_category": "identifier",
+      "source_program": "WGRVGDET",
+      "source_copybook": "",
+      "source_line": 71,
+      "sink_program": "WGRVGDET",
+      "sink_line": 318,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "WGRVGDET",
+          "line": 71,
+          "statement": "05 TXN-SSN PIC X(9)."
+        },
+        {
+          "program": "WGRVGDET",
+          "line": 273,
+          "statement": "EXEC CICS READNEXT DATASET(WBTXNDB-DD) INTO(TXN-DETAILS) ..."
+        },
+        {
+          "program": "WGRVGDET",
+          "line": 318,
+          "statement": "PERFORM GET-ACCT-TYPE THRU GET-ACCT-TYPE-EXIT."
+        }
+      ],
+      "evidence": "The TXN-SSN field is read into TXN-DETAILS from WBTXNDB-DD and then used to perform GET-ACCT-TYPE in the GET-TXN-DETAILS-NEXT paragraph.",
+      "analysed_program": "WGRVGDET",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "ACCOUNT-SSN",
+      "pii_category": "identifier",
+      "source_program": "WGRVGDET",
+      "source_copybook": "",
+      "source_line": 42,
+      "sink_program": "WGRVGDET",
+      "sink_line": 318,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "WGRVGDET",
+          "line": 42,
+          "statement": "05 ACCOUNT-SSN PIC X(9)."
+        },
+        {
+          "program": "WGRVGDET",
+          "line": 372,
+          "statement": "EXEC CICS READ DATASET(WBACCTDB-DD) INTO(ACCOUNT-RECORD) ..."
+        },
+        {
+          "program": "WGRVGDET",
+          "line": 318,
+          "statement": "PERFORM GET-ACCT-TYPE THRU GET-ACCT-TYPE-EXIT."
+        }
+      ],
+      "evidence": "The ACCOUNT-SSN field is read into ACCOUNT-RECORD from WBACCTDB-DD and then used to perform GET-ACCT-TYPE in the GET-ACCT-TYPE paragraph.",
+      "analysed_program": "WGRVGDET",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-NAME",
+      "pii_category": "names",
+      "source_program": "WTIADDA",
+      "source_copybook": "",
+      "source_line": 131,
+      "sink_program": "WTIADDA",
+      "sink_line": 164,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "WTIADDA",
+          "line": 131,
+          "statement": "MOVE CUSTOMER-NAME OF USER-DATA TO NAME OF CUST-REC-KEY."
+        },
+        {
+          "program": "WTIADDA",
+          "line": 164,
+          "statement": "MOVE CUSTOMER-NAME OF USER-DATA TO NAME OF CUST-REC-KEY."
+        },
+        {
+          "program": "WTIADDA",
+          "line": 165,
+          "statement": "EXEC CICS READ DATASET(WBCUSTDB-DD) INTO(CUSTOMER-RECORD) LENGTH(LENGTH OF CUSTOMER-RECORD) KEYLENGTH(LENGTH OF CUST-REC-KEY) RIDFLD(CUST-REC-KEY) RESP(RESP-CODE) END-EXEC."
+        }
+      ],
+      "evidence": "The customer name is moved from the USER-DATA group to the NAME field of CUST-REC-KEY and then used in a CICS READ operation to access the customer record in the WBCUSTDB-DD dataset.",
+      "analysed_program": "WTIADDA",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-SSN",
+      "pii_category": "identifiers",
+      "source_program": "WTIADDA",
+      "source_copybook": "",
+      "source_line": 23,
+      "sink_program": "WTIADDA",
+      "sink_line": 220,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "WTIADDA",
+          "line": 23,
+          "statement": "05 CUSTOMER-SSN PIC X(9)."
+        },
+        {
+          "program": "WTIADDA",
+          "line": 220,
+          "statement": "MOVE CUSTOMER-SSN TO ACCOUNT-SSN."
+        },
+        {
+          "program": "WTIADDA",
+          "line": 241,
+          "statement": "EXEC CICS WRITE DATASET(WBACCTDB-DD) FROM(ACCOUNT-RECORD) LENGTH(LENGTH OF ACCOUNT-RECORD) KEYLENGTH(LENGTH OF ACCT-REC-KEY) RIDFLD(ACCT-REC-KEY) RESP(RESP-CODE) END-EXEC."
+        }
+      ],
+      "evidence": "The customer SSN is moved from the CUSTOMER-RECORD group to the ACCOUNT-SSN field of ACCOUNT-RECORD and then written to the WBACCTDB-DD dataset using a CICS WRITE operation.",
+      "analysed_program": "WTIADDA",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "ACCOUNT-SSN",
+      "pii_category": "identifiers",
+      "source_program": "WTIADDA",
+      "source_copybook": "",
+      "source_line": 220,
+      "sink_program": "WTIADDA",
+      "sink_line": 302,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "WTIADDA",
+          "line": 220,
+          "statement": "MOVE CUSTOMER-SSN TO ACCOUNT-SSN."
+        },
+        {
+          "program": "WTIADDA",
+          "line": 302,
+          "statement": "MOVE ACCOUNT-SSN OF ACCOUNT-RECORD TO TXN-SSN."
+        },
+        {
+          "program": "WTIADDA",
+          "line": 307,
+          "statement": "EXEC CICS WRITE DATASET(WBTXNDB-DD) FROM(TXN-DETAILS) LENGTH(LENGTH OF TXN-DETAILS) KEYLENGTH(LENGTH OF TXN-REC-KEY) RIDFLD(TXN-REC-KEY) RESP(RESP-CODE) END-EXEC."
+        }
+      ],
+      "evidence": "The account SSN is moved from the ACCOUNT-RECORD group to the TXN-SSN field of TXN-DETAILS and then written to the WBTXNDB-DD dataset using a CICS WRITE operation.",
+      "analysed_program": "WTIADDA",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "TXN-SSN",
+      "pii_category": "identifiers",
+      "source_program": "WTIADDA",
+      "source_copybook": "",
+      "source_line": 302,
+      "sink_program": "WTIADDA",
+      "sink_line": 303,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "WTIADDA",
+          "line": 302,
+          "statement": "MOVE ACCOUNT-SSN OF ACCOUNT-RECORD TO TXN-SSN."
+        },
+        {
+          "program": "WTIADDA",
+          "line": 303,
+          "statement": "MOVE TXN-SSN TO SSN OF TXN-REC-KEY."
+        },
+        {
+          "program": "WTIADDA",
+          "line": 307,
+          "statement": "EXEC CICS WRITE DATASET(WBTXNDB-DD) FROM(TXN-DETAILS) LENGTH(LENGTH OF TXN-DETAILS) KEYLENGTH(LENGTH OF TXN-REC-KEY) RIDFLD(TXN-REC-KEY) RESP(RESP-CODE) END-EXEC."
+        }
+      ],
+      "evidence": "The transaction SSN is moved from the TXN-DETAILS group to the SSN field of TXN-REC-KEY and then used in a CICS WRITE operation to store the transaction details in the WBTXNDB-DD dataset.",
+      "analysed_program": "WTIADDA",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "BSTRHELPSTRING",
+      "pii_category": "content_or_service",
+      "source_program": "WTIADDA",
+      "source_copybook": "",
+      "source_line": 405,
+      "sink_program": "WTIADDA",
+      "sink_line": 424,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "WTIADDA",
+          "line": 405,
+          "statement": "MOVE BSTRHELPSTRING TO LOG-MSG-BUFFER"
+        },
+        {
+          "program": "WTIADDA",
+          "line": 424,
+          "statement": "FROM(LOG-MSG)"
+        }
+      ],
+      "evidence": "The BSTRHELPSTRING, which may contain error messages related to personal data, is moved to the LOG-MSG-BUFFER and then written to a TD queue named 'CSMT' for logging purposes.",
+      "analysed_program": "WTIADDA",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-NAME",
+      "pii_category": "names",
+      "source_program": "WTIADDC",
+      "source_copybook": "",
+      "source_line": 117,
+      "sink_program": "WTIADDC",
+      "sink_line": 151,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "WTIADDC",
+          "line": 117,
+          "statement": "MOVE CUSTOMER-NAME OF USER-DATA TO NAME OF CUST-REC-KEY"
+        },
+        {
+          "program": "WTIADDC",
+          "line": 152,
+          "statement": "EXEC CICS READ"
+        }
+      ],
+      "evidence": "The CUSTOMER-NAME field is moved from the USER-DATA group to the NAME field of CUST-REC-KEY, which is then used to read from the WBCUSTDB-DD database.",
+      "analysed_program": "WTIADDC",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-SSN",
+      "pii_category": "identifiers",
+      "source_program": "WTIADDC",
+      "source_copybook": "",
+      "source_line": 118,
+      "sink_program": "WTIADDC",
+      "sink_line": 224,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "WTIADDC",
+          "line": 118,
+          "statement": "MOVE CUSTOMER-SSN OF USER-DATA TO SSN OF CUST-REC-KEY"
+        },
+        {
+          "program": "WTIADDC",
+          "line": 224,
+          "statement": "EXEC CICS READNEXT"
+        }
+      ],
+      "evidence": "The CUSTOMER-SSN field is moved from the USER-DATA group to the SSN field of CUST-REC-KEY, which is then used to read next records from the WBCUSTDB-DD database.",
+      "analysed_program": "WTIADDC",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-SSN",
+      "pii_category": "identifiers",
+      "source_program": "WTIADDC",
+      "source_copybook": "",
+      "source_line": 118,
+      "sink_program": "WTIADDC",
+      "sink_line": 267,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "WTIADDC",
+          "line": 118,
+          "statement": "MOVE CUSTOMER-SSN OF USER-DATA TO SSN OF CUST-REC-KEY"
+        },
+        {
+          "program": "WTIADDC",
+          "line": 267,
+          "statement": "PERFORM WRITE-LOG-MSG THRU WRITE-LOG-MSG-EXIT"
+        }
+      ],
+      "evidence": "The CUSTOMER-SSN field is moved from the USER-DATA group to the SSN field of CUST-REC-KEY, which is then logged via the WRITE-LOG-MSG paragraph.",
+      "analysed_program": "WTIADDC",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-SSN",
+      "pii_category": "identifiers",
+      "source_program": "WTIADDC",
+      "source_copybook": "",
+      "source_line": 118,
+      "sink_program": "WTIADDC",
+      "sink_line": 280,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "WTIADDC",
+          "line": 118,
+          "statement": "MOVE CUSTOMER-SSN OF USER-DATA TO SSN OF CUST-REC-KEY"
+        },
+        {
+          "program": "WTIADDC",
+          "line": 280,
+          "statement": "PERFORM WRITE-LOG-MSG THRU WRITE-LOG-MSG-EXIT"
+        }
+      ],
+      "evidence": "The CUSTOMER-SSN field is moved from the USER-DATA group to the SSN field of CUST-REC-KEY, which is then logged via the WRITE-LOG-MSG paragraph.",
+      "analysed_program": "WTIADDC",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-SSN",
+      "pii_category": "identifiers",
+      "source_program": "WTIADDC",
+      "source_copybook": "",
+      "source_line": 118,
+      "sink_program": "WTIADDC",
+      "sink_line": 336,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "WTIADDC",
+          "line": 118,
+          "statement": "MOVE CUSTOMER-SSN OF USER-DATA TO SSN OF CUST-REC-KEY"
+        },
+        {
+          "program": "WTIADDC",
+          "line": 336,
+          "statement": "PERFORM WRITE-LOG-MSG THRU WRITE-LOG-MSG-EXIT"
+        }
+      ],
+      "evidence": "The CUSTOMER-SSN field is moved from the USER-DATA group to the SSN field of CUST-REC-KEY, which is then logged via the WRITE-LOG-MSG paragraph.",
+      "analysed_program": "WTIADDC",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-NAME",
+      "pii_category": "names",
+      "source_program": "WTIADDC",
+      "source_copybook": "",
+      "source_line": 117,
+      "sink_program": "WTIADDC",
+      "sink_line": 291,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "WTIADDC",
+          "line": 117,
+          "statement": "MOVE CUSTOMER-NAME OF USER-DATA TO CUSTOMER-RECORD"
+        },
+        {
+          "program": "WTIADDC",
+          "line": 294,
+          "statement": "EXEC CICS WRITE"
+        }
+      ],
+      "evidence": "The CUSTOMER-NAME field is moved from the USER-DATA group to the CUSTOMER-RECORD group, which is then written to the WBCUSTDB-DD database.",
+      "analysed_program": "WTIADDC",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-SSN",
+      "pii_category": "identifiers",
+      "source_program": "WTIADDC",
+      "source_copybook": "",
+      "source_line": 118,
+      "sink_program": "WTIADDC",
+      "sink_line": 291,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "WTIADDC",
+          "line": 118,
+          "statement": "MOVE CUSTOMER-SSN OF USER-DATA TO CUSTOMER-RECORD"
+        },
+        {
+          "program": "WTIADDC",
+          "line": 294,
+          "statement": "EXEC CICS WRITE"
+        }
+      ],
+      "evidence": "The CUSTOMER-SSN field is moved from the USER-DATA group to the CUSTOMER-RECORD group, which is then written to the WBCUSTDB-DD database.",
+      "analysed_program": "WTIADDC",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-NAME",
+      "pii_category": "names",
+      "source_program": "WTIADDC",
+      "source_copybook": "",
+      "source_line": 117,
+      "sink_program": "WTIADDC",
+      "sink_line": 349,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "WTIADDC",
+          "line": 117,
+          "statement": "MOVE CUSTOMER-NAME OF USER-DATA TO LOG-MSG-BUFFER"
+        },
+        {
+          "program": "WTIADDC",
+          "line": 349,
+          "statement": "EXEC CICS WRITEQ TD QUEUE('CSMT')"
+        }
+      ],
+      "evidence": "The CUSTOMER-NAME field is moved from the USER-DATA group to the LOG-MSG-BUFFER, which is then logged via the WRITEQ TD operation.",
+      "analysed_program": "WTIADDC",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-SSN",
+      "pii_category": "identifiers",
+      "source_program": "WTIADDC",
+      "source_copybook": "",
+      "source_line": 118,
+      "sink_program": "WTIADDC",
+      "sink_line": 349,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "WTIADDC",
+          "line": 118,
+          "statement": "MOVE CUSTOMER-SSN OF USER-DATA TO LOG-MSG-BUFFER"
+        },
+        {
+          "program": "WTIADDC",
+          "line": 349,
+          "statement": "EXEC CICS WRITEQ TD QUEUE('CSMT')"
+        }
+      ],
+      "evidence": "The CUSTOMER-SSN field is moved from the USER-DATA group to the LOG-MSG-BUFFER, which is then logged via the WRITEQ TD operation.",
+      "analysed_program": "WTIADDC",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-NAME",
+      "pii_category": "names",
+      "source_program": "WTIGACC",
+      "source_copybook": "",
+      "source_line": 22,
+      "sink_program": "WTIGACC",
+      "sink_line": 166,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "WTIGACC",
+          "line": 22,
+          "statement": "05 CUSTOMER-NAME               PIC X(30)."
+        },
+        {
+          "program": "WTIGACC",
+          "line": 166,
+          "statement": "MOVE CUST-NAME OF USER-DATA TO NAME OF CUST-REC-KEY."
+        }
+      ],
+      "evidence": "The customer name is moved from CUSTOMER-NAME to NAME of CUST-REC-KEY, which is used in a CICS READ operation.",
+      "analysed_program": "WTIGACC",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-SSN",
+      "pii_category": "identifiers",
+      "source_program": "WTIGACC",
+      "source_copybook": "",
+      "source_line": 23,
+      "sink_program": "WTIGACC",
+      "sink_line": 223,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "WTIGACC",
+          "line": 23,
+          "statement": "05 CUSTOMER-SSN                PIC X(9)."
+        },
+        {
+          "program": "WTIGACC",
+          "line": 223,
+          "statement": "MOVE CUSTOMER-SSN TO SSN OF ACCT-REC-KEY"
+        }
+      ],
+      "evidence": "The customer SSN is moved from CUSTOMER-SSN to SSN of ACCT-REC-KEY, which is used in a CICS STARTBR operation.",
+      "analysed_program": "WTIGACC",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "ACCOUNT-SSN",
+      "pii_category": "identifiers",
+      "source_program": "WTIGACC",
+      "source_copybook": "",
+      "source_line": 37,
+      "sink_program": "WTIGACC",
+      "sink_line": 271,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "WTIGACC",
+          "line": 37,
+          "statement": "05 ACCOUNT-SSN                 PIC X(9)."
+        },
+        {
+          "program": "WTIGACC",
+          "line": 271,
+          "statement": "IF ACCOUNT-SSN NOT = CUSTOMER-SSN THEN"
+        }
+      ],
+      "evidence": "The account SSN is compared with CUSTOMER-SSN in the IF condition, indicating it is used in a CICS READNEXT operation.",
+      "analysed_program": "WTIGACC",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "ACCOUNT-SSN",
+      "pii_category": "identifiers",
+      "source_program": "WTIGACC",
+      "source_copybook": "",
+      "source_line": 37,
+      "sink_program": "WTIGACC",
+      "sink_line": 280,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "WTIGACC",
+          "line": 37,
+          "statement": "05 ACCOUNT-SSN                 PIC X(9)."
+        },
+        {
+          "program": "WTIGACC",
+          "line": 280,
+          "statement": "MOVE ACCOUNT-SSN    TO SPA-NEXT-SSN"
+        }
+      ],
+      "evidence": "The account SSN is moved to SPA-NEXT-SSN, which is stored in the scratch-pad area for future use.",
+      "analysed_program": "WTIGACC",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "ACCOUNT-NUMBER",
+      "pii_category": "identifiers",
+      "source_program": "WTIGACC",
+      "source_copybook": "",
+      "source_line": 38,
+      "sink_program": "WTIGACC",
+      "sink_line": 281,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "WTIGACC",
+          "line": 38,
+          "statement": "05 ACCOUNT-NUMBER              PIC X(10)."
+        },
+        {
+          "program": "WTIGACC",
+          "line": 281,
+          "statement": "MOVE ACCOUNT-NUMBER TO SPA-NEXT-ACCT"
+        }
+      ],
+      "evidence": "The account number is moved to SPA-NEXT-ACCT, which is stored in the scratch-pad area for future use.",
+      "analysed_program": "WTIGACC",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "ACCOUNT-SSN",
+      "pii_category": "identifiers",
+      "source_program": "WTIGACC",
+      "source_copybook": "",
+      "source_line": 37,
+      "sink_program": "WTIGACC",
+      "sink_line": 287,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "WTIGACC",
+          "line": 37,
+          "statement": "05 ACCOUNT-SSN                 PIC X(9)."
+        },
+        {
+          "program": "WTIGACC",
+          "line": 287,
+          "statement": "MOVE ACCOUNT-SSN      TO ACCT-NUMBER(ACCT-CNT)."
+        }
+      ],
+      "evidence": "The account SSN is moved to ACCT-NUMBER(ACCT-CNT), which is stored in the USER-DATA section for output.",
+      "analysed_program": "WTIGACC",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "ACCOUNT-NUMBER",
+      "pii_category": "identifiers",
+      "source_program": "WTIGACC",
+      "source_copybook": "",
+      "source_line": 38,
+      "sink_program": "WTIGACC",
+      "sink_line": 287,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "WTIGACC",
+          "line": 38,
+          "statement": "05 ACCOUNT-NUMBER              PIC X(10)."
+        },
+        {
+          "program": "WTIGACC",
+          "line": 287,
+          "statement": "MOVE ACCOUNT-NUMBER      TO ACCT-NUMBER(ACCT-CNT)."
+        }
+      ],
+      "evidence": "The account number is moved to ACCT-NUMBER(ACCT-CNT), which is stored in the USER-DATA section for output.",
+      "analysed_program": "WTIGACC",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "ACCOUNT-TYPE-CODE",
+      "pii_category": "identifiers",
+      "source_program": "WTIGACC",
+      "source_copybook": "",
+      "source_line": 40,
+      "sink_program": "WTIGACC",
+      "sink_line": 288,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "WTIGACC",
+          "line": 40,
+          "statement": "10 ACCOUNT-TYPE-CODE        PIC X."
+        },
+        {
+          "program": "WTIGACC",
+          "line": 288,
+          "statement": "MOVE ACCOUNT-TYPE-CODE   TO ACCT-TYPE-CODE(ACCT-CNT)."
+        }
+      ],
+      "evidence": "The account type code is moved to ACCT-TYPE-CODE(ACCT-CNT), which is stored in the USER-DATA section for output.",
+      "analysed_program": "WTIGACC",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "ACCOUNT-TYPE-NAME",
+      "pii_category": "identifiers",
+      "source_program": "WTIGACC",
+      "source_copybook": "",
+      "source_line": 43,
+      "sink_program": "WTIGACC",
+      "sink_line": 289,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "WTIGACC",
+          "line": 43,
+          "statement": "10 ACCOUNT-TYPE-NAME        PIC X(10)."
+        },
+        {
+          "program": "WTIGACC",
+          "line": 289,
+          "statement": "MOVE ACCOUNT-TYPE-NAME   TO ACCT-TYPE-NAME(ACCT-CNT)."
+        }
+      ],
+      "evidence": "The account type name is moved to ACCT-TYPE-NAME(ACCT-CNT), which is stored in the USER-DATA section for output.",
+      "analysed_program": "WTIGACC",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "NAME",
+      "pii_category": "name",
+      "source_program": "WTIGBAL",
+      "source_copybook": "",
+      "source_line": 131,
+      "sink_program": "WTIGBAL",
+      "sink_line": 132,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "WTIGBAL",
+          "line": "131",
+          "statement": "MOVE CUST-NAME OF USER-DATA TO NAME OF CUST-REC-KEY."
+        },
+        {
+          "program": "WTIGBAL",
+          "line": "132",
+          "statement": "EXEC CICS READ DATASET(WBCUSTDB-DD) INTO(CUSTOMER-RECORD) LENGTH(LENGTH OF CUSTOMER-RECORD) KEYLENGTH(LENGTH OF CUST-REC-KEY) RIDFLD(CUST-REC-KEY) RESP(RESP-CODE) END-EXEC."
+        }
+      ],
+      "evidence": "The customer's name is moved from USER-DATA to CUST-REC-KEY and then used to read from the WBCUSTDB-DD database.",
+      "analysed_program": "WTIGBAL",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-NAME",
+      "pii_category": "name",
+      "source_program": "WTIGBAL",
+      "source_copybook": "",
+      "source_line": 134,
+      "sink_program": "WTIGBAL",
+      "sink_line": 132,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "WTIGBAL",
+          "line": "134",
+          "statement": "EXEC CICS READ DATASET(WBCUSTDB-DD) INTO(CUSTOMER-RECORD) LENGTH(LENGTH OF CUSTOMER-RECORD) KEYLENGTH(LENGTH OF CUST-REC-KEY) RIDFLD(CUST-REC-KEY) RESP(RESP-CODE) END-EXEC."
+        }
+      ],
+      "evidence": "The customer's name is part of the CUSTOMER-RECORD which is read from the WBCUSTDB-DD database.",
+      "analysed_program": "WTIGBAL",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-SSN",
+      "pii_category": "identifier",
+      "source_program": "WTIGBAL",
+      "source_copybook": "",
+      "source_line": 134,
+      "sink_program": "WTIGBAL",
+      "sink_line": 186,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "WTIGBAL",
+          "line": "134",
+          "statement": "EXEC CICS READ DATASET(WBCUSTDB-DD) INTO(CUSTOMER-RECORD) LENGTH(LENGTH OF CUSTOMER-RECORD) KEYLENGTH(LENGTH OF CUST-REC-KEY) RIDFLD(CUST-REC-KEY) RESP(RESP-CODE) END-EXEC."
+        },
+        {
+          "program": "WTIGBAL",
+          "line": "186",
+          "statement": "MOVE CUSTOMER-SSN TO SSN OF ACCT-REC-KEY."
+        }
+      ],
+      "evidence": "The customer's SSN is read from the WBCUSTDB-DD database and then moved to ACCT-REC-KEY for further processing.",
+      "analysed_program": "WTIGBAL",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "SSN",
+      "pii_category": "identifier",
+      "source_program": "WTIGBAL",
+      "source_copybook": "",
+      "source_line": 186,
+      "sink_program": "WTIGBAL",
+      "sink_line": 190,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "WTIGBAL",
+          "line": "186",
+          "statement": "MOVE CUSTOMER-SSN TO SSN OF ACCT-REC-KEY."
+        },
+        {
+          "program": "WTIGBAL",
+          "line": "190",
+          "statement": "EXEC CICS READ DATASET(WBACCTDB-DD) INTO(ACCOUNT-RECORD) LENGTH(LENGTH OF ACCOUNT-RECORD) KEYLENGTH(LENGTH OF ACCT-REC-KEY) RIDFLD(ACCT-REC-KEY) RESP(RESP-CODE) END-EXEC."
+        }
+      ],
+      "evidence": "The customer's SSN is moved from CUSTOMER-RECORD to ACCT-REC-KEY and then used to read from the WBACCTDB-DD database.",
+      "analysed_program": "WTIGBAL",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "ACCOUNT-SSN",
+      "pii_category": "identifier",
+      "source_program": "WTIGBAL",
+      "source_copybook": "",
+      "source_line": 191,
+      "sink_program": "WTIGBAL",
+      "sink_line": 190,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "WTIGBAL",
+          "line": "191",
+          "statement": "EXEC CICS READ DATASET(WBACCTDB-DD) INTO(ACCOUNT-RECORD) LENGTH(LENGTH OF ACCOUNT-RECORD) KEYLENGTH(LENGTH OF ACCT-REC-KEY) RIDFLD(ACCT-REC-KEY) RESP(RESP-CODE) END-EXEC."
+        }
+      ],
+      "evidence": "The customer's SSN is part of the ACCOUNT-RECORD which is read from the WBACCTDB-DD database.",
+      "analysed_program": "WTIGBAL",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-NAME",
+      "pii_category": "name",
+      "source_program": "WTIGCUSI",
+      "source_copybook": "",
+      "source_line": 22,
+      "sink_program": "WTIGCUSI",
+      "sink_line": 106,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "WTIGCUSI",
+          "line": 124,
+          "statement": "MOVE CORRESPONDING CUSTOMER-RECORD TO USER-DATA"
+        }
+      ],
+      "evidence": "The CUSTOMER-NAME field is moved from CUSTOMER-RECORD to USER-DATA.",
+      "analysed_program": "WTIGCUSI",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-SSN",
+      "pii_category": "identifier",
+      "source_program": "WTIGCUSI",
+      "source_copybook": "",
+      "source_line": 23,
+      "sink_program": "WTIGCUSI",
+      "sink_line": 107,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "WTIGCUSI",
+          "line": 124,
+          "statement": "MOVE CORRESPONDING CUSTOMER-RECORD TO USER-DATA"
+        }
+      ],
+      "evidence": "The CUSTOMER-SSN field is moved from CUSTOMER-RECORD to USER-DATA.",
+      "analysed_program": "WTIGCUSI",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-STREET",
+      "pii_category": "contact_details",
+      "source_program": "WTIGCUSI",
+      "source_copybook": "",
+      "source_line": 25,
+      "sink_program": "WTIGCUSI",
+      "sink_line": 109,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "WTIGCUSI",
+          "line": 124,
+          "statement": "MOVE CORRESPONDING CUSTOMER-RECORD TO USER-DATA"
+        }
+      ],
+      "evidence": "The CUSTOMER-STREET field is moved from CUSTOMER-RECORD to USER-DATA.",
+      "analysed_program": "WTIGCUSI",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-CITY",
+      "pii_category": "contact_details",
+      "source_program": "WTIGCUSI",
+      "source_copybook": "",
+      "source_line": 26,
+      "sink_program": "WTIGCUSI",
+      "sink_line": 110,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "WTIGCUSI",
+          "line": 124,
+          "statement": "MOVE CORRESPONDING CUSTOMER-RECORD TO USER-DATA"
+        }
+      ],
+      "evidence": "The CUSTOMER-CITY field is moved from CUSTOMER-RECORD to USER-DATA.",
+      "analysed_program": "WTIGCUSI",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-STATE",
+      "pii_category": "contact_details",
+      "source_program": "WTIGCUSI",
+      "source_copybook": "",
+      "source_line": 27,
+      "sink_program": "WTIGCUSI",
+      "sink_line": 111,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "WTIGCUSI",
+          "line": 124,
+          "statement": "MOVE CORRESPONDING CUSTOMER-RECORD TO USER-DATA"
+        }
+      ],
+      "evidence": "The CUSTOMER-STATE field is moved from CUSTOMER-RECORD to USER-DATA.",
+      "analysed_program": "WTIGCUSI",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-ZIP",
+      "pii_category": "contact_details",
+      "source_program": "WTIGCUSI",
+      "source_copybook": "",
+      "source_line": 28,
+      "sink_program": "WTIGCUSI",
+      "sink_line": 112,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "WTIGCUSI",
+          "line": 124,
+          "statement": "MOVE CORRESPONDING CUSTOMER-RECORD TO USER-DATA"
+        }
+      ],
+      "evidence": "The CUSTOMER-ZIP field is moved from CUSTOMER-RECORD to USER-DATA.",
+      "analysed_program": "WTIGCUSI",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-PHONE",
+      "pii_category": "contact_details",
+      "source_program": "WTIGCUSI",
+      "source_copybook": "",
+      "source_line": 29,
+      "sink_program": "WTIGCUSI",
+      "sink_line": 113,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "WTIGCUSI",
+          "line": 124,
+          "statement": "MOVE CORRESPONDING CUSTOMER-RECORD TO USER-DATA"
+        }
+      ],
+      "evidence": "The CUSTOMER-PHONE field is moved from CUSTOMER-RECORD to USER-DATA.",
+      "analysed_program": "WTIGCUSI",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-ACCESS-PIN",
+      "pii_category": "identifier",
+      "source_program": "WTIGCUSI",
+      "source_copybook": "",
+      "source_line": 30,
+      "sink_program": "WTIGCUSI",
+      "sink_line": 114,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "WTIGCUSI",
+          "line": 124,
+          "statement": "MOVE CORRESPONDING CUSTOMER-RECORD TO USER-DATA"
+        }
+      ],
+      "evidence": "The CUSTOMER-ACCESS-PIN field is moved from CUSTOMER-RECORD to USER-DATA.",
+      "analysed_program": "WTIGCUSI",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "ACCOUNT-SSN",
+      "pii_category": "identifier",
+      "source_program": "WTIGCUSI",
+      "source_copybook": "",
+      "source_line": 37,
+      "sink_program": "WTIGCUSI",
+      "sink_line": 0,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "WTIGCUSI",
+          "line": 137,
+          "statement": "EXEC CICS READ DATASET(WBCUSTDB-DD) INTO(CUSTOMER-RECORD) LENGTH(LENGTH OF CUSTOMER-RECORD) KEYLENGTH(LENGTH OF CUST-REC-KEY) RIDFLD(CUST-REC-KEY) RESP(RESP-CODE) END-EXEC."
+        }
+      ],
+      "evidence": "The ACCOUNT-SSN field is read from the database using the CUSTOMER-RECORD structure.",
+      "analysed_program": "WTIGCUSI",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "TXN-SSN",
+      "pii_category": "identifier",
+      "source_program": "WTIGCUSI",
+      "source_copybook": "",
+      "source_line": 66,
+      "sink_program": "WTIGCUSI",
+      "sink_line": 0,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "WTIGCUSI",
+          "line": 137,
+          "statement": "EXEC CICS READ DATASET(WBCUSTDB-DD) INTO(CUSTOMER-RECORD) LENGTH(LENGTH OF CUSTOMER-RECORD) KEYLENGTH(LENGTH OF CUST-REC-KEY) RIDFLD(CUST-REC-KEY) RESP(RESP-CODE) END-EXEC."
+        }
+      ],
+      "evidence": "The TXN-SSN field is read from the database using the CUSTOMER-RECORD structure.",
+      "analysed_program": "WTIGCUSI",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-NAME",
+      "pii_category": "name",
+      "source_program": "WTIGSTMT",
+      "source_copybook": "",
+      "source_line": 32,
+      "sink_program": "WTIGSTMT",
+      "sink_line": 257,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "WTIGSTMT",
+          "line": 32,
+          "statement": "05 CUSTOMER-NAME               PIC X(30)."
+        },
+        {
+          "program": "WTIGSTMT",
+          "line": 153,
+          "statement": "MOVE CUST-NAME OF USER-DATA TO NAME OF CUST-REC-KEY."
+        },
+        {
+          "program": "WTIGSTMT",
+          "line": 156,
+          "statement": "EXEC CICS READ"
+        },
+        {
+          "program": "WTIGSTMT",
+          "line": 257,
+          "statement": "IF TXN-SSN NOT = CUSTOMER-SSN THEN"
+        }
+      ],
+      "evidence": "The customer name is moved from USER-DATA to CUST-REC-KEY and then used in a CICS READ operation.",
+      "analysed_program": "WTIGSTMT",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-SSN",
+      "pii_category": "identifier",
+      "source_program": "WTIGSTMT",
+      "source_copybook": "",
+      "source_line": 33,
+      "sink_program": "WTIGSTMT",
+      "sink_line": 210,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "WTIGSTMT",
+          "line": 33,
+          "statement": "05 CUSTOMER-SSN                PIC X(9)."
+        },
+        {
+          "program": "WTIGSTMT",
+          "line": 210,
+          "statement": "MOVE CUSTOMER-SSN TO SSN OF TXN-REC-KEY"
+        }
+      ],
+      "evidence": "The customer SSN is moved from CUSTOMER-RECORD to TXN-REC-KEY and used in a CICS STARTBR operation.",
+      "analysed_program": "WTIGSTMT",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "TXN-SSN",
+      "pii_category": "identifier",
+      "source_program": "WTIGSTMT",
+      "source_copybook": "",
+      "source_line": 76,
+      "sink_program": "WTIGSTMT",
+      "sink_line": 257,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "WTIGSTMT",
+          "line": 76,
+          "statement": "05 TXN-SSN                     PIC X(9)."
+        },
+        {
+          "program": "WTIGSTMT",
+          "line": 257,
+          "statement": "IF TXN-SSN NOT = CUSTOMER-SSN THEN"
+        }
+      ],
+      "evidence": "The transaction SSN is used in a comparison within the GET-TXN-DETAILS-NEXT paragraph.",
+      "analysed_program": "WTIGSTMT",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "TXN-DATE",
+      "pii_category": "date",
+      "source_program": "WTIGSTMT",
+      "source_copybook": "",
+      "source_line": 85,
+      "sink_program": "WTIGSTMT",
+      "sink_line": 278,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "WTIGSTMT",
+          "line": 85,
+          "statement": "05 TXN-DATE                    PIC X(10)."
+        },
+        {
+          "program": "WTIGSTMT",
+          "line": 278,
+          "statement": "MOVE TXN-DATE     TO STMT-DATE(STMT-CNT)."
+        }
+      ],
+      "evidence": "The transaction date is moved from TXN-DETAILS to STMT-DATE within the GET-TXN-DETAILS-NEXT paragraph.",
+      "analysed_program": "WTIGSTMT",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "TXN-AMOUNT",
+      "pii_category": "financial",
+      "source_program": "WTIGSTMT",
+      "source_copybook": "",
+      "source_line": 86,
+      "sink_program": "WTIGSTMT",
+      "sink_line": 279,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "WTIGSTMT",
+          "line": 86,
+          "statement": "05 TXN-AMOUNT                  PIC S9(13)V99  COMP-3."
+        },
+        {
+          "program": "WTIGSTMT",
+          "line": 279,
+          "statement": "MOVE TXN-AMOUNT   TO STMT-AMOUNT(STMT-CNT)."
+        }
+      ],
+      "evidence": "The transaction amount is moved from TXN-DETAILS to STMT-AMOUNT within the GET-TXN-DETAILS-NEXT paragraph.",
+      "analysed_program": "WTIGSTMT",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-NAME",
+      "pii_category": "names",
+      "source_program": "WTISCUSI",
+      "source_copybook": "",
+      "source_line": 117,
+      "sink_program": "WTISCUSI",
+      "sink_line": 143,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "WTISCUSI",
+          "line": 117,
+          "statement": "MOVE CUSTOMER-NAME OF USER-DATA TO NAME OF CUST-REC-KEY."
+        },
+        {
+          "program": "WTISCUSI",
+          "line": 144,
+          "statement": "EXEC CICS READ DATASET(WBCUSTDB-DD) INTO(CUSTOMER-RECORD) LENGTH(LENGTH OF CUSTOMER-RECORD) KEYLENGTH(LENGTH OF CUST-REC-KEY) RIDFLD(CUST-REC-KEY) RESP(RESP-CODE) UPDATE END-EXEC."
+        }
+      ],
+      "evidence": "The customer name is moved from USER-DATA to CUST-REC-KEY and then used to read from the WBCUSTDB-DD dataset.",
+      "analysed_program": "WTISCUSI",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-SSN",
+      "pii_category": "identifiers",
+      "source_program": "WTISCUSI",
+      "source_copybook": "",
+      "source_line": 118,
+      "sink_program": "WTISCUSI",
+      "sink_line": 144,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "WTISCUSI",
+          "line": 118,
+          "statement": "MOVE CUSTOMER-SSN OF USER-DATA TO CUSTOMER-SSN OF CUST-REC-KEY."
+        },
+        {
+          "program": "WTISCUSI",
+          "line": 144,
+          "statement": "EXEC CICS READ DATASET(WBCUSTDB-DD) INTO(CUSTOMER-RECORD) LENGTH(LENGTH OF CUSTOMER-RECORD) KEYLENGTH(LENGTH OF CUST-REC-KEY) RIDFLD(CUST-REC-KEY) RESP(RESP-CODE) UPDATE END-EXEC."
+        }
+      ],
+      "evidence": "The customer SSN is moved from USER-DATA to CUST-REC-KEY and then used to read from the WBCUSTDB-DD dataset.",
+      "analysed_program": "WTISCUSI",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-SSN",
+      "pii_category": "identifiers",
+      "source_program": "WTISCUSI",
+      "source_copybook": "",
+      "source_line": 118,
+      "sink_program": "WTISCUSI",
+      "sink_line": 156,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "WTISCUSI",
+          "line": 118,
+          "statement": "MOVE CUSTOMER-SSN OF USER-DATA TO CUSTOMER-SSN OF CUST-REC-KEY."
+        },
+        {
+          "program": "WTISCUSI",
+          "line": 144,
+          "statement": "EXEC CICS READ DATASET(WBCUSTDB-DD) INTO(CUSTOMER-RECORD) LENGTH(LENGTH OF CUSTOMER-RECORD) KEYLENGTH(LENGTH OF CUST-REC-KEY) RIDFLD(CUST-REC-KEY) RESP(RESP-CODE) UPDATE END-EXEC."
+        },
+        {
+          "program": "WTISCUSI",
+          "line": 156,
+          "statement": "IF CUSTOMER-SSN OF USER-DATA NOT = CUSTOMER-SSN OF CUSTOMER-RECORD THEN"
+        }
+      ],
+      "evidence": "The customer SSN is moved from USER-DATA to CUST-REC-KEY, read from the WBCUSTDB-DD dataset, and then compared with the SSN in CUSTOMER-RECORD.",
+      "analysed_program": "WTISCUSI",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-NAME",
+      "pii_category": "names",
+      "source_program": "WTISCUSI",
+      "source_copybook": "",
+      "source_line": 117,
+      "sink_program": "WTISCUSI",
+      "sink_line": 173,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "WTISCUSI",
+          "line": 117,
+          "statement": "MOVE CUSTOMER-NAME OF USER-DATA TO NAME OF CUST-REC-KEY."
+        },
+        {
+          "program": "WTISCUSI",
+          "line": 144,
+          "statement": "EXEC CICS READ DATASET(WBCUSTDB-DD) INTO(CUSTOMER-RECORD) LENGTH(LENGTH OF CUSTOMER-RECORD) KEYLENGTH(LENGTH OF CUST-REC-KEY) RIDFLD(CUST-REC-KEY) RESP(RESP-CODE) UPDATE END-EXEC."
+        },
+        {
+          "program": "WTISCUSI",
+          "line": 173,
+          "statement": "MOVE CORRESPONDING USER-DATA TO CUSTOMER-RECORD."
+        }
+      ],
+      "evidence": "The customer name is moved from USER-DATA to CUST-REC-KEY, read from the WBCUSTDB-DD dataset, and then moved to CUSTOMER-RECORD for rewriting.",
+      "analysed_program": "WTISCUSI",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-SSN",
+      "pii_category": "identifiers",
+      "source_program": "WTISCUSI",
+      "source_copybook": "",
+      "source_line": 118,
+      "sink_program": "WTISCUSI",
+      "sink_line": 173,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "WTISCUSI",
+          "line": 118,
+          "statement": "MOVE CUSTOMER-SSN OF USER-DATA TO CUSTOMER-SSN OF CUST-REC-KEY."
+        },
+        {
+          "program": "WTISCUSI",
+          "line": 144,
+          "statement": "EXEC CICS READ DATASET(WBCUSTDB-DD) INTO(CUSTOMER-RECORD) LENGTH(LENGTH OF CUSTOMER-RECORD) KEYLENGTH(LENGTH OF CUST-REC-KEY) RIDFLD(CUST-REC-KEY) RESP(RESP-CODE) UPDATE END-EXEC."
+        },
+        {
+          "program": "WTISCUSI",
+          "line": 173,
+          "statement": "MOVE CORRESPONDING USER-DATA TO CUSTOMER-RECORD."
+        }
+      ],
+      "evidence": "The customer SSN is moved from USER-DATA to CUST-REC-KEY, read from the WBCUSTDB-DD dataset, and then moved to CUSTOMER-RECORD for rewriting.",
+      "analysed_program": "WTISCUSI",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-ADDRESS",
+      "pii_category": "contact_details",
+      "source_program": "WTISCUSI",
+      "source_copybook": "",
+      "source_line": 119,
+      "sink_program": "WTISCUSI",
+      "sink_line": 173,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "WTISCUSI",
+          "line": 119,
+          "statement": "MOVE CUSTOMER-ADDRESS OF USER-DATA TO CUSTOMER-ADDRESS OF CUSTOMER-RECORD."
+        },
+        {
+          "program": "WTISCUSI",
+          "line": 173,
+          "statement": "MOVE CORRESPONDING USER-DATA TO CUSTOMER-RECORD."
+        }
+      ],
+      "evidence": "The customer address is moved from USER-DATA to CUSTOMER-RECORD for rewriting.",
+      "analysed_program": "WTISCUSI",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-PHONE",
+      "pii_category": "contact_details",
+      "source_program": "WTISCUSI",
+      "source_copybook": "",
+      "source_line": 124,
+      "sink_program": "WTISCUSI",
+      "sink_line": 173,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "WTISCUSI",
+          "line": 124,
+          "statement": "MOVE CUSTOMER-PHONE OF USER-DATA TO CUSTOMER-PHONE OF CUSTOMER-RECORD."
+        },
+        {
+          "program": "WTISCUSI",
+          "line": 173,
+          "statement": "MOVE CORRESPONDING USER-DATA TO CUSTOMER-RECORD."
+        }
+      ],
+      "evidence": "The customer phone number is moved from USER-DATA to CUSTOMER-RECORD for rewriting.",
+      "analysed_program": "WTISCUSI",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-ACCESS-PIN",
+      "pii_category": "identifiers",
+      "source_program": "WTISCUSI",
+      "source_copybook": "",
+      "source_line": 125,
+      "sink_program": "WTISCUSI",
+      "sink_line": 173,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "WTISCUSI",
+          "line": 125,
+          "statement": "MOVE CUSTOMER-ACCESS-PIN OF USER-DATA TO CUSTOMER-ACCESS-PIN OF CUSTOMER-RECORD."
+        },
+        {
+          "program": "WTISCUSI",
+          "line": 173,
+          "statement": "MOVE CORRESPONDING USER-DATA TO CUSTOMER-RECORD."
+        }
+      ],
+      "evidence": "The customer access PIN is moved from USER-DATA to CUSTOMER-RECORD for rewriting.",
+      "analysed_program": "WTISCUSI",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-NAME",
+      "pii_category": "names",
+      "source_program": "WTISCUSI",
+      "source_copybook": "",
+      "source_line": 117,
+      "sink_program": "WTISCUSI",
+      "sink_line": 222,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "WTISCUSI",
+          "line": 117,
+          "statement": "MOVE CUSTOMER-NAME OF USER-DATA TO NAME OF CUST-REC-KEY."
+        },
+        {
+          "program": "WTISCUSI",
+          "line": 144,
+          "statement": "EXEC CICS READ DATASET(WBCUSTDB-DD) INTO(CUSTOMER-RECORD) LENGTH(LENGTH OF CUSTOMER-RECORD) KEYLENGTH(LENGTH OF CUST-REC-KEY) RIDFLD(CUST-REC-KEY) RESP(RESP-CODE) UPDATE END-EXEC."
+        },
+        {
+          "program": "WTISCUSI",
+          "line": 156,
+          "statement": "IF CUSTOMER-SSN OF USER-DATA NOT = CUSTOMER-SSN OF CUSTOMER-RECORD THEN"
+        },
+        {
+          "program": "WTISCUSI",
+          "line": 222,
+          "statement": "MOVE 'Customer name not found' TO BSTRHELPSTRING."
+        }
+      ],
+      "evidence": "The customer name is moved from USER-DATA to CUST-REC-KEY, read from the WBCUSTDB-DD dataset, and then used in a logging message when the SSN does not match.",
+      "analysed_program": "WTISCUSI",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-SSN",
+      "pii_category": "identifiers",
+      "source_program": "WTISCUSI",
+      "source_copybook": "",
+      "source_line": 118,
+      "sink_program": "WTISCUSI",
+      "sink_line": 222,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "WTISCUSI",
+          "line": 118,
+          "statement": "MOVE CUSTOMER-SSN OF USER-DATA TO CUSTOMER-SSN OF CUST-REC-KEY."
+        },
+        {
+          "program": "WTISCUSI",
+          "line": 144,
+          "statement": "EXEC CICS READ DATASET(WBCUSTDB-DD) INTO(CUSTOMER-RECORD) LENGTH(LENGTH OF CUSTOMER-RECORD) KEYLENGTH(LENGTH OF CUST-REC-KEY) RIDFLD(CUST-REC-KEY) RESP(RESP-CODE) UPDATE END-EXEC."
+        },
+        {
+          "program": "WTISCUSI",
+          "line": 156,
+          "statement": "IF CUSTOMER-SSN OF USER-DATA NOT = CUSTOMER-SSN OF CUSTOMER-RECORD THEN"
+        },
+        {
+          "program": "WTISCUSI",
+          "line": 222,
+          "statement": "MOVE 'Customer SSN not valid' TO BSTRHELPSTRING."
+        }
+      ],
+      "evidence": "The customer SSN is moved from USER-DATA to CUST-REC-KEY, read from the WBCUSTDB-DD dataset, and then used in a logging message when the SSN does not match.",
+      "analysed_program": "WTISCUSI",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "TXN-SSN",
+      "pii_category": "identifiers",
+      "source_program": "WTISCUSI",
+      "source_copybook": "",
+      "source_line": 66,
+      "sink_program": "WTISCUSI",
+      "sink_line": 236,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "WTISCUSI",
+          "line": 66,
+          "statement": "TXN-SSN PIC X(9)."
+        },
+        {
+          "program": "WTISCUSI",
+          "line": 236,
+          "statement": "EXEC CICS WRITEQ TD QUEUE('CSMT') FROM(LOG-MSG) LENGTH(HW-LENGTH) NOHANDLE END-EXEC."
+        }
+      ],
+      "evidence": "The transaction SSN is included in a logging message that is written to a TD queue.",
+      "analysed_program": "WTISCUSI",
+      "locality": "intra_program"
+    }
+  ]
+}

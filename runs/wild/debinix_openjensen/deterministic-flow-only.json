@@ -1,0 +1,300 @@
+{
+  "arm": "deterministic-flow-only",
+  "programs_analysed": [
+    "ANSLUTDB",
+    "BKTORT",
+    "CGI-ADD-BETYG",
+    "CGI-ADD-LOCAL",
+    "CGI-ADD-USER",
+    "CGI-EDIT-BETYG",
+    "CGI-EDIT-LOCAL",
+    "CGI-EDIT-PROFILE",
+    "CGI-EDIT-USER",
+    "CGI-LIST-BETYGALLA",
+    "CGI-LIST-BETYGELEV",
+    "CGI-LIST-LOCAL",
+    "CGI-LIST-USERS",
+    "CGI-REMOVE-LOCAL",
+    "CGI-REMOVE-USER",
+    "ERROR-PRINTSCR",
+    "GET-POST-VALUE",
+    "OK-PRINTSCR",
+    "READTBLTORT",
+    "STOP-PRINTSCR",
+    "TEST-PHP-UNLINK",
+    "TEST-UTF8",
+    "TOOLCHAINDISPLAYTEST",
+    "TOOLCHAINTEST",
+    "URL-CHARCONV",
+    "WRITE-POST-STRING",
+    "WUI-END-HTML",
+    "WUI-PRINT-HEADER",
+    "WUI-START-HTML"
+  ],
+  "pii_fields_found": 0,
+  "parse": [
+    {
+      "file": "testbeds/wild/xcobol/debinix_openjensen/anslutdb.cbl",
+      "program_id": "ANSLUTDB",
+      "data_items": 0,
+      "statements": 0,
+      "syntax_errors": 1,
+      "empty": true,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/debinix_openjensen/bktort.cbl",
+      "program_id": "BKTORT",
+      "data_items": 0,
+      "statements": 0,
+      "syntax_errors": 1,
+      "empty": true,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/debinix_openjensen/cgi-add-betyg.cbl",
+      "program_id": "CGI-ADD-BETYG",
+      "data_items": 0,
+      "statements": 0,
+      "syntax_errors": 111,
+      "empty": true,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/debinix_openjensen/cgi-add-local.cbl",
+      "program_id": "CGI-ADD-LOCAL",
+      "data_items": 0,
+      "statements": 0,
+      "syntax_errors": 111,
+      "empty": true,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/debinix_openjensen/cgi-add-user.cbl",
+      "program_id": "CGI-ADD-USER",
+      "data_items": 0,
+      "statements": 0,
+      "syntax_errors": 1,
+      "empty": true,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/debinix_openjensen/cgi-edit-betyg.cbl",
+      "program_id": "CGI-EDIT-BETYG",
+      "data_items": 0,
+      "statements": 0,
+      "syntax_errors": 111,
+      "empty": true,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/debinix_openjensen/cgi-edit-local.cbl",
+      "program_id": "CGI-EDIT-LOCAL",
+      "data_items": 0,
+      "statements": 0,
+      "syntax_errors": 111,
+      "empty": true,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/debinix_openjensen/cgi-edit-profile.cbl",
+      "program_id": "CGI-EDIT-PROFILE",
+      "data_items": 0,
+      "statements": 0,
+      "syntax_errors": 111,
+      "empty": true,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/debinix_openjensen/cgi-edit-user.cbl",
+      "program_id": "CGI-EDIT-USER",
+      "data_items": 0,
+      "statements": 0,
+      "syntax_errors": 111,
+      "empty": true,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/debinix_openjensen/cgi-list-betygalla.cbl",
+      "program_id": "CGI-LIST-BETYGALLA",
+      "data_items": 0,
+      "statements": 0,
+      "syntax_errors": 111,
+      "empty": true,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/debinix_openjensen/cgi-list-betygelev.cbl",
+      "program_id": "CGI-LIST-BETYGELEV",
+      "data_items": 0,
+      "statements": 0,
+      "syntax_errors": 111,
+      "empty": true,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/debinix_openjensen/cgi-list-local.cbl",
+      "program_id": "CGI-LIST-LOCAL",
+      "data_items": 0,
+      "statements": 0,
+      "syntax_errors": 111,
+      "empty": true,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/debinix_openjensen/cgi-list-users.cbl",
+      "program_id": "CGI-LIST-USERS",
+      "data_items": 0,
+      "statements": 0,
+      "syntax_errors": 1,
+      "empty": true,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/debinix_openjensen/cgi-remove-local.cbl",
+      "program_id": "CGI-REMOVE-LOCAL",
+      "data_items": 0,
+      "statements": 0,
+      "syntax_errors": 111,
+      "empty": true,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/debinix_openjensen/cgi-remove-user.cbl",
+      "program_id": "CGI-REMOVE-USER",
+      "data_items": 0,
+      "statements": 0,
+      "syntax_errors": 1,
+      "empty": true,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/debinix_openjensen/error-printscr.cbl",
+      "program_id": "ERROR-PRINTSCR",
+      "data_items": 0,
+      "statements": 0,
+      "syntax_errors": 1,
+      "empty": true,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/debinix_openjensen/get-post-value.cbl",
+      "program_id": "GET-POST-VALUE",
+      "data_items": 0,
+      "statements": 0,
+      "syntax_errors": 1,
+      "empty": true,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/debinix_openjensen/ok-printscr.cbl",
+      "program_id": "OK-PRINTSCR",
+      "data_items": 0,
+      "statements": 0,
+      "syntax_errors": 1,
+      "empty": true,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/debinix_openjensen/readtbltort.cbl",
+      "program_id": "READTBLTORT",
+      "data_items": 0,
+      "statements": 0,
+      "syntax_errors": 2,
+      "empty": true,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/debinix_openjensen/stop-printscr.cbl",
+      "program_id": "STOP-PRINTSCR",
+      "data_items": 0,
+      "statements": 0,
+      "syntax_errors": 1,
+      "empty": true,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/debinix_openjensen/test-php-unlink.cbl",
+      "program_id": "TEST-PHP-UNLINK",
+      "data_items": 0,
+      "statements": 0,
+      "syntax_errors": 1,
+      "empty": true,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/debinix_openjensen/test-utf8.cbl",
+      "program_id": "TEST-UTF8",
+      "data_items": 0,
+      "statements": 0,
+      "syntax_errors": 1,
+      "empty": true,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/debinix_openjensen/toolchaindisplaytest.cbl",
+      "program_id": "TOOLCHAINDISPLAYTEST",
+      "data_items": 0,
+      "statements": 0,
+      "syntax_errors": 1,
+      "empty": true,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/debinix_openjensen/toolchaintest.cbl",
+      "program_id": "TOOLCHAINTEST",
+      "data_items": 0,
+      "statements": 0,
+      "syntax_errors": 1,
+      "empty": true,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/debinix_openjensen/url-charconv.cbl",
+      "program_id": "URL-CHARCONV",
+      "data_items": 0,
+      "statements": 0,
+      "syntax_errors": 1,
+      "empty": true,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/debinix_openjensen/write-post-string.cbl",
+      "program_id": "WRITE-POST-STRING",
+      "data_items": 0,
+      "statements": 0,
+      "syntax_errors": 1,
+      "empty": true,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/debinix_openjensen/wui-end-html.cbl",
+      "program_id": "WUI-END-HTML",
+      "data_items": 0,
+      "statements": 0,
+      "syntax_errors": 1,
+      "empty": true,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/debinix_openjensen/wui-print-header.cbl",
+      "program_id": "WUI-PRINT-HEADER",
+      "data_items": 0,
+      "statements": 0,
+      "syntax_errors": 1,
+      "empty": true,
+      "failed": false
+    },
+    {
+      "file": "testbeds/wild/xcobol/debinix_openjensen/wui-start-html.cbl",
+      "program_id": "WUI-START-HTML",
+      "data_items": 0,
+      "statements": 0,
+      "syntax_errors": 1,
+      "empty": true,
+      "failed": false
+    }
+  ],
+  "total_flows": 0,
+  "flows": []
+}

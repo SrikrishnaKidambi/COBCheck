@@ -1,0 +1,708 @@
+{
+  "rater1_file": "evaluation/precision/labels_srikrishna.xlsx",
+  "rater2_file": "evaluation/precision/labels_saikrishna.xlsx",
+  "agreement": {
+    "items": 100,
+    "labelled_by_both": 100,
+    "unlabelled": [],
+    "categories": [
+      "violation",
+      "not_a_violation",
+      "insufficient_evidence"
+    ],
+    "raw_agreement": 0.69,
+    "cohen_kappa": 0.23832923832923805,
+    "gwet_ac1": 0.6159444977854863,
+    "expected_agreement": {
+      "cohen": 0.5930000000000001,
+      "gwet": 0.192825
+    },
+    "marginals": {
+      "rater1": {
+        "violation": 12,
+        "not_a_violation": 85,
+        "insufficient_evidence": 3
+      },
+      "rater2": {
+        "violation": 6,
+        "not_a_violation": 68,
+        "insufficient_evidence": 26
+      }
+    },
+    "confusion_rater1_rows": {
+      "violation": {
+        "violation": 2,
+        "not_a_violation": 2,
+        "insufficient_evidence": 8
+      },
+      "not_a_violation": {
+        "violation": 4,
+        "not_a_violation": 65,
+        "insufficient_evidence": 16
+      },
+      "insufficient_evidence": {
+        "violation": 0,
+        "not_a_violation": 1,
+        "insufficient_evidence": 2
+      }
+    },
+    "disagreements": [
+      {
+        "item_id": "P005",
+        "rater1": "not_a_violation",
+        "rater2": "insufficient_evidence"
+      },
+      {
+        "item_id": "P007",
+        "rater1": "violation",
+        "rater2": "insufficient_evidence"
+      },
+      {
+        "item_id": "P010",
+        "rater1": "violation",
+        "rater2": "insufficient_evidence"
+      },
+      {
+        "item_id": "P013",
+        "rater1": "not_a_violation",
+        "rater2": "insufficient_evidence"
+      },
+      {
+        "item_id": "P016",
+        "rater1": "not_a_violation",
+        "rater2": "insufficient_evidence"
+      },
+      {
+        "item_id": "P019",
+        "rater1": "not_a_violation",
+        "rater2": "insufficient_evidence"
+      },
+      {
+        "item_id": "P022",
+        "rater1": "violation",
+        "rater2": "insufficient_evidence"
+      },
+      {
+        "item_id": "P032",
+        "rater1": "violation",
+        "rater2": "insufficient_evidence"
+      },
+      {
+        "item_id": "P035",
+        "rater1": "not_a_violation",
+        "rater2": "violation"
+      },
+      {
+        "item_id": "P037",
+        "rater1": "insufficient_evidence",
+        "rater2": "not_a_violation"
+      },
+      {
+        "item_id": "P041",
+        "rater1": "not_a_violation",
+        "rater2": "violation"
+      },
+      {
+        "item_id": "P042",
+        "rater1": "not_a_violation",
+        "rater2": "insufficient_evidence"
+      },
+      {
+        "item_id": "P043",
+        "rater1": "not_a_violation",
+        "rater2": "insufficient_evidence"
+      },
+      {
+        "item_id": "P047",
+        "rater1": "violation",
+        "rater2": "insufficient_evidence"
+      },
+      {
+        "item_id": "P048",
+        "rater1": "violation",
+        "rater2": "insufficient_evidence"
+      },
+      {
+        "item_id": "P049",
+        "rater1": "violation",
+        "rater2": "not_a_violation"
+      },
+      {
+        "item_id": "P050",
+        "rater1": "not_a_violation",
+        "rater2": "insufficient_evidence"
+      },
+      {
+        "item_id": "P055",
+        "rater1": "violation",
+        "rater2": "insufficient_evidence"
+      },
+      {
+        "item_id": "P061",
+        "rater1": "not_a_violation",
+        "rater2": "insufficient_evidence"
+      },
+      {
+        "item_id": "P065",
+        "rater1": "not_a_violation",
+        "rater2": "insufficient_evidence"
+      },
+      {
+        "item_id": "P071",
+        "rater1": "not_a_violation",
+        "rater2": "insufficient_evidence"
+      },
+      {
+        "item_id": "P074",
+        "rater1": "violation",
+        "rater2": "insufficient_evidence"
+      },
+      {
+        "item_id": "P077",
+        "rater1": "not_a_violation",
+        "rater2": "insufficient_evidence"
+      },
+      {
+        "item_id": "P079",
+        "rater1": "violation",
+        "rater2": "not_a_violation"
+      },
+      {
+        "item_id": "P083",
+        "rater1": "not_a_violation",
+        "rater2": "violation"
+      },
+      {
+        "item_id": "P088",
+        "rater1": "not_a_violation",
+        "rater2": "insufficient_evidence"
+      },
+      {
+        "item_id": "P089",
+        "rater1": "not_a_violation",
+        "rater2": "insufficient_evidence"
+      },
+      {
+        "item_id": "P090",
+        "rater1": "not_a_violation",
+        "rater2": "insufficient_evidence"
+      },
+      {
+        "item_id": "P092",
+        "rater1": "not_a_violation",
+        "rater2": "violation"
+      },
+      {
+        "item_id": "P095",
+        "rater1": "not_a_violation",
+        "rater2": "insufficient_evidence"
+      },
+      {
+        "item_id": "P097",
+        "rater1": "not_a_violation",
+        "rater2": "insufficient_evidence"
+      }
+    ]
+  },
+  "precision": {
+    "not_adjudicated": [],
+    "arm": {
+      "full": {
+        "n": 34,
+        "violation": 7,
+        "not_a_violation": 26,
+        "insufficient_evidence": 1,
+        "strict": 0.20588235294117646,
+        "lenient": 0.21212121212121213,
+        "strict_weighted": 0.07910856249185455,
+        "lenient_weighted": 0.07935677866387764
+      },
+      "hybrid": {
+        "n": 33,
+        "violation": 2,
+        "not_a_violation": 30,
+        "insufficient_evidence": 1,
+        "strict": 0.06060606060606061,
+        "lenient": 0.0625,
+        "strict_weighted": 0.02116120799659719,
+        "lenient_weighted": 0.024457690653229277
+      },
+      "llm-only": {
+        "n": 33,
+        "violation": 1,
+        "not_a_violation": 32,
+        "insufficient_evidence": 0,
+        "strict": 0.030303030303030304,
+        "lenient": 0.030303030303030304,
+        "strict_weighted": 0.00992063492063492,
+        "lenient_weighted": 0.00992063492063492
+      }
+    },
+    "arm_x_locality": {
+      "full|cross_program": {
+        "n": 11,
+        "violation": 3,
+        "not_a_violation": 7,
+        "insufficient_evidence": 1,
+        "strict": 0.2727272727272727,
+        "lenient": 0.3,
+        "strict_weighted": 0.03015966883500887,
+        "lenient_weighted": 0.03059388122375525
+      },
+      "full|intra_program": {
+        "n": 23,
+        "violation": 4,
+        "not_a_violation": 19,
+        "insufficient_evidence": 0,
+        "strict": 0.17391304347826086,
+        "lenient": 0.17391304347826086,
+        "strict_weighted": 0.09294550317619525,
+        "lenient_weighted": 0.09294550317619525
+      },
+      "hybrid|intra_program": {
+        "n": 33,
+        "violation": 2,
+        "not_a_violation": 30,
+        "insufficient_evidence": 1,
+        "strict": 0.06060606060606061,
+        "lenient": 0.0625,
+        "strict_weighted": 0.02116120799659719,
+        "lenient_weighted": 0.024457690653229277
+      },
+      "llm-only|cross_program": {
+        "n": 3,
+        "violation": 0,
+        "not_a_violation": 3,
+        "insufficient_evidence": 0,
+        "strict": 0.0,
+        "lenient": 0.0,
+        "strict_weighted": 0.0,
+        "lenient_weighted": 0.0
+      },
+      "llm-only|intra_program": {
+        "n": 30,
+        "violation": 1,
+        "not_a_violation": 29,
+        "insufficient_evidence": 0,
+        "strict": 0.03333333333333333,
+        "lenient": 0.03333333333333333,
+        "strict_weighted": 0.010062202707647273,
+        "lenient_weighted": 0.010062202707647273
+      }
+    },
+    "arm_x_rule": {
+      "full|R1": {
+        "n": 4,
+        "violation": 1,
+        "not_a_violation": 3,
+        "insufficient_evidence": 0,
+        "strict": 0.25,
+        "lenient": 0.25,
+        "strict_weighted": 0.01790073230268511,
+        "lenient_weighted": 0.01790073230268511
+      },
+      "full|R1B": {
+        "n": 4,
+        "violation": 1,
+        "not_a_violation": 3,
+        "insufficient_evidence": 0,
+        "strict": 0.25,
+        "lenient": 0.25,
+        "strict_weighted": 0.05207485760781123,
+        "lenient_weighted": 0.05207485760781123
+      },
+      "full|R2": {
+        "n": 7,
+        "violation": 1,
+        "not_a_violation": 5,
+        "insufficient_evidence": 1,
+        "strict": 0.14285714285714285,
+        "lenient": 0.16666666666666666,
+        "strict_weighted": 0.18469656992084432,
+        "lenient_weighted": 0.18684785246299443
+      },
+      "full|R3": {
+        "n": 4,
+        "violation": 0,
+        "not_a_violation": 4,
+        "insufficient_evidence": 0,
+        "strict": 0.0,
+        "lenient": 0.0,
+        "strict_weighted": 0.0,
+        "lenient_weighted": 0.0
+      },
+      "full|R4": {
+        "n": 4,
+        "violation": 1,
+        "not_a_violation": 3,
+        "insufficient_evidence": 0,
+        "strict": 0.25,
+        "lenient": 0.25,
+        "strict_weighted": 0.03602484472049689,
+        "lenient_weighted": 0.03602484472049689
+      },
+      "full|R4B": {
+        "n": 4,
+        "violation": 1,
+        "not_a_violation": 3,
+        "insufficient_evidence": 0,
+        "strict": 0.25,
+        "lenient": 0.25,
+        "strict_weighted": 0.03602484472049689,
+        "lenient_weighted": 0.03602484472049689
+      },
+      "full|R5": {
+        "n": 1,
+        "violation": 0,
+        "not_a_violation": 1,
+        "insufficient_evidence": 0,
+        "strict": 0.0,
+        "lenient": 0.0,
+        "strict_weighted": 0.0,
+        "lenient_weighted": 0.0
+      },
+      "full|R7": {
+        "n": 3,
+        "violation": 2,
+        "not_a_violation": 1,
+        "insufficient_evidence": 0,
+        "strict": 0.6666666666666666,
+        "lenient": 0.6666666666666666,
+        "strict_weighted": 0.2993006993006993,
+        "lenient_weighted": 0.2993006993006993
+      },
+      "full|R8": {
+        "n": 2,
+        "violation": 0,
+        "not_a_violation": 2,
+        "insufficient_evidence": 0,
+        "strict": 0.0,
+        "lenient": 0.0,
+        "strict_weighted": 0.0,
+        "lenient_weighted": 0.0
+      },
+      "full|R9": {
+        "n": 1,
+        "violation": 0,
+        "not_a_violation": 1,
+        "insufficient_evidence": 0,
+        "strict": 0.0,
+        "lenient": 0.0,
+        "strict_weighted": 0.0,
+        "lenient_weighted": 0.0
+      },
+      "hybrid|R1": {
+        "n": 4,
+        "violation": 0,
+        "not_a_violation": 4,
+        "insufficient_evidence": 0,
+        "strict": 0.0,
+        "lenient": 0.0,
+        "strict_weighted": 0.0,
+        "lenient_weighted": 0.0
+      },
+      "hybrid|R1B": {
+        "n": 4,
+        "violation": 0,
+        "not_a_violation": 4,
+        "insufficient_evidence": 0,
+        "strict": 0.0,
+        "lenient": 0.0,
+        "strict_weighted": 0.0,
+        "lenient_weighted": 0.0
+      },
+      "hybrid|R2": {
+        "n": 4,
+        "violation": 0,
+        "not_a_violation": 3,
+        "insufficient_evidence": 1,
+        "strict": 0.0,
+        "lenient": 0.0,
+        "strict_weighted": 0.0,
+        "lenient_weighted": 0.0
+      },
+      "hybrid|R3": {
+        "n": 4,
+        "violation": 0,
+        "not_a_violation": 4,
+        "insufficient_evidence": 0,
+        "strict": 0.0,
+        "lenient": 0.0,
+        "strict_weighted": 0.0,
+        "lenient_weighted": 0.0
+      },
+      "hybrid|R4": {
+        "n": 4,
+        "violation": 0,
+        "not_a_violation": 4,
+        "insufficient_evidence": 0,
+        "strict": 0.0,
+        "lenient": 0.0,
+        "strict_weighted": 0.0,
+        "lenient_weighted": 0.0
+      },
+      "hybrid|R4B": {
+        "n": 4,
+        "violation": 0,
+        "not_a_violation": 4,
+        "insufficient_evidence": 0,
+        "strict": 0.0,
+        "lenient": 0.0,
+        "strict_weighted": 0.0,
+        "lenient_weighted": 0.0
+      },
+      "hybrid|R5": {
+        "n": 1,
+        "violation": 0,
+        "not_a_violation": 1,
+        "insufficient_evidence": 0,
+        "strict": 0.0,
+        "lenient": 0.0,
+        "strict_weighted": 0.0,
+        "lenient_weighted": 0.0
+      },
+      "hybrid|R7": {
+        "n": 4,
+        "violation": 2,
+        "not_a_violation": 2,
+        "insufficient_evidence": 0,
+        "strict": 0.5,
+        "lenient": 0.5,
+        "strict_weighted": 0.21035940803382663,
+        "lenient_weighted": 0.21035940803382663
+      },
+      "hybrid|R8": {
+        "n": 2,
+        "violation": 0,
+        "not_a_violation": 2,
+        "insufficient_evidence": 0,
+        "strict": 0.0,
+        "lenient": 0.0,
+        "strict_weighted": 0.0,
+        "lenient_weighted": 0.0
+      },
+      "hybrid|R9": {
+        "n": 2,
+        "violation": 0,
+        "not_a_violation": 2,
+        "insufficient_evidence": 0,
+        "strict": 0.0,
+        "lenient": 0.0,
+        "strict_weighted": 0.0,
+        "lenient_weighted": 0.0
+      },
+      "llm-only|R1": {
+        "n": 4,
+        "violation": 0,
+        "not_a_violation": 4,
+        "insufficient_evidence": 0,
+        "strict": 0.0,
+        "lenient": 0.0,
+        "strict_weighted": 0.0,
+        "lenient_weighted": 0.0
+      },
+      "llm-only|R1B": {
+        "n": 4,
+        "violation": 1,
+        "not_a_violation": 3,
+        "insufficient_evidence": 0,
+        "strict": 0.25,
+        "lenient": 0.25,
+        "strict_weighted": 0.06072874493927125,
+        "lenient_weighted": 0.06072874493927125
+      },
+      "llm-only|R2": {
+        "n": 4,
+        "violation": 0,
+        "not_a_violation": 4,
+        "insufficient_evidence": 0,
+        "strict": 0.0,
+        "lenient": 0.0,
+        "strict_weighted": 0.0,
+        "lenient_weighted": 0.0
+      },
+      "llm-only|R3": {
+        "n": 5,
+        "violation": 0,
+        "not_a_violation": 5,
+        "insufficient_evidence": 0,
+        "strict": 0.0,
+        "lenient": 0.0,
+        "strict_weighted": 0.0,
+        "lenient_weighted": 0.0
+      },
+      "llm-only|R4": {
+        "n": 4,
+        "violation": 0,
+        "not_a_violation": 4,
+        "insufficient_evidence": 0,
+        "strict": 0.0,
+        "lenient": 0.0,
+        "strict_weighted": 0.0,
+        "lenient_weighted": 0.0
+      },
+      "llm-only|R4B": {
+        "n": 4,
+        "violation": 0,
+        "not_a_violation": 4,
+        "insufficient_evidence": 0,
+        "strict": 0.0,
+        "lenient": 0.0,
+        "strict_weighted": 0.0,
+        "lenient_weighted": 0.0
+      },
+      "llm-only|R7": {
+        "n": 4,
+        "violation": 0,
+        "not_a_violation": 4,
+        "insufficient_evidence": 0,
+        "strict": 0.0,
+        "lenient": 0.0,
+        "strict_weighted": 0.0,
+        "lenient_weighted": 0.0
+      },
+      "llm-only|R8": {
+        "n": 3,
+        "violation": 0,
+        "not_a_violation": 3,
+        "insufficient_evidence": 0,
+        "strict": 0.0,
+        "lenient": 0.0,
+        "strict_weighted": 0.0,
+        "lenient_weighted": 0.0
+      },
+      "llm-only|R9": {
+        "n": 1,
+        "violation": 0,
+        "not_a_violation": 1,
+        "insufficient_evidence": 0,
+        "strict": 0.0,
+        "lenient": 0.0,
+        "strict_weighted": 0.0,
+        "lenient_weighted": 0.0
+      }
+    },
+    "arm_x_system": {
+      "full|carddemo": {
+        "n": 7,
+        "violation": 3,
+        "not_a_violation": 4,
+        "insufficient_evidence": 0,
+        "strict": 0.42857142857142855,
+        "lenient": 0.42857142857142855,
+        "strict_weighted": 0.5175300889586604,
+        "lenient_weighted": 0.5175300889586604
+      },
+      "full|cbsa": {
+        "n": 10,
+        "violation": 2,
+        "not_a_violation": 8,
+        "insufficient_evidence": 0,
+        "strict": 0.2,
+        "lenient": 0.2,
+        "strict_weighted": 0.12092686459087618,
+        "lenient_weighted": 0.12092686459087618
+      },
+      "full|genapp": {
+        "n": 4,
+        "violation": 0,
+        "not_a_violation": 4,
+        "insufficient_evidence": 0,
+        "strict": 0.0,
+        "lenient": 0.0,
+        "strict_weighted": 0.0,
+        "lenient_weighted": 0.0
+      },
+      "full|wild": {
+        "n": 13,
+        "violation": 2,
+        "not_a_violation": 10,
+        "insufficient_evidence": 1,
+        "strict": 0.15384615384615385,
+        "lenient": 0.16666666666666666,
+        "strict_weighted": 0.004921928038017651,
+        "lenient_weighted": 0.004942058623040218
+      },
+      "hybrid|carddemo": {
+        "n": 9,
+        "violation": 1,
+        "not_a_violation": 8,
+        "insufficient_evidence": 0,
+        "strict": 0.1111111111111111,
+        "lenient": 0.1111111111111111,
+        "strict_weighted": 0.10695187165775401,
+        "lenient_weighted": 0.10695187165775401
+      },
+      "hybrid|cbsa": {
+        "n": 7,
+        "violation": 1,
+        "not_a_violation": 6,
+        "insufficient_evidence": 0,
+        "strict": 0.14285714285714285,
+        "lenient": 0.14285714285714285,
+        "strict_weighted": 0.11876075731497418,
+        "lenient_weighted": 0.11876075731497418
+      },
+      "hybrid|genapp": {
+        "n": 7,
+        "violation": 0,
+        "not_a_violation": 7,
+        "insufficient_evidence": 0,
+        "strict": 0.0,
+        "lenient": 0.0,
+        "strict_weighted": 0.0,
+        "lenient_weighted": 0.0
+      },
+      "hybrid|wild": {
+        "n": 10,
+        "violation": 0,
+        "not_a_violation": 9,
+        "insufficient_evidence": 1,
+        "strict": 0.0,
+        "lenient": 0.0,
+        "strict_weighted": 0.0,
+        "lenient_weighted": 0.0
+      },
+      "llm-only|carddemo": {
+        "n": 7,
+        "violation": 0,
+        "not_a_violation": 7,
+        "insufficient_evidence": 0,
+        "strict": 0.0,
+        "lenient": 0.0,
+        "strict_weighted": 0.0,
+        "lenient_weighted": 0.0
+      },
+      "llm-only|cbsa": {
+        "n": 7,
+        "violation": 0,
+        "not_a_violation": 7,
+        "insufficient_evidence": 0,
+        "strict": 0.0,
+        "lenient": 0.0,
+        "strict_weighted": 0.0,
+        "lenient_weighted": 0.0
+      },
+      "llm-only|genapp": {
+        "n": 9,
+        "violation": 1,
+        "not_a_violation": 8,
+        "insufficient_evidence": 0,
+        "strict": 0.1111111111111111,
+        "lenient": 0.1111111111111111,
+        "strict_weighted": 0.11685552407932011,
+        "lenient_weighted": 0.11685552407932011
+      },
+      "llm-only|wild": {
+        "n": 10,
+        "violation": 0,
+        "not_a_violation": 10,
+        "insufficient_evidence": 0,
+        "strict": 0.0,
+        "lenient": 0.0,
+        "strict_weighted": 0.0,
+        "lenient_weighted": 0.0
+      }
+    }
+  }
+}

@@ -1,0 +1,1242 @@
+item_id,system,rule,gdpr_article,pii_field,pii_category,source,sink,sink_kind,path,file,excerpt,label,notes
+P001,genapp,R3,Art. 44,CA-POSTCODE,contact details,LGTESTP2 (LGCMAREA) line 21,LGTESTP2 line 202,external system,,runs/genapp-eval/injected/base/src/lgtestp2.cbl,"   196|                  Move ENP2SUMI          To CA-E-SUM-ASSURED
+   197|                  Move ENP2LIFI          To CA-E-LIFE-ASSURED
+   198|                  Move ENP2WPRI          To CA-E-WITH-PROFITS
+   199|                  Move ENP2MANI          To CA-E-MANAGED-FUND
+   200|                  Move ENP2EQUI          To CA-E-EQUITIES
+   201|                  EXEC CICS LINK PROGRAM('LGUPOL01')
+>  202|                            COMMAREA(COMM-AREA)
+   203|                            LENGTH(32500)
+   204|                  END-EXEC
+   205|                  IF CA-RETURN-CODE > 0
+   206|                    GO TO NO-UPD
+   207|                  END-IF
+   208| ",,
+P002,bhbandam_AZ-Legacy-Engineering,R3,Art. 44,CUSTOMER-SSN,national identifiers,WTIADDC line 21,WTIADDC line 267,message queue,,testbeds/wild/xcobol/bhbandam_AZ-Legacy-Engineering/wtiaddc.cbl,"   261|            STRING 'I/O Error on Customer file: Repsonse Code='
+   262|                   DELIMITED SIZE
+   263|                   EDIT-NUM DELIMITED SIZE
+   264|                   INTO BSTRHELPSTRING
+   265|            END-STRING.
+   266|            MOVE BSTRHELPSTRING TO LOG-MSG-BUFFER.
+>  267|            PERFORM WRITE-LOG-MSG THRU WRITE-LOG-MSG-EXIT.
+   268|            MOVE 5005 TO  SERRORCODE RET-CODE
+   269|            GO TO CHECK-CUST-SSN-EXIT.
+   270| 
+   271|        CHECK-CUST-SSN-ERROR-SB.
+   272|            MOVE SPACES TO BSTRHELPSTRING.
+   273|            MOVE RESP-CODE TO EDIT-NUM.",,
+P003,cbsa,R4,Art. 5(1)(f),CUSTOMER-CS-REVIEW-DATE,employment or health data,DELCUS line 492,DELCUS line 654,database sink,,runs/cbsa-eval/injected/src/base/cobol_src/DELCUS.cbl,"   648|            MOVE WS-STOREDC-DATE-OF-BIRTH TO HV-PROCTRAN-DESC(31:10).
+   649| 
+   650|            MOVE 'ODC'         TO HV-PROCTRAN-TYPE.
+   651|            MOVE ZEROS         TO HV-PROCTRAN-AMOUNT.
+   652| 
+   653| 
+>  654|            EXEC SQL
+   655|               INSERT INTO PROCTRAN
+   656|                      (
+   657|                       PROCTRAN_EYECATCHER,
+   658|                       PROCTRAN_SORTCODE,
+   659|                       PROCTRAN_NUMBER,
+   660|                       PROCTRAN_DATE,",,
+P004,carddemo,R1,Art. 5(1)(f),PA-MERCHANT-ID,merchant id,PAUDBLOD (CIPAUDTY) line 39,PAUDBLOD line 327,call,,runs/carddemo-eval/injected/app/app-authorization-ims-db2-mq/cbl/PAUDBLOD.CBL,"   321|        3100-EXIT.                                                       02590053
+   322|             EXIT.                                                       02600026
+   323|       *                                                                 02610026
+   324|        3200-INSERT-IMS-CALL.                                            02611053
+   325|       *                                                                 02611153
+   326|       *     DISPLAY 'IN 3200 INSERT CALL'                               02611261
+>  327|                   CALL 'CBLTDLI' USING  FUNC-ISRT                       02611353
+   328|                                         PAUTBPCB                        02611453
+   329|                                         PENDING-AUTH-DETAILS            02611553
+   330|                                         CHILD-UNQUAL-SSA.               02611654
+   331|                                                                         02611753
+   332|             IF PAUT-PCB-STATUS = SPACES                                 02611866
+   333|                DISPLAY 'CHILD SEGMENT INSERTED SUCCESS'                 02611966",,
+P005,carddemo,R4B,Art. 32,PA-MERCHANT-NAME,identifier,PAUDBUNL (CIPAUDTY) line 40,PAUDBUNL line 273,file_storage,,runs/carddemo-eval/injected/app/app-authorization-ims-db2-mq/cbl/PAUDBUNL.CBL,"   267|       *        DISPLAY '***************************'                    02412057
+   268|                IF PAUT-PCB-STATUS = SPACES                              02420030
+   269|                     SET MORE-AUTHS       TO TRUE                        02430030
+   270|                     ADD 1                 TO WS-NO-SUMRY-READ           02440030
+   271|                     ADD 1                 TO WS-AUTH-SMRY-PROC-CNT      02450030
+   272|                     MOVE PENDING-AUTH-DETAILS TO CHILD-SEG-REC          02460036
+>  273|                     WRITE OPFIL2-REC                                    02470030
+   274|                END-IF                                                   02480030
+   275|                IF PAUT-PCB-STATUS = 'GE'                                02490030
+   276|       *             SET NO-MORE-AUTHS    TO TRUE                        02500050
+   277|                     MOVE 'Y' TO WS-END-OF-CHILD-SEG                     02500150
+   278|                     DISPLAY 'CHILD SEG FLAG GE : '                      02501044
+   279|                              WS-END-OF-CHILD-SEG                        02502050",,
+P006,carddemo,R3,Art. 44,ACCTIDA,financial,COPAUS0C (COPAU00) line 102,COPAUS0C line 711,network_transfer,,runs/carddemo-eval/injected/app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl,"   705| 
+   706|            PERFORM POPULATE-HEADER-INFO
+   707| 
+   708|            MOVE WS-MESSAGE TO ERRMSGO OF COPAU0AO
+   709| 
+   710|            IF SEND-ERASE-YES
+>  711|                EXEC CICS SEND
+   712|                          MAP('COPAU0A')
+   713|                          MAPSET('COPAU00')
+   714|                          FROM(COPAU0AO)
+   715|                          ERASE
+   716|                          CURSOR
+   717|                END-EXEC",,
+P007,cbsa,R1,Art. 5(1)(f),SUBPGM-ADDRESS,contact,BNK1CCS line 108,CRECUST line 748,logging,BNK1CCS -> CRECUST (LINK),runs/cbsa-eval/injected/src/base/cobol_src/CRECUST.cbl,"   742|                        MOVE 'N' TO COMM-SUCCESS
+   743|                        MOVE 'C' TO COMM-FAIL-CODE
+   744| 
+   745|                        DISPLAY 'EXEC CICS FETCH ANY failed. RESP='
+   746|                           WS-CICS-RESP ' RESP2=' WS-CICS-RESP2
+   747|                        DISPLAY '   NOTFINISHED (no data) was returned'
+>  748|                        DISPLAY '   Exiting CRECUST. COMMAREA='
+   749|                           DFHCOMMAREA
+   750|                        PERFORM GET-ME-OUT-OF-HERE
+   751| 
+   752|                     ELSE
+   753|       *
+   754|       *                If we have previously retrieved some data from",,
+P008,cbsa,R3,Art. 44,WS-CHILD-DATA-CREDIT-SCORE,family,CRECUST line 239,CRECUST line 624,messaging,,runs/cbsa-eval/injected/src/base/cobol_src/CRECUST.cbl,"   618| 
+   619|               END-EVALUATE
+   620| 
+   621|       *
+   622|       *       Pass the details of the customer into a container
+   623|       *
+>  624|               EXEC CICS PUT CONTAINER(WS-PUT-CONT-NAME)
+   625|                             FROM(DFHCOMMAREA)
+   626|                             FLENGTH(WS-PUT-CONT-LEN)
+   627|                             CHANNEL(WS-CHANNEL-NAME)
+   628|                             RESP(WS-CICS-RESP)
+   629|                             RESP2(WS-CICS-RESP2)
+   630|               END-EXEC",,
+P009,genapp,R1,Art. 5(1)(f),CA-H-HOUSE-NUMBER,contact,LGUPDB01 line 452,LGUPDB01 line 455,database_sink,,runs/genapp-eval/injected/base/src/lgupdb01.cbl,"   449| 
+   450|       *    Move numeric commarea fields to DB2 Integer formats
+   451|            MOVE CA-H-BEDROOMS    TO DB2-H-BEDROOMS-SINT
+   452|            MOVE CA-H-VALUE       TO DB2-H-VALUE-INT
+   453| 
+   454|            MOVE ' UPDATE HOUSE ' TO EM-SQLREQ
+>  455|            EXEC SQL
+   456|              UPDATE HOUSE
+   457|                SET
+   458|                     PROPERTYTYPE = :CA-H-PROPERTY-TYPE,
+   459|                     BEDROOMS     = :DB2-H-BEDROOMS-SINT,
+   460|                     VALUE        = :DB2-H-VALUE-INT,
+   461|                     HOUSENAME    = :CA-H-HOUSE-NAME,",,
+P010,genapp,R1B,Art. 32,CA-HOUSE-NAME,contact details,LGTESTC1 line 188,LGTESTC1 line 210,cics send map,,runs/genapp-eval/injected/base/src/lgtestc1.cbl,"   204|                  END-IF
+   205| 
+   206|                  Move CA-CUSTOMER-NUM To ENT1CNOI
+   207|                  Move ' '             To ENT1OPTI
+   208|                  Move 'Customer details updated'
+   209|                    To  ERRFLDO
+>  210|                  EXEC CICS SEND MAP ('SSMAPC1')
+   211|                            FROM(SSMAPC1O)
+   212|                            MAPSET ('SSMAP')
+   213|                  END-EXEC
+   214|                  GO TO ENDIT-STARTIT
+   215| 
+   216|              WHEN OTHER",,
+P011,cbsa,R2,Art. 6(1),WS-ORIG-DATE-YYYY,date of birth,BNK1TFN line 144,BNK1TFN line 287,variable assignment,,runs/cbsa-eval/injected/src/base/cobol_src/BNK1TFN.cbl,"   281|                      ':' DELIMITED BY SIZE,
+   282|                      WS-TIME-NOW-GRP-MM DELIMITED BY SIZE
+   283|                      INTO ABND-TIME
+   284|               END-STRING
+   285| 
+   286|               MOVE WS-U-TIME   TO ABND-UTIME-KEY
+>  287|               MOVE 'HBNK'      TO ABND-CODE
+   288| 
+   289|               EXEC CICS ASSIGN PROGRAM(ABND-PROGRAM)
+   290|               END-EXEC
+   291| 
+   292|               MOVE ZEROS      TO ABND-SQLCODE
+   293| ",,
+P012,cbsa,R4,Art. 5(1)(f),CUSTOMER-CREDIT-SCORE,financial,BANKDATA (CUSTOMER) line 28,BANKDATA line 605,file_storage,,runs/cbsa-eval/injected/src/base/cobol_src/BANKDATA.cbl,"   599|            MOVE '000000' TO CUSTOMER-CONTROL-SORTCODE
+   600|            MOVE '9999999999' TO CUSTOMER-CONTROL-NUMBER
+   601|            SET CUSTOMER-CONTROL-EYECATCHER-V TO TRUE
+   602|       D    DISPLAY 'ABOUT TO WRITE CUSTOMER-CONTROL-RECORD'
+   603|            MOVE CUSTOMER-CONTROL-RECORD
+   604|              TO CUSTOMER-RECORD IN CUSTOMER-RECORD-STRUCTURE
+>  605|            WRITE CUSTOMER-RECORD-STRUCTURE
+   606|            IF CUSTOMER-VSAM-STATUS NOT EQUAL '00' THEN
+   607|                    DISPLAY 'Error writing CUSTOMER-CONTROL-RECORD file'
+   608|                    ', status=' CUSTOMER-VSAM-STATUS
+   609|                    MOVE 12 TO RETURN-CODE
+   610|                    PERFORM PROGRAM-DONE
+   611|            END-IF.",,
+P013,cbsa,R1B,Art. 32,SUBPGM-SORTCODE,financial,BNK1CCS line 105,CRECUST line 453,logging,BNK1CCS -> CRECUST (LINK),runs/cbsa-eval/injected/src/base/cobol_src/CRECUST.cbl,"   447|               MOVE 'N' TO COMM-SUCCESS
+   448|               MOVE 'G' TO COMM-FAIL-CODE
+   449| 
+   450|               DISPLAY 'WS-CREDIT-CHECK-ERROR = Y, '
+   451|                        ' RESP='
+   452|                        WS-CICS-RESP ' RESP2=' WS-CICS-RESP2
+>  453|               DISPLAY '   Exiting CRECUST. COMMAREA='
+   454|                        DFHCOMMAREA
+   455|               PERFORM GET-ME-OUT-OF-HERE
+   456| 
+   457|            END-IF.
+   458| 
+   459|            PERFORM DATE-OF-BIRTH-CHECK.",,
+P014,ajaywal_Claims_Processing_Insurance_App_Cobol,R7,Art. 5(1)(e),CTL-BUSINESS-DATE,national_id,BILPPER0 (BILDCTL) line 18,BILPPER0 line 1780,database,,testbeds/wild/ajaywal_Claims_Processing_Insurance_App_Cobol/billing/src/online/BILPPER0.cbl,"  1774|            MOVE WS-CH-AMOUNT           TO CHG-CHARGE-AMOUNT
+  1775|            MOVE WS-BUS-DATE            TO CHG-CHARGE-DATE
+  1776|            MOVE WS-CH-EFF-DATE         TO CHG-EFF-DATE
+  1777|            MOVE 'OPEN'                 TO CHG-CHARGE-STATUS
+  1778|            MOVE CA-PP-SOURCE-REF       TO CHG-SOURCE-REF
+  1779|            MOVE CA-USER-ID             TO CHG-CREATE-USER
+> 1780|            EXEC SQL
+  1781|               INSERT INTO BILDB.BIL_CHARGE
+  1782|                      (CHARGE_ID, PP_ID, ACCOUNT_ID, CHARGE_PATTERN,
+  1783|                       BILLING_INSTR, CHARGE_AMOUNT, CHARGE_DATE,
+  1784|                       EFF_DATE, CHARGE_STATUS, SOURCE_REF,
+  1785|                       CREATE_USER, CREATE_TS)
+  1786|               VALUES (:CHG-CHARGE-ID, :CHG-PP-ID, :CHG-ACCOUNT-ID,",,
+P015,debinix_pbs,R4B,Art. 32,customer-boardplace,contact details,SUBMIT-INVOICES line 327,SUBMIT-INVOICES line 397,display,,testbeds/wild/xcobol/debinix_pbs/submit-invoices.cbl,"   391|                    display ' ' with no advancing
+   392|                    display addr-place with no advancing
+   393|                    display wc-header-pad with no advancing
+   394|                    display customer-email with no advancing
+   395|                    display wc-header-pad with no advancing
+   396|                    display 'Momsnr ' findata-vatregno
+>  397|                    display 'Styrelsens säte ' customer-boardplace with
+   398|                            no advancing
+   399|                    display wc-header-pad with no advancing
+   400|                    display customer-web with no advancing
+   401|                    display wc-header-pad with no advancing
+   402|                    display 'Innehar F-skattsedel'
+   403| ",,
+P016,ajaywal_Claims_Processing_Insurance_App_Cobol,R8,Art. 6(4),ACT-ACCOUNT-NUMBER,account number,BILDLQEV (BILDACT) line 35,NULL line 975,call,BILDLQEV -> NULL,,(source not found on this machine),,
+P017,genapp,R4,Art. 5(1)(f),CA-HOUSE-NAME,contact details,LGTESTC1 line 169,LGTESTC1 line 175,cics send map,,runs/genapp-eval/injected/base/src/lgtestc1.cbl,"   169|                  Move CA-HOUSE-NAME to ENT1HNMI
+   170|                  Move CA-HOUSE-NUM  to ENT1HNOI
+   171|                  Move CA-POSTCODE   to ENT1HPCI
+   172|                  Move CA-PHONE-HOME    to ENT1HP1I
+   173|                  Move CA-PHONE-MOBILE  to ENT1HP2I
+   174|                  Move CA-EMAIL-ADDRESS to ENT1HMOI
+>  175|                  EXEC CICS SEND MAP ('SSMAPC1')
+   176|                            FROM(SSMAPC1O)
+   177|                            MAPSET ('SSMAP')
+   178|                  END-EXEC
+   179|                  EXEC CICS RECEIVE MAP('SSMAPC1')
+   180|                            INTO(SSMAPC1I) ASIS
+   181|                            MAPSET('SSMAP') END-EXEC",,
+P018,carddemo,R4B,Art. 32,XREF-ACCT-ID,account,CBACT03C line 79,CBACT03C line 79,logging sink,,runs/carddemo-eval/injected/app/cbl/CBACT03C.cbl,"    73|            PERFORM 0000-XREFFILE-OPEN.
+    74| 
+    75|            PERFORM UNTIL END-OF-FILE = 'Y'
+    76|                IF  END-OF-FILE = 'N'
+    77|                    PERFORM 1000-XREFFILE-GET-NEXT
+    78|                    IF  END-OF-FILE = 'N'
+>   79|                        DISPLAY CARD-XREF-RECORD
+    80|                    END-IF
+    81|                END-IF
+    82|            END-PERFORM.
+    83| 
+    84|            PERFORM 9000-XREFFILE-CLOSE.
+    85| ",,
+P019,cbsa,R4B,Art. 32,COMM-CS-REVIEW-DD,user_content,CRECUST line 21,CRECUST line 1104,persistent_storage,,runs/cbsa-eval/injected/src/base/cobol_src/CRECUST.cbl,"  1098|                 FROM(OUTPUT-DATA)
+  1099|                 RIDFLD(CUSTOMER-KEY)
+  1100|                 LENGTH(WS-CUST-REC-LEN)
+  1101|                 KEYLENGTH(16)
+  1102|                 RESP(WS-CICS-RESP)
+  1103|                 RESP2(WS-CICS-RESP2)
+> 1104|            END-EXEC.
+  1105| 
+  1106|            IF WS-CICS-RESP = DFHRESP(SYSIDERR)
+  1107|               PERFORM VARYING SYSIDERR-RETRY FROM 1 BY 1
+  1108|               UNTIL SYSIDERR-RETRY > 100
+  1109|               OR WS-CICS-RESP = DFHRESP(NORMAL)
+  1110|               OR WS-CICS-RESP IS NOT EQUAL TO DFHRESP(SYSIDERR)",,
+P020,carddemo,R1B,Art. 32,WS-ERROR-MSG,financial,COCRDLIC line 1435,COCRDLIC line 1435,network_transfer sink,,runs/carddemo-eval/injected/app/cbl/COCRDLIC.cbl,"  1429|            .
+  1430| 
+  1431|       *****************************************************************
+  1432|       * Plain text exit - Dont use in production                      *
+  1433|       *****************************************************************
+  1434|        SEND-PLAIN-TEXT.
+> 1435|            EXEC CICS SEND TEXT
+  1436|                      FROM(WS-ERROR-MSG)
+  1437|                      LENGTH(LENGTH OF WS-ERROR-MSG)
+  1438|                      ERASE
+  1439|                      FREEKB
+  1440|            END-EXEC
+  1441| ",,
+P021,carddemo,R1,Art. 5(1)(f),CUST-FICO-CREDIT-SCORE,employment or health data,CBSTM03A (CUSTREC) line 22,CBSTM03A line 490,display,,runs/carddemo-eval/injected/app/cbl/CBSTM03A.CBL,"   484|                   ' ' DELIMITED BY SIZE
+   485|                   INTO ST-ADD3
+   486|            END-STRING.
+   487| 
+   488|            MOVE ACCT-ID TO ST-ACCT-ID.
+   489|            MOVE ACCT-CURR-BAL TO ST-CURR-BAL.
+>  490|            MOVE CUST-FICO-CREDIT-SCORE TO ST-FICO-SCORE.
+   491|            PERFORM 5200-WRITE-HTML-NMADBS THRU 5200-EXIT.
+   492| 
+   493|            WRITE FD-STMTFILE-REC FROM ST-LINE1.
+   494|            WRITE FD-STMTFILE-REC FROM ST-LINE2.
+   495|            WRITE FD-STMTFILE-REC FROM ST-LINE3.
+   496|            WRITE FD-STMTFILE-REC FROM ST-LINE4.",,
+P022,cbsa,R7,Art. 5(1)(e),HV-ACCOUNT-ACC-NO,account,CREACC line 58,CREACC line 838,database,,runs/cbsa-eval/injected/src/base/cobol_src/CREACC.cbl,"   832|            MOVE WS-FUT-X-YY         TO HV-ACCOUNT-NEXT-STMT-YEAR.
+   833|            MOVE '.'                 TO HV-ACCOUNT-NEXT-STMT-DELIM2.
+   834|            MOVE WS-FUT-X-MM         TO HV-ACCOUNT-NEXT-STMT-MONTH.
+   835|            MOVE '.'                 TO HV-ACCOUNT-NEXT-STMT-DELIM1.
+   836|            MOVE WS-FUT-X-DD         TO HV-ACCOUNT-NEXT-STMT-DAY.
+   837| 
+>  838|            EXEC SQL
+   839|               INSERT INTO ACCOUNT
+   840|                      (ACCOUNT_EYECATCHER,
+   841|                       ACCOUNT_CUSTOMER_NUMBER,
+   842|                       ACCOUNT_SORTCODE,
+   843|                       ACCOUNT_NUMBER,
+   844|                       ACCOUNT_TYPE,",,
+P023,carddemo,R1B,Art. 32,ACUP-NEW-CUST-ADDR-LINE-3,contact details,COACTUPC line 1337,COACTUPC line 3443,display,,runs/carddemo-eval/injected/app/cbl/COACTUPC.cbl,"  3437|              ==(MAPNAME3)== BY ==CACTUPA== .
+  3438|       *    Primary Card Holder
+  3439|            COPY CSSETATY REPLACING
+  3440|              ==(TESTVAR1)== BY ==EFT-ACCOUNT-ID==
+  3441|              ==(SCRNVAR2)== BY ==ACSEFTC==
+  3442|              ==(MAPNAME3)== BY ==CACTUPA== .
+> 3443|            .
+  3444|        3300-SETUP-SCREEN-ATTRS-EXIT.
+  3445|            EXIT
+  3446|            .
+  3447| 
+  3448|        3310-PROTECT-ALL-ATTRS.
+  3449|            MOVE DFHBMPRF              TO ACCTSIDA OF CACTUPAI",,
+P024,cbsa,R1,Art. 5(1)(f),SUBPGM-NAME,name,BNK1CCS line 107,BNK1CCS line 1088,link,,runs/cbsa-eval/injected/src/base/cobol_src/BNK1CCS.cbl,"  1082|       *    Set the values on the map
+  1083|       *
+  1084|            MOVE SUBPGM-BIRTH-YEAR     TO DOBYYO.
+  1085|            MOVE SUBPGM-BIRTH-MONTH    TO DOBMMO.
+  1086|            MOVE SUBPGM-BIRTH-DAY      TO DOBDDO.
+  1087|            MOVE SUBPGM-ADDRESS        TO WS-ADDR-SPLIT.
+> 1088|            MOVE WS-ADDR-SPLIT1        TO CUSTAD1O.
+  1089|            MOVE WS-ADDR-SPLIT2        TO CUSTAD2O.
+  1090|            MOVE WS-ADDR-SPLIT3        TO CUSTAD3O.
+  1091|            MOVE SUBPGM-CREDIT-SCORE   TO CREDSCO.
+  1092|            MOVE SUBPGM-CS-REVIEW-DATE(1:2)
+  1093|                                       TO SCRDTDDO.
+  1094|            MOVE SUBPGM-CS-REVIEW-DATE(3:2)",,
+P025,NSEvent_cobol-banking-system,R1B,Art. 32,ACCT-NEXT-PMT-DATE,account,TEST-LOANPMT (CPYACCT) line 104,TEST-LOANPMT line 774,logging,,testbeds/wild/NSEvent_cobol-banking-system/tests/TEST-LOANPMT.cob,"   768|     IF WS-LOAN-RESULT-CODE = ""E0000""
+   769|         IF ACCT-NEXT-PMT-DATE = 20280229
+   770|             ADD 1 TO WS-PASS-COUNT
+   771|             DISPLAY ""  PASS: "" WS-TEST-NAME
+   772|         ELSE
+   773|             ADD 1 TO WS-FAIL-COUNT
+>  774|             DISPLAY ""  FAIL: "" WS-TEST-NAME
+   775|                 "" next-pmt="" ACCT-NEXT-PMT-DATE
+   776|                 "" expected=20280229""
+   777|         END-IF
+   778|     ELSE
+   779|         ADD 1 TO WS-FAIL-COUNT
+   780|         DISPLAY ""  FAIL: "" WS-TEST-NAME",,
+P026,cbsa,R4B,Art. 32,CUSTOMER-CONTROL-RECORD,other,BANKDATA line 603,BANKDATA line 624,database insert,,runs/cbsa-eval/injected/src/base/cobol_src/BANKDATA.cbl,"   618|            MOVE LAST-ACCOUNT-NUMBER TO HV-CONTROL-VALUE-NUM
+   619|            MOVE SPACES TO HV-CONTROL-VALUE-STR
+   620|            STRING SORTCODE DELIMITED BY SIZE
+   621|            '-' DELIMITED BY SIZE
+   622|            'ACCOUNT-LAST' DELIMITED BY SIZE
+   623|            INTO HV-CONTROL-NAME
+>  624|            EXEC SQL
+   625|               INSERT INTO CONTROL
+   626|                       (CONTROL_NAME,
+   627|                        CONTROL_VALUE_NUM,
+   628|                        CONTROL_VALUE_STR
+   629|                       )
+   630|               VALUES (:HV-CONTROL-NAME,",,
+P027,ajaywal_Claims_Processing_Insurance_App_Cobol,R8,Art. 6(4),CTL-BUSINESS-DATE,national_id,BILDOCGN line 649,BILDOCGN line 649,logging,,testbeds/wild/ajaywal_Claims_Processing_Insurance_App_Cobol/billing/src/batch/BILDOCGN.cbl,"   643|            END-IF.
+   644| 
+   645|       ******************************************************************
+   646|        7000-NEW-PAGE.
+   647|            ADD 1                       TO WS-PAGE
+   648|            MOVE WS-PAGE                TO RH-PAGE
+>  649|            WRITE RPT-RECORD FROM RH-HEAD-1 AFTER ADVANCING PAGE
+   650|            WRITE RPT-RECORD FROM RH-RULE-LINE AFTER ADVANCING 1 LINE
+   651|            WRITE RPT-RECORD FROM R4-EXC-HEAD AFTER ADVANCING 2 LINES
+   652|            WRITE RPT-RECORD FROM RH-RULE-LINE AFTER ADVANCING 1 LINE
+   653|            MOVE 5                      TO WS-LINES.
+   654| 
+   655|       ******************************************************************",,
+P028,genapp,R3,Art. 44,CA-B-LONGITUDE,location,LGTESTC1 (LGCMAREA) line 81,LGTESTC1 line 256,network_transfer,,runs/genapp-eval/injected/base/src/lgtestc1.cbl,"   250|            EXEC CICS RETURN
+   251|            END-EXEC.
+   252| 
+   253|        CLEARIT.
+   254| 
+   255|            Initialize SSMAPC1I.
+>  256|            EXEC CICS SEND MAP ('SSMAPC1')
+   257|                      MAPSET ('SSMAP')
+   258|                      MAPONLY
+   259|            END-EXEC
+   260| 
+   261|            EXEC CICS RETURN
+   262|                 TRANSID('SSC1')",,
+P029,carddemo,R2,Art. 6(1),MQ-QUEUE,queue name,CODATE01 line 293,CODATE01 line 491,queue,,runs/carddemo-eval/injected/app/app-vsam-mq/cbl/CODATE01.cbl,"   485| 048800 5100-CLOSE-OUTPUT-QUEUE.                                         04780012
+   486| 048900     MOVE REPLY-QUEUE-NAME            TO MQ-QUEUE                 04790012
+   487| 049000     MOVE OUTPUT-QUEUE-HANDLE         TO MQ-HOBJ                  04800012
+   488| 049100     COMPUTE MQ-OPTIONS = MQCO-NONE                               04810012
+   489| 049200                                                                  04820012
+   490| 049300     CALL 'MQCLOSE' USING MQ-HCONN                                04830012
+>  491| 049400                          MQ-HOBJ                                 04840012
+   492| 049500                          MQ-OPTIONS                              04850012
+   493| 049600                          MQ-CONDITION-CODE                       04860012
+   494| 049700                          MQ-REASON-CODE                          04870012
+   495| 049800                                                                  04880012
+   496| 049900     EVALUATE MQ-CONDITION-CODE                                   04890012
+   497| 050000         WHEN MQCC-OK                                             04900012",,
+P030,genapp,R2,Art. 6(1),CA-E-FUND-NAME,identifier,LGTESTP2 (LGCMAREA) line 50,LGAPDB01 line 387,database,LGTESTP2 -> LGAPOL01 (LINK); LGAPOL01 -> LGAPDB01 (LINK),runs/genapp-eval/injected/base/src/lgapdb01.cbl,"   381|                             :DB2-E-TERM-SINT,
+   382|                             :DB2-E-SUMASSURED-INT,
+   383|                             :CA-E-LIFE-ASSURED,
+   384|                             :WS-VARY-FIELD )
+   385|               END-EXEC
+   386|            ELSE
+>  387|               EXEC SQL
+   388|                 INSERT INTO ENDOWMENT
+   389|                           ( POLICYNUMBER,
+   390|                             WITHPROFITS,
+   391|                             EQUITIES,
+   392|                             MANAGEDFUND,
+   393|                             FUNDNAME,",,
+P031,NSEvent_cobol-banking-system,R4,Art. 5(1)(f),ACCT-YTD-INT-PAID,financial,TEST-BATCH-EOD line 82,TEST-BATCH-EOD line 104,call,,testbeds/wild/NSEvent_cobol-banking-system/tests/TEST-BATCH-EOD.cob,"    98|     MOVE ""BE-001: EOD batch completes -> E0000"" TO WS-TEST-NAME
+    99|     PERFORM SETUP-INTEREST-ACCOUNT
+   100|     INITIALIZE BATCH-RECORD
+   101|     INITIALIZE WS-BATCH-RESULT
+   102|     MOVE 20260226 TO WS-BATCH-DATE
+   103|     CALL ""EODPROC0"" USING WS-BATCH-DATE
+>  104|                           ACCT-RECORD
+   105|                           BATCH-RECORD
+   106|                           WS-BATCH-RESULT
+   107|     IF WS-BATCH-RESULT-CODE = ""E0000""
+   108|         ADD 1 TO WS-PASS-COUNT
+   109|         DISPLAY ""  PASS: "" WS-TEST-NAME
+   110|     ELSE",,
+P032,carddemo,R7,Art. 5(1)(e),CUST-GOVT-ISSUED-ID,national_id,CBEXPORT line 305,CBEXPORT line 311,network_transfer,,runs/carddemo-eval/injected/app/cbl/CBEXPORT.cbl,"   305|            MOVE CUST-GOVT-ISSUED-ID TO EXP-CUST-GOVT-ISSUED-ID
+   306|            MOVE CUST-DOB-YYYY-MM-DD TO EXP-CUST-DOB-YYYY-MM-DD
+   307|            MOVE CUST-EFT-ACCOUNT-ID TO EXP-CUST-EFT-ACCOUNT-ID
+   308|            MOVE CUST-PRI-CARD-HOLDER-IND TO EXP-CUST-PRI-CARD-HOLDER-IND
+   309|            MOVE CUST-FICO-CREDIT-SCORE TO EXP-CUST-FICO-CREDIT-SCORE
+   310| 
+>  311|            WRITE EXPORT-OUTPUT-RECORD FROM EXPORT-RECORD
+   312| 
+   313|            IF NOT WS-EXPORT-OK
+   314|                DISPLAY 'ERROR: Writing export record, Status: '
+   315|                        WS-EXPORT-STATUS
+   316|                PERFORM 9999-ABEND-PROGRAM
+   317|            END-IF",,
+P033,ajaywal_Claims_Processing_Insurance_App_Cobol,R2,Art. 6(1),CA-EV-EVENT-ID,usage,CLMEVTQ (CLMCEVT) line 5,CLMEVTQ line 587,database,,testbeds/wild/ajaywal_Claims_Processing_Insurance_App_Cobol/claims/src/common/CLMEVTQ.cbl,"   581|                   WHERE EVENT_ID     = :EVQ-EVENT-ID
+   582|                     AND EVENT_STATUS = 'PROC'
+   583|                     AND PROCESSED_TS = :WS-OLD-PROC-TS
+   584|               END-EXEC
+   585|            ELSE
+   586|               MOVE 0                   TO WS-RETRY-INC
+>  587|               EXEC SQL
+   588|                  UPDATE CLMDB.CLM_EVENT_QUEUE
+   589|                     SET EVENT_STATUS = 'PROC',
+   590|                         PROCESSED_TS = CURRENT TIMESTAMP
+   591|                   WHERE EVENT_ID     = :EVQ-EVENT-ID
+   592|                     AND EVENT_STATUS = 'NEW'
+   593|               END-EXEC",,
+P034,NSEvent_cobol-banking-system,R7,Art. 5(1)(e),ACCT-LAST-TXN-DATE,date of birth,INTCALC0 (CPYACCT) line 84,INTCALC0 line 121,file-write,,testbeds/wild/NSEvent_cobol-banking-system/src/INTCALC0.cob,"   115|             GOBACK
+   116|     END-COMPUTE
+   117| 
+   118|     MOVE WS-DAILY-INTEREST TO LS-DAILY-INT-AMT
+   119| 
+   120|     *> Accumulate daily interest into YTD earned
+>  121|     ADD WS-DAILY-INTEREST TO ACCT-YTD-INT-EARNED
+   122|         ON SIZE ERROR
+   123|             MOVE ""E0040"" TO LS-INT-RESULT-CODE
+   124|             MOVE ""Arithmetic overflow on YTD interest earned""
+   125|                 TO LS-INT-RESULT-MSG
+   126|             GOBACK
+   127|     END-ADD",,
+P035,ajaywal_Claims_Processing_Insurance_App_Cobol,R4,Art. 5(1)(f),CLM-CLAIM-ID,identifier,CLMRIRE0 (CLMDCLM) line 49,CLMRIRE0 line 564,file_storage,,testbeds/wild/ajaywal_Claims_Processing_Insurance_App_Cobol/claims/src/batch/CLMRIRE0.cbl,"   558|            MOVE WS-BUS-DATE            TO WK-BUS-DATE
+   559|            MOVE WS-LAST-CLAIM-ID       TO WK-LAST-CLAIM-ID
+   560|            MOVE WS-BDX-COUNT           TO WK-BORDEREAU-COUNT
+   561|            MOVE WS-BDX-CEDED           TO WK-CEDED-TOTAL
+   562|            MOVE FUNCTION CURRENT-DATE  TO WS-TIMESTAMP
+   563|            MOVE WS-TIMESTAMP           TO WK-TIMESTAMP
+>  564|            WRITE RK-RECORD FROM WK-RECORD
+   565|            IF NOT WS-FS-CHK-OK
+   566|               MOVE 'CHKPT write failed' TO WS-ABEND-TEXT
+   567|               PERFORM 9800-ABEND
+   568|            END-IF.
+   569| 
+   570|       ******************************************************************",,
+P036,carddemo,R1,Art. 5(1)(f),REPLY-QUEUE-NAME,identifier,CODATE01 line 95,CODATE01 line 273,logging,,runs/carddemo-eval/injected/app/app-vsam-mq/cbl/CODATE01.cbl,"   267| 027900              SET  ERR-QUEUE-OPEN   TO TRUE                       02630012
+   268| 028000         WHEN OTHER                                               02640012
+   269| 028100              MOVE MQ-CONDITION-CODE TO MQ-APPL-CONDITION-CODE    02650012
+   270| 028200              MOVE MQ-REASON-CODE    TO MQ-APPL-REASON-CODE       02660012
+   271| 028300              MOVE ERROR-QUEUE-NAME  TO MQ-APPL-QUEUE-NAME        02670012
+   272| 028400              MOVE 'ERR MQOPEN ERR'  TO MQ-APPL-RETURN-MESSAGE    02680012
+>  273| 028500              DISPLAY MQ-ERR-DISPLAY                              02690012
+   274| 028600              PERFORM 8000-TERMINATION                            02700012
+   275| 028700     END-EVALUATE.                                                02710012
+   276| 028800                                                                  02720012
+   277| 028900                                                                  02730012
+   278| 029000 4000-MAIN-PROCESS.                                               02740012
+   279| 029100     EXEC CICS                                                    02750012",,
+P037,IBM_example-health-apis,R5,Art. 9,DB2-PATIENT-ID,health,HCAPDB01 line 72,HCP1PL01 line 67,network_transfer,HCAPDB01 -> HCP1BA01 (LINK); HCP1BA01 -> HCP1PL01 (LINK),testbeds/wild/xcobol/IBM_example-health-apis/HCP1PL01.cbl,"    61|               MOVE 0 TO HCP1PNOA
+    62|               MOVE -1 TO HCP1FNAL
+    63|            END-IF
+    64| 
+    65|            PERFORM SETUP-SCREEN.
+    66| 
+>   67|            EXEC CICS SEND MAP ('HCP1MAP')
+    68|                      FROM(HCP1MAPO)
+    69|                      MAPSET ('HCMAPS')
+    70|                      ERASE
+    71|                      CURSOR
+    72|                      RESP(WS-RESP)
+    73|                      END-EXEC.",,
+P038,NSEvent_cobol-banking-system,R1,Art. 5(1)(f),WS-ACH-INDIV-NAME,contact_details,TEST-ACHRECV line 787,TEST-ACHRECV line 814,display,,testbeds/wild/NSEvent_cobol-banking-system/tests/TEST-ACHRECV.cob,"   808|     MOVE ""6"" TO WS-ACH-RECORD-TYPE
+   809|     MOVE 27 TO WS-ACH-TXN-CODE
+   810|     MOVE 021000021 TO WS-ACH-ROUTING-NUM
+   811|     MOVE ""100000000014"" TO WS-ACH-ACCT-NUMBER
+   812|     MOVE 0 TO WS-ACH-AMOUNT
+   813|     MOVE ""ZERO AMOUNT"" TO WS-ACH-INDIV-NAME
+>  814|     MOVE ""000000000000014"" TO WS-ACH-TRACE-NUMBER
+   815|     MOVE ""N"" TO WS-ACH-ADDENDA-FLAG
+   816|     MOVE 1 TO WS-ACH-BATCH-COUNT
+   817|     MOVE 0 TO WS-ACH-BATCH-DR-TOTAL
+   818|     MOVE 0 TO WS-ACH-BATCH-CR-TOTAL
+   819|     MOVE 0000000000 TO WS-ACH-BATCH-HASH
+   820|     *> Active checking account",,
+P039,debinix_pbs,R3,Art. 44,customer-boardplace,contact details,SUBINV2 line 962,SUBINV2 line 764,file,,testbeds/wild/xcobol/debinix_pbs/subinv2.CBL,"   758|            move space to wc-footer-col1
+   759|            move space to wc-footer-col2
+   760|            move addr-street to wc-footer-col1
+   761|            string 'Organisationsnummer: '
+   762|                    customer-orgno
+   763|                    delimited by size
+>  764|                    into wc-footer-col2
+   765|            end-string
+   766| 
+   767|            move wr-footer-2 to wc-output-line
+   768|            perform X0560-write-rec
+   769| 
+   770|            move space to wc-footer-col1",,
+P040,carddemo,R2,Art. 6(1),CDEMO-CARD-NUM,card,COBIL00C line 227,COBIL00C line 534,memory,,runs/carddemo-eval/injected/app/cbl/COBIL00C.cbl,"   528|                WHEN DFHRESP(NORMAL)
+   529|                    PERFORM INITIALIZE-ALL-FIELDS
+   530|                    MOVE SPACES             TO WS-MESSAGE
+   531|                    MOVE DFHGREEN           TO ERRMSGC  OF COBIL0AO
+   532|                    STRING 'Payment successful. '     DELIMITED BY SIZE
+   533|                      ' Your Transaction ID is ' DELIMITED BY SIZE
+>  534|                           TRAN-ID  DELIMITED BY SPACE
+   535|                           '.' DELIMITED BY SIZE
+   536|                      INTO WS-MESSAGE
+   537|                    PERFORM SEND-BILLPAY-SCREEN
+   538|                WHEN DFHRESP(DUPKEY)
+   539|                WHEN DFHRESP(DUPREC)
+   540|                    MOVE 'Y'     TO WS-ERR-FLG",,
+P041,genapp,R4B,Art. 32,DB2-H-HOUSENUMBER,contact details,LGUPDB01 (LGPOLICY) line 69,LGUPDB01 line 456,database,,runs/genapp-eval/injected/base/src/lgupdb01.cbl,"   450|       *    Move numeric commarea fields to DB2 Integer formats
+   451|            MOVE CA-H-BEDROOMS    TO DB2-H-BEDROOMS-SINT
+   452|            MOVE CA-H-VALUE       TO DB2-H-VALUE-INT
+   453| 
+   454|            MOVE ' UPDATE HOUSE ' TO EM-SQLREQ
+   455|            EXEC SQL
+>  456|              UPDATE HOUSE
+   457|                SET
+   458|                     PROPERTYTYPE = :CA-H-PROPERTY-TYPE,
+   459|                     BEDROOMS     = :DB2-H-BEDROOMS-SINT,
+   460|                     VALUE        = :DB2-H-VALUE-INT,
+   461|                     HOUSENAME    = :CA-H-HOUSE-NAME,
+   462|                     HOUSENUMBER  = :CA-H-HOUSE-NUMBER,",,
+P042,NSEvent_cobol-banking-system,R9,Art. 5(1)(c),LS-GLE-CR-ACCT,account,TEST-OVERFLOW line 283,GLPOST0 line 18,call_boundary_unused,TEST-OVERFLOW -> GLPOST0 (CALL USING),testbeds/wild/NSEvent_cobol-banking-system/src/GLPOST0.cob,"    12| 01  WS-SAVE-GL-MTD               PIC S9(15)V99.
+    13| 
+    14| LINKAGE SECTION.
+    15| 01  LS-FUNCTION                   PIC X(4).
+    16| 01  LS-GL-ENTRY.
+    17|     05  LS-GLE-DR-ACCT            PIC 9(10).
+>   18|     05  LS-GLE-CR-ACCT            PIC 9(10).
+    19|     05  LS-GLE-AMOUNT             PIC S9(15)V99.
+    20|     05  LS-GLE-DESCRIPTION        PIC X(40).
+    21|     05  LS-GLE-POST-DATE          PIC 9(8).
+    22| COPY CPYGL.
+    23| 01  LS-TRIAL-BAL.
+    24|     05  LS-TB-TOTAL-DEBITS        PIC S9(15)V99.",,
+P043,genapp,R7,Art. 5(1)(e),CA-HOUSE-NAME,contact details,LGASTAT1 (LGCMAREA) line 19,LGASTAT1 line 122,queue,,runs/genapp-eval/injected/base/src/lgastat1.cbl,"   116|                        DDMMYYYY(WS-DATE)
+   117|                        TIME(WS-TIME)
+   118|              END-EXEC
+   119|              Move WS-Date To WS-area-D
+   120|              Move WS-Time To WS-area-T
+   121|              Exec Cics WriteQ TS Queue(WS-Qname)
+>  122|                        From(WS-Qarea)
+   123|                        Length(Length of WS-Qarea)
+   124|                        Resp(WS-RESP)
+   125|              End-Exec
+   126|            End-if
+   127|       *
+   128|            If GENAcounter = '02ACUS'",,
+P044,genapp,R4B,Art. 32,WF-B-Status,identifier,LGAPVS01 line 112,LGAPVS01 line 140,network_transfer,,runs/genapp-eval/injected/base/src/lgapvs01.cbl,"   134| 
+   135|              When Other
+   136|                Move Spaces To WF-Policy-Data
+   137|            End-Evaluate
+   138| 
+   139|       *---------------------------------------------------------------*
+>  140|            Exec CICS Write File('KSDSPOLY')
+   141|                      From(WF-Policy-Info)
+   142|                      Length(64)
+   143|                      Ridfld(WF-Policy-Key)
+   144|                      KeyLength(21)
+   145|                      RESP(WS-RESP)
+   146|            End-Exec.",,
+P045,carddemo,R7,Art. 5(1)(e),ACCT-GROUP-ID,customer/account/card/policy numbers,COACCT01 (CVACT01Y) line 16,COACCT01 line 426,move,,runs/carddemo-eval/injected/app/app-vsam-mq/cbl/COACCT01.cbl,"   420|                     MOVE ACCT-REISSUE-DATE                              03702710
+   421|                                           TO WS-ACCT-REISSUE-DATE       03702810
+   422|                     MOVE ACCT-CURR-CYC-CREDIT                           03702910
+   423|                                           TO WS-ACCT-CURR-CYC-CREDIT    03703010
+   424|                     MOVE ACCT-CURR-CYC-DEBIT                            03703110
+   425|                                           TO WS-ACCT-CURR-CYC-DEBIT     03703210
+>  426|                     MOVE ACCT-GROUP-ID    TO WS-ACCT-GROUP-ID           03703310
+   427|                     MOVE WS-ACCT-RESPONSE TO REPLY-MESSAGE              03703510
+   428|                     PERFORM 4100-PUT-REPLY                              03703610
+   429|                WHEN DFHRESP(NOTFND)                                     03703710
+   430|                     STRING 'INVALID REQUEST PARAMETERS '                03703810
+   431|                            'ACCT ID : 'WS-KEY                           03703910
+   432|                            DELIMITED BY SIZE                            03704010",,
+P046,NSEvent_cobol-banking-system,R9,Art. 5(1)(c),TXN-CD-PENALTY-AMT,penalty amount,TXNPOST0 (CPYTXN) line 64,TXNPOST0 line 176,used,,testbeds/wild/NSEvent_cobol-banking-system/src/TXNPOST0.cob,"   170|         IF ACCT-MATURITY-DATE > 0
+   171|             AND TXN-POST-DATE < ACCT-MATURITY-DATE
+   172|             *> Early withdrawal detected
+   173|             IF TXN-CD-EARLY-WD = ""Y""
+   174|                 *> Caller acknowledges penalty - compute penalty amount
+   175|                 *> Penalty = (rate/100/365) * balance * penalty-days
+>  176|                 COMPUTE TXN-CD-PENALTY-AMT ROUNDED =
+   177|                     (ACCT-INT-RATE / 100 / 365)
+   178|                     * ACCT-LEDGER-BAL
+   179|                     * ACCT-CD-EARLY-WD-PEN
+   180|                     ON SIZE ERROR
+   181|                         MOVE ""E0040"" TO LS-TXN-RESULT-CODE
+   182|                         MOVE ""Overflow computing CD penalty""",,
+P047,carddemo,R7,Art. 5(1)(e),DALYTRAN-CARD-NUM,financial,CBTRN02C (CVTRA06Y) line 15,CBTRN02C line 570,file_storage,,runs/carddemo-eval/injected/app/cbl/CBTRN02C.cbl,"   564|                   TO WS-VALIDATION-FAIL-REASON-DESC
+   565|            END-REWRITE.
+   566|            EXIT.
+   567|       *---------------------------------------------------------------*
+   568|        2900-WRITE-TRANSACTION-FILE.
+   569|            MOVE 8 TO  APPL-RESULT.
+>  570|            WRITE FD-TRANFILE-REC FROM TRAN-RECORD
+   571| 
+   572|            IF  TRANFILE-STATUS = '00'
+   573|                MOVE 0 TO  APPL-RESULT
+   574|            ELSE
+   575|                MOVE 12 TO APPL-RESULT
+   576|            END-IF",,
+P048,carddemo,R2,Art. 6(1),CUST-EFT-ACCOUNT-ID,account,CBCUS01C (CVCUS01Y) line 20,CBCUS01C line 99,logging,,runs/carddemo-eval/injected/app/cbl/CBCUS01C.cbl,"    93|       * I/O ROUTINES TO ACCESS A KSDS, VSAM DATA SET...               *
+    94|       *****************************************************************
+    95|        1000-CUSTFILE-GET-NEXT.
+    96|            READ CUSTFILE-FILE INTO CUSTOMER-RECORD.
+    97|            IF  CUSTFILE-STATUS = '00'
+    98|                MOVE 0 TO APPL-RESULT
+>   99|                DISPLAY CUSTOMER-RECORD
+   100|            ELSE
+   101|                IF  CUSTFILE-STATUS = '10'
+   102|                    MOVE 16 TO APPL-RESULT
+   103|                ELSE
+   104|                    MOVE 12 TO APPL-RESULT
+   105|                END-IF",,
+P049,cbsa,R2,Art. 6(1),COMM-AMT,account,XFRFUN (XFRFUN) line 11,XFRFUN line 1633,database,,runs/cbsa-eval/injected/src/base/cobol_src/XFRFUN.cbl,"  1627|            MOVE COMM-TSCODE
+  1628|              TO PROC-TRAN-DESC-XFR-SORTCODE IN PROCTRAN-AREA.
+  1629|            MOVE COMM-TACCNO
+  1630|              TO PROC-TRAN-DESC-XFR-ACCOUNT IN PROCTRAN-AREA.
+  1631|            MOVE PROC-TRAN-DESC IN PROCTRAN-AREA TO HV-PROCTRAN-DESC.
+  1632| 
+> 1633|            EXEC SQL
+  1634|                 INSERT INTO PROCTRAN
+  1635|                 (
+  1636|                 PROCTRAN_EYECATCHER,
+  1637|                 PROCTRAN_SORTCODE,
+  1638|                 PROCTRAN_NUMBER,
+  1639|                 PROCTRAN_DATE,",,
+P050,genapp,R7,Art. 5(1)(e),CA-EMAIL-ADDRESS,contact details,LGAPVS01 (LGCMAREA) line 25,LGAPVS01 line 140,cics write file,,runs/genapp-eval/injected/base/src/lgapvs01.cbl,"   134| 
+   135|              When Other
+   136|                Move Spaces To WF-Policy-Data
+   137|            End-Evaluate
+   138| 
+   139|       *---------------------------------------------------------------*
+>  140|            Exec CICS Write File('KSDSPOLY')
+   141|                      From(WF-Policy-Info)
+   142|                      Length(64)
+   143|                      Ridfld(WF-Policy-Key)
+   144|                      KeyLength(21)
+   145|                      RESP(WS-RESP)
+   146|            End-Exec.",,
+P051,cbsa,R7,Art. 5(1)(e),ACCOUNT_OPENED,date of birth,INQACC line 562,INQACC line 356,database,,runs/cbsa-eval/injected/src/base/cobol_src/INQACC.cbl,"   350| 
+   351|            END-IF.
+   352| 
+   353|       *
+   354|       *    FETCH the account row
+   355|       *
+>  356|            PERFORM FETCH-DATA.
+   357| 
+   358|       *
+   359|       *    Close the DB2 CURSOR
+   360|       *
+   361|            EXEC SQL CLOSE ACC-CURSOR
+   362|            END-EXEC.",,
+P052,cbsa,R4B,Art. 32,HV-ACCOUNT-TYPE,account,BANKDATA line 89,BANKDATA line 823,database,,runs/cbsa-eval/injected/src/base/cobol_src/BANKDATA.cbl,"   817|                 COMPUTE HV-ACCOUNT-AVAILABLE-BALANCE
+   818|                    OF HOST-ACCOUNT-ROW =
+   819|                    0 - HV-ACCOUNT-AVAILABLE-BALANCE OF HOST-ACCOUNT-ROW
+   820| 
+   821|            END-IF.
+   822| 
+>  823|            EXEC SQL
+   824|               INSERT INTO ACCOUNT
+   825|                      (ACCOUNT_EYECATCHER,
+   826|                       ACCOUNT_CUSTOMER_NUMBER,
+   827|                       ACCOUNT_SORTCODE,
+   828|                       ACCOUNT_NUMBER,
+   829|                       ACCOUNT_TYPE,",,
+P053,cbsa,R4,Art. 5(1)(f),ACCOUNT_ACTUAL_BALANCE,financial data,UPDACC (ACCDB2) line 19,UPDACC line 230,database update,,runs/cbsa-eval/injected/src/base/cobol_src/UPDACC.cbl,"   224|                     :HV-ACCOUNT-INT-RATE,
+   225|                     :HV-ACCOUNT-OPENED,
+   226|                     :HV-ACCOUNT-OVERDRAFT-LIM,
+   227|                     :HV-ACCOUNT-LAST-STMT,
+   228|                     :HV-ACCOUNT-NEXT-STMT,
+   229|                     :HV-ACCOUNT-AVAIL-BAL,
+>  230|                     :HV-ACCOUNT-ACTUAL-BAL
+   231|               FROM ACCOUNT
+   232|               WHERE  (ACCOUNT_SORTCODE = :HV-ACCOUNT-SORTCODE AND
+   233|                       ACCOUNT_NUMBER = :HV-ACCOUNT-ACC-NO)
+   234|            END-EXEC.
+   235| 
+   236|       *",,
+P054,ajaywal_Claims_Processing_Insurance_App_Cobol,R4B,Art. 32,PRD-PRODUCER-NAME-LEN,identifier,BILPROD0 (BILDPRD) line 23,BILPROD0 line 600,database,,testbeds/wild/ajaywal_Claims_Processing_Insurance_App_Cobol/billing/src/online/BILPROD0.cbl,"   594| 
+   595|       ******************************************************************
+   596|       * BR-BIL-PRD-011 PAYABLE_BALANCE is not in the SET list.
+   597|       * The table has no VERSION_NO: UPDATE_TS as read is the guard.
+   598|        4200-UPDATE-PRODUCER.
+   599|            MOVE PRD-UPDATE-TS          TO WS-OLD-UPDATE-TS
+>  600|            EXEC SQL
+   601|               UPDATE BILDB.BIL_PRODUCER
+   602|                  SET PRODUCER_NAME    = :PRD-PRODUCER-NAME,
+   603|                      PRODUCER_TIER    = :PRD-PRODUCER-TIER,
+   604|                      COMM_PLAN_CODE   = :PRD-COMM-PLAN-CODE,
+   605|                      PAY_CYCLE        = :PRD-PAY-CYCLE,
+   606|                      AGENCY_BILL_FLAG = :PRD-AGENCY-BILL-FLAG,",,
+P055,IBM_example-health-apis,R4,Art. 5(1)(f),CA-FIRST-NAME,identifier,HCP1PL01 (HCCMAREA) line 23,HCAPDB01 line 163,database,HCP1PL01 -> HCP1BA01 (LINK); HCP1BA01 -> HCAPDB01 (LINK),testbeds/wild/xcobol/IBM_example-health-apis/HCAPDB01.cbl,"   157|       *================================================================*
+   158|        INSERT-PATIENT.
+   159|       *================================================================*
+   160|       * Insert row into Patient table based on customer number        *
+   161|       *================================================================*
+   162|            MOVE ' INSERT PATIENT' TO EM-SQLREQ
+>  163|              EXEC SQL
+   164|                INSERT INTO PATIENT
+   165|                          ( PATIENTID,
+   166|                            USERNAME,
+   167|                            FIRSTNAME,
+   168|                            LASTNAME,
+   169|                            DATEOFBIRTH,",,
+P056,cbsa,R3,Art. 44,HV-ACCOUNT-OPENED,account,XFRFUN line 1381,XFRFUN line 1377,database,,runs/cbsa-eval/injected/src/base/cobol_src/XFRFUN.cbl,"  1371|       *
+  1372|            COMPUTE HV-ACCOUNT-AVAIL-BAL = HV-ACCOUNT-AVAIL-BAL +
+  1373|                    COMM-AMT.
+  1374|            COMPUTE HV-ACCOUNT-ACTUAL-BAL = HV-ACCOUNT-ACTUAL-BAL +
+  1375|                    COMM-AMT.
+  1376| 
+> 1377|            EXEC SQL
+  1378|                 UPDATE ACCOUNT
+  1379|                 SET ACCOUNT_EYECATCHER        = :HV-ACCOUNT-EYECATCHER,
+  1380|                 ACCOUNT_CUSTOMER_NUMBER   = :HV-ACCOUNT-CUST-NO,
+  1381|                 ACCOUNT_SORTCODE          = :HV-ACCOUNT-SORTCODE,
+  1382|                 ACCOUNT_NUMBER            = :HV-ACCOUNT-ACC-NO,
+  1383|                 ACCOUNT_TYPE              = :HV-ACCOUNT-ACC-TYPE,",,
+P057,cbsa,R1B,Art. 32,WS-CONT-IN-CS-REVIEW-DATE,user_content,CRDTAGY3 line 57,CRDTAGY3 line 235,logging,,runs/cbsa-eval/injected/src/base/cobol_src/CRDTAGY3.cbl,"   229|                          RESP2(WS-CICS-RESP2)
+   230|            END-EXEC.
+   231| 
+   232|            IF WS-CICS-RESP NOT = DFHRESP(NORMAL)
+   233|               DISPLAY 'CRDTAGY3- UNABLE TO PUT CONTAINER. RESP='
+   234|                  WS-CICS-RESP ', RESP2=' WS-CICS-RESP2
+>  235|               DISPLAY  'CONTAINER='  WS-CONTAINER-NAME
+   236|               ' CHANNEL=' WS-CHANNEL-NAME ' FLENGTH='
+   237|                     WS-CONTAINER-LEN
+   238|               PERFORM GET-ME-OUT-OF-HERE
+   239|            END-IF.
+   240| 
+   241|            PERFORM GET-ME-OUT-OF-HERE.",,
+P058,carddemo,R1B,Art. 32,XREF-CARD-NUM,financial,CBACT03C (CVACT03Y) line 5,CBACT03C line 79,logging,,runs/carddemo-eval/injected/app/cbl/CBACT03C.cbl,"    73|            PERFORM 0000-XREFFILE-OPEN.
+    74| 
+    75|            PERFORM UNTIL END-OF-FILE = 'Y'
+    76|                IF  END-OF-FILE = 'N'
+    77|                    PERFORM 1000-XREFFILE-GET-NEXT
+    78|                    IF  END-OF-FILE = 'N'
+>   79|                        DISPLAY CARD-XREF-RECORD
+    80|                    END-IF
+    81|                END-IF
+    82|            END-PERFORM.
+    83| 
+    84|            PERFORM 9000-XREFFILE-CLOSE.
+    85| ",,
+P059,cbsa,R1,Art. 5(1)(f),WS-CHANNEL-NAME,identifier,CRDTAGY5 line 70,CRDTAGY5 line 239,logging,,runs/cbsa-eval/injected/src/base/cobol_src/CRDTAGY5.cbl,"   233|                          RESP2(WS-CICS-RESP2)
+   234|            END-EXEC.
+   235| 
+   236|            IF WS-CICS-RESP NOT = DFHRESP(NORMAL)
+   237|               DISPLAY 'CRDTAGY5- UNABLE TO PUT CONTAINER. RESP='
+   238|                  WS-CICS-RESP ', RESP2=' WS-CICS-RESP2
+>  239|               DISPLAY  'CONTAINER='  WS-CONTAINER-NAME
+   240|               ' CHANNEL=' WS-CHANNEL-NAME ' FLENGTH='
+   241|                     WS-CONTAINER-LEN
+   242|               PERFORM GET-ME-OUT-OF-HERE
+   243|            END-IF.
+   244| 
+   245|            PERFORM GET-ME-OUT-OF-HERE.",,
+P060,ajaywal_Claims_Processing_Insurance_App_Cobol,R4B,Art. 32,CTL-BUSINESS-DATE,national_id,CLMRIRE0 line 499,CLMRIRE0 line 499,database_sink,,testbeds/wild/ajaywal_Claims_Processing_Insurance_App_Cobol/claims/src/batch/CLMRIRE0.cbl,"   493|                  MOVE CLM-CLAIM-NUMBER TO WS-ERR-KEY
+   494|                  PERFORM 9900-DB2-ERROR
+   495|            END-EVALUATE.
+   496| 
+   497|       ******************************************************************
+   498|        4400-INSERT-CESSION.
+>  499|            EXEC SQL
+   500|               INSERT INTO CLMDB.CLM_RI_CESSION
+   501|                     (CLAIM_ID, TREATY_CODE, GROSS_INCURRED,
+   502|                      RETAINED_AMOUNT, CEDED_AMOUNT, NOTIFIED_FLAG,
+   503|                      CALC_DATE)
+   504|               VALUES (:RIC-CLAIM-ID, :RIC-TREATY-CODE,
+   505|                       :RIC-GROSS-INCURRED, :RIC-RETAINED-AMOUNT,",,
+P061,debinix_pbs,R8,Art. 6(4),KNDNR-10,customer/account/card/policy numbers,PBSREAD line 63,PBSREAD line 511,database write,,,(source not found on this machine),,
+P062,genapp,R2,Art. 6(1),CA-DOB,date_of_birth,LGTESTC1 (LGCMAREA) line 18,LGTESTC1 line 256,network_transfer,,runs/genapp-eval/injected/base/src/lgtestc1.cbl,"   250|            EXEC CICS RETURN
+   251|            END-EXEC.
+   252| 
+   253|        CLEARIT.
+   254| 
+   255|            Initialize SSMAPC1I.
+>  256|            EXEC CICS SEND MAP ('SSMAPC1')
+   257|                      MAPSET ('SSMAP')
+   258|                      MAPONLY
+   259|            END-EXEC
+   260| 
+   261|            EXEC CICS RETURN
+   262|                 TRANSID('SSC1')",,
+P063,carddemo,R8,Art. 6(4),EXP-CUST-ADDR-COUNTRY-CD,contact,CBIMPORT line 303,CBIMPORT line 314,file_storage,,runs/carddemo-eval/injected/app/cbl/CBIMPORT.cbl,"   308|            MOVE EXP-CUST-GOVT-ISSUED-ID TO CUST-GOVT-ISSUED-ID
+   309|            MOVE EXP-CUST-DOB-YYYY-MM-DD TO CUST-DOB-YYYY-MM-DD
+   310|            MOVE EXP-CUST-EFT-ACCOUNT-ID TO CUST-EFT-ACCOUNT-ID
+   311|            MOVE EXP-CUST-PRI-CARD-HOLDER-IND TO CUST-PRI-CARD-HOLDER-IND
+   312|            MOVE EXP-CUST-FICO-CREDIT-SCORE TO CUST-FICO-CREDIT-SCORE
+   313| 
+>  314|            WRITE CUSTOMER-RECORD
+   315| 
+   316|            IF NOT WS-CUSTOMER-OK
+   317|                DISPLAY 'ERROR: Writing customer record, Status: '
+   318|                        WS-CUSTOMER-STATUS
+   319|                PERFORM 9999-ABEND-PROGRAM
+   320|            END-IF",,
+P064,genapp,R3,Art. 44,DB2-FIRSTNAME,name,LGICDB01 (LGPOLICY) line 32,LGSTSQ line 243,external program call,LGICDB01 -> LGSTSQ,runs/genapp-eval/injected/base/src/lgstsq.cbl,(the reported line 243 does not exist: the file has 131 lines),,
+P065,ajaywal_Claims_Processing_Insurance_App_Cobol,R7,Art. 5(1)(e),GCU-EMAILADDRESS,contact,CLMCLAIM line 521,CLMCLAIM line 1334,database sink,,testbeds/wild/ajaywal_Claims_Processing_Insurance_App_Cobol/claims/src/online/CLMCLAIM.cbl,"  1328|               MOVE WS-WARN-REASON      TO CA-REASON-CODE
+  1329|               MOVE WS-WARN-MESSAGE     TO CA-MESSAGE
+  1330|            END-IF.
+  1331| 
+  1332|       ******************************************************************
+  1333|        4000-INSERT-CLAIM.
+> 1334|            EXEC SQL
+  1335|               INSERT INTO CLMDB.CLM_CLAIM
+  1336|                     (CLAIM_ID, CLAIM_NUMBER, GENAPP_POL_NUM,
+  1337|                      GENAPP_CUST_NUM, POLICY_TYPE, LOSS_TYPE,
+  1338|                      LOSS_DATE, LOSS_TIME, REPORTED_DATE,
+  1339|                      HOW_REPORTED, LOSS_CAUSE, LOSS_DESC,
+  1340|                      LOSS_ADDR_LINE1, LOSS_POSTCODE, CLAIM_STATE,",,
+P066,NSEvent_cobol-banking-system,R1,Art. 5(1)(f),WS-TEST-NAME,identifier,TEST-FEECALC line 886,TEST-FEECALC line 902,logging sink,,testbeds/wild/NSEvent_cobol-banking-system/tests/TEST-FEECALC.cob,"   896|     MOVE ""A"" TO FEE-STATUS
+   897|     CALL ""FEECALC0"" USING ACCT-RECORD FEE-SCHEDULE-RECORD
+   898|                           WS-FEE-RESULT
+   899|     IF WS-FEE-RESULT-CODE = ""E0044""
+   900|         AND WS-FEE-ASSESSED = 0
+   901|         ADD 1 TO WS-PASS-COUNT
+>  902|         DISPLAY ""  PASS: "" WS-TEST-NAME
+   903|     ELSE
+   904|         ADD 1 TO WS-FAIL-COUNT
+   905|         DISPLAY ""  FAIL: "" WS-TEST-NAME
+   906|             "" rc="" WS-FEE-RESULT-CODE
+   907|             "" fee="" WS-FEE-ASSESSED
+   908|     END-IF.",,
+P067,IBM_example-health-apis,R4B,Art. 32,CA-PATIENT-ID,health,HCV1PL01 (HCCMAREA) line 18,HCAVDB01 line 188,database,HCV1PL01 -> HCV1BA01 (LINK); HCV1BA01 -> HCAVDB01 (LINK),testbeds/wild/xcobol/IBM_example-health-apis/HCAVDB01.cbl,"   182|       *================================================================*
+   183|        INSERT-HEARTRATE.
+   184|       *================================================================*
+   185|       * Insert row into Heartrate table based on patient number  *
+   186|       *================================================================*
+   187|            MOVE ' INSERT HEARTRATE' TO EM-SQLREQ
+>  188|              EXEC SQL
+   189|                INSERT INTO HEARTRATE
+   190|                          ( PATIENTID,
+   191|                            HRDATETIME,
+   192|                            HEARTRATE )
+   193|                   VALUES ( :DB2-PATIENT-ID,
+   194|                            :DB2-TIMESTAMP,",,
+P068,carddemo,R4,Art. 5(1)(f),PA-CREDIT-LIMIT,financial,CBPAUP0C (CIPAUSMY) line 23,CBPAUP0C line 340,database,,runs/carddemo-eval/injected/app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl,"   334|       *----------------------------------------------------------------*
+   335|       *
+   336|             IF DEBUG-ON
+   337|                DISPLAY 'DEBUG: AUTH SMRY DLET : ' PA-ACCT-ID
+   338|             END-IF
+   339| 
+>  340|             EXEC DLI DLET USING PCB(PAUT-PCB-NUM)
+   341|                  SEGMENT (PAUTSUM0)
+   342|                  FROM (PENDING-AUTH-SUMMARY)
+   343|             END-EXEC
+   344| 
+   345|             IF DIBSTAT = SPACES
+   346|                ADD 1                     TO WS-NO-SUMRY-DELETED",,
+P069,cbsa,R1,Art. 5(1)(f),WS-CONT-IN-CREDIT-SCORE,financial,CRDTAGY3 line 56,CRDTAGY3 line 202,logging,,runs/cbsa-eval/injected/src/base/cobol_src/CRDTAGY3.cbl,"   196|                      RESP2(WS-CICS-RESP2)
+   197|            END-EXEC.
+   198| 
+   199|            IF WS-CICS-RESP NOT = DFHRESP(NORMAL)
+   200|               DISPLAY 'CRDTAGY3- UNABLE TO GET CONTAINER. RESP='
+   201|                  WS-CICS-RESP ', RESP2=' WS-CICS-RESP2
+>  202|               DISPLAY 'CONTAINER=' WS-CONTAINER-NAME ' CHANNEL='
+   203|                        WS-CHANNEL-NAME ' FLENGTH='
+   204|                        WS-CONTAINER-LEN
+   205|               PERFORM GET-ME-OUT-OF-HERE
+   206|            END-IF.
+   207| 
+   208|       *",,
+P070,ajaywal_Claims_Processing_Insurance_App_Cobol,R1B,Art. 32,ACT-ACCOUNT-NAME-TEXT,name,BILACHDR (BILDACT) line 39,BILACHDR line 513,draft file,,testbeds/wild/ajaywal_Claims_Processing_Insurance_App_Cobol/billing/src/batch/BILACHDR.cbl,"   507|            MOVE WS-DD-TXN-CODE         TO ACD-D-TXN-CODE
+   508|            MOVE WS-PENCE               TO ACD-D-AMOUNT-PENCE
+   509|            MOVE PRQ-DRAFT-DATE         TO ACD-D-DRAFT-DATE
+   510|            STRING ACT-ACCOUNT-NUMBER '-' WS-KEY-NUM(3:8)
+   511|                   DELIMITED BY SIZE INTO ACD-D-PAYER-REF
+   512|            IF PIN-HOLDER-NAME-LEN > 0
+>  513|               MOVE PIN-HOLDER-NAME-TEXT(1:PIN-HOLDER-NAME-LEN)
+   514|                                        TO ACD-D-PAYER-NAME
+   515|            END-IF
+   516|            PERFORM 2700-WRITE-DRAFT-REC
+   517|            PERFORM 4600-MARK-SENT
+   518|            ADD 1                       TO WS-CNT-SENT
+   519|            ADD PRQ-REQUEST-AMOUNT      TO WS-AMT-SENT",,
+P071,cbsa,R2,Art. 6(1),SUBPGM-SORTCODE,financial,BNK1CCS line 105,CRECUST line 986,logging,BNK1CCS -> CRECUST (LINK),runs/cbsa-eval/injected/src/base/cobol_src/CRECUST.cbl,"   980|                              'but GET CONTAINER failed.'
+   981|                              ' CONTAINER='  WS-CONTAINER-NAME
+   982|                              ' CHANNEL=' WS-ANY-CHILD-FETCH-CHAN
+   983|                              ' RESP='
+   984|                              WS-CICS-RESP ' RESP2=' WS-CICS-RESP2
+   985| 
+>  986|                           DISPLAY '   Exiting CRECUST. COMMAREA='
+   987|                              DFHCOMMAREA
+   988|                           PERFORM GET-ME-OUT-OF-HERE
+   989|                        END-IF
+   990| 
+   991|       *
+   992|       *                If the GET CONTAINER was successful",,
+P072,carddemo,R3,Art. 44,SEC-USR-ID,account_numbers,COUSR00C line 395,COUSR00C line 146,external_system,,runs/carddemo-eval/injected/app/cbl/COUSR00C.cbl,"   140|                END-IF
+   141|            END-IF
+   142| 
+   143|            EXEC CICS RETURN
+   144|                      TRANSID (WS-TRANID)
+   145|                      COMMAREA (CARDDEMO-COMMAREA)
+>  146|            END-EXEC.
+   147| 
+   148|       *----------------------------------------------------------------*
+   149|       *                      PROCESS-ENTER-KEY
+   150|       *----------------------------------------------------------------*
+   151|        PROCESS-ENTER-KEY.
+   152|            MOVE SEC-USR-LNAME TO WS-SAVE-REC-1",,
+P073,genapp,R8,Art. 6(4),DB2-HOUSENAME,contact details,LGICDB01 (LGPOLICY) line 35,LGSTSQ line 243,external transfer,LGICDB01 -> LGSTSQ,runs/genapp-eval/injected/base/src/lgstsq.cbl,(the reported line 243 does not exist: the file has 131 lines),,
+P074,cbsa,R7,Art. 5(1)(e),HV-ACCOUNT-CUST-NO,account,XFRFUN line 1377,XFRFUN line 1377,database,,runs/cbsa-eval/injected/src/base/cobol_src/XFRFUN.cbl,"  1371|       *
+  1372|            COMPUTE HV-ACCOUNT-AVAIL-BAL = HV-ACCOUNT-AVAIL-BAL +
+  1373|                    COMM-AMT.
+  1374|            COMPUTE HV-ACCOUNT-ACTUAL-BAL = HV-ACCOUNT-ACTUAL-BAL +
+  1375|                    COMM-AMT.
+  1376| 
+> 1377|            EXEC SQL
+  1378|                 UPDATE ACCOUNT
+  1379|                 SET ACCOUNT_EYECATCHER        = :HV-ACCOUNT-EYECATCHER,
+  1380|                 ACCOUNT_CUSTOMER_NUMBER   = :HV-ACCOUNT-CUST-NO,
+  1381|                 ACCOUNT_SORTCODE          = :HV-ACCOUNT-SORTCODE,
+  1382|                 ACCOUNT_NUMBER            = :HV-ACCOUNT-ACC-NO,
+  1383|                 ACCOUNT_TYPE              = :HV-ACCOUNT-ACC-TYPE,",,
+P075,ajaywal_Claims_Processing_Insurance_App_Cobol,R1,Art. 5(1)(f),GLR-D-CR-ACCT,account,CLMGLEXT (CLMGLER1) line 37,CLMGLEXT line 587,logging,,testbeds/wild/ajaywal_Claims_Processing_Insurance_App_Cobol/claims/src/batch/CLMGLEXT.cbl,"   581| 
+   582|       ******************************************************************
+   583|        6050-WRITE-LINE.
+   584|            IF WS-LINE-COUNT >= WS-LINES-PER-PAGE
+   585|               PERFORM 6000-PRINT-HEADINGS
+   586|            END-IF
+>  587|            WRITE RPT-RECORD AFTER ADVANCING 1
+   588|            ADD 1                       TO WS-LINE-COUNT.
+   589| 
+   590|       ******************************************************************
+   591|        6100-WRITE-MSG.
+   592|            MOVE GLR-MSG-LINE           TO RPT-RECORD
+   593|            PERFORM 6050-WRITE-LINE",,
+P076,cbsa,R1B,Art. 32,ACCOUNT_CUSTOMER_NUMBER,customer/account number,DBCRFUN line 260,DBCRFUN line 745,display,,runs/cbsa-eval/injected/src/base/cobol_src/DBCRFUN.cbl,"   739| 
+   740|                  MOVE SQLCODE TO SQLCODE-DISPLAY
+   741|                  DISPLAY 'DB2 DEADLOCK DETECTED IN DBCRFUN, SQLCODE='
+   742|                     SQLCODE-DISPLAY
+   743| 
+   744|                  DISPLAY 'DB2 DEADLOCK FOR ACCOUNT '
+>  745|                    HV-ACCOUNT-ACC-NO
+   746|                  DISPLAY  'SQLSTATE=' SQLSTATE
+   747|                         ',SQLERRMC=' SQLERRMC(1:SQLERRML)
+   748|                         ',SQLERRD(1)=' SQLERRD(1)
+   749|                         ',SQLERRD(2)=' SQLERRD(2)
+   750|                         ',SQLERRD(3)=' SQLERRD(3)
+   751|                         ',SQLERRD(4)=' SQLERRD(4)",,
+P077,ajaywal_Claims_Processing_Insurance_App_Cobol,R3,Art. 44,FADDRI,contact,CLMFNLP (CLMMSET) line 117,CLMFNLP line 1028,network_transfer,,testbeds/wild/ajaywal_Claims_Processing_Insurance_App_Cobol/claims/src/online/CLMFNLP.cbl,"  1022|            IF WS-SEND-ERASE
+  1023|               EXEC CICS SEND MAP(WS-MAP) MAPSET(WS-MAPSET)
+  1024|                         FROM(CLMFNMO) ERASE CURSOR FREEKB
+  1025|                         RESP(WS-RESP)
+  1026|               END-EXEC
+  1027|            ELSE
+> 1028|               EXEC CICS SEND MAP(WS-MAP) MAPSET(WS-MAPSET)
+  1029|                         FROM(CLMFNMO) DATAONLY CURSOR FREEKB
+  1030|                         RESP(WS-RESP)
+  1031|               END-EXEC
+  1032|            END-IF.
+  1033| 
+  1034|       ******************************************************************",,
+P078,IBM_example-health-apis,R2,Art. 6(1),CELL-NUMBER,contact,HCAPDB01 line 163,HCAPDB01 line 163,database,,testbeds/wild/xcobol/IBM_example-health-apis/HCAPDB01.cbl,"   157|       *================================================================*
+   158|        INSERT-PATIENT.
+   159|       *================================================================*
+   160|       * Insert row into Patient table based on customer number        *
+   161|       *================================================================*
+   162|            MOVE ' INSERT PATIENT' TO EM-SQLREQ
+>  163|              EXEC SQL
+   164|                INSERT INTO PATIENT
+   165|                          ( PATIENTID,
+   166|                            USERNAME,
+   167|                            FIRSTNAME,
+   168|                            LASTNAME,
+   169|                            DATEOFBIRTH,",,
+P079,genapp,R1B,Art. 32,DB2-CUSTOMERNUM-INT,identifier,LGUCDB01 line 134,LGUCDB01 line 212,cross_program,,runs/genapp-eval/injected/base/src/lgucdb01.cbl,"   206|                      MMDDYYYY(WS-DATE)
+   207|                      TIME(WS-TIME)
+   208|            END-EXEC
+   209|            MOVE WS-DATE TO EM-DATE
+   210|            MOVE WS-TIME TO EM-TIME
+   211|       * Write output message to TDQ
+>  212|            EXEC CICS LINK PROGRAM('LGSTSQ')
+   213|                      COMMAREA(ERROR-MSG)
+   214|                      LENGTH(LENGTH OF ERROR-MSG)
+   215|            END-EXEC.
+   216|       * Write 90 bytes or as much as we have of commarea to TDQ
+   217|            IF EIBCALEN > 0 THEN
+   218|              IF EIBCALEN < 91 THEN",,
+P080,cbsa,R3,Art. 44,PROCTRAN-DESC,contact_details,CREACC (PROCTRAN) line 47,CREACC line 1077,external_system,,runs/cbsa-eval/injected/src/base/cobol_src/CREACC.cbl,"  1071|               END-EXEC
+  1072| 
+  1073|               EXEC CICS ABEND
+  1074|                  ABCODE ('HWPT')
+  1075|               END-EXEC
+  1076|            END-IF.
+> 1077| 
+  1078|        WPD999.
+  1079|            EXIT.
+  1080| 
+  1081| 
+  1082|        GET-ME-OUT-OF-HERE SECTION.
+  1083|            IF WS-EXPL-CONSENT-1 = 'Y'",,
+P081,carddemo,R9,Art. 5(1)(c),CC-ACCT-ID,account,COCRDLIC line 1273,COCRDLIC line 1435,network_transfer,,runs/carddemo-eval/injected/app/cbl/COCRDLIC.cbl,"  1429|            .
+  1430| 
+  1431|       *****************************************************************
+  1432|       * Plain text exit - Dont use in production                      *
+  1433|       *****************************************************************
+  1434|        SEND-PLAIN-TEXT.
+> 1435|            EXEC CICS SEND TEXT
+  1436|                      FROM(WS-ERROR-MSG)
+  1437|                      LENGTH(LENGTH OF WS-ERROR-MSG)
+  1438|                      ERASE
+  1439|                      FREEKB
+  1440|            END-EXEC
+  1441| ",,
+P082,cbsa,R2,Art. 6(1),WS-CONT-IN-CS-REVIEW-DATE,user_content,CRDTAGY5 line 57,CRDTAGY5 line 239,logging,,runs/cbsa-eval/injected/src/base/cobol_src/CRDTAGY5.cbl,"   233|                          RESP2(WS-CICS-RESP2)
+   234|            END-EXEC.
+   235| 
+   236|            IF WS-CICS-RESP NOT = DFHRESP(NORMAL)
+   237|               DISPLAY 'CRDTAGY5- UNABLE TO PUT CONTAINER. RESP='
+   238|                  WS-CICS-RESP ', RESP2=' WS-CICS-RESP2
+>  239|               DISPLAY  'CONTAINER='  WS-CONTAINER-NAME
+   240|               ' CHANNEL=' WS-CHANNEL-NAME ' FLENGTH='
+   241|                     WS-CONTAINER-LEN
+   242|               PERFORM GET-ME-OUT-OF-HERE
+   243|            END-IF.
+   244| 
+   245|            PERFORM GET-ME-OUT-OF-HERE.",,
+P083,cbsa,R1B,Art. 32,NCS-ACC-NO-ACT-NAME,identifier,CREACC line 603,CREACC line 603,logging,,runs/cbsa-eval/injected/src/base/cobol_src/CREACC.cbl,"   597| 
+   598|                EXEC CICS LINK PROGRAM(WS-ABEND-PGM)
+   599|                         COMMAREA(ABNDINFO-REC)
+   600|                END-EXEC
+   601| 
+   602| 
+>  603|                DISPLAY 'CREACC - ACCOUNT NCS ' NCS-ACC-NO-NAME
+   604|                   ' CANNOT BE ACCESSED AND DB2 UPDATE FAILED. SQLCODE='
+   605|                 SQLCODE-DISPLAY
+   606| 
+   607|                EXEC CICS ABEND
+   608|                          ABCODE('HNCS')
+   609|                          NODUMP",,
+P084,genapp,R2,Art. 6(1),DB2-CUSTOMERNUM-INT,identifier,LGIPDB01 line 278,LGIPDB01 line 280,network_transfer,,runs/genapp-eval/injected/base/src/lgipdb01.cbl,"   274|            MOVE EIBCALEN TO WS-CALEN
+   275|            SET WS-ADDR-DFHCOMMAREA TO ADDRESS OF DFHCOMMAREA
+   276| 
+   277|       * Convert commarea customer & policy nums to DB2 integer format
+   278|            MOVE CA-CUSTOMER-NUM TO DB2-CUSTOMERNUM-INT
+   279|            MOVE CA-POLICY-NUM   TO DB2-POLICYNUM-INT
+>  280|       * and save in error msg field incase required
+   281|            MOVE CA-CUSTOMER-NUM TO EM-CUSNUM
+   282|            MOVE CA-POLICY-NUM   TO EM-POLNUM
+   283| 
+   284|       *----------------------------------------------------------------*
+   285|       * Check which policy type is being requested                     *
+   286|       * This is not actually required whilst only endowment policy     *",,
+P085,ajaywal_Claims_Processing_Insurance_App_Cobol,R2,Art. 6(1),DSB-PAYEE-POSTCODE,contact_details,BILDISB0 (BILDDSB) line 39,BILDISB0 line 406,linkage_section,,testbeds/wild/ajaywal_Claims_Processing_Insurance_App_Cobol/billing/src/online/BILDISB0.cbl,"   400|               MOVE SPACES              TO CA-DB-PAYEE-POSTCODE
+   401|            ELSE
+   402|               MOVE DSB-PAYEE-POSTCODE  TO CA-DB-PAYEE-POSTCODE
+   403|            END-IF
+   404|            MOVE DSB-PAY-METHOD         TO CA-DB-PAY-METHOD
+   405|            MOVE DSB-INSTR-ID           TO CA-DB-INSTR-ID
+>  406|            MOVE DSB-DUE-DATE           TO CA-DB-DUE-DATE
+   407|            MOVE DSB-DISB-STATUS        TO CA-DB-STATUS
+   408|            MOVE DSB-SOURCE-SYSTEM      TO CA-DB-SOURCE-SYSTEM
+   409|            MOVE DSB-SOURCE-REF         TO CA-DB-SOURCE-REF
+   410|            MOVE DSB-VOID-REASON        TO CA-DB-VOID-REASON
+   411|            MOVE DSB-APPROVER-USER      TO CA-DB-APPROVER.
+   412| ",,
+P086,IBM_example-health-apis,R5,Art. 9,CA-DRUG-NAME,identifier,HCV1PL01 (HCCMAREA) line 40,HCV1PL01 line 218,network_transfer,,testbeds/wild/xcobol/IBM_example-health-apis/HCV1PL01.cbl,"   212|            EXEC CICS RETURN
+   213|            END-EXEC.
+   214| 
+   215|        CLEARIT.
+   216| 
+   217|            Initialize HCV1MAPI.
+>  218|            EXEC CICS SEND MAP ('HCV1MAP')
+   219|                      MAPSET ('HCMAPS')
+   220|                      MAPONLY
+   221|            END-EXEC
+   222| 
+   223|            EXEC CICS RETURN
+   224|                 TRANSID(EIBTRNID)",,
+P087,genapp,R3,Art. 44,CA-H-POSTCODE,contact,LGTESTP3 (LGCMAREA) line 62,LGTESTP3 line 263,network_transfer,,runs/genapp-eval/injected/base/src/lgtestp3.cbl,"   257|            EXEC CICS RETURN
+   258|            END-EXEC.
+   259| 
+   260|        CLEARIT.
+   261| 
+   262|            Initialize SSMAPP3I.
+>  263|            EXEC CICS SEND MAP ('SSMAPP3')
+   264|                      MAPSET ('SSMAP')
+   265|                      MAPONLY
+   266|            END-EXEC
+   267| 
+   268|            EXEC CICS RETURN
+   269|                 TRANSID('SSP3')",,
+P088,genapp,R4,Art. 5(1)(f),CA-LAST-NAME,names,LGASTAT1 line 0,LGASTAT1 line 122,queue,,runs/genapp-eval/injected/base/src/lgastat1.cbl,"   116|                        DDMMYYYY(WS-DATE)
+   117|                        TIME(WS-TIME)
+   118|              END-EXEC
+   119|              Move WS-Date To WS-area-D
+   120|              Move WS-Time To WS-area-T
+   121|              Exec Cics WriteQ TS Queue(WS-Qname)
+>  122|                        From(WS-Qarea)
+   123|                        Length(Length of WS-Qarea)
+   124|                        Resp(WS-RESP)
+   125|              End-Exec
+   126|            End-if
+   127|       *
+   128|            If GENAcounter = '02ACUS'",,
+P089,IBM_example-health-apis,R8,Art. 6(4),DATE-OF-BIRTH,date_of_birth,HCPRESTW (HCPRST01) line 105,HCAPDB01 line 163,database,HCPRESTW -> HCP1BA01 (LINK); HCP1BA01 -> HCAPDB01 (LINK),testbeds/wild/xcobol/IBM_example-health-apis/HCAPDB01.cbl,"   157|       *================================================================*
+   158|        INSERT-PATIENT.
+   159|       *================================================================*
+   160|       * Insert row into Patient table based on customer number        *
+   161|       *================================================================*
+   162|            MOVE ' INSERT PATIENT' TO EM-SQLREQ
+>  163|              EXEC SQL
+   164|                INSERT INTO PATIENT
+   165|                          ( PATIENTID,
+   166|                            USERNAME,
+   167|                            FIRSTNAME,
+   168|                            LASTNAME,
+   169|                            DATEOFBIRTH,",,
+P090,genapp,R2,Art. 6(1),CA-LAST-NAME,names,LGASTAT1 (LGCMAREA) line 17,LGASTAT1 line 122,queue,,runs/genapp-eval/injected/base/src/lgastat1.cbl,"   116|                        DDMMYYYY(WS-DATE)
+   117|                        TIME(WS-TIME)
+   118|              END-EXEC
+   119|              Move WS-Date To WS-area-D
+   120|              Move WS-Time To WS-area-T
+   121|              Exec Cics WriteQ TS Queue(WS-Qname)
+>  122|                        From(WS-Qarea)
+   123|                        Length(Length of WS-Qarea)
+   124|                        Resp(WS-RESP)
+   125|              End-Exec
+   126|            End-if
+   127|       *
+   128|            If GENAcounter = '02ACUS'",,
+P091,IBM_example-health-apis,R9,Art. 5(1)(c),CA-PATIENT-ID,health,HCAPDB02 line 0,HCAPDB02 line 159,database,,testbeds/wild/xcobol/IBM_example-health-apis/HCAPDB02.cbl,"   153|        INSERT-USER.
+   154|       *================================================================*
+   155|       * Insert row into user table based on patient number        *
+   156|       *================================================================*
+   157|            MOVE ' INSERT USER' TO EM-SQLREQ
+   158|       * by default password is set to userid
+>  159|            EXEC SQL
+   160|                INSERT INTO USER
+   161|                          ( PATIENTID,
+   162|                            USERNAME,
+   163|                            USERPASSWORD )
+   164|                   VALUES ( :DB2-PATIENT-ID,
+   165|                            :CA-USERID,",,
+P092,Nantero1_zBANK,R4,Art. 5(1)(f),89000000012340000000200,customer/account/card/policy numbers,SEQDAT.ZBANK line 2,SEQDAT.ZBANK line 2,write/rewrite to a file,,testbeds/wild/Nantero1_zBANK/SEQDAT.ZBANK.cbl,"     1| 000001234500000011110000000100
+>    2| 123456789000000012340000000200",,
+P093,carddemo,R3,Art. 44,PA-CREDIT-BALANCE,financial,COPAUS0C (CIPAUSMY) line 25,COPAUS0C line 719,network_transfer,,runs/carddemo-eval/injected/app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl,"   713|                          MAPSET('COPAU00')
+   714|                          FROM(COPAU0AO)
+   715|                          ERASE
+   716|                          CURSOR
+   717|                END-EXEC
+   718|            ELSE
+>  719|                EXEC CICS SEND
+   720|                          MAP('COPAU0A')
+   721|                          MAPSET('COPAU00')
+   722|                          FROM(COPAU0AO)
+   723|                          CURSOR
+   724|                END-EXEC
+   725|            END-IF.",,
+P094,carddemo,R4B,Art. 32,CDEMO-CUST-PHONE-NUM-2,contact details,COACTVWC (CVCUS01Y) line 16,COACTVWC line 400,cics return,,runs/carddemo-eval/injected/app/cbl/COACTVWC.cbl,"   394|            END-IF
+   395|            .
+   396|        COMMON-RETURN.
+   397|            MOVE WS-RETURN-MSG     TO CCARD-ERROR-MSG
+   398| 
+   399|            MOVE  CARDDEMO-COMMAREA    TO WS-COMMAREA
+>  400|            MOVE  WS-THIS-PROGCOMMAREA TO
+   401|                   WS-COMMAREA(LENGTH OF CARDDEMO-COMMAREA + 1:
+   402|                                LENGTH OF WS-THIS-PROGCOMMAREA )
+   403| 
+   404|            EXEC CICS RETURN
+   405|                 TRANSID (LIT-THISTRANID)
+   406|                 COMMAREA (WS-COMMAREA)",,
+P095,IBM_example-health-apis,R1B,Art. 32,HCP1DOBA,date_of_birth,HCT1PL01 line 0,HCT1PL01 line 141,network_transfer,,testbeds/wild/xcobol/IBM_example-health-apis/HCT1PL01.cbl,"   135| 
+   136|                  Move CA-PATIENT-ID           To HCT1PNOO
+   137|                  Move 'New Thresholds added'  To  HCT1MSGO
+   138|               END-IF
+   139|               PERFORM SETUP-SCREEN
+   140| 
+>  141|               EXEC CICS SEND MAP ('HCT1MAP')
+   142|                         FROM(HCT1MAPO)
+   143|                         MAPSET ('HCMAPS')
+   144|                         CURSOR
+   145|               END-EXEC
+   146|               GO TO ENDIT-STARTIT
+   147|              END-IF.",,
+P096,carddemo,R4,Art. 5(1)(f),CDEMO-CUST-LNAME,name,COBIL00C (COCOM01Y) line 36,COBIL00C line 113,cics read,,runs/carddemo-eval/injected/app/cbl/COBIL00C.cbl,"   107|                           ERRMSGO OF COBIL0AO
+   108| 
+   109|            IF EIBCALEN = 0
+   110|                MOVE 'COSGN00C' TO CDEMO-TO-PROGRAM
+   111|                PERFORM RETURN-TO-PREV-SCREEN
+   112|            ELSE
+>  113|                MOVE DFHCOMMAREA(1:EIBCALEN) TO CARDDEMO-COMMAREA
+   114|                IF NOT CDEMO-PGM-REENTER
+   115|                    SET CDEMO-PGM-REENTER    TO TRUE
+   116|                    MOVE LOW-VALUES          TO COBIL0AO
+   117|                    MOVE -1       TO ACTIDINL OF COBIL0AI
+   118|                    IF CDEMO-CB00-TRN-SELECTED NOT =
+   119|                                               SPACES AND LOW-VALUES",,
+P097,carddemo,R4,Art. 5(1)(f),INPUT-REC-DESC,"financial, employment or health data",COBTUPDT line 76,COBTUPDT line 146,database insert,,runs/carddemo-eval/injected/app/app-transaction-type-db2/cbl/COBTUPDT.cbl,"   140|                 TR_TYPE,                                                01170032
+   141|                 TR_DESCRIPTION                                          01180032
+   142|                 )                                                       01190032
+   143|                 VALUES                                                  01200032
+   144|                 (                                                       01210032
+   145|                 :INPUT-REC-NUMBER,                                      01220033
+>  146|                 :INPUT-REC-DESC                                         01230033
+   147|                 )                                                       01240032
+   148|            END-EXEC.                                                    01250034
+   149|            MOVE SQLCODE TO WS-VAR-SQLCODE                               01260032
+   150|                                                                         01270032
+   151|            EVALUATE TRUE                                                01310032
+   152|                WHEN SQLCODE = ZERO                                      01320032",,
+P098,genapp,R1,Art. 5(1)(f),CA-PHONE-MOBILE,contact details,LGUCDB01 line 184,LGUCDB01 line 184,sql,,runs/genapp-eval/injected/base/src/lgucdb01.cbl,"   178|                      CUSTOMERNUMBER = :DB2-CUSTOMERNUM-INT
+   179|              END-EXEC
+   180| 
+   181|            IF SQLCODE NOT EQUAL 0
+   182|       *      Non-zero SQLCODE from UPDATE statement
+   183|              IF SQLCODE EQUAL 100
+>  184|                MOVE '01' TO CA-RETURN-CODE
+   185|              ELSE
+   186|                MOVE '90' TO CA-RETURN-CODE
+   187|       *        Write error message to TD QUEUE(CSMT)
+   188|                PERFORM WRITE-ERROR-MESSAGE
+   189|              END-IF
+   190|            END-IF.",,
+P099,IBM_example-health-apis,R2,Art. 6(1),DB2-PATIENT-ID,health,HCAPDB01 line 72,HCP1PL01 line 252,network_transfer,HCAPDB01 -> HCP1BA01 (LINK); HCP1BA01 -> HCP1PL01 (LINK),testbeds/wild/xcobol/IBM_example-health-apis/HCP1PL01.cbl,"   246|            MOVE -1 TO HCP1PNOL
+   247|            Move 'No data was returned.'            To  HCP1MSGO.
+   248|            Go To ERROR-OUT.
+   249| 
+   250|        ERROR-OUT.
+   251|            PERFORM SETUP-SCREEN.
+>  252|            EXEC CICS SEND MAP ('HCP1MAP')
+   253|                      FROM(HCP1MAPO)
+   254|                      MAPSET ('HCMAPS')
+   255|                      CURSOR
+   256|            END-EXEC.
+   257| 
+   258|            Initialize HCP1MAPI.",,
+P100,genapp,R8,Art. 6(4),DB2-PAYMENT-INT,financial,LGIPDB01 line 172,LGTESTP4 line 279,network_transfer,LGIPDB01 -> LGIPOL01 (LINK); LGIPOL01 -> LGTESTP4 (LINK),runs/genapp-eval/injected/base/src/lgtestp4.cbl,"   273|            EXEC CICS RETURN
+   274|            END-EXEC.
+   275| 
+   276|        CLEARIT.
+   277| 
+   278|            Initialize SSMAPP4I.
+>  279|            EXEC CICS SEND MAP ('SSMAPP4')
+   280|                      MAPSET ('SSMAP')
+   281|                      MAPONLY
+   282|            END-EXEC
+   283| 
+   284|            EXEC CICS RETURN
+   285|                 TRANSID('SSP4')",,

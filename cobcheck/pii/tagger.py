@@ -306,43 +306,20 @@ _NAME_LIKE_RULES: tuple[
             "%SURNAME%",
             "%GIVEN%NAME%",
             "%EMBOSSED%NAME%",
+            # Part of a postal address (defect 23b: GenApp CA-HOUSE-NUM,
+            # DB2-HOUSENUMBER). Hyphen-anchored so HOUSEHOLD-* etc. stay out.
+            "%HOUSE-NUM%",
+            "%HOUSE-NBR%",
+            "%HOUSENUM%",
+            "%HOUSE-NAME%",
+            "%HOUSENAME%",
         ),
         PiiCategory.CONTACT,
     ),
 
-    # ── Art. 9(1) special categories — name-heuristic only; Privado's own
-    #    taxonomy strings for these are not known to us, so there is no
-    #    corresponding _PRIVADO_CATEGORY_MAP entry (see note there).
-    (
-        ("%RACE%", "%RACIAL%", "%ETHNIC%", "%ETHNICITY%"),
-        PiiCategory.RACIAL_ETHNIC_ORIGIN,
-    ),
-    (
-        ("%POLITICAL%", "%PARTY%AFFIL%"),
-        PiiCategory.POLITICAL_OPINION,
-    ),
-    (
-        ("%RELIGION%", "%RELIGIOUS%", "%CREED%", "%FAITH%"),
-        PiiCategory.RELIGIOUS_OR_PHILOSOPHICAL_BELIEF,
-    ),
-    (
-        ("%TRADE%UNION%", "%UNION%MEMBER%"),
-        PiiCategory.TRADE_UNION_MEMBERSHIP,
-    ),
-    (
-        ("%GENETIC%", "%DNA%", "%GENOME%"),
-        PiiCategory.GENETIC,
-    ),
-    (
-        ("%SEXUAL%ORIENT%", "%SEX%LIFE%"),
-        PiiCategory.SEXUAL_ORIENTATION_OR_SEX_LIFE,
-    ),
-
-    # ── Art. 10 — a separate article from Art. 9, kept as its own category.
-    (
-        ("%CRIMINAL%", "%CONVICTION%", "%OFFENSE%", "%OFFENCE%"),
-        PiiCategory.CRIMINAL_OFFENCE_DATA,
-    ),
+    # Art. 9(1) and Art. 10 terms are not here: _SPECIAL_WORD_RULES matches
+    # them as whole words, before Privado (the loose LIKE form '%RACE%'
+    # also tagged WS-TRACE-* as racial origin).
 )
 
 
@@ -357,6 +334,54 @@ _NAME_RULES: tuple[
     (tuple(_compile_like(p) for p in patterns), category)
     for patterns, category in _NAME_LIKE_RULES
 )
+
+
+# Identification number of a customer / client. Art. 4(1) names "an
+# identification number" as what makes a person identifiable (defect 23b:
+# GenApp CA-CUSTOMER-NUM, DB2-CUSTOMERNUM-INT; CardDemo CUST-ID). Anchored on
+# hyphens / ends of the raw name, so CUSTOMER-VALID-FLAG or CUST-IDX do not
+# match.
+_CUSTOMER_ID_RE = re.compile(
+    r"(?:^|-)(?:CUST|CUSTOMER|CLIENT)-?(?:ID|NUM|NUMBER|NO|NBR)(?:$|-)",
+    re.IGNORECASE,
+)
+
+# Art. 9(1) and Art. 10 terms, checked before the Privado taxonomy, whose
+# broader categories (e.g. "Background Check Data" for CONVICTION/OFFENCE)
+# would otherwise hide the article (defect 23d). Terms come from the article
+# text and must be whole hyphen-separated words of the name (so TRACE is not
+# RACE, and FAITHFUL-FLAG is not FAITH).
+def _word_re(alternatives: str) -> re.Pattern[str]:
+    return re.compile(rf"(?:^|-)(?:{alternatives})S?(?:-|$)", re.IGNORECASE)
+
+
+_SPECIAL_WORD_RULES: tuple[tuple[re.Pattern[str], PiiCategory], ...] = (
+    (_word_re(r"CRIMINAL|CONVICTION|OFFENCE|OFFENSE"),
+     PiiCategory.CRIMINAL_OFFENCE_DATA),
+    (_word_re(r"RACE|RACIAL|ETHNIC|ETHNICITY"),
+     PiiCategory.RACIAL_ETHNIC_ORIGIN),
+    (_word_re(r"POLITICAL|PARTY-AFFIL|PARTY-AFFILIATION"),
+     PiiCategory.POLITICAL_OPINION),
+    (_word_re(r"RELIGION|RELIGIOUS|CREED|FAITH"),
+     PiiCategory.RELIGIOUS_OR_PHILOSOPHICAL_BELIEF),
+    (_word_re(r"TRADE-UNION|UNION-MEMBER|UNION-MEMBERSHIP"),
+     PiiCategory.TRADE_UNION_MEMBERSHIP),
+    (_word_re(r"GENETIC|DNA|GENOME"),
+     PiiCategory.GENETIC),
+    (_word_re(r"SEXUAL-ORIENT|SEXUAL-ORIENTATION|SEX-ORIENT|SEX-LIFE"),
+     PiiCategory.SEXUAL_ORIENTATION_OR_SEX_LIFE),
+    (_word_re(r"HEALTH|DIAGNOSIS|MEDICAL"),
+     PiiCategory.HEALTH),
+)
+
+
+def _check_special_category(
+    field_name: str,
+) -> Optional[PiiCategory]:
+    for pattern, category in _SPECIAL_WORD_RULES:
+        if pattern.search(field_name or ""):
+            return category
+    return None
 
 
 def _check_name_heuristic(
@@ -380,6 +405,9 @@ def _check_name_heuristic(
                 if pattern.search(target):
                     return category
 
+    if _CUSTOMER_ID_RE.search(field_name or ""):
+        return PiiCategory.IDENTIFIER
+
     return None
 
 
@@ -389,11 +417,10 @@ def _check_name_heuristic(
 # The name hint is now a tuple of LIKE patterns, matched against the raw
 # field name and its normalised form (identical treatment to Stage 1B).
 #
-# Note on the DOB hint group: the pattern '%DATE%' is intentionally
-# included because the previous regex form was \b(?:DOB|DATE|BIRTH)\b,
-# which matched EXP-ACCT-OPEN-DATE and EXP-ACCT-EXPIRAION-DATE. If a
-# future revision wants stricter behaviour (only DOB/BIRTH), drop the
-# %DATE% entry here — the change is local and auditable.
+# Note on the DOB hint group: '%DATE%' was dropped (defect 23c). It tagged
+# every 10-character date as a date of birth (EXP-ACCT-OPEN-DATE,
+# card EXPIRY-DATE, CA-ISSUE-DATE), and such dates say nothing about a
+# person. Only DOB/BIRTH names a date of birth.
 
 _PIC_LIKE_NAME_RULES: tuple[
     tuple[
@@ -420,7 +447,7 @@ _PIC_LIKE_NAME_RULES: tuple[
     ),
     (
         r"^(?:X\(10\)|9\(8\))$",
-        ("%DOB%", "%DATE%", "%BIRTH%"),
+        ("%DOB%", "%BIRTH%"),
         PiiCategory.DATE_OF_BIRTH,
     ),
     (
@@ -967,6 +994,21 @@ class PiiTagger:
         Optional[PiiCategory],
         Optional[str],
     ]:
+
+        # ── Stage 0: Art. 9 / Art. 10 categories decide their article ────
+
+        category = _check_special_category(
+            field_name
+        )
+
+        if category is not None:
+
+            self._stats["name"] += 1
+
+            return (
+                category,
+                "cobol_name",
+            )
 
         # ── Stage 1A: Privado-derived rules ──────────────────────────────
 

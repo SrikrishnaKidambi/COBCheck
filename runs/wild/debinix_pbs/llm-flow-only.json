@@ -1,0 +1,5634 @@
+{
+  "arm": "llm-flow-only",
+  "model": "Qwen/Qwen2.5-Coder-32B-Instruct-AWQ",
+  "provider": "local",
+  "settings": {
+    "temperature": 0.0,
+    "max_tokens": 6000,
+    "seed": 0
+  },
+  "backend": {
+    "provider": "local",
+    "model": "Qwen/Qwen2.5-Coder-32B-Instruct-AWQ",
+    "settings": {
+      "temperature": 0.0,
+      "max_tokens": 6000,
+      "seed": 0
+    },
+    "base_url": "http://127.0.0.1:8000/v1",
+    "server": {
+      "models": [
+        {
+          "id": "Qwen/Qwen2.5-Coder-32B-Instruct-AWQ",
+          "root": "Qwen/Qwen2.5-Coder-32B-Instruct-AWQ",
+          "max_model_len": 131072,
+          "owned_by": "vllm"
+        }
+      ],
+      "server_version": "0.35.0"
+    }
+  },
+  "prompt_version": "flow-v2",
+  "programs_analysed": [
+    "READBG",
+    "READFILE",
+    "STRLEN",
+    "CUSTOMERMENU",
+    "PBS",
+    "SERVICEMENU",
+    "SQLLOG",
+    "SUBINV",
+    "SUBINV2",
+    "SUBMIT-INVOICES"
+  ],
+  "skipped_programs": [],
+  "requests": {
+    "total": 10,
+    "sent": 10,
+    "cached": 0,
+    "failed": 0
+  },
+  "request_log": [
+    {
+      "program": "READBG",
+      "file": "testbeds/wild/xcobol/debinix_pbs/ReadBG.CBL",
+      "status": "sent",
+      "seconds": 240.7,
+      "answers": 16
+    },
+    {
+      "program": "READFILE",
+      "file": "testbeds/wild/xcobol/debinix_pbs/Readfile.CBL",
+      "status": "sent",
+      "seconds": 149.6,
+      "answers": 11
+    },
+    {
+      "program": "STRLEN",
+      "file": "testbeds/wild/xcobol/debinix_pbs/Strlen.CBL",
+      "status": "sent",
+      "seconds": 12.1,
+      "answers": 0
+    },
+    {
+      "program": "CUSTOMERMENU",
+      "file": "testbeds/wild/xcobol/debinix_pbs/customermenu.cbl",
+      "truncated": true,
+      "status": "sent",
+      "seconds": 799.3,
+      "answers": 94
+    },
+    {
+      "program": "PBS",
+      "file": "testbeds/wild/xcobol/debinix_pbs/pbs.cbl",
+      "status": "sent",
+      "seconds": 12.1,
+      "answers": 0
+    },
+    {
+      "program": "SERVICEMENU",
+      "file": "testbeds/wild/xcobol/debinix_pbs/servicemenu.cbl",
+      "status": "sent",
+      "seconds": 215.6,
+      "answers": 20
+    },
+    {
+      "program": "SQLLOG",
+      "file": "testbeds/wild/xcobol/debinix_pbs/sqllog.cbl",
+      "status": "sent",
+      "seconds": 56.0,
+      "answers": 1
+    },
+    {
+      "program": "SUBINV",
+      "file": "testbeds/wild/xcobol/debinix_pbs/subinv.CBL",
+      "status": "sent",
+      "seconds": 173.1,
+      "answers": 15
+    },
+    {
+      "program": "SUBINV2",
+      "file": "testbeds/wild/xcobol/debinix_pbs/subinv2.CBL",
+      "status": "sent",
+      "seconds": 139.5,
+      "answers": 15
+    },
+    {
+      "program": "SUBMIT-INVOICES",
+      "file": "testbeds/wild/xcobol/debinix_pbs/submit-invoices.cbl",
+      "status": "sent",
+      "seconds": 179.3,
+      "answers": 18
+    }
+  ],
+  "failed": [],
+  "complete": true,
+  "malformed_answers": 0,
+  "truncation_retry_max_tokens": 16000,
+  "truncated_answers": [
+    "CUSTOMERMENU"
+  ],
+  "total_flows": 190,
+  "flows": [
+    {
+      "pii_field": "SYSTEM-01",
+      "pii_category": "identifier",
+      "source_program": "PBSREADBG",
+      "source_copybook": "",
+      "source_line": 69,
+      "sink_program": "PBSREADBG",
+      "sink_line": 257,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "PbsReadBG",
+          "line": 167,
+          "statement": "READ BGMAXFIL"
+        },
+        {
+          "program": "PbsReadBG",
+          "line": 192,
+          "statement": "EVALUATE TRANCODE-TYP"
+        },
+        {
+          "program": "PbsReadBG",
+          "line": 252,
+          "statement": "MOVE BGMAXFIL-POST TO START-POST-01"
+        },
+        {
+          "program": "PbsReadBG",
+          "line": 255,
+          "statement": "IF SYSTEM-01 NOT = 'BGMAX' OR TEST-01 NOT = 'P'"
+        }
+      ],
+      "evidence": "The field SYSTEM-01 is used to check if the system identifier is valid and logs an error message if it is not.",
+      "analysed_program": "READBG",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "DESTBG-05",
+      "pii_category": "identifier",
+      "source_program": "PBSREADBG",
+      "source_copybook": "",
+      "source_line": 77,
+      "sink_program": "PBSREADBG",
+      "sink_line": 272,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "PbsReadBG",
+          "line": 167,
+          "statement": "READ BGMAXFIL"
+        },
+        {
+          "program": "PbsReadBG",
+          "line": 192,
+          "statement": "EVALUATE TRANCODE-TYP"
+        },
+        {
+          "program": "PbsReadBG",
+          "line": 268,
+          "statement": "IF NOT OPEN-POST-EXIST"
+        },
+        {
+          "program": "PbsReadBG",
+          "line": 269,
+          "statement": "MOVE BGMAXFIL-POST TO OPEN-POST-05"
+        },
+        {
+          "program": "PbsReadBG",
+          "line": 271,
+          "statement": "MOVE FUNCTION NUMVAL(DESTBG-05) TO DESTBG-RED"
+        },
+        {
+          "program": "PbsReadBG",
+          "line": 272,
+          "statement": "MOVE DESTBG-RED  TO FINDATA-BANKGIRO"
+        },
+        {
+          "program": "PbsReadBG",
+          "line": 274,
+          "statement": "SELECT FIN_ID"
+        }
+      ],
+      "evidence": "The field DESTBG-05 is moved to DESTBG-RED and then to FINDATA-BANKGIRO, which is used in a SQL query to fetch financial data.",
+      "analysed_program": "READBG",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "SENDERBG-20",
+      "pii_category": "identifier",
+      "source_program": "PBSREADBG",
+      "source_copybook": "",
+      "source_line": 96,
+      "sink_program": "PBSREADBG",
+      "sink_line": 307,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "PbsReadBG",
+          "line": 167,
+          "statement": "READ BGMAXFIL"
+        },
+        {
+          "program": "PbsReadBG",
+          "line": 192,
+          "statement": "EVALUATE TRANCODE-TYP"
+        },
+        {
+          "program": "PbsReadBG",
+          "line": 307,
+          "statement": "MOVE BGMAXFIL-POST TO PAYMENT-POST-20"
+        },
+        {
+          "program": "PbsReadBG",
+          "line": 308,
+          "statement": "MOVE REF-20(1:10) TO CUSTOMER-CUSTNO"
+        },
+        {
+          "program": "PbsReadBG",
+          "line": 309,
+          "statement": "MOVE REF-20(12:16) TO INVOICE-INVNO"
+        },
+        {
+          "program": "PbsReadBG",
+          "line": 337,
+          "statement": "SELECT CUST_ID"
+        }
+      ],
+      "evidence": "The field SENDERBG-20 is moved to CUSTOMER-CUSTNO, which is used in a SQL query to fetch customer data.",
+      "analysed_program": "READBG",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "PAYMENTNUM-70",
+      "pii_category": "identifier",
+      "source_program": "PBSREADBG",
+      "source_copybook": "",
+      "source_line": 109,
+      "sink_program": "PBSREADBG",
+      "sink_line": 432,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "PbsReadBG",
+          "line": 167,
+          "statement": "READ BGMAXFIL"
+        },
+        {
+          "program": "PbsReadBG",
+          "line": 192,
+          "statement": "EVALUATE TRANCODE-TYP"
+        },
+        {
+          "program": "PbsReadBG",
+          "line": 429,
+          "statement": "IF NOT END-POST-EXIST"
+        },
+        {
+          "program": "PbsReadBG",
+          "line": 430,
+          "statement": "MOVE BGMAXFIL-POST TO END-POST-70"
+        },
+        {
+          "program": "PbsReadBG",
+          "line": 432,
+          "statement": "IF FUNCTION NUMVAL(PAYMENTNUM-70) NOT = PAYMENT-COUNT"
+        }
+      ],
+      "evidence": "The field PAYMENTNUM-70 is used to verify the number of payment posts and logs an error message if they do not match.",
+      "analysed_program": "READBG",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "DEDUCTNUM-70",
+      "pii_category": "identifier",
+      "source_program": "PBSREADBG",
+      "source_copybook": "",
+      "source_line": 110,
+      "sink_program": "PBSREADBG",
+      "sink_line": 432,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "PbsReadBG",
+          "line": 167,
+          "statement": "READ BGMAXFIL"
+        },
+        {
+          "program": "PbsReadBG",
+          "line": 192,
+          "statement": "EVALUATE TRANCODE-TYP"
+        },
+        {
+          "program": "PbsReadBG",
+          "line": 429,
+          "statement": "IF NOT END-POST-EXIST"
+        },
+        {
+          "program": "PbsReadBG",
+          "line": 430,
+          "statement": "MOVE BGMAXFIL-POST TO END-POST-70"
+        },
+        {
+          "program": "PbsReadBG",
+          "line": 432,
+          "statement": "IF FUNCTION NUMVAL(PAYMENTNUM-70) NOT = PAYMENT-COUNT"
+        }
+      ],
+      "evidence": "The field DEDUCTNUM-70 is used to verify the number of deduction posts and logs an error message if they do not match.",
+      "analysed_program": "READBG",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "REFERNUM-70",
+      "pii_category": "identifier",
+      "source_program": "PBSREADBG",
+      "source_copybook": "",
+      "source_line": 111,
+      "sink_program": "PBSREADBG",
+      "sink_line": 432,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "PbsReadBG",
+          "line": 167,
+          "statement": "READ BGMAXFIL"
+        },
+        {
+          "program": "PbsReadBG",
+          "line": 192,
+          "statement": "EVALUATE TRANCODE-TYP"
+        },
+        {
+          "program": "PbsReadBG",
+          "line": 429,
+          "statement": "IF NOT END-POST-EXIST"
+        },
+        {
+          "program": "PbsReadBG",
+          "line": 430,
+          "statement": "MOVE BGMAXFIL-POST TO END-POST-70"
+        },
+        {
+          "program": "PbsReadBG",
+          "line": 432,
+          "statement": "IF FUNCTION NUMVAL(PAYMENTNUM-70) NOT = PAYMENT-COUNT"
+        }
+      ],
+      "evidence": "The field REFERNUM-70 is used to verify the number of reference posts and logs an error message if they do not match.",
+      "analysed_program": "READBG",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "DEPOSITNUM-70",
+      "pii_category": "identifier",
+      "source_program": "PBSREADBG",
+      "source_copybook": "",
+      "source_line": 112,
+      "sink_program": "PBSREADBG",
+      "sink_line": 432,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "PbsReadBG",
+          "line": 167,
+          "statement": "READ BGMAXFIL"
+        },
+        {
+          "program": "PbsReadBG",
+          "line": 192,
+          "statement": "EVALUATE TRANCODE-TYP"
+        },
+        {
+          "program": "PbsReadBG",
+          "line": 429,
+          "statement": "IF NOT END-POST-EXIST"
+        },
+        {
+          "program": "PbsReadBG",
+          "line": 430,
+          "statement": "MOVE BGMAXFIL-POST TO END-POST-70"
+        },
+        {
+          "program": "PbsReadBG",
+          "line": 432,
+          "statement": "IF FUNCTION NUMVAL(PAYMENTNUM-70) NOT = PAYMENT-COUNT"
+        }
+      ],
+      "evidence": "The field DEPOSITNUM-70 is used to verify the number of deposit posts and logs an error message if they do not match.",
+      "analysed_program": "READBG",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "PAYMENTNUM-15",
+      "pii_category": "identifier",
+      "source_program": "PBSREADBG",
+      "source_copybook": "",
+      "source_line": 89,
+      "sink_program": "PBSREADBG",
+      "sink_line": 462,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "PbsReadBG",
+          "line": 167,
+          "statement": "READ BGMAXFIL"
+        },
+        {
+          "program": "PbsReadBG",
+          "line": 192,
+          "statement": "EVALUATE TRANCODE-TYP"
+        },
+        {
+          "program": "PbsReadBG",
+          "line": 460,
+          "statement": "MOVE BGMAXFIL-POST TO DEPOSIT-POST-15"
+        },
+        {
+          "program": "PbsReadBG",
+          "line": 462,
+          "statement": "IF PAYMENTNUM-15 NOT = TOT-COUNT"
+        }
+      ],
+      "evidence": "The field PAYMENTNUM-15 is used to verify the total count of payment posts and logs an error message if they do not match.",
+      "analysed_program": "READBG",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "PAYMENTSUM-20",
+      "pii_category": "financial_data",
+      "source_program": "PBSREADBG",
+      "source_copybook": "",
+      "source_line": 98,
+      "sink_program": "PBSREADBG",
+      "sink_line": 315,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "PbsReadBG",
+          "line": 167,
+          "statement": "READ BGMAXFIL"
+        },
+        {
+          "program": "PbsReadBG",
+          "line": 192,
+          "statement": "EVALUATE TRANCODE-TYP"
+        },
+        {
+          "program": "PbsReadBG",
+          "line": 307,
+          "statement": "MOVE BGMAXFIL-POST TO PAYMENT-POST-20"
+        },
+        {
+          "program": "PbsReadBG",
+          "line": 315,
+          "statement": "MOVE FUNCTION NUMVAL(PAYMENTSUM-20) TO PAYMENTSUM-RED"
+        },
+        {
+          "program": "PbsReadBG",
+          "line": 316,
+          "statement": "COMPUTE PAYMENTSUM-RED = PAYMENTSUM-RED * 0.01"
+        }
+      ],
+      "evidence": "The field PAYMENTSUM-20 is moved to PAYMENTSUM-RED, which is then used in SQL queries to update invoice status and sum.",
+      "analysed_program": "READBG",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "PAYMENTSUM-15",
+      "pii_category": "financial_data",
+      "source_program": "PBSREADBG",
+      "source_copybook": "",
+      "source_line": 88,
+      "sink_program": "PBSREADBG",
+      "sink_line": 382,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "PbsReadBG",
+          "line": 167,
+          "statement": "READ BGMAXFIL"
+        },
+        {
+          "program": "PbsReadBG",
+          "line": 192,
+          "statement": "EVALUATE TRANCODE-TYP"
+        },
+        {
+          "program": "PbsReadBG",
+          "line": 449,
+          "statement": "IF NOT DEPOSIT-POST-EXIST"
+        },
+        {
+          "program": "PbsReadBG",
+          "line": 460,
+          "statement": "MOVE BGMAXFIL-POST TO DEPOSIT-POST-15"
+        },
+        {
+          "program": "PbsReadBG",
+          "line": 461,
+          "statement": "COMPUTE TOT-COUNT = PAYMENT-COUNT + DEDUCTION-COUNT"
+        },
+        {
+          "program": "PbsReadBG",
+          "line": 462,
+          "statement": "IF PAYMENTNUM-15 NOT = TOT-COUNT"
+        },
+        {
+          "program": "PbsReadBG",
+          "line": 369,
+          "statement": "SELECT SUM(QTY*PRICE)"
+        },
+        {
+          "program": "PbsReadBG",
+          "line": 382,
+          "statement": "IF PAYMENTSUM-RED NOT = ITEM-PRICE"
+        }
+      ],
+      "evidence": "The field PAYMENTSUM-15 is used to compute the payment sum and logs an error message if it does not match the item price.",
+      "analysed_program": "READBG",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "INVOICE-INVNO",
+      "pii_category": "identifier",
+      "source_program": "PBSREADBG",
+      "source_copybook": "",
+      "source_line": 309,
+      "sink_program": "PBSREADBG",
+      "sink_line": 355,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "PbsReadBG",
+          "line": 167,
+          "statement": "READ BGMAXFIL"
+        },
+        {
+          "program": "PbsReadBG",
+          "line": 192,
+          "statement": "EVALUATE TRANCODE-TYP"
+        },
+        {
+          "program": "PbsReadBG",
+          "line": 307,
+          "statement": "MOVE BGMAXFIL-POST TO PAYMENT-POST-20"
+        },
+        {
+          "program": "PbsReadBG",
+          "line": 309,
+          "statement": "MOVE REF-20(12:16) TO INVOICE-INVNO"
+        },
+        {
+          "program": "PbsReadBG",
+          "line": 352,
+          "statement": "SELECT INV_ID"
+        }
+      ],
+      "evidence": "The field INVOICE-INVNO is used in a SQL query to fetch invoice data based on the invoice number.",
+      "analysed_program": "READBG",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "INVOICE-INVDATE",
+      "pii_category": "date_of_birth",
+      "source_program": "PBSREADBG",
+      "source_copybook": "",
+      "source_line": 311,
+      "sink_program": "PBSREADBG",
+      "sink_line": 412,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "PbsReadBG",
+          "line": 167,
+          "statement": "READ BGMAXFIL"
+        },
+        {
+          "program": "PbsReadBG",
+          "line": 192,
+          "statement": "EVALUATE TRANCODE-TYP"
+        },
+        {
+          "program": "PbsReadBG",
+          "line": 307,
+          "statement": "MOVE BGMAXFIL-POST TO PAYMENT-POST-20"
+        },
+        {
+          "program": "PbsReadBG",
+          "line": 310,
+          "statement": "MOVE FUNCTION CURRENT-DATE TO TODAYS-DATE"
+        },
+        {
+          "program": "PbsReadBG",
+          "line": 311,
+          "statement": "MOVE TODAYS-DATE(1:4) TO INVOICE-INVDATE(1:4)"
+        },
+        {
+          "program": "PbsReadBG",
+          "line": 312,
+          "statement": "MOVE TODAYS-DATE(5:2) TO INVOICE-INVDATE(6:2)"
+        },
+        {
+          "program": "PbsReadBG",
+          "line": 313,
+          "statement": "MOVE TODAYS-DATE(7:2) TO INVOICE-INVDATE(9:2)"
+        },
+        {
+          "program": "PbsReadBG",
+          "line": 411,
+          "statement": "UPDATE INVOICE"
+        },
+        {
+          "program": "PbsReadBG",
+          "line": 412,
+          "statement": "SET INVDATE = :INVOICE-INVDATE"
+        }
+      ],
+      "evidence": "The field INVOICE-INVDATE is computed from TODAYS-DATE and used in a SQL query to update the invoice date.",
+      "analysed_program": "READBG",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-CUSTNO",
+      "pii_category": "identifier",
+      "source_program": "PBSREADBG",
+      "source_copybook": "",
+      "source_line": 308,
+      "sink_program": "PBSREADBG",
+      "sink_line": 338,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "PbsReadBG",
+          "line": 167,
+          "statement": "READ BGMAXFIL"
+        },
+        {
+          "program": "PbsReadBG",
+          "line": 192,
+          "statement": "EVALUATE TRANCODE-TYP"
+        },
+        {
+          "program": "PbsReadBG",
+          "line": 307,
+          "statement": "MOVE BGMAXFIL-POST TO PAYMENT-POST-20"
+        },
+        {
+          "program": "PbsReadBG",
+          "line": 308,
+          "statement": "MOVE REF-20(1:10) TO CUSTOMER-CUSTNO"
+        },
+        {
+          "program": "PbsReadBG",
+          "line": 337,
+          "statement": "SELECT CUST_ID"
+        }
+      ],
+      "evidence": "The field CUSTOMER-CUSTNO is used in a SQL query to fetch customer data based on the customer number.",
+      "analysed_program": "READBG",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-CUSTID",
+      "pii_category": "identifier",
+      "source_program": "PBSREADBG",
+      "source_copybook": "",
+      "source_line": 339,
+      "sink_program": "PBSREADBG",
+      "sink_line": 355,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "PbsReadBG",
+          "line": 167,
+          "statement": "READ BGMAXFIL"
+        },
+        {
+          "program": "PbsReadBG",
+          "line": 192,
+          "statement": "EVALUATE TRANCODE-TYP"
+        },
+        {
+          "program": "PbsReadBG",
+          "line": 307,
+          "statement": "MOVE BGMAXFIL-POST TO PAYMENT-POST-20"
+        },
+        {
+          "program": "PbsReadBG",
+          "line": 337,
+          "statement": "SELECT CUST_ID"
+        },
+        {
+          "program": "PbsReadBG",
+          "line": 339,
+          "statement": "INTO :CUSTOMER-CUST-ID"
+        },
+        {
+          "program": "PbsReadBG",
+          "line": 352,
+          "statement": "SELECT INV_ID"
+        }
+      ],
+      "evidence": "The field CUSTOMER-CUSTID is fetched from the database and used in a SQL query to fetch invoice data based on the customer ID.",
+      "analysed_program": "READBG",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "INVOICE-INV-ID",
+      "pii_category": "identifier",
+      "source_program": "PBSREADBG",
+      "source_copybook": "",
+      "source_line": 354,
+      "sink_program": "PBSREADBG",
+      "sink_line": 395,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "PbsReadBG",
+          "line": 167,
+          "statement": "READ BGMAXFIL"
+        },
+        {
+          "program": "PbsReadBG",
+          "line": 192,
+          "statement": "EVALUATE TRANCODE-TYP"
+        },
+        {
+          "program": "PbsReadBG",
+          "line": 307,
+          "statement": "MOVE BGMAXFIL-POST TO PAYMENT-POST-20"
+        },
+        {
+          "program": "PbsReadBG",
+          "line": 352,
+          "statement": "SELECT INV_ID"
+        },
+        {
+          "program": "PbsReadBG",
+          "line": 354,
+          "statement": "INTO :INVOICE-INV-ID"
+        },
+        {
+          "program": "PbsReadBG",
+          "line": 393,
+          "statement": "UPDATE INVOICE"
+        },
+        {
+          "program": "PbsReadBG",
+          "line": 395,
+          "statement": "SET INVSTATE=9"
+        }
+      ],
+      "evidence": "The field INVOICE-INV-ID is fetched from the database and used in a SQL query to update the invoice status.",
+      "analysed_program": "READBG",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "INVOICE-INV-ID",
+      "pii_category": "identifier",
+      "source_program": "PBSREADBG",
+      "source_copybook": "",
+      "source_line": 354,
+      "sink_program": "PBSREADBG",
+      "sink_line": 412,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "PbsReadBG",
+          "line": 167,
+          "statement": "READ BGMAXFIL"
+        },
+        {
+          "program": "PbsReadBG",
+          "line": 192,
+          "statement": "EVALUATE TRANCODE-TYP"
+        },
+        {
+          "program": "PbsReadBG",
+          "line": 307,
+          "statement": "MOVE BGMAXFIL-POST TO PAYMENT-POST-20"
+        },
+        {
+          "program": "PbsReadBG",
+          "line": 352,
+          "statement": "SELECT INV_ID"
+        },
+        {
+          "program": "PbsReadBG",
+          "line": 354,
+          "statement": "INTO :INVOICE-INV-ID"
+        },
+        {
+          "program": "PbsReadBG",
+          "line": 411,
+          "statement": "UPDATE INVOICE"
+        },
+        {
+          "program": "PbsReadBG",
+          "line": 412,
+          "statement": "SET INVDATE = :INVOICE-INVDATE"
+        }
+      ],
+      "evidence": "The field INVOICE-INV-ID is fetched from the database and used in a SQL query to update the invoice date.",
+      "analysed_program": "READBG",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "KNDNR-10",
+      "pii_category": "identifier",
+      "source_program": "PBSREAD",
+      "source_copybook": "",
+      "source_line": 63,
+      "sink_program": "PBSREAD",
+      "sink_line": 239,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "PbsRead",
+          "line": 182,
+          "statement": "MOVE INDATA-POST TO START-POST-10"
+        },
+        {
+          "program": "PbsRead",
+          "line": 222,
+          "statement": "MOVE INDATA-POST TO START-POST-10"
+        },
+        {
+          "program": "PbsRead",
+          "line": 239,
+          "statement": "MOVE KNDNR-10 TO CUSTOMER-CUSTNO"
+        }
+      ],
+      "evidence": "KNDNR-10 is moved to CUSTOMER-CUSTNO and used in a SQL query to fetch CUSTOMER.CUST_ID.",
+      "analysed_program": "READFILE",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "GELNMN-20",
+      "pii_category": "name",
+      "source_program": "PBSREAD",
+      "source_copybook": "",
+      "source_line": 77,
+      "sink_program": "PBSREAD",
+      "sink_line": 451,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "PbsRead",
+          "line": 182,
+          "statement": "MOVE INDATA-POST TO FAKTURA-POST-20"
+        },
+        {
+          "program": "PbsRead",
+          "line": 275,
+          "statement": "MOVE INDATA-POST TO FAKTURA-POST-20"
+        },
+        {
+          "program": "PbsRead",
+          "line": 451,
+          "statement": "MOVE GELNMN-20 TO DEBTOR-NAME"
+        }
+      ],
+      "evidence": "GELNMN-20 is moved to DEBTOR-NAME and inserted into the DEBTOR table.",
+      "analysed_program": "READFILE",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "GELADD1-20",
+      "pii_category": "address",
+      "source_program": "PBSREAD",
+      "source_copybook": "",
+      "source_line": 78,
+      "sink_program": "PBSREAD",
+      "sink_line": 452,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "PbsRead",
+          "line": 182,
+          "statement": "MOVE INDATA-POST TO FAKTURA-POST-20"
+        },
+        {
+          "program": "PbsRead",
+          "line": 275,
+          "statement": "MOVE INDATA-POST TO FAKTURA-POST-20"
+        },
+        {
+          "program": "PbsRead",
+          "line": 452,
+          "statement": "MOVE GELADD1-20 TO ADDR-STREET"
+        }
+      ],
+      "evidence": "GELADD1-20 is moved to ADDR-STREET and inserted into the ADDR table.",
+      "analysed_program": "READFILE",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "GELPNR-20",
+      "pii_category": "postal_code",
+      "source_program": "PBSREAD",
+      "source_copybook": "",
+      "source_line": 81,
+      "sink_program": "PBSREAD",
+      "sink_line": 453,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "PbsRead",
+          "line": 182,
+          "statement": "MOVE INDATA-POST TO FAKTURA-POST-20"
+        },
+        {
+          "program": "PbsRead",
+          "line": 275,
+          "statement": "MOVE INDATA-POST TO FAKTURA-POST-20"
+        },
+        {
+          "program": "PbsRead",
+          "line": 453,
+          "statement": "MOVE GELPNR-20 TO ADDR-POSTNO"
+        }
+      ],
+      "evidence": "GELPNR-20 is moved to ADDR-POSTNO and inserted into the ADDR table.",
+      "analysed_program": "READFILE",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "GELPOR-20",
+      "pii_category": "city",
+      "source_program": "PBSREAD",
+      "source_copybook": "",
+      "source_line": 82,
+      "sink_program": "PBSREAD",
+      "sink_line": 454,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "PbsRead",
+          "line": 182,
+          "statement": "MOVE INDATA-POST TO FAKTURA-POST-20"
+        },
+        {
+          "program": "PbsRead",
+          "line": 275,
+          "statement": "MOVE INDATA-POST TO FAKTURA-POST-20"
+        },
+        {
+          "program": "PbsRead",
+          "line": 454,
+          "statement": "MOVE GELPOR-20 TO ADDR-PLACE"
+        }
+      ],
+      "evidence": "GELPOR-20 is moved to ADDR-PLACE and inserted into the ADDR table.",
+      "analysed_program": "READFILE",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "FAKTNR-20",
+      "pii_category": "identifier",
+      "source_program": "PBSREAD",
+      "source_copybook": "",
+      "source_line": 76,
+      "sink_program": "PBSREAD",
+      "sink_line": 286,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "PbsRead",
+          "line": 182,
+          "statement": "MOVE INDATA-POST TO FAKTURA-POST-20"
+        },
+        {
+          "program": "PbsRead",
+          "line": 275,
+          "statement": "MOVE INDATA-POST TO FAKTURA-POST-20"
+        },
+        {
+          "program": "PbsRead",
+          "line": 286,
+          "statement": "MOVE FAKTNR-20 TO INLOG-INVNO"
+        }
+      ],
+      "evidence": "FAKTNR-20 is moved to INLOG-INVNO and inserted into the INLOG table.",
+      "analysed_program": "READFILE",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "ORDDAT-20",
+      "pii_category": "date_of_birth",
+      "source_program": "PBSREAD",
+      "source_copybook": "",
+      "source_line": 72,
+      "sink_program": "PBSREAD",
+      "sink_line": 282,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "PbsRead",
+          "line": 182,
+          "statement": "MOVE INDATA-POST TO FAKTURA-POST-20"
+        },
+        {
+          "program": "PbsRead",
+          "line": 275,
+          "statement": "MOVE INDATA-POST TO FAKTURA-POST-20"
+        },
+        {
+          "program": "PbsRead",
+          "line": 282,
+          "statement": "MOVE ORDDAT-20(1:4) TO INLOG-PROCDATE(1:4)"
+        }
+      ],
+      "evidence": "ORDDAT-20 is moved to INLOG-PROCDATE and inserted into the INLOG table.",
+      "analysed_program": "READFILE",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "FAKTNR-20",
+      "pii_category": "identifier",
+      "source_program": "PBSREAD",
+      "source_copybook": "",
+      "source_line": 76,
+      "sink_program": "PBSREAD",
+      "sink_line": 510,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "PbsRead",
+          "line": 182,
+          "statement": "MOVE INDATA-POST TO FAKTURA-POST-20"
+        },
+        {
+          "program": "PbsRead",
+          "line": 275,
+          "statement": "MOVE INDATA-POST TO FAKTURA-POST-20"
+        },
+        {
+          "program": "PbsRead",
+          "line": 510,
+          "statement": "MOVE FAKTNR-20 TO INVOICE-INVNO"
+        }
+      ],
+      "evidence": "FAKTNR-20 is moved to INVOICE-INVNO and inserted into the INVOICE table.",
+      "analysed_program": "READFILE",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "KNDNR-10",
+      "pii_category": "identifier",
+      "source_program": "PBSREAD",
+      "source_copybook": "",
+      "source_line": 63,
+      "sink_program": "PBSREAD",
+      "sink_line": 511,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "PbsRead",
+          "line": 182,
+          "statement": "MOVE INDATA-POST TO FAKTURA-POST-20"
+        },
+        {
+          "program": "PbsRead",
+          "line": 275,
+          "statement": "MOVE INDATA-POST TO FAKTURA-POST-20"
+        },
+        {
+          "program": "PbsRead",
+          "line": 511,
+          "statement": "MOVE CUSTOMER-CUSTNO TO INVOICE-CUSTNO"
+        }
+      ],
+      "evidence": "KNDNR-10 is moved to CUSTOMER-CUSTNO and then to INVOICE-CUSTNO, which is inserted into the INVOICE table.",
+      "analysed_program": "READFILE",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "ORDDAT-20",
+      "pii_category": "date_of_birth",
+      "source_program": "PBSREAD",
+      "source_copybook": "",
+      "source_line": 72,
+      "sink_program": "PBSREAD",
+      "sink_line": 512,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "PbsRead",
+          "line": 182,
+          "statement": "MOVE INDATA-POST TO FAKTURA-POST-20"
+        },
+        {
+          "program": "PbsRead",
+          "line": 275,
+          "statement": "MOVE INDATA-POST TO FAKTURA-POST-20"
+        },
+        {
+          "program": "PbsRead",
+          "line": 512,
+          "statement": "MOVE ORDDAT-20(1:4) TO INVOICE-INVDATE(1:4)"
+        }
+      ],
+      "evidence": "ORDDAT-20 is moved to INVOICE-INVDATE and inserted into the INVOICE table.",
+      "analysed_program": "READFILE",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "INDATA-POST",
+      "pii_category": "other",
+      "source_program": "PBSREAD",
+      "source_copybook": "",
+      "source_line": 25,
+      "sink_program": "PBSREAD",
+      "sink_line": 575,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "PbsRead",
+          "line": 182,
+          "statement": "MOVE INDATA-POST TO FAKTURA-POST-20"
+        },
+        {
+          "program": "PbsRead",
+          "line": 275,
+          "statement": "MOVE INDATA-POST TO FAKTURA-POST-20"
+        },
+        {
+          "program": "PbsRead",
+          "line": 575,
+          "statement": "MOVE INDATA-POST TO FELDATA-POST"
+        }
+      ],
+      "evidence": "INDATA-POST is moved to FELDATA-POST and written to the FELDATA file.",
+      "analysed_program": "READFILE",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-NAME",
+      "pii_category": "names",
+      "source_program": "CUSTOMERMENU",
+      "source_copybook": "",
+      "source_line": 310,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 321,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "customermenu",
+          "line": 310,
+          "statement": "FETCH BCURS2 INTO :CUSTOMER-NAME"
+        },
+        {
+          "program": "customermenu",
+          "line": 321,
+          "statement": "DISPLAY 'Företag:         ' CUSTOMER-NAME"
+        }
+      ],
+      "evidence": "The customer name is fetched from the database and displayed.",
+      "analysed_program": "CUSTOMERMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-OURCONTACT",
+      "pii_category": "contact_details",
+      "source_program": "CUSTOMERMENU",
+      "source_copybook": "",
+      "source_line": 310,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 322,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "customermenu",
+          "line": 310,
+          "statement": "FETCH BCURS2 INTO :CUSTOMER-OURCONTACT"
+        },
+        {
+          "program": "customermenu",
+          "line": 322,
+          "statement": "DISPLAY 'Kontakt:         ' CUSTOMER-OURCONTACT"
+        }
+      ],
+      "evidence": "The customer's contact person is fetched from the database and displayed.",
+      "analysed_program": "CUSTOMERMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "ADDR-STREET",
+      "pii_category": "contact_details",
+      "source_program": "CUSTOMERMENU",
+      "source_copybook": "",
+      "source_line": 310,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 323,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "customermenu",
+          "line": 310,
+          "statement": "FETCH BCURS2 INTO :ADDR-STREET"
+        },
+        {
+          "program": "customermenu",
+          "line": 323,
+          "statement": "DISPLAY 'Gatuadress:      ' ADDR-STREET"
+        }
+      ],
+      "evidence": "The customer's street address is fetched from the database and displayed.",
+      "analysed_program": "CUSTOMERMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "ADDR-POSTNO",
+      "pii_category": "contact_details",
+      "source_program": "CUSTOMERMENU",
+      "source_copybook": "",
+      "source_line": 310,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 324,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "customermenu",
+          "line": 310,
+          "statement": "FETCH BCURS2 INTO :ADDR-POSTNO"
+        },
+        {
+          "program": "customermenu",
+          "line": 324,
+          "statement": "DISPLAY 'Postadress:      ' ADDR-POSTNO ' ' ADDR-PLACE"
+        }
+      ],
+      "evidence": "The customer's postal code is fetched from the database and displayed.",
+      "analysed_program": "CUSTOMERMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "ADDR-PLACE",
+      "pii_category": "contact_details",
+      "source_program": "CUSTOMERMENU",
+      "source_copybook": "",
+      "source_line": 310,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 324,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "customermenu",
+          "line": 310,
+          "statement": "FETCH BCURS2 INTO :ADDR-PLACE"
+        },
+        {
+          "program": "customermenu",
+          "line": 324,
+          "statement": "DISPLAY 'Postadress:      ' ADDR-POSTNO ' ' ADDR-PLACE"
+        }
+      ],
+      "evidence": "The customer's place is fetched from the database and displayed.",
+      "analysed_program": "CUSTOMERMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-BOARDPLACE",
+      "pii_category": "contact_details",
+      "source_program": "CUSTOMERMENU",
+      "source_copybook": "",
+      "source_line": 310,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 325,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "customermenu",
+          "line": 310,
+          "statement": "FETCH BCURS2 INTO :CUSTOMER-BOARDPLACE"
+        },
+        {
+          "program": "customermenu",
+          "line": 325,
+          "statement": "DISPLAY 'Styrelsens säte: ' CUSTOMER-BOARDPLACE"
+        }
+      ],
+      "evidence": "The customer's board place is fetched from the database and displayed.",
+      "analysed_program": "CUSTOMERMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-TEL",
+      "pii_category": "contact_details",
+      "source_program": "CUSTOMERMENU",
+      "source_copybook": "",
+      "source_line": 310,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 326,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "customermenu",
+          "line": 310,
+          "statement": "FETCH BCURS2 INTO :CUSTOMER-TEL"
+        },
+        {
+          "program": "customermenu",
+          "line": 326,
+          "statement": "DISPLAY 'Telefon:         ' CUSTOMER-TEL"
+        }
+      ],
+      "evidence": "The customer's telephone number is fetched from the database and displayed.",
+      "analysed_program": "CUSTOMERMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-EMAIL",
+      "pii_category": "contact_details",
+      "source_program": "CUSTOMERMENU",
+      "source_copybook": "",
+      "source_line": 310,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 327,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "customermenu",
+          "line": 310,
+          "statement": "FETCH BCURS2 INTO :CUSTOMER-EMAIL"
+        },
+        {
+          "program": "customermenu",
+          "line": 327,
+          "statement": "DISPLAY 'E-mail:          ' CUSTOMER-EMAIL"
+        }
+      ],
+      "evidence": "The customer's email address is fetched from the database and displayed.",
+      "analysed_program": "CUSTOMERMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-WEB",
+      "pii_category": "contact_details",
+      "source_program": "CUSTOMERMENU",
+      "source_copybook": "",
+      "source_line": 310,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 331,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "customermenu",
+          "line": 310,
+          "statement": "FETCH BCURS2 INTO :CUSTOMER-WEB:IND-WEB"
+        },
+        {
+          "program": "customermenu",
+          "line": 331,
+          "statement": "DISPLAY 'Web:             ' CUSTOMER-WEB"
+        }
+      ],
+      "evidence": "The customer's web address is fetched from the database and displayed.",
+      "analysed_program": "CUSTOMERMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-NAME",
+      "pii_category": "names",
+      "source_program": "CUSTOMERMENU",
+      "source_copybook": "",
+      "source_line": 373,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 387,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "customermenu",
+          "line": 373,
+          "statement": "FETCH BCURS3 INTO :CUSTOMER-NAME"
+        },
+        {
+          "program": "customermenu",
+          "line": 387,
+          "statement": "DISPLAY 'Företag:          ' CUSTOMER-NAME"
+        }
+      ],
+      "evidence": "The customer name is fetched from the database and displayed.",
+      "analysed_program": "CUSTOMERMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-ORGNO",
+      "pii_category": "identifiers",
+      "source_program": "CUSTOMERMENU",
+      "source_copybook": "",
+      "source_line": 373,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 388,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "customermenu",
+          "line": 373,
+          "statement": "FETCH BCURS3 INTO :CUSTOMER-ORGNO"
+        },
+        {
+          "program": "customermenu",
+          "line": 388,
+          "statement": "DISPLAY 'Organisationsnr:  ' CUSTOMER-ORGNO"
+        }
+      ],
+      "evidence": "The customer's organization number is fetched from the database and displayed.",
+      "analysed_program": "CUSTOMERMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-DELRATE",
+      "pii_category": "financial_data",
+      "source_program": "CUSTOMERMENU",
+      "source_copybook": "",
+      "source_line": 373,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 389,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "customermenu",
+          "line": 373,
+          "statement": "FETCH BCURS3 INTO :CUSTOMER-DELRATE"
+        },
+        {
+          "program": "customermenu",
+          "line": 389,
+          "statement": "DISPLAY 'Dröjsmålsränta:   ' we-delrate"
+        }
+      ],
+      "evidence": "The customer's delrate is fetched from the database and displayed.",
+      "analysed_program": "CUSTOMERMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-DUEDAYS",
+      "pii_category": "financial_data",
+      "source_program": "CUSTOMERMENU",
+      "source_copybook": "",
+      "source_line": 373,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 390,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "customermenu",
+          "line": 373,
+          "statement": "FETCH BCURS3 INTO :CUSTOMER-DUEDAYS"
+        },
+        {
+          "program": "customermenu",
+          "line": 390,
+          "statement": "DISPLAY 'Förfallodagar:    ' we-duedays ' dagar'"
+        }
+      ],
+      "evidence": "The customer's duedays is fetched from the database and displayed.",
+      "analysed_program": "CUSTOMERMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "FINDATA-VATREGNO",
+      "pii_category": "financial_data",
+      "source_program": "CUSTOMERMENU",
+      "source_copybook": "",
+      "source_line": 373,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 391,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "customermenu",
+          "line": 373,
+          "statement": "FETCH BCURS3 INTO :FINDATA-VATREGNO"
+        },
+        {
+          "program": "customermenu",
+          "line": 391,
+          "statement": "DISPLAY 'Moms reg. nummer: ' FINDATA-VATREGNO"
+        }
+      ],
+      "evidence": "The customer's VAT registration number is fetched from the database and displayed.",
+      "analysed_program": "CUSTOMERMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "FINDATA-BANKGIRO",
+      "pii_category": "financial_data",
+      "source_program": "CUSTOMERMENU",
+      "source_copybook": "",
+      "source_line": 373,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 392,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "customermenu",
+          "line": 373,
+          "statement": "FETCH BCURS3 INTO :FINDATA-BANKGIRO"
+        },
+        {
+          "program": "customermenu",
+          "line": 392,
+          "statement": "DISPLAY 'Bankgiro:         ' FINDATA-BANKGIRO"
+        }
+      ],
+      "evidence": "The customer's bankgiro number is fetched from the database and displayed.",
+      "analysed_program": "CUSTOMERMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "FINDATA-POSTGIRO",
+      "pii_category": "financial_data",
+      "source_program": "CUSTOMERMENU",
+      "source_copybook": "",
+      "source_line": 373,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 393,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "customermenu",
+          "line": 373,
+          "statement": "FETCH BCURS3 INTO :FINDATA-POSTGIRO"
+        },
+        {
+          "program": "customermenu",
+          "line": 393,
+          "statement": "DISPLAY 'Postgiro:         ' FINDATA-POSTGIRO"
+        }
+      ],
+      "evidence": "The customer's postgiro number is fetched from the database and displayed.",
+      "analysed_program": "CUSTOMERMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-OURNOTE",
+      "pii_category": "notes",
+      "source_program": "CUSTOMERMENU",
+      "source_copybook": "",
+      "source_line": 373,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 397,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "customermenu",
+          "line": 373,
+          "statement": "FETCH BCURS3 INTO :CUSTOMER-OURNOTE:IND-NOTE"
+        },
+        {
+          "program": "customermenu",
+          "line": 397,
+          "statement": "DISPLAY 'Not:              ' CUSTOMER-OURNOTE"
+        }
+      ],
+      "evidence": "The customer's note is fetched from the database and displayed.",
+      "analysed_program": "CUSTOMERMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-NAME",
+      "pii_category": "names",
+      "source_program": "CUSTOMERMENU",
+      "source_copybook": "",
+      "source_line": 439,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 449,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "customermenu",
+          "line": 439,
+          "statement": "FETCH BCURS4 INTO :CUSTOMER-NAME"
+        },
+        {
+          "program": "customermenu",
+          "line": 449,
+          "statement": "DISPLAY 'Företag:          ' CUSTOMER-NAME"
+        }
+      ],
+      "evidence": "The customer name is fetched from the database and displayed.",
+      "analysed_program": "CUSTOMERMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-NAME",
+      "pii_category": "names",
+      "source_program": "CUSTOMERMENU",
+      "source_copybook": "",
+      "source_line": 599,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 624,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "customermenu",
+          "line": 599,
+          "statement": "FETCH BCURS5 INTO :CUSTOMER-NAME"
+        },
+        {
+          "program": "customermenu",
+          "line": 624,
+          "statement": "DISPLAY we-srv-id"
+        }
+      ],
+      "evidence": "The customer name is fetched from the database and used in display.",
+      "analysed_program": "CUSTOMERMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-NAME",
+      "pii_category": "names",
+      "source_program": "CUSTOMERMENU",
+      "source_copybook": "",
+      "source_line": 2007,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 2016,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "customermenu",
+          "line": 2007,
+          "statement": "FETCH BCURS1 INTO :CUSTOMER-NAME"
+        },
+        {
+          "program": "customermenu",
+          "line": 2016,
+          "statement": "DISPLAY 'Namn: ' CUSTOMER-NAME"
+        }
+      ],
+      "evidence": "The customer name is fetched from the database and displayed.",
+      "analysed_program": "CUSTOMERMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-ORGNO",
+      "pii_category": "identifiers",
+      "source_program": "CUSTOMERMENU",
+      "source_copybook": "",
+      "source_line": 2007,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 2015,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "customermenu",
+          "line": 2007,
+          "statement": "FETCH BCURS1 INTO :CUSTOMER-ORGNO"
+        },
+        {
+          "program": "customermenu",
+          "line": 2015,
+          "statement": "DISPLAY 'Organisationsnummer: ' CUSTOMER-ORGNO"
+        }
+      ],
+      "evidence": "The customer's organization number is fetched from the database and displayed.",
+      "analysed_program": "CUSTOMERMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-NAME",
+      "pii_category": "names",
+      "source_program": "CUSTOMERMENU",
+      "source_copybook": "",
+      "source_line": 2063,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 2016,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "customermenu",
+          "line": 2063,
+          "statement": "FETCH BCURS1 INTO :CUSTOMER-NAME"
+        },
+        {
+          "program": "customermenu",
+          "line": 2016,
+          "statement": "DISPLAY 'Namn: ' CUSTOMER-NAME"
+        }
+      ],
+      "evidence": "The customer name is fetched from the database and displayed.",
+      "analysed_program": "CUSTOMERMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-ORGNO",
+      "pii_category": "identifiers",
+      "source_program": "CUSTOMERMENU",
+      "source_copybook": "",
+      "source_line": 2063,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 2015,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "customermenu",
+          "line": 2063,
+          "statement": "FETCH BCURS1 INTO :CUSTOMER-ORGNO"
+        },
+        {
+          "program": "customermenu",
+          "line": 2015,
+          "statement": "DISPLAY 'Organisationsnummer: ' CUSTOMER-ORGNO"
+        }
+      ],
+      "evidence": "The customer's organization number is fetched from the database and displayed.",
+      "analysed_program": "CUSTOMERMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-NAME",
+      "pii_category": "names",
+      "source_program": "CUSTOMERMENU",
+      "source_copybook": "",
+      "source_line": 2063,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 1953,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "customermenu",
+          "line": 2063,
+          "statement": "FETCH BCURS1 INTO :CUSTOMER-NAME"
+        },
+        {
+          "program": "customermenu",
+          "line": 1953,
+          "statement": "DISPLAY 'Namn: ' CUSTOMER-NAME"
+        }
+      ],
+      "evidence": "The customer name is fetched from the database and displayed.",
+      "analysed_program": "CUSTOMERMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-ORGNO",
+      "pii_category": "identifiers",
+      "source_program": "CUSTOMERMENU",
+      "source_copybook": "",
+      "source_line": 2063,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 1954,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "customermenu",
+          "line": 2063,
+          "statement": "FETCH BCURS1 INTO :CUSTOMER-ORGNO"
+        },
+        {
+          "program": "customermenu",
+          "line": 1954,
+          "statement": "DISPLAY 'Organisationsnummer: ' CUSTOMER-ORGNO"
+        }
+      ],
+      "evidence": "The customer's organization number is fetched from the database and displayed.",
+      "analysed_program": "CUSTOMERMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-NAME",
+      "pii_category": "names",
+      "source_program": "CUSTOMERMENU",
+      "source_copybook": "",
+      "source_line": 2063,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 1953,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "customermenu",
+          "line": 2063,
+          "statement": "FETCH BCURS1 INTO :CUSTOMER-NAME"
+        },
+        {
+          "program": "customermenu",
+          "line": 1953,
+          "statement": "DISPLAY 'Namn: ' CUSTOMER-NAME"
+        }
+      ],
+      "evidence": "The customer name is fetched from the database and displayed.",
+      "analysed_program": "CUSTOMERMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-ORGNO",
+      "pii_category": "identifiers",
+      "source_program": "CUSTOMERMENU",
+      "source_copybook": "",
+      "source_line": 2063,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 1954,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "customermenu",
+          "line": 2063,
+          "statement": "FETCH BCURS1 INTO :CUSTOMER-ORGNO"
+        },
+        {
+          "program": "customermenu",
+          "line": 1954,
+          "statement": "DISPLAY 'Organisationsnummer: ' CUSTOMER-ORGNO"
+        }
+      ],
+      "evidence": "The customer's organization number is fetched from the database and displayed.",
+      "analysed_program": "CUSTOMERMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-NAME",
+      "pii_category": "names",
+      "source_program": "CUSTOMERMENU",
+      "source_copybook": "",
+      "source_line": 2063,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 1953,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "customermenu",
+          "line": 2063,
+          "statement": "FETCH BCURS1 INTO :CUSTOMER-NAME"
+        },
+        {
+          "program": "customermenu",
+          "line": 1953,
+          "statement": "DISPLAY 'Namn: ' CUSTOMER-NAME"
+        }
+      ],
+      "evidence": "The customer name is fetched from the database and displayed.",
+      "analysed_program": "CUSTOMERMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-ORGNO",
+      "pii_category": "identifiers",
+      "source_program": "CUSTOMERMENU",
+      "source_copybook": "",
+      "source_line": 2063,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 1954,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "customermenu",
+          "line": 2063,
+          "statement": "FETCH BCURS1 INTO :CUSTOMER-ORGNO"
+        },
+        {
+          "program": "customermenu",
+          "line": 1954,
+          "statement": "DISPLAY 'Organisationsnummer: ' CUSTOMER-ORGNO"
+        }
+      ],
+      "evidence": "The customer's organization number is fetched from the database and displayed.",
+      "analysed_program": "CUSTOMERMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-NAME",
+      "pii_category": "names",
+      "source_program": "CUSTOMERMENU",
+      "source_copybook": "",
+      "source_line": 2063,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 1953,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "customermenu",
+          "line": 2063,
+          "statement": "FETCH BCURS1 INTO :CUSTOMER-NAME"
+        },
+        {
+          "program": "customermenu",
+          "line": 1953,
+          "statement": "DISPLAY 'Namn: ' CUSTOMER-NAME"
+        }
+      ],
+      "evidence": "The customer name is fetched from the database and displayed.",
+      "analysed_program": "CUSTOMERMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-ORGNO",
+      "pii_category": "identifiers",
+      "source_program": "CUSTOMERMENU",
+      "source_copybook": "",
+      "source_line": 2063,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 1954,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "customermenu",
+          "line": 2063,
+          "statement": "FETCH BCURS1 INTO :CUSTOMER-ORGNO"
+        },
+        {
+          "program": "customermenu",
+          "line": 1954,
+          "statement": "DISPLAY 'Organisationsnummer: ' CUSTOMER-ORGNO"
+        }
+      ],
+      "evidence": "The customer's organization number is fetched from the database and displayed.",
+      "analysed_program": "CUSTOMERMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-NAME",
+      "pii_category": "names",
+      "source_program": "CUSTOMERMENU",
+      "source_copybook": "",
+      "source_line": 2063,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 1953,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "customermenu",
+          "line": 2063,
+          "statement": "FETCH BCURS1 INTO :CUSTOMER-NAME"
+        },
+        {
+          "program": "customermenu",
+          "line": 1953,
+          "statement": "DISPLAY 'Namn: ' CUSTOMER-NAME"
+        }
+      ],
+      "evidence": "The customer name is fetched from the database and displayed.",
+      "analysed_program": "CUSTOMERMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-ORGNO",
+      "pii_category": "identifiers",
+      "source_program": "CUSTOMERMENU",
+      "source_copybook": "",
+      "source_line": 2063,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 1954,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "customermenu",
+          "line": 2063,
+          "statement": "FETCH BCURS1 INTO :CUSTOMER-ORGNO"
+        },
+        {
+          "program": "customermenu",
+          "line": 1954,
+          "statement": "DISPLAY 'Organisationsnummer: ' CUSTOMER-ORGNO"
+        }
+      ],
+      "evidence": "The customer's organization number is fetched from the database and displayed.",
+      "analysed_program": "CUSTOMERMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-NAME",
+      "pii_category": "names",
+      "source_program": "CUSTOMERMENU",
+      "source_copybook": "",
+      "source_line": 2063,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 1953,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "customermenu",
+          "line": 2063,
+          "statement": "FETCH BCURS1 INTO :CUSTOMER-NAME"
+        },
+        {
+          "program": "customermenu",
+          "line": 1953,
+          "statement": "DISPLAY 'Namn: ' CUSTOMER-NAME"
+        }
+      ],
+      "evidence": "The customer name is fetched from the database and displayed.",
+      "analysed_program": "CUSTOMERMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-ORGNO",
+      "pii_category": "identifiers",
+      "source_program": "CUSTOMERMENU",
+      "source_copybook": "",
+      "source_line": 2063,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 1954,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "customermenu",
+          "line": 2063,
+          "statement": "FETCH BCURS1 INTO :CUSTOMER-ORGNO"
+        },
+        {
+          "program": "customermenu",
+          "line": 1954,
+          "statement": "DISPLAY 'Organisationsnummer: ' CUSTOMER-ORGNO"
+        }
+      ],
+      "evidence": "The customer's organization number is fetched from the database and displayed.",
+      "analysed_program": "CUSTOMERMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-NAME",
+      "pii_category": "names",
+      "source_program": "CUSTOMERMENU",
+      "source_copybook": "",
+      "source_line": 2063,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 1953,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "customermenu",
+          "line": 2063,
+          "statement": "FETCH BCURS1 INTO :CUSTOMER-NAME"
+        },
+        {
+          "program": "customermenu",
+          "line": 1953,
+          "statement": "DISPLAY 'Namn: ' CUSTOMER-NAME"
+        }
+      ],
+      "evidence": "The customer name is fetched from the database and displayed.",
+      "analysed_program": "CUSTOMERMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-ORGNO",
+      "pii_category": "identifiers",
+      "source_program": "CUSTOMERMENU",
+      "source_copybook": "",
+      "source_line": 2063,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 1954,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "customermenu",
+          "line": 2063,
+          "statement": "FETCH BCURS1 INTO :CUSTOMER-ORGNO"
+        },
+        {
+          "program": "customermenu",
+          "line": 1954,
+          "statement": "DISPLAY 'Organisationsnummer: ' CUSTOMER-ORGNO"
+        }
+      ],
+      "evidence": "The customer's organization number is fetched from the database and displayed.",
+      "analysed_program": "CUSTOMERMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-NAME",
+      "pii_category": "names",
+      "source_program": "CUSTOMERMENU",
+      "source_copybook": "",
+      "source_line": 2063,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 1953,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "customermenu",
+          "line": 2063,
+          "statement": "FETCH BCURS1 INTO :CUSTOMER-NAME"
+        },
+        {
+          "program": "customermenu",
+          "line": 1953,
+          "statement": "DISPLAY 'Namn: ' CUSTOMER-NAME"
+        }
+      ],
+      "evidence": "The customer name is fetched from the database and displayed.",
+      "analysed_program": "CUSTOMERMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-ORGNO",
+      "pii_category": "identifiers",
+      "source_program": "CUSTOMERMENU",
+      "source_copybook": "",
+      "source_line": 2063,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 1954,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "customermenu",
+          "line": 2063,
+          "statement": "FETCH BCURS1 INTO :CUSTOMER-ORGNO"
+        },
+        {
+          "program": "customermenu",
+          "line": 1954,
+          "statement": "DISPLAY 'Organisationsnummer: ' CUSTOMER-ORGNO"
+        }
+      ],
+      "evidence": "The customer's organization number is fetched from the database and displayed.",
+      "analysed_program": "CUSTOMERMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-NAME",
+      "pii_category": "names",
+      "source_program": "CUSTOMERMENU",
+      "source_copybook": "",
+      "source_line": 2063,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 1953,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "customermenu",
+          "line": 2063,
+          "statement": "FETCH BCURS1 INTO :CUSTOMER-NAME"
+        },
+        {
+          "program": "customermenu",
+          "line": 1953,
+          "statement": "DISPLAY 'Namn: ' CUSTOMER-NAME"
+        }
+      ],
+      "evidence": "The customer name is fetched from the database and displayed.",
+      "analysed_program": "CUSTOMERMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-ORGNO",
+      "pii_category": "identifiers",
+      "source_program": "CUSTOMERMENU",
+      "source_copybook": "",
+      "source_line": 2063,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 1954,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "customermenu",
+          "line": 2063,
+          "statement": "FETCH BCURS1 INTO :CUSTOMER-ORGNO"
+        },
+        {
+          "program": "customermenu",
+          "line": 1954,
+          "statement": "DISPLAY 'Organisationsnummer: ' CUSTOMER-ORGNO"
+        }
+      ],
+      "evidence": "The customer's organization number is fetched from the database and displayed.",
+      "analysed_program": "CUSTOMERMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-NAME",
+      "pii_category": "names",
+      "source_program": "CUSTOMERMENU",
+      "source_copybook": "",
+      "source_line": 2063,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 1953,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "customermenu",
+          "line": 2063,
+          "statement": "FETCH BCURS1 INTO :CUSTOMER-NAME"
+        },
+        {
+          "program": "customermenu",
+          "line": 1953,
+          "statement": "DISPLAY 'Namn: ' CUSTOMER-NAME"
+        }
+      ],
+      "evidence": "The customer name is fetched from the database and displayed.",
+      "analysed_program": "CUSTOMERMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-ORGNO",
+      "pii_category": "identifiers",
+      "source_program": "CUSTOMERMENU",
+      "source_copybook": "",
+      "source_line": 2063,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 1954,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "customermenu",
+          "line": 2063,
+          "statement": "FETCH BCURS1 INTO :CUSTOMER-ORGNO"
+        },
+        {
+          "program": "customermenu",
+          "line": 1954,
+          "statement": "DISPLAY 'Organisationsnummer: ' CUSTOMER-ORGNO"
+        }
+      ],
+      "evidence": "The customer's organization number is fetched from the database and displayed.",
+      "analysed_program": "CUSTOMERMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-NAME",
+      "pii_category": "names",
+      "source_program": "CUSTOMERMENU",
+      "source_copybook": "",
+      "source_line": 2063,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 1953,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "customermenu",
+          "line": 2063,
+          "statement": "FETCH BCURS1 INTO :CUSTOMER-NAME"
+        },
+        {
+          "program": "customermenu",
+          "line": 1953,
+          "statement": "DISPLAY 'Namn: ' CUSTOMER-NAME"
+        }
+      ],
+      "evidence": "The customer name is fetched from the database and displayed.",
+      "analysed_program": "CUSTOMERMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-ORGNO",
+      "pii_category": "identifiers",
+      "source_program": "CUSTOMERMENU",
+      "source_copybook": "",
+      "source_line": 2063,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 1954,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "customermenu",
+          "line": 2063,
+          "statement": "FETCH BCURS1 INTO :CUSTOMER-ORGNO"
+        },
+        {
+          "program": "customermenu",
+          "line": 1954,
+          "statement": "DISPLAY 'Organisationsnummer: ' CUSTOMER-ORGNO"
+        }
+      ],
+      "evidence": "The customer's organization number is fetched from the database and displayed.",
+      "analysed_program": "CUSTOMERMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-NAME",
+      "pii_category": "names",
+      "source_program": "CUSTOMERMENU",
+      "source_copybook": "",
+      "source_line": 2063,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 1953,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "customermenu",
+          "line": 2063,
+          "statement": "FETCH BCURS1 INTO :CUSTOMER-NAME"
+        },
+        {
+          "program": "customermenu",
+          "line": 1953,
+          "statement": "DISPLAY 'Namn: ' CUSTOMER-NAME"
+        }
+      ],
+      "evidence": "The customer name is fetched from the database and displayed.",
+      "analysed_program": "CUSTOMERMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-ORGNO",
+      "pii_category": "identifiers",
+      "source_program": "CUSTOMERMENU",
+      "source_copybook": "",
+      "source_line": 2063,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 1954,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "customermenu",
+          "line": 2063,
+          "statement": "FETCH BCURS1 INTO :CUSTOMER-ORGNO"
+        },
+        {
+          "program": "customermenu",
+          "line": 1954,
+          "statement": "DISPLAY 'Organisationsnummer: ' CUSTOMER-ORGNO"
+        }
+      ],
+      "evidence": "The customer's organization number is fetched from the database and displayed.",
+      "analysed_program": "CUSTOMERMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-NAME",
+      "pii_category": "names",
+      "source_program": "CUSTOMERMENU",
+      "source_copybook": "",
+      "source_line": 2063,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 1953,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "customermenu",
+          "line": 2063,
+          "statement": "FETCH BCURS1 INTO :CUSTOMER-NAME"
+        },
+        {
+          "program": "customermenu",
+          "line": 1953,
+          "statement": "DISPLAY 'Namn: ' CUSTOMER-NAME"
+        }
+      ],
+      "evidence": "The customer name is fetched from the database and displayed.",
+      "analysed_program": "CUSTOMERMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-ORGNO",
+      "pii_category": "identifiers",
+      "source_program": "CUSTOMERMENU",
+      "source_copybook": "",
+      "source_line": 2063,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 1954,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "customermenu",
+          "line": 2063,
+          "statement": "FETCH BCURS1 INTO :CUSTOMER-ORGNO"
+        },
+        {
+          "program": "customermenu",
+          "line": 1954,
+          "statement": "DISPLAY 'Organisationsnummer: ' CUSTOMER-ORGNO"
+        }
+      ],
+      "evidence": "The customer's organization number is fetched from the database and displayed.",
+      "analysed_program": "CUSTOMERMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-NAME",
+      "pii_category": "names",
+      "source_program": "CUSTOMERMENU",
+      "source_copybook": "",
+      "source_line": 2063,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 1953,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "customermenu",
+          "line": 2063,
+          "statement": "FETCH BCURS1 INTO :CUSTOMER-NAME"
+        },
+        {
+          "program": "customermenu",
+          "line": 1953,
+          "statement": "DISPLAY 'Namn: ' CUSTOMER-NAME"
+        }
+      ],
+      "evidence": "The customer name is fetched from the database and displayed.",
+      "analysed_program": "CUSTOMERMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-ORGNO",
+      "pii_category": "identifiers",
+      "source_program": "CUSTOMERMENU",
+      "source_copybook": "",
+      "source_line": 2063,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 1954,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "customermenu",
+          "line": 2063,
+          "statement": "FETCH BCURS1 INTO :CUSTOMER-ORGNO"
+        },
+        {
+          "program": "customermenu",
+          "line": 1954,
+          "statement": "DISPLAY 'Organisationsnummer: ' CUSTOMER-ORGNO"
+        }
+      ],
+      "evidence": "The customer's organization number is fetched from the database and displayed.",
+      "analysed_program": "CUSTOMERMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-NAME",
+      "pii_category": "names",
+      "source_program": "CUSTOMERMENU",
+      "source_copybook": "",
+      "source_line": 2063,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 1953,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "customermenu",
+          "line": 2063,
+          "statement": "FETCH BCURS1 INTO :CUSTOMER-NAME"
+        },
+        {
+          "program": "customermenu",
+          "line": 1953,
+          "statement": "DISPLAY 'Namn: ' CUSTOMER-NAME"
+        }
+      ],
+      "evidence": "The customer name is fetched from the database and displayed.",
+      "analysed_program": "CUSTOMERMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-ORGNO",
+      "pii_category": "identifiers",
+      "source_program": "CUSTOMERMENU",
+      "source_copybook": "",
+      "source_line": 2063,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 1954,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "customermenu",
+          "line": 2063,
+          "statement": "FETCH BCURS1 INTO :CUSTOMER-ORGNO"
+        },
+        {
+          "program": "customermenu",
+          "line": 1954,
+          "statement": "DISPLAY 'Organisationsnummer: ' CUSTOMER-ORGNO"
+        }
+      ],
+      "evidence": "The customer's organization number is fetched from the database and displayed.",
+      "analysed_program": "CUSTOMERMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-NAME",
+      "pii_category": "names",
+      "source_program": "CUSTOMERMENU",
+      "source_copybook": "",
+      "source_line": 2063,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 1953,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "customermenu",
+          "line": 2063,
+          "statement": "FETCH BCURS1 INTO :CUSTOMER-NAME"
+        },
+        {
+          "program": "customermenu",
+          "line": 1953,
+          "statement": "DISPLAY 'Namn: ' CUSTOMER-NAME"
+        }
+      ],
+      "evidence": "The customer name is fetched from the database and displayed.",
+      "analysed_program": "CUSTOMERMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-ORGNO",
+      "pii_category": "identifiers",
+      "source_program": "CUSTOMERMENU",
+      "source_copybook": "",
+      "source_line": 2063,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 1954,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "customermenu",
+          "line": 2063,
+          "statement": "FETCH BCURS1 INTO :CUSTOMER-ORGNO"
+        },
+        {
+          "program": "customermenu",
+          "line": 1954,
+          "statement": "DISPLAY 'Organisationsnummer: ' CUSTOMER-ORGNO"
+        }
+      ],
+      "evidence": "The customer's organization number is fetched from the database and displayed.",
+      "analysed_program": "CUSTOMERMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-NAME",
+      "pii_category": "names",
+      "source_program": "CUSTOMERMENU",
+      "source_copybook": "",
+      "source_line": 2063,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 1953,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "customermenu",
+          "line": 2063,
+          "statement": "FETCH BCURS1 INTO :CUSTOMER-NAME"
+        },
+        {
+          "program": "customermenu",
+          "line": 1953,
+          "statement": "DISPLAY 'Namn: ' CUSTOMER-NAME"
+        }
+      ],
+      "evidence": "The customer name is fetched from the database and displayed.",
+      "analysed_program": "CUSTOMERMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-ORGNO",
+      "pii_category": "identifiers",
+      "source_program": "CUSTOMERMENU",
+      "source_copybook": "",
+      "source_line": 2063,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 1954,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "customermenu",
+          "line": 2063,
+          "statement": "FETCH BCURS1 INTO :CUSTOMER-ORGNO"
+        },
+        {
+          "program": "customermenu",
+          "line": 1954,
+          "statement": "DISPLAY 'Organisationsnummer: ' CUSTOMER-ORGNO"
+        }
+      ],
+      "evidence": "The customer's organization number is fetched from the database and displayed.",
+      "analysed_program": "CUSTOMERMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-NAME",
+      "pii_category": "names",
+      "source_program": "CUSTOMERMENU",
+      "source_copybook": "",
+      "source_line": 2063,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 1953,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "customermenu",
+          "line": 2063,
+          "statement": "FETCH BCURS1 INTO :CUSTOMER-NAME"
+        },
+        {
+          "program": "customermenu",
+          "line": 1953,
+          "statement": "DISPLAY 'Namn: ' CUSTOMER-NAME"
+        }
+      ],
+      "evidence": "The customer name is fetched from the database and displayed.",
+      "analysed_program": "CUSTOMERMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-ORGNO",
+      "pii_category": "identifiers",
+      "source_program": "CUSTOMERMENU",
+      "source_copybook": "",
+      "source_line": 2063,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 1954,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "customermenu",
+          "line": 2063,
+          "statement": "FETCH BCURS1 INTO :CUSTOMER-ORGNO"
+        },
+        {
+          "program": "customermenu",
+          "line": 1954,
+          "statement": "DISPLAY 'Organisationsnummer: ' CUSTOMER-ORGNO"
+        }
+      ],
+      "evidence": "The customer's organization number is fetched from the database and displayed.",
+      "analysed_program": "CUSTOMERMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-NAME",
+      "pii_category": "names",
+      "source_program": "CUSTOMERMENU",
+      "source_copybook": "",
+      "source_line": 2063,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 1953,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "customermenu",
+          "line": 2063,
+          "statement": "FETCH BCURS1 INTO :CUSTOMER-NAME"
+        },
+        {
+          "program": "customermenu",
+          "line": 1953,
+          "statement": "DISPLAY 'Namn: ' CUSTOMER-NAME"
+        }
+      ],
+      "evidence": "The customer name is fetched from the database and displayed.",
+      "analysed_program": "CUSTOMERMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-ORGNO",
+      "pii_category": "identifiers",
+      "source_program": "CUSTOMERMENU",
+      "source_copybook": "",
+      "source_line": 2063,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 1954,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "customermenu",
+          "line": 2063,
+          "statement": "FETCH BCURS1 INTO :CUSTOMER-ORGNO"
+        },
+        {
+          "program": "customermenu",
+          "line": 1954,
+          "statement": "DISPLAY 'Organisationsnummer: ' CUSTOMER-ORGNO"
+        }
+      ],
+      "evidence": "The customer's organization number is fetched from the database and displayed.",
+      "analysed_program": "CUSTOMERMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-NAME",
+      "pii_category": "names",
+      "source_program": "CUSTOMERMENU",
+      "source_copybook": "",
+      "source_line": 2063,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 1953,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "customermenu",
+          "line": 2063,
+          "statement": "FETCH BCURS1 INTO :CUSTOMER-NAME"
+        },
+        {
+          "program": "customermenu",
+          "line": 1953,
+          "statement": "DISPLAY 'Namn: ' CUSTOMER-NAME"
+        }
+      ],
+      "evidence": "The customer name is fetched from the database and displayed.",
+      "analysed_program": "CUSTOMERMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-ORGNO",
+      "pii_category": "identifiers",
+      "source_program": "CUSTOMERMENU",
+      "source_copybook": "",
+      "source_line": 2063,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 1954,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "customermenu",
+          "line": 2063,
+          "statement": "FETCH BCURS1 INTO :CUSTOMER-ORGNO"
+        },
+        {
+          "program": "customermenu",
+          "line": 1954,
+          "statement": "DISPLAY 'Organisationsnummer: ' CUSTOMER-ORGNO"
+        }
+      ],
+      "evidence": "The customer's organization number is fetched from the database and displayed.",
+      "analysed_program": "CUSTOMERMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-NAME",
+      "pii_category": "names",
+      "source_program": "CUSTOMERMENU",
+      "source_copybook": "",
+      "source_line": 2063,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 1953,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "customermenu",
+          "line": 2063,
+          "statement": "FETCH BCURS1 INTO :CUSTOMER-NAME"
+        },
+        {
+          "program": "customermenu",
+          "line": 1953,
+          "statement": "DISPLAY 'Namn: ' CUSTOMER-NAME"
+        }
+      ],
+      "evidence": "The customer name is fetched from the database and displayed.",
+      "analysed_program": "CUSTOMERMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-ORGNO",
+      "pii_category": "identifiers",
+      "source_program": "CUSTOMERMENU",
+      "source_copybook": "",
+      "source_line": 2063,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 1954,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "customermenu",
+          "line": 2063,
+          "statement": "FETCH BCURS1 INTO :CUSTOMER-ORGNO"
+        },
+        {
+          "program": "customermenu",
+          "line": 1954,
+          "statement": "DISPLAY 'Organisationsnummer: ' CUSTOMER-ORGNO"
+        }
+      ],
+      "evidence": "The customer's organization number is fetched from the database and displayed.",
+      "analysed_program": "CUSTOMERMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-NAME",
+      "pii_category": "names",
+      "source_program": "CUSTOMERMENU",
+      "source_copybook": "",
+      "source_line": 2063,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 1953,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "customermenu",
+          "line": 2063,
+          "statement": "FETCH BCURS1 INTO :CUSTOMER-NAME"
+        },
+        {
+          "program": "customermenu",
+          "line": 1953,
+          "statement": "DISPLAY 'Namn: ' CUSTOMER-NAME"
+        }
+      ],
+      "evidence": "The customer name is fetched from the database and displayed.",
+      "analysed_program": "CUSTOMERMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-ORGNO",
+      "pii_category": "identifiers",
+      "source_program": "CUSTOMERMENU",
+      "source_copybook": "",
+      "source_line": 2063,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 1954,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "customermenu",
+          "line": 2063,
+          "statement": "FETCH BCURS1 INTO :CUSTOMER-ORGNO"
+        },
+        {
+          "program": "customermenu",
+          "line": 1954,
+          "statement": "DISPLAY 'Organisationsnummer: ' CUSTOMER-ORGNO"
+        }
+      ],
+      "evidence": "The customer's organization number is fetched from the database and displayed.",
+      "analysed_program": "CUSTOMERMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-NAME",
+      "pii_category": "names",
+      "source_program": "CUSTOMERMENU",
+      "source_copybook": "",
+      "source_line": 2063,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 1953,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "customermenu",
+          "line": 2063,
+          "statement": "FETCH BCURS1 INTO :CUSTOMER-NAME"
+        },
+        {
+          "program": "customermenu",
+          "line": 1953,
+          "statement": "DISPLAY 'Namn: ' CUSTOMER-NAME"
+        }
+      ],
+      "evidence": "The customer name is fetched from the database and displayed.",
+      "analysed_program": "CUSTOMERMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-ORGNO",
+      "pii_category": "identifiers",
+      "source_program": "CUSTOMERMENU",
+      "source_copybook": "",
+      "source_line": 2063,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 1954,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "customermenu",
+          "line": 2063,
+          "statement": "FETCH BCURS1 INTO :CUSTOMER-ORGNO"
+        },
+        {
+          "program": "customermenu",
+          "line": 1954,
+          "statement": "DISPLAY 'Organisationsnummer: ' CUSTOMER-ORGNO"
+        }
+      ],
+      "evidence": "The customer's organization number is fetched from the database and displayed.",
+      "analysed_program": "CUSTOMERMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-NAME",
+      "pii_category": "names",
+      "source_program": "CUSTOMERMENU",
+      "source_copybook": "",
+      "source_line": 2063,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 1953,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "customermenu",
+          "line": 2063,
+          "statement": "FETCH BCURS1 INTO :CUSTOMER-NAME"
+        },
+        {
+          "program": "customermenu",
+          "line": 1953,
+          "statement": "DISPLAY 'Namn: ' CUSTOMER-NAME"
+        }
+      ],
+      "evidence": "The customer name is fetched from the database and displayed.",
+      "analysed_program": "CUSTOMERMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-ORGNO",
+      "pii_category": "identifiers",
+      "source_program": "CUSTOMERMENU",
+      "source_copybook": "",
+      "source_line": 2063,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 1954,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "customermenu",
+          "line": 2063,
+          "statement": "FETCH BCURS1 INTO :CUSTOMER-ORGNO"
+        },
+        {
+          "program": "customermenu",
+          "line": 1954,
+          "statement": "DISPLAY 'Organisationsnummer: ' CUSTOMER-ORGNO"
+        }
+      ],
+      "evidence": "The customer's organization number is fetched from the database and displayed.",
+      "analysed_program": "CUSTOMERMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-NAME",
+      "pii_category": "names",
+      "source_program": "CUSTOMERMENU",
+      "source_copybook": "",
+      "source_line": 2063,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 1953,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "customermenu",
+          "line": 2063,
+          "statement": "FETCH BCURS1 INTO :CUSTOMER-NAME"
+        },
+        {
+          "program": "customermenu",
+          "line": 1953,
+          "statement": "DISPLAY 'Namn: ' CUSTOMER-NAME"
+        }
+      ],
+      "evidence": "The customer name is fetched from the database and displayed.",
+      "analysed_program": "CUSTOMERMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-ORGNO",
+      "pii_category": "identifiers",
+      "source_program": "CUSTOMERMENU",
+      "source_copybook": "",
+      "source_line": 2063,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 1954,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "customermenu",
+          "line": 2063,
+          "statement": "FETCH BCURS1 INTO :CUSTOMER-ORGNO"
+        },
+        {
+          "program": "customermenu",
+          "line": 1954,
+          "statement": "DISPLAY 'Organisationsnummer: ' CUSTOMER-ORGNO"
+        }
+      ],
+      "evidence": "The customer's organization number is fetched from the database and displayed.",
+      "analysed_program": "CUSTOMERMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-NAME",
+      "pii_category": "names",
+      "source_program": "CUSTOMERMENU",
+      "source_copybook": "",
+      "source_line": 2063,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 1953,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "customermenu",
+          "line": 2063,
+          "statement": "FETCH BCURS1 INTO :CUSTOMER-NAME"
+        },
+        {
+          "program": "customermenu",
+          "line": 1953,
+          "statement": "DISPLAY 'Namn: ' CUSTOMER-NAME"
+        }
+      ],
+      "evidence": "The customer name is fetched from the database and displayed.",
+      "analysed_program": "CUSTOMERMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-ORGNO",
+      "pii_category": "identifiers",
+      "source_program": "CUSTOMERMENU",
+      "source_copybook": "",
+      "source_line": 2063,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 1954,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "customermenu",
+          "line": 2063,
+          "statement": "FETCH BCURS1 INTO :CUSTOMER-ORGNO"
+        },
+        {
+          "program": "customermenu",
+          "line": 1954,
+          "statement": "DISPLAY 'Organisationsnummer: ' CUSTOMER-ORGNO"
+        }
+      ],
+      "evidence": "The customer's organization number is fetched from the database and displayed.",
+      "analysed_program": "CUSTOMERMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-NAME",
+      "pii_category": "names",
+      "source_program": "CUSTOMERMENU",
+      "source_copybook": "",
+      "source_line": 2063,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 1953,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "customermenu",
+          "line": 2063,
+          "statement": "FETCH BCURS1 INTO :CUSTOMER-NAME"
+        },
+        {
+          "program": "customermenu",
+          "line": 1953,
+          "statement": "DISPLAY 'Namn: ' CUSTOMER-NAME"
+        }
+      ],
+      "evidence": "The customer name is fetched from the database and displayed.",
+      "analysed_program": "CUSTOMERMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-ORGNO",
+      "pii_category": "identifiers",
+      "source_program": "CUSTOMERMENU",
+      "source_copybook": "",
+      "source_line": 2063,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 1954,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "customermenu",
+          "line": 2063,
+          "statement": "FETCH BCURS1 INTO :CUSTOMER-ORGNO"
+        },
+        {
+          "program": "customermenu",
+          "line": 1954,
+          "statement": "DISPLAY 'Organisationsnummer: ' CUSTOMER-ORGNO"
+        }
+      ],
+      "evidence": "The customer's organization number is fetched from the database and displayed.",
+      "analysed_program": "CUSTOMERMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-NAME",
+      "pii_category": "names",
+      "source_program": "CUSTOMERMENU",
+      "source_copybook": "",
+      "source_line": 2063,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 1953,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "customermenu",
+          "line": 2063,
+          "statement": "FETCH BCURS1 INTO :CUSTOMER-NAME"
+        },
+        {
+          "program": "customermenu",
+          "line": 1953,
+          "statement": "DISPLAY 'Namn: ' CUSTOMER-NAME"
+        }
+      ],
+      "evidence": "The customer name is fetched from the database and displayed.",
+      "analysed_program": "CUSTOMERMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-ORGNO",
+      "pii_category": "identifiers",
+      "source_program": "CUSTOMERMENU",
+      "source_copybook": "",
+      "source_line": 2063,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 1954,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "customermenu",
+          "line": 2063,
+          "statement": "FETCH BCURS1 INTO :CUSTOMER-ORGNO"
+        },
+        {
+          "program": "customermenu",
+          "line": 1954,
+          "statement": "DISPLAY 'Organisationsnummer: ' CUSTOMER-ORGNO"
+        }
+      ],
+      "evidence": "The customer's organization number is fetched from the database and displayed.",
+      "analysed_program": "CUSTOMERMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-NAME",
+      "pii_category": "names",
+      "source_program": "CUSTOMERMENU",
+      "source_copybook": "",
+      "source_line": 2063,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 1953,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "customermenu",
+          "line": 2063,
+          "statement": "FETCH BCURS1 INTO :CUSTOMER-NAME"
+        },
+        {
+          "program": "customermenu",
+          "line": 1953,
+          "statement": "DISPLAY 'Namn: ' CUSTOMER-NAME"
+        }
+      ],
+      "evidence": "The customer name is fetched from the database and displayed.",
+      "analysed_program": "CUSTOMERMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-ORGNO",
+      "pii_category": "identifiers",
+      "source_program": "CUSTOMERMENU",
+      "source_copybook": "",
+      "source_line": 2063,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 1954,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "customermenu",
+          "line": 2063,
+          "statement": "FETCH BCURS1 INTO :CUSTOMER-ORGNO"
+        },
+        {
+          "program": "customermenu",
+          "line": 1954,
+          "statement": "DISPLAY 'Organisationsnummer: ' CUSTOMER-ORGNO"
+        }
+      ],
+      "evidence": "The customer's organization number is fetched from the database and displayed.",
+      "analysed_program": "CUSTOMERMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-NAME",
+      "pii_category": "names",
+      "source_program": "CUSTOMERMENU",
+      "source_copybook": "",
+      "source_line": 2063,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 1953,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "customermenu",
+          "line": 2063,
+          "statement": "FETCH BCURS1 INTO :CUSTOMER-NAME"
+        },
+        {
+          "program": "customermenu",
+          "line": 1953,
+          "statement": "DISPLAY 'Namn: ' CUSTOMER-NAME"
+        }
+      ],
+      "evidence": "The customer name is fetched from the database and displayed.",
+      "analysed_program": "CUSTOMERMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-ORGNO",
+      "pii_category": "identifiers",
+      "source_program": "CUSTOMERMENU",
+      "source_copybook": "",
+      "source_line": 2063,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 1954,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "customermenu",
+          "line": 2063,
+          "statement": "FETCH BCURS1 INTO :CUSTOMER-ORGNO"
+        },
+        {
+          "program": "customermenu",
+          "line": 1954,
+          "statement": "DISPLAY 'Organisationsnummer: ' CUSTOMER-ORGNO"
+        }
+      ],
+      "evidence": "The customer's organization number is fetched from the database and displayed.",
+      "analysed_program": "CUSTOMERMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-NAME",
+      "pii_category": "names",
+      "source_program": "CUSTOMERMENU",
+      "source_copybook": "",
+      "source_line": 2063,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 1953,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "customermenu",
+          "line": 2063,
+          "statement": "FETCH BCURS1 INTO :CUSTOMER-NAME"
+        },
+        {
+          "program": "customermenu",
+          "line": 1953,
+          "statement": "DISPLAY 'Namn: ' CUSTOMER-NAME"
+        }
+      ],
+      "evidence": "The customer name is fetched from the database and displayed.",
+      "analysed_program": "CUSTOMERMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-ORGNO",
+      "pii_category": "identifiers",
+      "source_program": "CUSTOMERMENU",
+      "source_copybook": "",
+      "source_line": 2063,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 1954,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "customermenu",
+          "line": 2063,
+          "statement": "FETCH BCURS1 INTO :CUSTOMER-ORGNO"
+        },
+        {
+          "program": "customermenu",
+          "line": 1954,
+          "statement": "DISPLAY 'Organisationsnummer: ' CUSTOMER-ORGNO"
+        }
+      ],
+      "evidence": "The customer's organization number is fetched from the database and displayed.",
+      "analysed_program": "CUSTOMERMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-NAME",
+      "pii_category": "names",
+      "source_program": "CUSTOMERMENU",
+      "source_copybook": "",
+      "source_line": 2063,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 1953,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "customermenu",
+          "line": 2063,
+          "statement": "FETCH BCURS1 INTO :CUSTOMER-NAME"
+        },
+        {
+          "program": "customermenu",
+          "line": 1953,
+          "statement": "DISPLAY 'Namn: ' CUSTOMER-NAME"
+        }
+      ],
+      "evidence": "The customer name is fetched from the database and displayed.",
+      "analysed_program": "CUSTOMERMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-ORGNO",
+      "pii_category": "identifiers",
+      "source_program": "CUSTOMERMENU",
+      "source_copybook": "",
+      "source_line": 2063,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 1954,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "customermenu",
+          "line": 2063,
+          "statement": "FETCH BCURS1 INTO :CUSTOMER-ORGNO"
+        },
+        {
+          "program": "customermenu",
+          "line": 1954,
+          "statement": "DISPLAY 'Organisationsnummer: ' CUSTOMER-ORGNO"
+        }
+      ],
+      "evidence": "The customer's organization number is fetched from the database and displayed.",
+      "analysed_program": "CUSTOMERMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-NAME",
+      "pii_category": "names",
+      "source_program": "CUSTOMERMENU",
+      "source_copybook": "",
+      "source_line": 2063,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 1953,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "customermenu",
+          "line": 2063,
+          "statement": "FETCH BCURS1 INTO :CUSTOMER-NAME"
+        },
+        {
+          "program": "customermenu",
+          "line": 1953,
+          "statement": "DISPLAY 'Namn: ' CUSTOMER-NAME"
+        }
+      ],
+      "evidence": "The customer name is fetched from the database and displayed.",
+      "analysed_program": "CUSTOMERMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-ORGNO",
+      "pii_category": "identifiers",
+      "source_program": "CUSTOMERMENU",
+      "source_copybook": "",
+      "source_line": 2063,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 1954,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "customermenu",
+          "line": 2063,
+          "statement": "FETCH BCURS1 INTO :CUSTOMER-ORGNO"
+        },
+        {
+          "program": "customermenu",
+          "line": 1954,
+          "statement": "DISPLAY 'Organisationsnummer: ' CUSTOMER-ORGNO"
+        }
+      ],
+      "evidence": "The customer's organization number is fetched from the database and displayed.",
+      "analysed_program": "CUSTOMERMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-NAME",
+      "pii_category": "names",
+      "source_program": "CUSTOMERMENU",
+      "source_copybook": "",
+      "source_line": 2063,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 1953,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "customermenu",
+          "line": 2063,
+          "statement": "FETCH BCURS1 INTO :CUSTOMER-NAME"
+        },
+        {
+          "program": "customermenu",
+          "line": 1953,
+          "statement": "DISPLAY 'Namn: ' CUSTOMER-NAME"
+        }
+      ],
+      "evidence": "The customer name is fetched from the database and displayed.",
+      "analysed_program": "CUSTOMERMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-ORGNO",
+      "pii_category": "identifiers",
+      "source_program": "CUSTOMERMENU",
+      "source_copybook": "",
+      "source_line": 2063,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 1954,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "customermenu",
+          "line": 2063,
+          "statement": "FETCH BCURS1 INTO :CUSTOMER-ORGNO"
+        },
+        {
+          "program": "customermenu",
+          "line": 1954,
+          "statement": "DISPLAY 'Organisationsnummer: ' CUSTOMER-ORGNO"
+        }
+      ],
+      "evidence": "The customer's organization number is fetched from the database and displayed.",
+      "analysed_program": "CUSTOMERMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-NAME",
+      "pii_category": "names",
+      "source_program": "CUSTOMERMENU",
+      "source_copybook": "",
+      "source_line": 2063,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 1953,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "customermenu",
+          "line": 2063,
+          "statement": "FETCH BCURS1 INTO :CUSTOMER-NAME"
+        },
+        {
+          "program": "customermenu",
+          "line": 1953,
+          "statement": "DISPLAY 'Namn: ' CUSTOMER-NAME"
+        }
+      ],
+      "evidence": "The customer name is fetched from the database and displayed.",
+      "analysed_program": "CUSTOMERMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-ORGNO",
+      "pii_category": "identifiers",
+      "source_program": "CUSTOMERMENU",
+      "source_copybook": "",
+      "source_line": 2063,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 1954,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "customermenu",
+          "line": 2063,
+          "statement": "FETCH BCURS1 INTO :CUSTOMER-ORGNO"
+        },
+        {
+          "program": "customermenu",
+          "line": 1954,
+          "statement": "DISPLAY 'Organisationsnummer: ' CUSTOMER-ORGNO"
+        }
+      ],
+      "evidence": "The customer's organization number is fetched from the database and displayed.",
+      "analysed_program": "CUSTOMERMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "CUSTOMER-NAME",
+      "pii_category": "names",
+      "source_program": "CUSTOMERMENU",
+      "source_copybook": "",
+      "source_line": 2063,
+      "sink_program": "CUSTOMERMENU",
+      "sink_line": 1953,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "customermenu",
+          "line": 2063,
+          "statement": "FETCH BCURS1 INTO :CUSTOMER-NAME"
+        },
+        {
+          "program": "customermenu",
+          "line": 1953,
+          "statement": "DISPLAY 'Namn: ' CUSTOMER-NAME"
+        }
+      ],
+      "evidence": "The customer name is fetched from the database and displayed.",
+      "analysed_program": "CUSTOMERMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wc-artno",
+      "pii_category": "identifiers",
+      "source_program": "SERVICEMENU",
+      "source_copybook": "",
+      "source_line": 443,
+      "sink_program": "SERVICEMENU",
+      "sink_line": 485,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "servicemenu",
+          "line": 443,
+          "statement": "ACCEPT w9-srv-id"
+        },
+        {
+          "program": "servicemenu",
+          "line": 446,
+          "statement": "EXEC SQL SELECT DISTINCT S.ARTNO, S.DESCRIPTION, S.CHARGE INTO :wc-artno, :wc-description, :w9-charge FROM TUTORIAL.SRV S WHERE S.SRV_ID = :w9-srv-id END-EXEC"
+        }
+      ],
+      "evidence": "The article number (wc-artno) is accepted from the user and then used in a SQL SELECT statement to fetch data from the database.",
+      "analysed_program": "SERVICEMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wc-description",
+      "pii_category": "identifiers",
+      "source_program": "SERVICEMENU",
+      "source_copybook": "",
+      "source_line": 443,
+      "sink_program": "SERVICEMENU",
+      "sink_line": 485,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "servicemenu",
+          "line": 443,
+          "statement": "ACCEPT w9-srv-id"
+        },
+        {
+          "program": "servicemenu",
+          "line": 446,
+          "statement": "EXEC SQL SELECT DISTINCT S.ARTNO, S.DESCRIPTION, S.CHARGE INTO :wc-artno, :wc-description, :w9-charge FROM TUTORIAL.SRV S WHERE S.SRV_ID = :w9-srv-id END-EXEC"
+        }
+      ],
+      "evidence": "The description (wc-description) is accepted from the user and then used in a SQL SELECT statement to fetch data from the database.",
+      "analysed_program": "SERVICEMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "w9-charge",
+      "pii_category": "financial_data",
+      "source_program": "SERVICEMENU",
+      "source_copybook": "",
+      "source_line": 443,
+      "sink_program": "SERVICEMENU",
+      "sink_line": 485,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "servicemenu",
+          "line": 443,
+          "statement": "ACCEPT w9-srv-id"
+        },
+        {
+          "program": "servicemenu",
+          "line": 446,
+          "statement": "EXEC SQL SELECT DISTINCT S.ARTNO, S.DESCRIPTION, S.CHARGE INTO :wc-artno, :wc-description, :w9-charge FROM TUTORIAL.SRV S WHERE S.SRV_ID = :w9-srv-id END-EXEC"
+        }
+      ],
+      "evidence": "The charge (w9-charge) is accepted from the user and then used in a SQL SELECT statement to fetch data from the database.",
+      "analysed_program": "SERVICEMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wc-artno",
+      "pii_category": "identifiers",
+      "source_program": "SERVICEMENU",
+      "source_copybook": "",
+      "source_line": 172,
+      "sink_program": "SERVICEMENU",
+      "sink_line": 177,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "servicemenu",
+          "line": 172,
+          "statement": "ACCEPT wc-artno(1:10)"
+        },
+        {
+          "program": "servicemenu",
+          "line": 177,
+          "statement": "SET ARTNO = :wc-artno WHERE SRV_ID = :w9-srv-id"
+        }
+      ],
+      "evidence": "The article number (wc-artno) is accepted from the user and then used in a SQL UPDATE statement to update data in the database.",
+      "analysed_program": "SERVICEMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wc-description",
+      "pii_category": "identifiers",
+      "source_program": "SERVICEMENU",
+      "source_copybook": "",
+      "source_line": 209,
+      "sink_program": "SERVICEMENU",
+      "sink_line": 214,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "servicemenu",
+          "line": 209,
+          "statement": "ACCEPT wc-description(1:40)"
+        },
+        {
+          "program": "servicemenu",
+          "line": 214,
+          "statement": "SET DESCRIPTION = :wc-description WHERE SRV_ID = :w9-srv-id"
+        }
+      ],
+      "evidence": "The description (wc-description) is accepted from the user and then used in a SQL UPDATE statement to update data in the database.",
+      "analysed_program": "SERVICEMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "w9-charge",
+      "pii_category": "financial_data",
+      "source_program": "SERVICEMENU",
+      "source_copybook": "",
+      "source_line": 249,
+      "sink_program": "SERVICEMENU",
+      "sink_line": 257,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "servicemenu",
+          "line": 249,
+          "statement": "ACCEPT w9-charge"
+        },
+        {
+          "program": "servicemenu",
+          "line": 257,
+          "statement": "SET CHARGE = :w9-charge WHERE SRV_ID = :w9-srv-id"
+        }
+      ],
+      "evidence": "The charge (w9-charge) is accepted from the user and then used in a SQL UPDATE statement to update data in the database.",
+      "analysed_program": "SERVICEMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wc-artno",
+      "pii_category": "identifiers",
+      "source_program": "SERVICEMENU",
+      "source_copybook": "",
+      "source_line": 291,
+      "sink_program": "SERVICEMENU",
+      "sink_line": 355,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "servicemenu",
+          "line": 291,
+          "statement": "ACCEPT wc-artno(1:10)"
+        },
+        {
+          "program": "servicemenu",
+          "line": 355,
+          "statement": "VALUES (:w9-srv-id, :wc-artno, :wc-description, :w9-charge, :wc-srv-type)"
+        }
+      ],
+      "evidence": "The article number (wc-artno) is accepted from the user and then used in a SQL INSERT statement to add data to the database.",
+      "analysed_program": "SERVICEMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wc-description",
+      "pii_category": "identifiers",
+      "source_program": "SERVICEMENU",
+      "source_copybook": "",
+      "source_line": 311,
+      "sink_program": "SERVICEMENU",
+      "sink_line": 355,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "servicemenu",
+          "line": 311,
+          "statement": "ACCEPT wc-description(1:40)"
+        },
+        {
+          "program": "servicemenu",
+          "line": 355,
+          "statement": "VALUES (:w9-srv-id, :wc-artno, :wc-description, :w9-charge, :wc-srv-type)"
+        }
+      ],
+      "evidence": "The description (wc-description) is accepted from the user and then used in a SQL INSERT statement to add data to the database.",
+      "analysed_program": "SERVICEMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "w9-charge",
+      "pii_category": "financial_data",
+      "source_program": "SERVICEMENU",
+      "source_copybook": "",
+      "source_line": 316,
+      "sink_program": "SERVICEMENU",
+      "sink_line": 355,
+      "sink_kind": "database",
+      "sink_kind_raw": "database",
+      "flow_path": [
+        {
+          "program": "servicemenu",
+          "line": 316,
+          "statement": "ACCEPT w9-charge"
+        },
+        {
+          "program": "servicemenu",
+          "line": 355,
+          "statement": "VALUES (:w9-srv-id, :wc-artno, :wc-description, :w9-charge, :wc-srv-type)"
+        }
+      ],
+      "evidence": "The charge (w9-charge) is accepted from the user and then used in a SQL INSERT statement to add data to the database.",
+      "analysed_program": "SERVICEMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wc-artno",
+      "pii_category": "identifiers",
+      "source_program": "SERVICEMENU",
+      "source_copybook": "",
+      "source_line": 443,
+      "sink_program": "SERVICEMENU",
+      "sink_line": 491,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "servicemenu",
+          "line": 443,
+          "statement": "ACCEPT w9-srv-id"
+        },
+        {
+          "program": "servicemenu",
+          "line": 446,
+          "statement": "EXEC SQL SELECT DISTINCT S.ARTNO, S.DESCRIPTION, S.CHARGE INTO :wc-artno, :wc-description, :w9-charge FROM TUTORIAL.SRV S WHERE S.SRV_ID = :w9-srv-id END-EXEC"
+        },
+        {
+          "program": "servicemenu",
+          "line": 491,
+          "statement": "DISPLAY we-srv-id '|' SRV-ARTNO '|' SRV-DESCRIPTION '|' we-charge"
+        }
+      ],
+      "evidence": "The article number (wc-artno) is accepted from the user, fetched from the database, and then displayed in the program.",
+      "analysed_program": "SERVICEMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wc-description",
+      "pii_category": "identifiers",
+      "source_program": "SERVICEMENU",
+      "source_copybook": "",
+      "source_line": 443,
+      "sink_program": "SERVICEMENU",
+      "sink_line": 491,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "servicemenu",
+          "line": 443,
+          "statement": "ACCEPT w9-srv-id"
+        },
+        {
+          "program": "servicemenu",
+          "line": 446,
+          "statement": "EXEC SQL SELECT DISTINCT S.ARTNO, S.DESCRIPTION, S.CHARGE INTO :wc-artno, :wc-description, :w9-charge FROM TUTORIAL.SRV S WHERE S.SRV_ID = :w9-srv-id END-EXEC"
+        },
+        {
+          "program": "servicemenu",
+          "line": 491,
+          "statement": "DISPLAY we-srv-id '|' SRV-ARTNO '|' SRV-DESCRIPTION '|' we-charge"
+        }
+      ],
+      "evidence": "The description (wc-description) is accepted from the user, fetched from the database, and then displayed in the program.",
+      "analysed_program": "SERVICEMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "w9-charge",
+      "pii_category": "financial_data",
+      "source_program": "SERVICEMENU",
+      "source_copybook": "",
+      "source_line": 443,
+      "sink_program": "SERVICEMENU",
+      "sink_line": 491,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "servicemenu",
+          "line": 443,
+          "statement": "ACCEPT w9-srv-id"
+        },
+        {
+          "program": "servicemenu",
+          "line": 446,
+          "statement": "EXEC SQL SELECT DISTINCT S.ARTNO, S.DESCRIPTION, S.CHARGE INTO :wc-artno, :wc-description, :w9-charge FROM TUTORIAL.SRV S WHERE S.SRV_ID = :w9-srv-id END-EXEC"
+        },
+        {
+          "program": "servicemenu",
+          "line": 491,
+          "statement": "DISPLAY we-srv-id '|' SRV-ARTNO '|' SRV-DESCRIPTION '|' we-charge"
+        }
+      ],
+      "evidence": "The charge (w9-charge) is accepted from the user, fetched from the database, and then displayed in the program.",
+      "analysed_program": "SERVICEMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wc-artno",
+      "pii_category": "identifiers",
+      "source_program": "SERVICEMENU",
+      "source_copybook": "",
+      "source_line": 172,
+      "sink_program": "SERVICEMENU",
+      "sink_line": 181,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "servicemenu",
+          "line": 172,
+          "statement": "ACCEPT wc-artno(1:10)"
+        },
+        {
+          "program": "servicemenu",
+          "line": 181,
+          "statement": "DISPLAY 'Artikelnumret har uppdaterats!'"
+        }
+      ],
+      "evidence": "The article number (wc-artno) is accepted from the user and then used in a SQL UPDATE statement. If successful, a confirmation message is displayed.",
+      "analysed_program": "SERVICEMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wc-description",
+      "pii_category": "identifiers",
+      "source_program": "SERVICEMENU",
+      "source_copybook": "",
+      "source_line": 209,
+      "sink_program": "SERVICEMENU",
+      "sink_line": 218,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "servicemenu",
+          "line": 209,
+          "statement": "ACCEPT wc-description(1:40)"
+        },
+        {
+          "program": "servicemenu",
+          "line": 218,
+          "statement": "DISPLAY 'Beskrivningen har uppdaterats!'"
+        }
+      ],
+      "evidence": "The description (wc-description) is accepted from the user and then used in a SQL UPDATE statement. If successful, a confirmation message is displayed.",
+      "analysed_program": "SERVICEMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "w9-charge",
+      "pii_category": "financial_data",
+      "source_program": "SERVICEMENU",
+      "source_copybook": "",
+      "source_line": 249,
+      "sink_program": "SERVICEMENU",
+      "sink_line": 261,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "servicemenu",
+          "line": 249,
+          "statement": "ACCEPT w9-charge"
+        },
+        {
+          "program": "servicemenu",
+          "line": 261,
+          "statement": "DISPLAY 'Produktavgiften har uppdaterats!'"
+        }
+      ],
+      "evidence": "The charge (w9-charge) is accepted from the user and then used in a SQL UPDATE statement. If successful, a confirmation message is displayed.",
+      "analysed_program": "SERVICEMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wc-artno",
+      "pii_category": "identifiers",
+      "source_program": "SERVICEMENU",
+      "source_copybook": "",
+      "source_line": 291,
+      "sink_program": "SERVICEMENU",
+      "sink_line": 371,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "servicemenu",
+          "line": 291,
+          "statement": "ACCEPT wc-artno(1:10)"
+        },
+        {
+          "program": "servicemenu",
+          "line": 371,
+          "statement": "DISPLAY we-sqlrows ' rad har lagts till'"
+        }
+      ],
+      "evidence": "The article number (wc-artno) is accepted from the user and then used in a SQL INSERT statement. If successful, a confirmation message is displayed.",
+      "analysed_program": "SERVICEMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wc-description",
+      "pii_category": "identifiers",
+      "source_program": "SERVICEMENU",
+      "source_copybook": "",
+      "source_line": 311,
+      "sink_program": "SERVICEMENU",
+      "sink_line": 371,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "servicemenu",
+          "line": 311,
+          "statement": "ACCEPT wc-description(1:40)"
+        },
+        {
+          "program": "servicemenu",
+          "line": 371,
+          "statement": "DISPLAY we-sqlrows ' rad har lagts till'"
+        }
+      ],
+      "evidence": "The description (wc-description) is accepted from the user and then used in a SQL INSERT statement. If successful, a confirmation message is displayed.",
+      "analysed_program": "SERVICEMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "w9-charge",
+      "pii_category": "financial_data",
+      "source_program": "SERVICEMENU",
+      "source_copybook": "",
+      "source_line": 316,
+      "sink_program": "SERVICEMENU",
+      "sink_line": 371,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "servicemenu",
+          "line": 316,
+          "statement": "ACCEPT w9-charge"
+        },
+        {
+          "program": "servicemenu",
+          "line": 371,
+          "statement": "DISPLAY we-sqlrows ' rad har lagts till'"
+        }
+      ],
+      "evidence": "The charge (w9-charge) is accepted from the user and then used in a SQL INSERT statement. If successful, a confirmation message is displayed.",
+      "analysed_program": "SERVICEMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wc-artno",
+      "pii_category": "identifiers",
+      "source_program": "SERVICEMENU",
+      "source_copybook": "",
+      "source_line": 443,
+      "sink_program": "SERVICEMENU",
+      "sink_line": 394,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "servicemenu",
+          "line": 443,
+          "statement": "ACCEPT w9-srv-id"
+        },
+        {
+          "program": "servicemenu",
+          "line": 446,
+          "statement": "EXEC SQL SELECT DISTINCT S.ARTNO, S.DESCRIPTION, S.CHARGE INTO :wc-artno, :wc-description, :w9-charge FROM TUTORIAL.SRV S WHERE S.SRV_ID = :w9-srv-id END-EXEC"
+        },
+        {
+          "program": "servicemenu",
+          "line": 394,
+          "statement": "DISPLAY 'Artikel nummer: ' wc-artno"
+        }
+      ],
+      "evidence": "The article number (wc-artno) is accepted from the user, fetched from the database, and then displayed in the program.",
+      "analysed_program": "SERVICEMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wc-description",
+      "pii_category": "identifiers",
+      "source_program": "SERVICEMENU",
+      "source_copybook": "",
+      "source_line": 443,
+      "sink_program": "SERVICEMENU",
+      "sink_line": 395,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "servicemenu",
+          "line": 443,
+          "statement": "ACCEPT w9-srv-id"
+        },
+        {
+          "program": "servicemenu",
+          "line": 446,
+          "statement": "EXEC SQL SELECT DISTINCT S.ARTNO, S.DESCRIPTION, S.CHARGE INTO :wc-artno, :wc-description, :w9-charge FROM TUTORIAL.SRV S WHERE S.SRV_ID = :w9-srv-id END-EXEC"
+        },
+        {
+          "program": "servicemenu",
+          "line": 395,
+          "statement": "DISPLAY 'Beskrivning: ' wc-description"
+        }
+      ],
+      "evidence": "The description (wc-description) is accepted from the user, fetched from the database, and then displayed in the program.",
+      "analysed_program": "SERVICEMENU",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "lc-log-text",
+      "pii_category": "log_text",
+      "source_program": "SQLLOG",
+      "source_copybook": "",
+      "source_line": 59,
+      "sink_program": "SQLLOG",
+      "sink_line": 92,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "sqllog",
+          "line": 62,
+          "statement": "PROCEDURE DIVISION USING lc-log-text."
+        },
+        {
+          "program": "sqllog",
+          "line": 65,
+          "statement": "PERFORM A0100-append-msg-to-error-file"
+        },
+        {
+          "program": "sqllog",
+          "line": 92,
+          "statement": "MOVE lc-log-text TO fc-log-text"
+        }
+      ],
+      "evidence": "The lc-log-text field, which can contain personal data, is moved to fc-log-text and then written to the sqllogfile.",
+      "analysed_program": "SQLLOG",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wc-debtor-name",
+      "pii_category": "name",
+      "source_program": "SUBINV",
+      "source_copybook": "",
+      "source_line": 122,
+      "sink_program": "SUBINV",
+      "sink_line": 333,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "SUBINV",
+          "line": 122,
+          "statement": "05 wc-debtor-name pic x(30) value space."
+        },
+        {
+          "program": "SUBINV",
+          "line": 592,
+          "statement": "select name into :wc-debtor-name"
+        },
+        {
+          "program": "SUBINV",
+          "line": 333,
+          "statement": "display wc-debtor-name"
+        }
+      ],
+      "evidence": "The field wc-debtor-name, which holds the debtor's name, is fetched from the debtor table and then displayed.",
+      "analysed_program": "SUBINV",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wc-debtor-contact",
+      "pii_category": "contact_details",
+      "source_program": "SUBINV",
+      "source_copybook": "",
+      "source_line": 123,
+      "sink_program": "SUBINV",
+      "sink_line": 336,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "SUBINV",
+          "line": 123,
+          "statement": "05 wc-debtor-contact pic x(30) value space."
+        },
+        {
+          "program": "SUBINV",
+          "line": 593,
+          "statement": "select contact into :wc-debtor-contact"
+        },
+        {
+          "program": "SUBINV",
+          "line": 336,
+          "statement": "display 'Er ref.: ' wc-debtor-contact"
+        }
+      ],
+      "evidence": "The field wc-debtor-contact, which holds the debtor's contact details, is fetched from the debtor table and then displayed.",
+      "analysed_program": "SUBINV",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wc-debtor-street",
+      "pii_category": "address",
+      "source_program": "SUBINV",
+      "source_copybook": "",
+      "source_line": 124,
+      "sink_program": "SUBINV",
+      "sink_line": 339,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "SUBINV",
+          "line": 124,
+          "statement": "05 wc-debtor-street pic x(30) value space."
+        },
+        {
+          "program": "SUBINV",
+          "line": 594,
+          "statement": "select street into :wc-debtor-street"
+        },
+        {
+          "program": "SUBINV",
+          "line": 339,
+          "statement": "display wc-debtor-street"
+        }
+      ],
+      "evidence": "The field wc-debtor-street, which holds the debtor's street address, is fetched from the debtor table and then displayed.",
+      "analysed_program": "SUBINV",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wc-debtor-postnr",
+      "pii_category": "address",
+      "source_program": "SUBINV",
+      "source_copybook": "",
+      "source_line": 125,
+      "sink_program": "SUBINV",
+      "sink_line": 342,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "SUBINV",
+          "line": 125,
+          "statement": "05 wc-debtor-postnr pic x(5) value space."
+        },
+        {
+          "program": "SUBINV",
+          "line": 595,
+          "statement": "select postno into :wc-debtor-postnr"
+        },
+        {
+          "program": "SUBINV",
+          "line": 342,
+          "statement": "display wc-debtor-postnr with no advancing"
+        }
+      ],
+      "evidence": "The field wc-debtor-postnr, which holds the debtor's postal code, is fetched from the debtor table and then displayed.",
+      "analysed_program": "SUBINV",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wc-debtor-place",
+      "pii_category": "address",
+      "source_program": "SUBINV",
+      "source_copybook": "",
+      "source_line": 126,
+      "sink_program": "SUBINV",
+      "sink_line": 344,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "SUBINV",
+          "line": 126,
+          "statement": "05 wc-debtor-place pic x(30) value space."
+        },
+        {
+          "program": "SUBINV",
+          "line": 596,
+          "statement": "select place into :wc-debtor-place"
+        },
+        {
+          "program": "SUBINV",
+          "line": 344,
+          "statement": "display '  ' with no advancing display wc-debtor-place"
+        }
+      ],
+      "evidence": "The field wc-debtor-place, which holds the debtor's city or place, is fetched from the debtor table and then displayed.",
+      "analysed_program": "SUBINV",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "customer-name",
+      "pii_category": "name",
+      "source_program": "SUBINV",
+      "source_copybook": "",
+      "source_line": 405,
+      "sink_program": "SUBINV",
+      "sink_line": 495,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "SUBINV",
+          "line": 405,
+          "statement": "05 customer-name pic x(30) value space."
+        },
+        {
+          "program": "SUBINV",
+          "line": 398,
+          "statement": "select name into :customer-name"
+        },
+        {
+          "program": "SUBINV",
+          "line": 495,
+          "statement": "display customer-name"
+        }
+      ],
+      "evidence": "The field customer-name, which holds the customer's name, is fetched from the customer table and then displayed.",
+      "analysed_program": "SUBINV",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "customer-tel",
+      "pii_category": "contact_details",
+      "source_program": "SUBINV",
+      "source_copybook": "",
+      "source_line": 407,
+      "sink_program": "SUBINV",
+      "sink_line": 501,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "SUBINV",
+          "line": 407,
+          "statement": "05 customer-tel pic x(20) value space."
+        },
+        {
+          "program": "SUBINV",
+          "line": 400,
+          "statement": "select tel into :customer-tel"
+        },
+        {
+          "program": "SUBINV",
+          "line": 501,
+          "statement": "display 'Tel ' customer-tel"
+        }
+      ],
+      "evidence": "The field customer-tel, which holds the customer's telephone number, is fetched from the customer table and then displayed.",
+      "analysed_program": "SUBINV",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "customer-email",
+      "pii_category": "contact_details",
+      "source_program": "SUBINV",
+      "source_copybook": "",
+      "source_line": 408,
+      "sink_program": "SUBINV",
+      "sink_line": 508,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "SUBINV",
+          "line": 408,
+          "statement": "05 customer-email pic x(50) value space."
+        },
+        {
+          "program": "SUBINV",
+          "line": 401,
+          "statement": "select email into :customer-email"
+        },
+        {
+          "program": "SUBINV",
+          "line": 508,
+          "statement": "display customer-email with no advancing"
+        }
+      ],
+      "evidence": "The field customer-email, which holds the customer's email address, is fetched from the customer table and then displayed.",
+      "analysed_program": "SUBINV",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "customer-web",
+      "pii_category": "contact_details",
+      "source_program": "SUBINV",
+      "source_copybook": "",
+      "source_line": 409,
+      "sink_program": "SUBINV",
+      "sink_line": 515,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "SUBINV",
+          "line": 409,
+          "statement": "05 customer-web pic x(50) value space."
+        },
+        {
+          "program": "SUBINV",
+          "line": 402,
+          "statement": "select web into :customer-web"
+        },
+        {
+          "program": "SUBINV",
+          "line": 515,
+          "statement": "display customer-web with no advancing"
+        }
+      ],
+      "evidence": "The field customer-web, which holds the customer's website URL, is fetched from the customer table and then displayed.",
+      "analysed_program": "SUBINV",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "customer-orgno",
+      "pii_category": "identifier",
+      "source_program": "SUBINV",
+      "source_copybook": "",
+      "source_line": 410,
+      "sink_program": "SUBINV",
+      "sink_line": 503,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "SUBINV",
+          "line": 410,
+          "statement": "05 customer-orgno pic x(11) value space."
+        },
+        {
+          "program": "SUBINV",
+          "line": 403,
+          "statement": "select orgno into :customer-orgno"
+        },
+        {
+          "program": "SUBINV",
+          "line": 503,
+          "statement": "display 'Org nr ' customer-orgno"
+        }
+      ],
+      "evidence": "The field customer-orgno, which holds the customer's organization number, is fetched from the customer table and then displayed.",
+      "analysed_program": "SUBINV",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "customer-boardplace",
+      "pii_category": "address",
+      "source_program": "SUBINV",
+      "source_copybook": "",
+      "source_line": 411,
+      "sink_program": "SUBINV",
+      "sink_line": 511,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "SUBINV",
+          "line": 411,
+          "statement": "05 customer-boardplace pic x(30) value space."
+        },
+        {
+          "program": "SUBINV",
+          "line": 404,
+          "statement": "select boardplace into :customer-boardplace"
+        },
+        {
+          "program": "SUBINV",
+          "line": 511,
+          "statement": "display 'Styrelsens säte ' customer-boardplace with no advancing"
+        }
+      ],
+      "evidence": "The field customer-boardplace, which holds the customer's board place, is fetched from the customer table and then displayed.",
+      "analysed_program": "SUBINV",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "addr-street",
+      "pii_category": "address",
+      "source_program": "SUBINV",
+      "source_copybook": "",
+      "source_line": 420,
+      "sink_program": "SUBINV",
+      "sink_line": 499,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "SUBINV",
+          "line": 420,
+          "statement": "05 addr-street pic x(30) value space."
+        },
+        {
+          "program": "SUBINV",
+          "line": 417,
+          "statement": "select street into :addr-street"
+        },
+        {
+          "program": "SUBINV",
+          "line": 499,
+          "statement": "display addr-street with no advancing"
+        }
+      ],
+      "evidence": "The field addr-street, which holds the address street, is fetched from the addr table and then displayed.",
+      "analysed_program": "SUBINV",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "addr-postno",
+      "pii_category": "address",
+      "source_program": "SUBINV",
+      "source_copybook": "",
+      "source_line": 421,
+      "sink_program": "SUBINV",
+      "sink_line": 504,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "SUBINV",
+          "line": 421,
+          "statement": "05 addr-postno pic x(5) value space."
+        },
+        {
+          "program": "SUBINV",
+          "line": 418,
+          "statement": "select postno into :addr-postno"
+        },
+        {
+          "program": "SUBINV",
+          "line": 504,
+          "statement": "display addr-postno with no advancing"
+        }
+      ],
+      "evidence": "The field addr-postno, which holds the address postal code, is fetched from the addr table and then displayed.",
+      "analysed_program": "SUBINV",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "addr-place",
+      "pii_category": "address",
+      "source_program": "SUBINV",
+      "source_copybook": "",
+      "source_line": 422,
+      "sink_program": "SUBINV",
+      "sink_line": 506,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "SUBINV",
+          "line": 422,
+          "statement": "05 addr-place pic x(30) value space."
+        },
+        {
+          "program": "SUBINV",
+          "line": 419,
+          "statement": "select place into :addr-place"
+        },
+        {
+          "program": "SUBINV",
+          "line": 506,
+          "statement": "display ' ' with no advancing display addr-place with no advancing"
+        }
+      ],
+      "evidence": "The field addr-place, which holds the address city or place, is fetched from the addr table and then displayed.",
+      "analysed_program": "SUBINV",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "findata-vatregno",
+      "pii_category": "identifier",
+      "source_program": "SUBINV",
+      "source_copybook": "",
+      "source_line": 431,
+      "sink_program": "SUBINV",
+      "sink_line": 510,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "SUBINV",
+          "line": 431,
+          "statement": "05 findata-vatregno pic x(12) value space."
+        },
+        {
+          "program": "SUBINV",
+          "line": 428,
+          "statement": "select vatregno into :findata-vatregno"
+        },
+        {
+          "program": "SUBINV",
+          "line": 510,
+          "statement": "display 'Momsnr ' findata-vatregno"
+        }
+      ],
+      "evidence": "The field findata-vatregno, which holds the VAT registration number, is fetched from the findata table and then displayed.",
+      "analysed_program": "SUBINV",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "customer-name",
+      "pii_category": "name",
+      "source_program": "SUBINV2",
+      "source_copybook": "",
+      "source_line": 969,
+      "sink_program": "SUBINV2",
+      "sink_line": 555,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "SUBINV2",
+          "line": "969",
+          "statement": "exec sql"
+        },
+        {
+          "program": "SUBINV2",
+          "line": "555",
+          "statement": "string customer-name delimited by '  '"
+        }
+      ],
+      "evidence": "The customer-name field is fetched from the database and then written to the output file.",
+      "analysed_program": "SUBINV2",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "customer-custno",
+      "pii_category": "identifier",
+      "source_program": "SUBINV2",
+      "source_copybook": "",
+      "source_line": 970,
+      "sink_program": "SUBINV2",
+      "sink_line": 564,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "SUBINV2",
+          "line": "970",
+          "statement": "exec sql"
+        },
+        {
+          "program": "SUBINV2",
+          "line": "564",
+          "statement": "move invoice-custno to wc-cust-no"
+        }
+      ],
+      "evidence": "The customer-custno field is fetched from the database and then written to the output file.",
+      "analysed_program": "SUBINV2",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "customer-delrate",
+      "pii_category": "contact_details",
+      "source_program": "SUBINV2",
+      "source_copybook": "",
+      "source_line": 975,
+      "sink_program": "SUBINV2",
+      "sink_line": 711,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "SUBINV2",
+          "line": "975",
+          "statement": "exec sql"
+        },
+        {
+          "program": "SUBINV2",
+          "line": "711",
+          "statement": "compute wn-intrest-rate = customer-delrate * 100"
+        }
+      ],
+      "evidence": "The customer-delrate field is fetched from the database and used to compute the interest rate, which is then written to the output file.",
+      "analysed_program": "SUBINV2",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "customer-boardplace",
+      "pii_category": "contact_details",
+      "source_program": "SUBINV2",
+      "source_copybook": "",
+      "source_line": 971,
+      "sink_program": "SUBINV2",
+      "sink_line": 761,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "SUBINV2",
+          "line": "971",
+          "statement": "exec sql"
+        },
+        {
+          "program": "SUBINV2",
+          "line": "761",
+          "statement": "string 'Organisationsnummer: '"
+        }
+      ],
+      "evidence": "The customer-boardplace field is fetched from the database and written to the output file as part of the footer.",
+      "analysed_program": "SUBINV2",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "customer-tel",
+      "pii_category": "contact_details",
+      "source_program": "SUBINV2",
+      "source_copybook": "",
+      "source_line": 973,
+      "sink_program": "SUBINV2",
+      "sink_line": 789,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "SUBINV2",
+          "line": "973",
+          "statement": "exec sql"
+        },
+        {
+          "program": "SUBINV2",
+          "line": "789",
+          "statement": "string 'Telefon: '"
+        }
+      ],
+      "evidence": "The customer-tel field is fetched from the database and written to the output file as part of the footer.",
+      "analysed_program": "SUBINV2",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "customer-email",
+      "pii_category": "contact_details",
+      "source_program": "SUBINV2",
+      "source_copybook": "",
+      "source_line": 974,
+      "sink_program": "SUBINV2",
+      "sink_line": 795,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "SUBINV2",
+          "line": "974",
+          "statement": "exec sql"
+        },
+        {
+          "program": "SUBINV2",
+          "line": "795",
+          "statement": "string 'E-post: '"
+        }
+      ],
+      "evidence": "The customer-email field is fetched from the database and written to the output file as part of the footer.",
+      "analysed_program": "SUBINV2",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "customer-web",
+      "pii_category": "contact_details",
+      "source_program": "SUBINV2",
+      "source_copybook": "",
+      "source_line": 975,
+      "sink_program": "SUBINV2",
+      "sink_line": 807,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "SUBINV2",
+          "line": "975",
+          "statement": "exec sql"
+        },
+        {
+          "program": "SUBINV2",
+          "line": "807",
+          "statement": "string 'Web: '"
+        }
+      ],
+      "evidence": "The customer-web field is fetched from the database and written to the output file as part of the footer if the condition is met.",
+      "analysed_program": "SUBINV2",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "debtor-name",
+      "pii_category": "name",
+      "source_program": "SUBINV2",
+      "source_copybook": "",
+      "source_line": 922,
+      "sink_program": "SUBINV2",
+      "sink_line": 565,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "SUBINV2",
+          "line": "922",
+          "statement": "exec sql"
+        },
+        {
+          "program": "SUBINV2",
+          "line": "565",
+          "statement": "move wc-debtor-name to wc-debt-name"
+        }
+      ],
+      "evidence": "The debtor-name field is fetched from the database and then written to the output file.",
+      "analysed_program": "SUBINV2",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "debtor-contact",
+      "pii_category": "contact_details",
+      "source_program": "SUBINV2",
+      "source_copybook": "",
+      "source_line": 923,
+      "sink_program": "SUBINV2",
+      "sink_line": 570,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "SUBINV2",
+          "line": "923",
+          "statement": "exec sql"
+        },
+        {
+          "program": "SUBINV2",
+          "line": "570",
+          "statement": "move wc-debtor-contact to wc-debt-contact"
+        }
+      ],
+      "evidence": "The debtor-contact field is fetched from the database and then written to the output file.",
+      "analysed_program": "SUBINV2",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "debtor-street",
+      "pii_category": "contact_details",
+      "source_program": "SUBINV2",
+      "source_copybook": "",
+      "source_line": 924,
+      "sink_program": "SUBINV2",
+      "sink_line": 575,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "SUBINV2",
+          "line": "924",
+          "statement": "exec sql"
+        },
+        {
+          "program": "SUBINV2",
+          "line": "575",
+          "statement": "move addr-street to wc-debtor-addr"
+        }
+      ],
+      "evidence": "The debtor-street field is fetched from the database and then written to the output file.",
+      "analysed_program": "SUBINV2",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "debtor-postnr",
+      "pii_category": "contact_details",
+      "source_program": "SUBINV2",
+      "source_copybook": "",
+      "source_line": 925,
+      "sink_program": "SUBINV2",
+      "sink_line": 580,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "SUBINV2",
+          "line": "925",
+          "statement": "exec sql"
+        },
+        {
+          "program": "SUBINV2",
+          "line": "580",
+          "statement": "string addr-postno delimited by size"
+        }
+      ],
+      "evidence": "The debtor-postnr field is fetched from the database and then written to the output file as part of the address.",
+      "analysed_program": "SUBINV2",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "debtor-place",
+      "pii_category": "contact_details",
+      "source_program": "SUBINV2",
+      "source_copybook": "",
+      "source_line": 926,
+      "sink_program": "SUBINV2",
+      "sink_line": 581,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "SUBINV2",
+          "line": "926",
+          "statement": "exec sql"
+        },
+        {
+          "program": "SUBINV2",
+          "line": "581",
+          "statement": "addr-place delimited by '  '"
+        }
+      ],
+      "evidence": "The debtor-place field is fetched from the database and then written to the output file as part of the address.",
+      "analysed_program": "SUBINV2",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "findata-vatregno",
+      "pii_category": "identifier",
+      "source_program": "SUBINV2",
+      "source_copybook": "",
+      "source_line": 1020,
+      "sink_program": "SUBINV2",
+      "sink_line": 789,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "SUBINV2",
+          "line": "1020",
+          "statement": "exec sql"
+        },
+        {
+          "program": "SUBINV2",
+          "line": "789",
+          "statement": "string 'Momsnr: '"
+        }
+      ],
+      "evidence": "The findata-vatregno field is fetched from the database and then written to the output file as part of the footer.",
+      "analysed_program": "SUBINV2",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "findata-bankgiro",
+      "pii_category": "contact_details",
+      "source_program": "SUBINV2",
+      "source_copybook": "",
+      "source_line": 1021,
+      "sink_program": "SUBINV2",
+      "sink_line": 731,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "SUBINV2",
+          "line": "1021",
+          "statement": "exec sql"
+        },
+        {
+          "program": "SUBINV2",
+          "line": "731",
+          "statement": "string 'BG: '"
+        }
+      ],
+      "evidence": "The findata-bankgiro field is fetched from the database and then written to the output file as part of the footer.",
+      "analysed_program": "SUBINV2",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "findata-postgiro",
+      "pii_category": "contact_details",
+      "source_program": "SUBINV2",
+      "source_copybook": "",
+      "source_line": 1022,
+      "sink_program": "SUBINV2",
+      "sink_line": 734,
+      "sink_kind": "file_storage",
+      "sink_kind_raw": "file_storage",
+      "flow_path": [
+        {
+          "program": "SUBINV2",
+          "line": "1022",
+          "statement": "exec sql"
+        },
+        {
+          "program": "SUBINV2",
+          "line": "734",
+          "statement": "'PG: '"
+        }
+      ],
+      "evidence": "The findata-postgiro field is fetched from the database and then written to the output file as part of the footer.",
+      "analysed_program": "SUBINV2",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wc-debtor-name",
+      "pii_category": "name",
+      "source_program": "SUBMIT-INVOICES",
+      "source_copybook": "",
+      "source_line": 183,
+      "sink_program": "SUBMIT-INVOICES",
+      "sink_line": 252,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "SUBMIT-INVOICES",
+          "line": "183",
+          "statement": "exec sql"
+        },
+        {
+          "program": "SUBMIT-INVOICES",
+          "line": "189",
+          "statement": "into :wc-debtor-name"
+        },
+        {
+          "program": "SUBMIT-INVOICES",
+          "line": "252",
+          "statement": "display wc-debtor-name"
+        }
+      ],
+      "evidence": "The debtor's name is fetched from the database and displayed.",
+      "analysed_program": "SUBMIT-INVOICES",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wc-debtor-contact",
+      "pii_category": "contact details",
+      "source_program": "SUBMIT-INVOICES",
+      "source_copybook": "",
+      "source_line": 184,
+      "sink_program": "SUBMIT-INVOICES",
+      "sink_line": 255,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "SUBMIT-INVOICES",
+          "line": "184",
+          "statement": "exec sql"
+        },
+        {
+          "program": "SUBMIT-INVOICES",
+          "line": "189",
+          "statement": "into :wc-debtor-contact"
+        },
+        {
+          "program": "SUBMIT-INVOICES",
+          "line": "255",
+          "statement": "display 'Er ref.: ' wc-debtor-contact"
+        }
+      ],
+      "evidence": "The debtor's contact details are fetched from the database and displayed.",
+      "analysed_program": "SUBMIT-INVOICES",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wc-debtor-street",
+      "pii_category": "address",
+      "source_program": "SUBMIT-INVOICES",
+      "source_copybook": "",
+      "source_line": 185,
+      "sink_program": "SUBMIT-INVOICES",
+      "sink_line": 258,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "SUBMIT-INVOICES",
+          "line": "185",
+          "statement": "exec sql"
+        },
+        {
+          "program": "SUBMIT-INVOICES",
+          "line": "189",
+          "statement": "into :wc-debtor-street"
+        },
+        {
+          "program": "SUBMIT-INVOICES",
+          "line": "258",
+          "statement": "display wc-debtor-street"
+        }
+      ],
+      "evidence": "The debtor's street address is fetched from the database and displayed.",
+      "analysed_program": "SUBMIT-INVOICES",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wc-debtor-postnr",
+      "pii_category": "address",
+      "source_program": "SUBMIT-INVOICES",
+      "source_copybook": "",
+      "source_line": 186,
+      "sink_program": "SUBMIT-INVOICES",
+      "sink_line": 261,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "SUBMIT-INVOICES",
+          "line": "186",
+          "statement": "exec sql"
+        },
+        {
+          "program": "SUBMIT-INVOICES",
+          "line": "189",
+          "statement": "into :wc-debtor-postnr"
+        },
+        {
+          "program": "SUBMIT-INVOICES",
+          "line": "261",
+          "statement": "display wc-debtor-postnr with no advancing"
+        }
+      ],
+      "evidence": "The debtor's postal code is fetched from the database and displayed.",
+      "analysed_program": "SUBMIT-INVOICES",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "wc-debtor-place",
+      "pii_category": "address",
+      "source_program": "SUBMIT-INVOICES",
+      "source_copybook": "",
+      "source_line": 187,
+      "sink_program": "SUBMIT-INVOICES",
+      "sink_line": 263,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "SUBMIT-INVOICES",
+          "line": "187",
+          "statement": "exec sql"
+        },
+        {
+          "program": "SUBMIT-INVOICES",
+          "line": "189",
+          "statement": "into :wc-debtor-place"
+        },
+        {
+          "program": "SUBMIT-INVOICES",
+          "line": "263",
+          "statement": "display wc-debtor-place"
+        }
+      ],
+      "evidence": "The debtor's city is fetched from the database and displayed.",
+      "analysed_program": "SUBMIT-INVOICES",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "customer-name",
+      "pii_category": "name",
+      "source_program": "SUBMIT-INVOICES",
+      "source_copybook": "",
+      "source_line": 314,
+      "sink_program": "SUBMIT-INVOICES",
+      "sink_line": 381,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "SUBMIT-INVOICES",
+          "line": "314",
+          "statement": "exec sql"
+        },
+        {
+          "program": "SUBMIT-INVOICES",
+          "line": "321",
+          "statement": "into :customer-name"
+        },
+        {
+          "program": "SUBMIT-INVOICES",
+          "line": "381",
+          "statement": "display customer-name"
+        }
+      ],
+      "evidence": "The customer's name is fetched from the database and displayed.",
+      "analysed_program": "SUBMIT-INVOICES",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "customer-tel",
+      "pii_category": "contact details",
+      "source_program": "SUBMIT-INVOICES",
+      "source_copybook": "",
+      "source_line": 317,
+      "sink_program": "SUBMIT-INVOICES",
+      "sink_line": 387,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "SUBMIT-INVOICES",
+          "line": "317",
+          "statement": "exec sql"
+        },
+        {
+          "program": "SUBMIT-INVOICES",
+          "line": "323",
+          "statement": "into :customer-tel"
+        },
+        {
+          "program": "SUBMIT-INVOICES",
+          "line": "387",
+          "statement": "display 'Tel ' customer-tel"
+        }
+      ],
+      "evidence": "The customer's telephone number is fetched from the database and displayed.",
+      "analysed_program": "SUBMIT-INVOICES",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "customer-email",
+      "pii_category": "contact details",
+      "source_program": "SUBMIT-INVOICES",
+      "source_copybook": "",
+      "source_line": 318,
+      "sink_program": "SUBMIT-INVOICES",
+      "sink_line": 394,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "SUBMIT-INVOICES",
+          "line": "318",
+          "statement": "exec sql"
+        },
+        {
+          "program": "SUBMIT-INVOICES",
+          "line": "324",
+          "statement": "into :customer-email"
+        },
+        {
+          "program": "SUBMIT-INVOICES",
+          "line": "394",
+          "statement": "display customer-email with no advancing"
+        }
+      ],
+      "evidence": "The customer's email address is fetched from the database and displayed.",
+      "analysed_program": "SUBMIT-INVOICES",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "customer-web",
+      "pii_category": "contact details",
+      "source_program": "SUBMIT-INVOICES",
+      "source_copybook": "",
+      "source_line": 320,
+      "sink_program": "SUBMIT-INVOICES",
+      "sink_line": 400,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "SUBMIT-INVOICES",
+          "line": "320",
+          "statement": "exec sql"
+        },
+        {
+          "program": "SUBMIT-INVOICES",
+          "line": "326",
+          "statement": "into :customer-web"
+        },
+        {
+          "program": "SUBMIT-INVOICES",
+          "line": "400",
+          "statement": "display customer-web with no advancing"
+        }
+      ],
+      "evidence": "The customer's web address is fetched from the database and displayed.",
+      "analysed_program": "SUBMIT-INVOICES",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "customer-orgno",
+      "pii_category": "identifier",
+      "source_program": "SUBMIT-INVOICES",
+      "source_copybook": "",
+      "source_line": 319,
+      "sink_program": "SUBMIT-INVOICES",
+      "sink_line": 392,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "SUBMIT-INVOICES",
+          "line": "319",
+          "statement": "exec sql"
+        },
+        {
+          "program": "SUBMIT-INVOICES",
+          "line": "325",
+          "statement": "into :customer-orgno"
+        },
+        {
+          "program": "SUBMIT-INVOICES",
+          "line": "392",
+          "statement": "display 'Org nr ' customer-orgno"
+        }
+      ],
+      "evidence": "The customer's organization number is fetched from the database and displayed.",
+      "analysed_program": "SUBMIT-INVOICES",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "customer-boardplace",
+      "pii_category": "address",
+      "source_program": "SUBMIT-INVOICES",
+      "source_copybook": "",
+      "source_line": 315,
+      "sink_program": "SUBMIT-INVOICES",
+      "sink_line": 399,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "SUBMIT-INVOICES",
+          "line": "315",
+          "statement": "exec sql"
+        },
+        {
+          "program": "SUBMIT-INVOICES",
+          "line": "322",
+          "statement": "into :customer-boardplace"
+        },
+        {
+          "program": "SUBMIT-INVOICES",
+          "line": "399",
+          "statement": "display 'Styrelsens säte ' customer-boardplace with no advancing"
+        }
+      ],
+      "evidence": "The customer's board place is fetched from the database and displayed.",
+      "analysed_program": "SUBMIT-INVOICES",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "addr-street",
+      "pii_category": "address",
+      "source_program": "SUBMIT-INVOICES",
+      "source_copybook": "",
+      "source_line": 333,
+      "sink_program": "SUBMIT-INVOICES",
+      "sink_line": 385,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "SUBMIT-INVOICES",
+          "line": "333",
+          "statement": "exec sql"
+        },
+        {
+          "program": "SUBMIT-INVOICES",
+          "line": "336",
+          "statement": "into :addr-street"
+        },
+        {
+          "program": "SUBMIT-INVOICES",
+          "line": "385",
+          "statement": "display addr-street with no advancing"
+        }
+      ],
+      "evidence": "The customer's street address is fetched from the database and displayed.",
+      "analysed_program": "SUBMIT-INVOICES",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "addr-postno",
+      "pii_category": "address",
+      "source_program": "SUBMIT-INVOICES",
+      "source_copybook": "",
+      "source_line": 334,
+      "sink_program": "SUBMIT-INVOICES",
+      "sink_line": 390,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "SUBMIT-INVOICES",
+          "line": "334",
+          "statement": "exec sql"
+        },
+        {
+          "program": "SUBMIT-INVOICES",
+          "line": "337",
+          "statement": "into :addr-postno"
+        },
+        {
+          "program": "SUBMIT-INVOICES",
+          "line": "390",
+          "statement": "display addr-postno with no advancing"
+        }
+      ],
+      "evidence": "The customer's postal code is fetched from the database and displayed.",
+      "analysed_program": "SUBMIT-INVOICES",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "addr-place",
+      "pii_category": "address",
+      "source_program": "SUBMIT-INVOICES",
+      "source_copybook": "",
+      "source_line": 335,
+      "sink_program": "SUBMIT-INVOICES",
+      "sink_line": 392,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "SUBMIT-INVOICES",
+          "line": "335",
+          "statement": "exec sql"
+        },
+        {
+          "program": "SUBMIT-INVOICES",
+          "line": "338",
+          "statement": "into :addr-place"
+        },
+        {
+          "program": "SUBMIT-INVOICES",
+          "line": "392",
+          "statement": "display addr-place with no advancing"
+        }
+      ],
+      "evidence": "The customer's city is fetched from the database and displayed.",
+      "analysed_program": "SUBMIT-INVOICES",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "findata-vatregno",
+      "pii_category": "identifier",
+      "source_program": "SUBMIT-INVOICES",
+      "source_copybook": "",
+      "source_line": 343,
+      "sink_program": "SUBMIT-INVOICES",
+      "sink_line": 396,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "SUBMIT-INVOICES",
+          "line": "343",
+          "statement": "exec sql"
+        },
+        {
+          "program": "SUBMIT-INVOICES",
+          "line": "346",
+          "statement": "into :findata-vatregno"
+        },
+        {
+          "program": "SUBMIT-INVOICES",
+          "line": "396",
+          "statement": "display 'Momsnr ' findata-vatregno"
+        }
+      ],
+      "evidence": "The VAT registration number is fetched from the database and displayed.",
+      "analysed_program": "SUBMIT-INVOICES",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "findata-bankgiro",
+      "pii_category": "financial information",
+      "source_program": "SUBMIT-INVOICES",
+      "source_copybook": "",
+      "source_line": 344,
+      "sink_program": "SUBMIT-INVOICES",
+      "sink_line": 384,
+      "sink_kind": "logging",
+      "sink_kind_raw": "logging",
+      "flow_path": [
+        {
+          "program": "SUBMIT-INVOICES",
+          "line": "344",
+          "statement": "exec sql"
+        },
+        {
+          "program": "SUBMIT-INVOICES",
+          "line": "347",
+          "statement": "into :findata-bankgiro"
+        },
+        {
+          "program": "SUBMIT-INVOICES",
+          "line": "384",
+          "statement": "display 'Bankgiro ' findata-bankgiro"
+        }
+      ],
+      "evidence": "The bankgiro number is fetched from the database and displayed.",
+      "analysed_program": "SUBMIT-INVOICES",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "customer-custno",
+      "pii_category": "identifier",
+      "source_program": "SUBMIT-INVOICES",
+      "source_copybook": "",
+      "source_line": 176,
+      "sink_program": "SUBMIT-INVOICES",
+      "sink_line": 450,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "SUBMIT-INVOICES",
+          "line": "176",
+          "statement": "fetch cur-invoices into :invoice-custno"
+        },
+        {
+          "program": "SUBMIT-INVOICES",
+          "line": "176",
+          "statement": "move invoice-custno to customer-custno"
+        },
+        {
+          "program": "SUBMIT-INVOICES",
+          "line": "450",
+          "statement": "string customer-custno delimited by size"
+        },
+        {
+          "program": "SUBMIT-INVOICES",
+          "line": "457",
+          "statement": "call \"CBL_RENAME_FILE\" using old-filename new-filename"
+        }
+      ],
+      "evidence": "The customer number is fetched from the database and used to rename a file.",
+      "analysed_program": "SUBMIT-INVOICES",
+      "locality": "intra_program"
+    },
+    {
+      "pii_field": "invoice-invno",
+      "pii_category": "identifier",
+      "source_program": "SUBMIT-INVOICES",
+      "source_copybook": "",
+      "source_line": 175,
+      "sink_program": "SUBMIT-INVOICES",
+      "sink_line": 450,
+      "sink_kind": "content_or_service",
+      "sink_kind_raw": "content_or_service",
+      "flow_path": [
+        {
+          "program": "SUBMIT-INVOICES",
+          "line": "175",
+          "statement": "fetch cur-invoices into :invoice-invno"
+        },
+        {
+          "program": "SUBMIT-INVOICES",
+          "line": "450",
+          "statement": "string invoice-invno delimited by size"
+        },
+        {
+          "program": "SUBMIT-INVOICES",
+          "line": "457",
+          "statement": "call \"CBL_RENAME_FILE\" using old-filename new-filename"
+        }
+      ],
+      "evidence": "The invoice number is fetched from the database and used to rename a file.",
+      "analysed_program": "SUBMIT-INVOICES",
+      "locality": "intra_program"
+    }
+  ]
+}
